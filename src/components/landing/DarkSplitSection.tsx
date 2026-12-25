@@ -62,7 +62,7 @@ export function DarkSplitSection({
   useEffect(() => {
     const updateActiveOnScroll = () => {
       const targetY = window.innerHeight * 0.52;
-      let closestId = WORKFLOW_ROWS[0].id;
+      let closestId: string = WORKFLOW_ROWS[0].id;
       let closestDist = Infinity;
 
       for (const row of WORKFLOW_ROWS) {
