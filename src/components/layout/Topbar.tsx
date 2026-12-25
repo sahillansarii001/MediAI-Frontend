@@ -249,6 +249,25 @@ export function Topbar({ role: propsRole }) {
   };
 
   useEffect(() => {
+    if (!searchFocused) return;
+    const mainEl = document.querySelector("main") as HTMLElement | null;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevMainOverflow = mainEl?.style.overflowY ?? "";
+
+    document.body.style.overflow = "hidden";
+    if (mainEl) {
+      mainEl.style.overflowY = "hidden";
+    }
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      if (mainEl) {
+        mainEl.style.overflowY = prevMainOverflow;
+      }
+    };
+  }, [searchFocused]);
+
+  useEffect(() => {
     fetchNotifications();
     const interval = setInterval(fetchNotifications, 15000); // Poll every 15s
 
@@ -423,7 +442,7 @@ return (
               position: "absolute",
               left: 0,
               mt: 1,
-              width: { xs: "100%", sm: 480 },
+              width: { xs: "100%", sm: 520 },
               maxWidth: "calc(100vw - 32px)",
               bgcolor: "#FFFFFF",
               border: "1px solid #DCE7F5",
@@ -482,7 +501,7 @@ return (
                           setSearchHighlight(0);
                         }}
                         sx={{
-                          px: 1.5,
+                          px: 1.25,
                           py: 0.625,
                           borderRadius: "8px",
                           fontSize: "12px",
@@ -524,6 +543,7 @@ return (
                 sx={{
                   maxHeight: 336,
                   overflowY: "auto",
+                  overscrollBehavior: "contain",
                   p: 1,
                   scrollbarWidth: "thin",
                   scrollbarColor: "#DCE7F5 transparent",
