@@ -3,12 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
+import { MotionConfig } from "framer-motion";
 import Logo from "@/components/shared/Logo";
 import { GuestSosModal } from "@/components/emergency/GuestSosModal";
 import { FloatingEmergencyScanButton } from "@/components/emergency/FloatingEmergencyScanButton";
 import { BowlGlowCanvas } from "@/components/landing/BowlGlowCanvas";
 import { DarkSplitSection } from "@/components/landing/DarkSplitSection";
 import { EcosystemTrustShowcase } from "@/components/landing/EcosystemTrustShowcase";
+import { ScrollReveal } from "@/components/landing/ScrollReveal";
 import {
   paintRevealChars,
   REVEAL_COLORS,
@@ -171,7 +173,8 @@ export default function LandingPage() {
         </div>
       </header>
 
-      <main className="relative z-10 flex-1">
+      <main className="relative z-10 flex-1 overflow-x-clip">
+        <MotionConfig reducedMotion="user">
         {/* Scene 1: Bowl-glow Hero */}
         <section id="hero" className="relative w-full px-[var(--hal-gut)] pt-[13vh] md:pt-[15vh] pb-14 md:pb-20">
           <h1
@@ -188,15 +191,17 @@ export default function LandingPage() {
 
         {/* Scene 2: Centered Statement (always readable on scroll) */}
         <section ref={stmtSectionRef} id="statement" className="relative h-[78vh] min-h-[420px] flex items-center justify-center pointer-events-none px-4">
-          <p
-            ref={stmtRef}
-            className="text-center font-normal text-[23px] md:text-[clamp(22px,2.8vw,42px)] leading-[1.18] tracking-[-0.03em] text-[#0b1d3a] max-w-[15em] md:max-w-none mx-auto md:whitespace-nowrap [&_br]:hidden md:[&_br]:inline"
-          >
-            MediAI is an AI healthcare platform
-            <br /> that connects patients, tracks vitals, scans prescriptions,
-            <br /> coordinates doctors, triggers SOS and handles everything
-            <br /> in between to keep care moving
-          </p>
+          <ScrollReveal direction="up" distance={24}>
+            <p
+              ref={stmtRef}
+              className="text-center font-normal text-[23px] md:text-[clamp(22px,2.8vw,42px)] leading-[1.18] tracking-[-0.03em] text-[#0b1d3a] max-w-[15em] md:max-w-none mx-auto md:whitespace-nowrap [&_br]:hidden md:[&_br]:inline"
+            >
+              MediAI is an AI healthcare platform
+              <br /> that connects patients, tracks vitals, scans prescriptions,
+              <br /> coordinates doctors, triggers SOS and handles everything
+              <br /> in between to keep care moving
+            </p>
+          </ScrollReveal>
         </section>
 
         {/* Scene 3: Dark Split (MUI + unslop) */}
@@ -223,6 +228,7 @@ export default function LandingPage() {
           <BenchmarksSection />
           <FaqSection />
         </div>
+        </MotionConfig>
       </main>
 
       <footer className="relative z-20 bg-[#101B36] text-white font-sans">

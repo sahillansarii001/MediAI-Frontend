@@ -42,6 +42,7 @@ import {
   type BenchmarkItem,
 } from "@/components/landing/LandingData";
 import type { SpecialistCard } from "@/types";
+import { ScrollReveal } from "@/components/landing/ScrollReveal";
 
 export function HeroEcosystemStage() {
   return (
@@ -199,6 +200,7 @@ export function EcosystemSection() {
 
   return (
     <Box className="max-w-7xl mx-auto px-4 sm:px-8">
+      <ScrollReveal direction="up">
       <Box sx={{ maxWidth: 640, mb: 5 }}>
         <Typography
           component="p"
@@ -227,6 +229,7 @@ export function EcosystemSection() {
           One ecosystem across patients, doctors, and hospitals
         </Typography>
       </Box>
+      </ScrollReveal>
 
       {/* Master-detail switcher: 3 ruled selector rows + 1 wide preview panel */}
       <Box
@@ -237,6 +240,7 @@ export function EcosystemSection() {
           alignItems: "stretch",
         }}
       >
+        <ScrollReveal direction="left">
         <Box>
           <Divider sx={{ borderColor: "#DCE7F5" }} />
           {ECOSYSTEM_WORKSPACES.map((workspace) => {
@@ -344,7 +348,9 @@ export function EcosystemSection() {
             );
           })}
         </Box>
+        </ScrollReveal>
 
+        <ScrollReveal direction="right" delay={0.08}>
         <Paper
           key={active.id}
           elevation={0}
@@ -490,6 +496,7 @@ export function EcosystemSection() {
             )}
           </Box>
         </Paper>
+        </ScrollReveal>
       </Box>
     </Box>
   );
@@ -508,6 +515,7 @@ export function ConsultationPreviewSection() {
 
   return (
     <Box className="max-w-7xl mx-auto px-4 sm:px-8">
+      <ScrollReveal direction="up">
       <Box sx={{ maxWidth: 620, mb: 4 }}>
         <Typography
           component="h3"
@@ -527,7 +535,9 @@ export function ConsultationPreviewSection() {
           Switch between HD video, voice, and live chat with patient records and notes in the same workspace.
         </Typography>
       </Box>
+      </ScrollReveal>
 
+      <ScrollReveal direction="up" delay={0.08}>
       <Paper
         elevation={0}
         sx={{
@@ -900,6 +910,7 @@ export function ConsultationPreviewSection() {
           </Box>
         </Box>
       </Paper>
+      </ScrollReveal>
     </Box>
   );
 }
@@ -930,6 +941,7 @@ export function RecordsAndEmergencySection({ onOpenSos }: { onOpenSos: () => voi
         }}
       >
         {/* OCR Medical Document Vault */}
+        <ScrollReveal direction="left">
         <Paper
           elevation={0}
           sx={{
@@ -940,6 +952,7 @@ export function RecordsAndEmergencySection({ onOpenSos }: { onOpenSos: () => voi
             display: "flex",
             flexDirection: "column",
             gap: 2.5,
+            height: "100%",
             transition: "border-color 200ms ease",
             "&:hover": { borderColor: "#9EB7E5" },
           }}
@@ -1023,8 +1036,10 @@ export function RecordsAndEmergencySection({ onOpenSos }: { onOpenSos: () => voi
             ))}
           </Box>
         </Paper>
+        </ScrollReveal>
 
         {/* Medicine Reminders */}
+        <ScrollReveal direction="right" delay={0.08}>
         <Paper
           elevation={0}
           sx={{
@@ -1035,6 +1050,7 @@ export function RecordsAndEmergencySection({ onOpenSos }: { onOpenSos: () => voi
             display: "flex",
             flexDirection: "column",
             gap: 2.5,
+            height: "100%",
             transition: "border-color 200ms ease",
             "&:hover": { borderColor: "#9EB7E5" },
           }}
@@ -1142,9 +1158,11 @@ export function RecordsAndEmergencySection({ onOpenSos }: { onOpenSos: () => voi
             </Stack>
           </Box>
         </Paper>
+        </ScrollReveal>
       </Box>
 
       {/* Emergency SOS & Medical ID */}
+      <ScrollReveal direction="up" delay={0.06}>
       <Paper
         elevation={0}
         sx={{
@@ -1279,6 +1297,7 @@ export function RecordsAndEmergencySection({ onOpenSos }: { onOpenSos: () => voi
           ))}
         </Paper>
       </Paper>
+      </ScrollReveal>
     </Box>
   );
 }
@@ -1333,6 +1352,7 @@ export function WorkflowReportSection() {
         }}
       >
         {/* Left: editorial heading + calm 3-step sign-off rail (no glowing brain) */}
+        <ScrollReveal direction="left">
         <Box>
           <Typography
             sx={{
@@ -1401,8 +1421,10 @@ export function WorkflowReportSection() {
             ))}
           </Box>
         </Box>
+        </ScrollReveal>
 
         {/* Right: structured report draft card */}
+        <ScrollReveal direction="right" delay={0.08}>
         <Paper
           elevation={0}
           sx={{
@@ -1518,6 +1540,7 @@ export function WorkflowReportSection() {
             </Stack>
           </Stack>
         </Paper>
+        </ScrollReveal>
       </Box>
     </Box>
   );
@@ -1546,6 +1569,7 @@ export function VerifiedDoctorsSection() {
       sx={{ py: { xs: 8, md: 11 }, bgcolor: "#F4F8FF", borderBottom: "1px solid #DCE7F5" }}
     >
       <Box className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
+        <ScrollReveal direction="up">
         <Stack
           direction={{ xs: "column", lg: "row" }}
           spacing={3}
@@ -1629,6 +1653,7 @@ export function VerifiedDoctorsSection() {
             })}
           </Stack>
         </Stack>
+        </ScrollReveal>
 
         <Box
           sx={{
@@ -1637,9 +1662,9 @@ export function VerifiedDoctorsSection() {
             gap: 3,
           }}
         >
-          {visibleDoctors.map((doc) => (
+          {visibleDoctors.map((doc, idx) => (
+            <ScrollReveal key={doc.id} direction="up" delay={idx * 0.08}>
             <Paper
-              key={doc.id}
               elevation={0}
               sx={{
                 p: 2.25,
@@ -1693,6 +1718,7 @@ export function VerifiedDoctorsSection() {
                 {doc.summary}
               </Typography>
             </Paper>
+            </ScrollReveal>
           ))}
         </Box>
       </Box>
@@ -1711,6 +1737,7 @@ export function BenchmarksSection() {
   return (
     <Box component="section" id="clinical-benchmarks" sx={{ py: { xs: 8, md: 11 }, bgcolor: "#FFFFFF", borderBottom: "1px solid #DCE7F5" }}>
       <Box className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
+        <ScrollReveal direction="up">
         <Box sx={{ maxWidth: 620 }}>
           <Typography
             sx={{
@@ -1742,6 +1769,7 @@ export function BenchmarksSection() {
             Every capability keeps licensed physicians in control of clinical decisions while reducing friction between visits.
           </Typography>
         </Box>
+        </ScrollReveal>
 
         <Box
           sx={{
@@ -1750,15 +1778,16 @@ export function BenchmarksSection() {
             gap: 2.5,
           }}
         >
-          {CLINICAL_BENCHMARKS.map((item) => {
+          {CLINICAL_BENCHMARKS.map((item, idx) => {
             const isEmergency = item.icon === "emergency";
             const accent = isEmergency ? "#B81D1D" : "#2855FF";
             return (
+              <ScrollReveal key={item.id} direction="up" delay={idx * 0.07}>
               <Paper
-                key={item.id}
                 elevation={0}
                 sx={{
                   p: 3,
+                  height: "100%",
                   borderRadius: "16px",
                   border: "1px solid #DCE7F5",
                   bgcolor: "#F4F8FF",
@@ -1803,6 +1832,7 @@ export function BenchmarksSection() {
                   {item.description}
                 </Typography>
               </Paper>
+              </ScrollReveal>
             );
           })}
         </Box>
@@ -1817,6 +1847,7 @@ export function FaqSection() {
   return (
     <Box component="section" id="faq" sx={{ py: { xs: 8, md: 11 }, bgcolor: "#F4F8FF" }}>
       <Box className="max-w-3xl mx-auto px-4 sm:px-8 space-y-8">
+        <ScrollReveal direction="up">
         <Box sx={{ textAlign: "center" }}>
           <Typography
             sx={{
@@ -1844,7 +1875,9 @@ export function FaqSection() {
             Clear answers on how MediAI works
           </Typography>
         </Box>
+        </ScrollReveal>
 
+        <ScrollReveal direction="up" delay={0.08}>
         <Stack spacing={1.5}>
           {LANDING_FAQ_ITEMS.map((item, idx) => (
             <Accordion
@@ -1890,6 +1923,7 @@ export function FaqSection() {
             </Accordion>
           ))}
         </Stack>
+        </ScrollReveal>
       </Box>
     </Box>
   );

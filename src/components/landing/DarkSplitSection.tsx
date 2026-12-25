@@ -8,6 +8,7 @@ import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { ArrowRight, ShieldAlert, Stethoscope, Video } from "lucide-react";
+import { ScrollReveal } from "@/components/landing/ScrollReveal";
 
 const WORKFLOW_ROWS = [
   {
@@ -117,6 +118,7 @@ export function DarkSplitSection({
         }}
       >
         {/* Left side — 46%: fixed headline, interactive ruled rows, polished portal CTAs */}
+        <ScrollReveal direction="left">
         <Box sx={{ display: "flex", flexDirection: "column" }}>
           <Typography
             component="p"
@@ -355,8 +357,10 @@ export function DarkSplitSection({
             </Button>
           </Stack>
         </Box>
+        </ScrollReveal>
 
         {/* Right side — 54%: realistic telemedicine consultation photograph */}
+        <ScrollReveal direction="right" delay={0.08}>
         <Box
           sx={{
             position: "relative",
@@ -408,6 +412,7 @@ export function DarkSplitSection({
             </Typography>
           </Box>
         </Box>
+        </ScrollReveal>
       </Box>
     </Box>
   );

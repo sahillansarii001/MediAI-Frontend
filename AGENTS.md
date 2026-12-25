@@ -198,6 +198,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/components/landing/EcosystemTrustShowcase.tsx`: 3D connected healthcare ecosystem installation with floating circular MediAI hub, hover-reactive glowing SVG pathways, and compact glass pins for Patient, Doctor, Records, and Hospital.
 - `src/components/landing/LandingData.ts`: Typed data for landing navigation, ecosystem workspaces, verified specialists, benchmarks, and FAQ items.
 - `src/components/landing/LetterReveal.tsx`: Word-preserving character splitter and blur/color reveal painter for hero, statement, and dark-split headlines.
+- `src/components/landing/ScrollReveal.tsx`: Directional (`up`, `left`, `right`) `framer-motion` `whileInView` entrance wrapper with reduced-motion support.
 - `src/components/landing/LandingSections.tsx`: Modular Stitch-aligned landing page sections (hero stage, ecosystem switcher, consultation preview, OCR vault & emergency ID, interactive report approval workflow, filterable doctors, benchmarks, FAQ).
 - `src/components/landing/SosStepCycler.tsx`: 4-step SOS animation timer wrapper (currently unused by `page.tsx`).
 - `src/components/layout/Sidebar.tsx`: Role-aware navigation sidebar.
