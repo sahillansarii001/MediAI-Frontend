@@ -15,19 +15,19 @@ import { toast } from "react-hot-toast"
 
 const FileDropzone = ({ id, label, field, accept, required = false, onChange, fileName, recommended = false, placeholder = "Upload File", Icon = Upload, subText = "Max file size: 5MB" }: any) => (
   <div className="space-y-2">
-    <Label className="text-sm font-medium text-slate-700">
-      {label} {required && <span className="text-red-500">*</span>}
-      {recommended && <span className="text-slate-400 font-normal ml-1">(Optional)</span>}
+    <Label className="text-sm font-medium text-[#101B36]">
+      {label} {required && <span className="text-[#D92D20]">*</span>}
+      {recommended && <span className="text-[#4B5B7C] font-normal ml-1">(Optional)</span>}
     </Label>
-    <Label htmlFor={id} className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-teal-50 hover:border-teal-200 transition-colors group">
+    <Label htmlFor={id} className="border border-dashed border-[#C6D5EA] bg-[#F4F8FF]/60 rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group">
       <input type="file" id={id} className="hidden" onChange={(e) => onChange(e, field)} required={required} accept={accept} />
-      <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-teal-100 transition-colors">
-        <Icon className="h-5 w-5 text-slate-500 group-hover:text-teal-600" />
+      <div className="p-2 bg-white border border-[#DCE7F5] rounded-lg mb-2 group-hover:border-[#2855FF] transition-colors">
+        <Icon className="h-5 w-5 text-[#4B5B7C] group-hover:text-[#2855FF]" strokeWidth={1.6} />
       </div>
-      <span className="text-sm font-medium text-slate-700 truncate w-full px-2">
+      <span className="text-sm font-medium text-[#101B36] truncate w-full px-2">
         {fileName ? fileName : placeholder}
       </span>
-      <span className="text-xs text-slate-400 mt-1">{subText}</span>
+      <span className="text-xs text-[#4B5B7C] mt-1">{subText}</span>
     </Label>
   </div>
 );
@@ -434,7 +434,7 @@ function RegisterContent() {
                 {(verificationStatus === "rejected" || verificationStatus === "Rejected") ? (
                   <Button onClick={() => setIsSubmitted(false)} className="w-full">Update Details</Button>
                 ) : (verificationStatus === "approved" || verificationStatus === "Approved") ? (
-                  <Button onClick={() => router.push("/doctor/dashboard")} className="w-full bg-teal-600 hover:bg-teal-700">Go to Dashboard</Button>
+                  <Button onClick={() => router.push("/doctor/dashboard")} className="w-full bg-[#2855FF] hover:bg-[#1E44D9] text-white">Go to Dashboard</Button>
                 ) : (
                   <div className="space-y-4 w-full">
                     <Button onClick={() => router.push("/")} variant="outline" className="w-full">Return to Home</Button>
@@ -450,43 +450,45 @@ function RegisterContent() {
   }
 
   return (
-    <div className="min-h-screen lg:h-screen w-full flex overflow-y-auto lg:overflow-hidden bg-white font-sans">
-      {/* Left side - Branding/Hero (Hidden on mobile) */}
-      <div className="hidden lg:flex w-1/2 bg-slate-900 relative items-center justify-center overflow-hidden">
-        {/* Background Gradients */}
-        <div className="absolute top-0 left-0 w-full h-full opacity-20">
-          <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-teal-500 blur-[120px]" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-blue-600 blur-[120px]" />
-        </div>
-        
-        <div className="relative z-10 p-16 flex flex-col items-start max-w-2xl">
-          <div className="mb-12">
-            <Logo href="/" variant="light" imageClassName="h-10 w-10" textClassName="text-3xl font-extrabold" />
+    <div className="min-h-screen lg:h-screen w-full flex overflow-y-auto lg:overflow-hidden bg-[#F4F8FF] medical-grid font-sans">
+      <div className="hidden lg:flex w-1/2 bg-[#101B36] flex-col justify-between p-12 text-white border-r border-[#DCE7F5]/10">
+        <Logo href="/" variant="light" />
+
+        <div className="max-w-lg space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 border border-white/15 text-[#55D8F2] text-xs font-medium">
+            <span className="h-2 w-2 rounded-full bg-[#55D8F2]" />
+            Connected healthcare platform
           </div>
-          
-          <h1 className="text-5xl font-bold text-white leading-[1.15] tracking-tight mb-6">
-            Join the future of <br />
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-teal-400 to-emerald-300">
-              healthcare.
-            </span>
+
+          <h1 className="font-display text-4xl font-semibold text-white leading-[1.12] tracking-tight">
+            Create your MediAI account
           </h1>
-          
-          <p className="text-lg text-slate-300 mb-12 max-w-md leading-relaxed">
-            Create an account to experience AI-powered diagnostics, secure medical records, and seamless consultations.
+
+          <p className="text-sm text-[#C8D7EC] leading-relaxed">
+            Join patients, doctors, and hospitals collaborating through live consultations, OCR medical records, and physician-approved documentation.
           </p>
+
+          <div className="rounded-xl overflow-hidden border border-white/15 bg-[#19284C]">
+            <img
+              src="/landing/patient-consultation.jpg"
+              alt="Patient in an HD video consultation"
+              className="w-full h-56 object-cover"
+            />
+          </div>
         </div>
+
+        <p className="text-xs text-[#9BB0CE]">
+          © {new Date().getFullYear()} MediAI. All rights reserved.
+        </p>
       </div>
 
-      {/* Right side - Form */}
       <div className="w-full lg:w-1/2 h-full flex flex-col relative overflow-y-auto">
-        {/* Mobile Header */}
         <div className="lg:hidden p-6 pb-0 flex items-center">
-          <Logo href="/" imageClassName="h-8 w-8" textClassName="text-xl font-bold" />
+          <Logo href="/" />
         </div>
 
-        <div className="flex-1 flex flex-col justify-center p-6 sm:p-12 lg:p-16">
-          <div className="w-full max-w-125 mx-auto">
-            {/* Back button */}
+        <div className="flex-1 flex flex-col justify-center p-6 sm:p-10">
+          <div className="w-full max-w-xl mx-auto">
             <div className="mb-6">
               {step > 0 ? (
                 <button
@@ -499,22 +501,18 @@ function RegisterContent() {
                       setRole(null);
                     }
                   }}
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 hover:text-teal-600 transition-colors group cursor-pointer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#4B5B7C] hover:text-[#101B36] transition-colors cursor-pointer"
                 >
-                  <div className="p-1.5 rounded-lg border border-slate-200 group-hover:border-teal-500/40 group-hover:bg-teal-50 transition-all">
-                    <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform" />
-                  </div>
-                  {step === 2 ? "Back to Edit Details" : "Back to Role Selection"}
+                  <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
+                  {step === 2 ? "Back to edit details" : "Back to role selection"}
                 </button>
               ) : (
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 hover:text-teal-600 transition-colors group"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#4B5B7C] hover:text-[#101B36] transition-colors"
                 >
-                  <div className="p-1.5 rounded-lg border border-slate-200 group-hover:border-teal-500/40 group-hover:bg-teal-50 transition-all">
-                    <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform" />
-                  </div>
-                  Back to Home
+                  <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
+                  Back to home
                 </Link>
               )}
             </div>
@@ -530,30 +528,30 @@ function RegisterContent() {
                 <div className="grid gap-4 sm:grid-cols-1">
                   <button
                     onClick={() => { setRole("patient"); setStep(1); }}
-                    className="flex items-center p-6 bg-white border-2 border-slate-100 rounded-2xl hover:border-teal-500 hover:shadow-md transition-all text-left group"
+                    className="flex items-center p-6 bg-white border border-[#DCE7F5] rounded-2xl hover:border-[#2855FF] hover:shadow-md transition-all text-left group"
                   >
                     <div className="flex-1">
-                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-teal-600 mb-1">Patient</h3>
+                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#2855FF] mb-1">Patient</h3>
                       <p className="text-sm text-slate-500">Access your health records and consult doctors.</p>
                     </div>
                   </button>
 
                   <button
                     onClick={() => { setRole("doctor"); setStep(1); }}
-                    className="flex items-center p-6 bg-white border-2 border-slate-100 rounded-2xl hover:border-teal-500 hover:shadow-md transition-all text-left group"
+                    className="flex items-center p-6 bg-white border border-[#DCE7F5] rounded-2xl hover:border-[#2855FF] hover:shadow-md transition-all text-left group"
                   >
                     <div className="flex-1">
-                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-teal-600 mb-1">Doctor</h3>
+                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#2855FF] mb-1">Doctor</h3>
                       <p className="text-sm text-slate-500">Manage patients and provide consultations.</p>
                     </div>
                   </button>
 
                   <button
                     onClick={() => { setRole("hospital"); setStep(1); }}
-                    className="flex items-center p-6 bg-white border-2 border-slate-100 rounded-2xl hover:border-teal-500 hover:shadow-md transition-all text-left group"
+                    className="flex items-center p-6 bg-white border border-[#DCE7F5] rounded-2xl hover:border-[#2855FF] hover:shadow-md transition-all text-left group"
                   >
                     <div className="flex-1">
-                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-teal-600 mb-1">Hospital</h3>
+                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#2855FF] mb-1">Hospital</h3>
                       <p className="text-sm text-slate-500">Manage your institution and staff doctors.</p>
                     </div>
                   </button>
@@ -567,7 +565,7 @@ function RegisterContent() {
                 <div className="mb-10">
                   <h2 className="text-3xl font-bold text-slate-900 mb-2">Create an account</h2>
                   <p className="text-slate-500">
-                    Registering as a <span className="font-semibold text-teal-600 capitalize">{role === 'admin' ? 'hospital' : role}</span>.
+                    Registering as a <span className="font-semibold text-[#2855FF] capitalize">{role === 'admin' ? 'hospital' : role}</span>.
                   </p>
                 </div>
 
@@ -636,7 +634,7 @@ function RegisterContent() {
                           <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-teal-600 transition-colors"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#2855FF] transition-colors"
                           >
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                           </button>
@@ -656,7 +654,7 @@ function RegisterContent() {
                           <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-teal-600 transition-colors"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#2855FF] transition-colors"
                           >
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                           </button>
@@ -680,7 +678,7 @@ function RegisterContent() {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="sex">Sex</Label>
-                      <select id="sex" value={formData.sex} onChange={handleChange} className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+                      <select id="sex" value={formData.sex} onChange={handleChange} className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2855FF]">
                         <option value="">Select</option>
                         <option value="male">Male</option>
                         <option value="female">Female</option>
@@ -689,7 +687,7 @@ function RegisterContent() {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="bloodGroup">Blood Group</Label>
-                      <select id="bloodGroup" value={formData.bloodGroup} onChange={handleChange} className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+                      <select id="bloodGroup" value={formData.bloodGroup} onChange={handleChange} className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2855FF]">
                         <option value="">Select</option>
                         <option value="A+">A+</option>
                         <option value="A-">A-</option>
@@ -745,25 +743,25 @@ function RegisterContent() {
                           <video ref={videoRef} autoPlay playsInline className="w-full max-w-sm rounded-lg object-cover bg-black aspect-video mb-4"></video>
                           <canvas ref={canvasRef} className="hidden"></canvas>
                           <div className="flex gap-4">
-                            <Button type="button" onClick={capturePhoto} className="bg-teal-600 hover:bg-teal-700">Capture</Button>
+                            <Button type="button" onClick={capturePhoto} className="bg-[#2855FF] hover:bg-[#1E44D9] text-white">Capture</Button>
                             <Button type="button" onClick={stopCamera} variant="outline">Cancel</Button>
                           </div>
                         </div>
                       ) : (
-                        <Label htmlFor="file-pho-patient" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-teal-50 hover:border-teal-200 transition-colors group">
+                        <Label htmlFor="file-pho-patient" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group">
                           <input type="file" id="file-pho-patient" accept="image/*" className="hidden" onChange={(e) => handleFileChange(e, 'profilePhoto')} />
                           {files.profilePhoto ? (
                             <div className="flex flex-col items-center relative">
                               <button type="button" onClick={clearProfilePhoto} className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 shadow-md transition-colors z-10">
                                 <X className="h-3 w-3" />
                               </button>
-                              <img src={URL.createObjectURL(files.profilePhoto)} alt="Preview" className="w-20 h-20 object-cover rounded-full mb-3 border-2 border-teal-500 shadow-md" />
-                              <span className="text-sm font-medium text-teal-600 group-hover:text-teal-700 transition-colors">Change Photo</span>
+                              <img src={URL.createObjectURL(files.profilePhoto)} alt="Preview" className="w-20 h-20 object-cover rounded-full mb-3 border-2 border-[#2855FF] shadow-md" />
+                              <span className="text-sm font-medium text-[#2855FF] group-hover:text-[#1E44D9] transition-colors">Change Photo</span>
                             </div>
                           ) : (
                             <>
-                              <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-teal-100 transition-colors">
-                                <ImageIcon className="h-5 w-5 text-slate-500 group-hover:text-teal-600" />
+                              <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-[#EAF5FF] transition-colors">
+                                <ImageIcon className="h-5 w-5 text-slate-500 group-hover:text-[#2855FF]" />
                               </div>
                               <span className="text-sm font-medium text-slate-700">Upload Photo</span>
                               <span className="text-xs text-slate-400 mt-1">Clear headshot</span>
@@ -774,7 +772,7 @@ function RegisterContent() {
                       
                       {!showCamera && (
                         <div className="text-center mt-2">
-                          <Button type="button" variant="ghost" onClick={startCamera} className="text-sm text-teal-600 hover:text-teal-700 hover:bg-teal-50">
+                          <Button type="button" variant="ghost" onClick={startCamera} className="text-sm text-[#2855FF] hover:text-[#1E44D9] hover:bg-[#EAF5FF]">
                             Or take a photo with your camera
                           </Button>
                         </div>
@@ -797,7 +795,7 @@ function RegisterContent() {
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label htmlFor="specialization">Specialization <span className="text-red-500">*</span></Label>
-                        <select id="specialization" value={formData.specialization} onChange={handleChange} required className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+                        <select id="specialization" value={formData.specialization} onChange={handleChange} required className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2855FF]">
                           <option value="">Select Speciality</option>
                           <option value="cardiology">Cardiology</option>
                           <option value="dermatology">Dermatology</option>
@@ -854,10 +852,10 @@ function RegisterContent() {
                       {/* Government ID */}
                       <div className="space-y-2">
                         <Label className="text-sm font-medium">Government ID <span className="text-red-500">*</span></Label>
-                        <Label htmlFor="file-gov" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-teal-50 hover:border-teal-200 transition-colors group">
+                        <Label htmlFor="file-gov" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group">
                           <input type="file" id="file-gov" className="hidden" onChange={(e) => handleFileChange(e, 'governmentId')} />
-                          <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-teal-100 transition-colors">
-                            <Upload className="h-5 w-5 text-slate-500 group-hover:text-teal-600" />
+                          <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-[#EAF5FF] transition-colors">
+                            <Upload className="h-5 w-5 text-slate-500 group-hover:text-[#2855FF]" />
                           </div>
                           <span className="text-sm font-medium text-slate-700">{files.governmentId ? files.governmentId.name : 'Upload ID Proof'}</span>
                           <span className="text-xs text-slate-400 mt-1">Max file size: 5MB</span>
@@ -867,10 +865,10 @@ function RegisterContent() {
                       {/* Medical Degree */}
                       <div className="space-y-2">
                         <Label className="text-sm font-medium">Medical Degree <span className="text-red-500">*</span></Label>
-                        <Label htmlFor="file-deg" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-teal-50 hover:border-teal-200 transition-colors group">
+                        <Label htmlFor="file-deg" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group">
                           <input type="file" id="file-deg" className="hidden" onChange={(e) => handleFileChange(e, 'degreeCertificate')} />
-                          <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-teal-100 transition-colors">
-                            <FileText className="h-5 w-5 text-slate-500 group-hover:text-teal-600" />
+                          <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-[#EAF5FF] transition-colors">
+                            <FileText className="h-5 w-5 text-slate-500 group-hover:text-[#2855FF]" />
                           </div>
                           <span className="text-sm font-medium text-slate-700">{files.degreeCertificate ? files.degreeCertificate.name : 'Upload Certificate'}</span>
                           <span className="text-xs text-slate-400 mt-1">Max file size: 5MB</span>
@@ -880,10 +878,10 @@ function RegisterContent() {
                       {/* Medical License */}
                       <div className="space-y-2">
                         <Label className="text-sm font-medium">Medical License Proof <span className="text-red-500">*</span></Label>
-                        <Label htmlFor="file-lic" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-teal-50 hover:border-teal-200 transition-colors group">
+                        <Label htmlFor="file-lic" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group">
                           <input type="file" id="file-lic" className="hidden" onChange={(e) => handleFileChange(e, 'medicalLicenseProof')} />
-                          <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-teal-100 transition-colors">
-                            <FileText className="h-5 w-5 text-slate-500 group-hover:text-teal-600" />
+                          <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-[#EAF5FF] transition-colors">
+                            <FileText className="h-5 w-5 text-slate-500 group-hover:text-[#2855FF]" />
                           </div>
                           <span className="text-sm font-medium text-slate-700">{files.medicalLicenseProof ? files.medicalLicenseProof.name : 'Upload License'}</span>
                           <span className="text-xs text-slate-400 mt-1">Valid registration proof</span>
@@ -898,25 +896,25 @@ function RegisterContent() {
                             <video ref={videoRef} autoPlay playsInline className="w-full max-w-sm rounded-lg object-cover bg-black aspect-video mb-4"></video>
                             <canvas ref={canvasRef} className="hidden"></canvas>
                             <div className="flex gap-4">
-                              <Button type="button" onClick={capturePhoto} className="bg-teal-600 hover:bg-teal-700">Capture</Button>
+                              <Button type="button" onClick={capturePhoto} className="bg-[#2855FF] hover:bg-[#1E44D9] text-white">Capture</Button>
                               <Button type="button" onClick={stopCamera} variant="outline">Cancel</Button>
                             </div>
                           </div>
                         ) : (
-                          <Label htmlFor="file-pho" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-teal-50 hover:border-teal-200 transition-colors group">
+                          <Label htmlFor="file-pho" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group">
                             <input type="file" id="file-pho" accept="image/*" className="hidden" onChange={(e) => handleFileChange(e, 'profilePhoto')} />
                             {files.profilePhoto ? (
                               <div className="flex flex-col items-center relative">
                                 <button type="button" onClick={clearProfilePhoto} className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 shadow-md transition-colors z-10">
                                   <X className="h-3 w-3" />
                                 </button>
-                                <img src={URL.createObjectURL(files.profilePhoto)} alt="Preview" className="w-20 h-20 object-cover rounded-full mb-3 border-2 border-teal-500 shadow-md" />
-                                <span className="text-sm font-medium text-teal-600 group-hover:text-teal-700 transition-colors">Change Photo</span>
+                                <img src={URL.createObjectURL(files.profilePhoto)} alt="Preview" className="w-20 h-20 object-cover rounded-full mb-3 border-2 border-[#2855FF] shadow-md" />
+                                <span className="text-sm font-medium text-[#2855FF] group-hover:text-[#1E44D9] transition-colors">Change Photo</span>
                               </div>
                             ) : (
                               <>
-                                <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-teal-100 transition-colors">
-                                  <ImageIcon className="h-5 w-5 text-slate-500 group-hover:text-teal-600" />
+                                <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-[#EAF5FF] transition-colors">
+                                  <ImageIcon className="h-5 w-5 text-slate-500 group-hover:text-[#2855FF]" />
                                 </div>
                                 <span className="text-sm font-medium text-slate-700">Upload Photo</span>
                                 <span className="text-xs text-slate-400 mt-1">Clear headshot</span>
@@ -926,7 +924,7 @@ function RegisterContent() {
                         )}
                         {!showCamera && (
                           <div className="text-center mt-2">
-                            <Button type="button" variant="ghost" onClick={startCamera} className="text-sm text-teal-600 hover:text-teal-700 hover:bg-teal-50">
+                            <Button type="button" variant="ghost" onClick={startCamera} className="text-sm text-[#2855FF] hover:text-[#1E44D9] hover:bg-[#EAF5FF]">
                               Or take a photo with your camera
                             </Button>
                           </div>
@@ -1074,7 +1072,7 @@ function RegisterContent() {
 
                   <div className="flex gap-4 pt-8 border-t border-slate-100 mt-10">
                     <Button type="button" variant="outline" className="w-1/3 hover:bg-slate-50 transition-colors" onClick={() => { setRole(null); setStep(0); }} disabled={isLoading}>Back</Button>
-                    <Button type="submit" className="w-2/3 bg-linear-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 shadow-md shadow-teal-500/20 hover:shadow-lg hover:shadow-teal-500/30 transition-all font-semibold" disabled={isLoading}>
+                    <Button type="submit" className="w-2/3 bg-[#2855FF] hover:bg-[#1E44D9] text-white transition-all font-semibold" disabled={isLoading}>
                       {isLoading ? (
                         <>
                           <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
@@ -1092,8 +1090,8 @@ function RegisterContent() {
               {step === 2 && (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4">
                   <div className="text-center space-y-2">
-                    <div className="mx-auto bg-teal-50 w-12 h-12 rounded-full flex items-center justify-center mb-4">
-                      <AlertCircle className="h-6 w-6 text-teal-600" />
+                    <div className="mx-auto bg-[#EAF5FF] w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                      <AlertCircle className="h-6 w-6 text-[#2855FF]" />
                     </div>
                     <h3 className="text-xl font-bold text-slate-900">Verify your email</h3>
                     <p className="text-sm text-slate-500">We've sent a 6-digit verification code to <br /><span className="font-semibold text-slate-700">{formData.email}</span></p>
@@ -1120,7 +1118,7 @@ function RegisterContent() {
                         variant="ghost" 
                         onClick={handleResendOtp} 
                         disabled={resendTimer > 0}
-                        className="text-teal-600 hover:text-teal-700 hover:bg-teal-50 w-full"
+                        className="text-[#2855FF] hover:text-[#1E44D9] hover:bg-[#EAF5FF] w-full"
                       >
                         {resendTimer > 0 ? `Resend Code in ${resendTimer}s` : "Resend Verification Code"}
                       </Button>
@@ -1135,7 +1133,7 @@ function RegisterContent() {
             <div className="mt-8 text-center">
               <p className="text-sm font-medium text-slate-500">
                 Already have an account?{" "}
-                <Link href={`/auth/login${role ? `?role=${role}` : ''}`} className="text-teal-600 font-semibold hover:text-teal-700 hover:underline transition-colors">
+                <Link href={`/auth/login${role ? `?role=${role}` : ''}`} className="text-[#2855FF] font-semibold hover:text-[#1E44D9] hover:underline transition-colors">
                   Log in
                 </Link>
               </p>

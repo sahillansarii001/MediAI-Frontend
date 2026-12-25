@@ -1,74 +1,96 @@
 import Link from "next/link"
-import { Card, CardContent } from "@/components/ui/card"
-import { User, Stethoscope, ShieldCheck } from "lucide-react"
+import { User, Stethoscope, ShieldCheck, ArrowLeft } from "lucide-react"
+import Logo from "@/components/shared/Logo"
 
 export default function RoleSelectionPage() {
   const roles = [
     {
       id: "patient",
-      title: "I am a Patient",
-      description: "Book appointments, check symptoms, and manage your health records.",
+      step: "01",
+      title: "Patient",
+      description: "Book appointments, review OCR records, manage reminders, and trigger SOS alerts.",
       icon: User,
       href: "/auth/register?role=patient",
-      color: "text-teal-600",
-      bgColor: "bg-teal-50",
-      borderColor: "hover:border-teal-600",
     },
     {
       id: "doctor",
-      title: "I am a Doctor",
-      description: "Manage patients, view AI reports, and track your schedule.",
+      step: "02",
+      title: "Doctor",
+      description: "Conduct live consultations, review patient records, and approve draft reports.",
       icon: Stethoscope,
       href: "/auth/register?role=doctor",
-      color: "text-indigo-600",
-      bgColor: "bg-indigo-50",
-      borderColor: "hover:border-indigo-600",
     },
     {
       id: "admin",
-      title: "I am a Hospital",
-      description: "Manage your institution and staff doctors.",
+      step: "03",
+      title: "Hospital",
+      description: "Coordinate departments, rosters, verification status, and emergency readiness.",
       icon: ShieldCheck,
-      href: "/auth/login?role=admin", // Admins usually login directly, not register
-      color: "text-slate-600",
-      bgColor: "bg-slate-50",
-      borderColor: "hover:border-slate-600",
+      href: "/auth/register?role=admin",
     },
   ]
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <div className="max-w-4xl w-full">
-        <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold text-slate-900 mb-2">Join MediAI Ecosystem</h1>
-          <p className="text-slate-500">Select your role to continue</p>
+    <div className="min-h-screen bg-[#F4F8FF] medical-grid flex flex-col">
+      <header className="w-full bg-white/95 border-b border-[#DCE7F5]">
+        <div className="max-w-5xl mx-auto h-16 px-4 sm:px-8 flex items-center justify-between">
+          <Logo href="/" />
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#4B5B7C] hover:text-[#101B36]"
+          >
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
+            Back to home
+          </Link>
         </div>
+      </header>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {roles.map((role) => (
-            <Link key={role.id} href={role.href}>
-              <Card className={`h-full transition-all duration-200 cursor-pointer border-2 border-transparent bg-white shadow-sm hover:shadow-md ${role.borderColor}`}>
-                <CardContent className="p-8 text-center flex flex-col items-center">
-                  <div className={`h-16 w-16 rounded-2xl ${role.bgColor} flex items-center justify-center mb-6`}>
-                    <role.icon className={`h-8 w-8 ${role.color}`} />
-                  </div>
-                  <h3 className="text-xl font-semibold text-slate-900 mb-3">{role.title}</h3>
-                  <p className="text-slate-500 text-sm">{role.description}</p>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
-        </div>
-        
-        <div className="mt-10 text-center">
-          <p className="text-slate-500">
+      <main className="flex-1 flex items-center justify-center p-6 sm:p-10">
+        <div className="max-w-4xl w-full space-y-10">
+          <div className="text-center space-y-2">
+            <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#101B36]">
+              Choose your workspace
+            </h1>
+            <p className="text-sm sm:text-base text-[#4B5B7C]">
+              Select your role to continue creating a MediAI account
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {roles.map((role) => (
+              <Link
+                key={role.id}
+                href={role.href}
+                className="rounded-2xl bg-white border border-[#DCE7F5] hover:border-[#2855FF] p-7 flex flex-col gap-4 transition-[border-color] duration-150"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF5FF] text-[#2855FF]">
+                    <role.icon className="h-5 w-5" strokeWidth={1.6} />
+                  </span>
+                  <span className="font-mono text-xs text-[#4B5B7C] tabular-nums">
+                    {role.step}
+                  </span>
+                </div>
+                <div className="space-y-1.5">
+                  <h2 className="font-display text-xl font-semibold text-[#101B36]">
+                    {role.title}
+                  </h2>
+                  <p className="text-sm text-[#4B5B7C] leading-relaxed">
+                    {role.description}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <p className="text-center text-sm text-[#4B5B7C]">
             Already have an account?{" "}
-            <Link href="/auth/login" className="text-teal-600 font-medium hover:underline">
-              Log in here
+            <Link href="/auth/login" className="text-[#2855FF] font-medium hover:underline">
+              Sign in
             </Link>
           </p>
         </div>
-      </div>
+      </main>
     </div>
   )
 }

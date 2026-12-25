@@ -1,19 +1,14 @@
 "use client"
 
-import { useState, useEffect, Suspense } from "react"
+import { useState, Suspense } from "react"
 import Link from "next/link"
-import { useRouter, useSearchParams } from "next/navigation"
-import { Button } from "@/components/ui/button"
 import { Input, Label } from "@/components/ui/input"
-import { Activity, Eye, EyeOff, ArrowLeft } from "lucide-react"
+import { Eye, EyeOff, ArrowLeft } from "lucide-react"
 import Logo from "@/components/shared/Logo"
 import api from "@/lib/apiClient"
 import { useAuth } from "@/context/AuthContext"
 
 function LoginContent() {
-  const router = useRouter()
-  const searchParams = useSearchParams()
-
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
@@ -24,256 +19,245 @@ function LoginContent() {
   const [rememberMe, setRememberMe] = useState(false)
   const { login } = useAuth()
 
-
-
-  const handleLogin = async (e) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     setError("")
 
     try {
-      const payload = { email, password }
-      console.log("[LoginPage] Submitting login");
-
-      const response = await api.post('/auth/login', payload)
-      console.log("[LoginPage] Response received:", response.data);
-
+      const response = await api.post('/auth/login', { email, password })
       if (response.data.success) {
         login(response.data, response.data.token, response.data.role, rememberMe)
       }
-    } catch (err) {
-      console.error("[LoginPage] Login error:", err);
-      
-      // Handle the case where the doctor is approved but needs to enter OTP
+    } catch (err: any) {
       if (err.response?.status === 401 && err.response?.data?.requireOtp) {
         setNeedsOtp(true)
         setError(err.response.data.message)
       } else {
-        setError(err.response?.data?.message || "Failed to login.")
+        setError(err.response?.data?.message || "Failed to sign in.")
       }
     } finally {
       setLoading(false)
     }
   }
 
-  const handleVerifyOtp = async (e) => {
+  const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     setError("")
 
     try {
-      const payload = {
+      const res = await api.post('/auth/verify-otp', {
         email: email.trim().toLowerCase(),
-        otp: otp.trim()
-      }
-
-      const res = await api.post('/auth/verify-otp', payload)
+        otp: otp.trim(),
+      })
 
       if (res.data.success) {
-        // If verify-otp returns tokens directly, log in immediately
         if (res.data.token && res.data.role) {
           login(res.data, res.data.token, res.data.role, rememberMe)
         } else {
-          // Otherwise re-authenticate
-          const loginPayload = { email, password }
-          const loginRes = await api.post('/auth/login', loginPayload)
+          const loginRes = await api.post('/auth/login', { email, password })
           if (loginRes.data.success) {
             login(loginRes.data, loginRes.data.token, loginRes.data.role, rememberMe)
           }
         }
       }
-    } catch (err) {
-      setError(err.response?.data?.message || "OTP Verification failed. Please try again.")
+    } catch (err: any) {
+      setError(err.response?.data?.message || "OTP verification failed. Please try again.")
     } finally {
       setLoading(false)
     }
   }
 
-
   return (
-    <div className="flex min-h-screen lg:h-screen w-full overflow-y-auto lg:overflow-hidden bg-white">
-      {/* Left side - Brand/Hero (Hidden on smaller screens) */}
-      <div className="hidden lg:flex w-1/2 relative flex-col justify-between bg-slate-900 p-12 text-white overflow-hidden">
-        {/* Background gradient/image effect */}
-        <div className="absolute inset-0 bg-linear-to-br from-slate-950 via-slate-900 to-teal-950 z-0" />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-        
-        {/* Top Brand */}
-        <div className="relative z-10">
-          <Logo href="/" variant="light" />
-        </div>
+    <div className="flex min-h-screen lg:h-screen w-full bg-[#F4F8FF] medical-grid">
+      <div className="hidden lg:flex w-1/2 flex-col justify-between bg-[#101B36] p-12 text-white border-r border-[#DCE7F5]/10">
+        <Logo href="/" variant="light" />
 
-        {/* Center Content */}
-        <div className="relative z-10 max-w-md space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-400 text-xs font-semibold">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-400 animate-pulse" />
-            Verified Clinical Portal
+        <div className="max-w-lg space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 border border-white/15 text-[#55D8F2] text-xs font-medium">
+            <span className="h-2 w-2 rounded-full bg-[#55D8F2]" />
+            Connected healthcare platform
           </div>
-          <h1 className="text-4xl font-extrabold tracking-tight text-white leading-tight">
-            Connected Healthcare <br/>
-            <span className="text-teal-400">Intelligence.</span>
+
+          <h1 className="font-display text-4xl font-semibold tracking-tight leading-[1.12] text-white">
+            One account across patients, doctors, and hospitals
           </h1>
-          <p className="text-slate-400 text-base leading-relaxed font-normal">
-            Secure, end-to-end encrypted access to your health vault, real-time diagnostic consultations, and physician records.
+
+          <p className="text-sm text-[#C8D7EC] leading-relaxed">
+            Access live video consultations, structured OCR medical records, daily medicine reminders, and physician-approved reports from one secure workspace.
           </p>
-          <div className="pt-4 border-t border-slate-800 grid grid-cols-2 gap-4 text-xs font-medium text-slate-400">
+
+          <div className="rounded-xl overflow-hidden border border-white/15 bg-[#19284C]">
+            <img
+              src="/landing/hero-ecosystem.jpg"
+              alt="Connected hospital, doctor, and patient workspaces"
+              className="w-full h-52 object-cover"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 pt-2 border-t border-white/15 text-xs">
             <div>
-              <div className="text-white font-mono font-bold text-base">AES-256</div>
-              <div>End-to-End Encryption</div>
+              <div className="font-mono font-semibold text-base text-white">AES-256</div>
+              <div className="text-[#C8D7EC]">Encrypted records</div>
             </div>
             <div>
-              <div className="text-white font-mono font-bold text-base">99.4%</div>
-              <div>Clinical Precision</div>
+              <div className="font-mono font-semibold text-base text-white">Role-based</div>
+              <div className="text-[#C8D7EC]">Verified clinical access</div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Footer or Trust Badge */}
-        <div className="relative z-10 text-xs text-slate-500 font-mono">
-          © {new Date().getFullYear()} MediAI Health Inc. • Zero-Knowledge Architecture
-        </div>
+        <p className="text-xs text-[#9BB0CE]">
+          © {new Date().getFullYear()} MediAI. All rights reserved.
+        </p>
       </div>
 
-      {/* Right side - Login Form */}
-      <div className="flex w-full lg:w-1/2 items-center justify-center p-6 sm:p-12 min-h-screen lg:h-full overflow-y-auto bg-white">
-        <div className="w-full max-w-sm flex flex-col justify-center py-8 lg:py-0">
-          
-          {/* Back button */}
-          <div className="mb-6">
+      <div className="flex w-full lg:w-1/2 items-center justify-center p-6 sm:p-10 overflow-y-auto">
+        <div className="w-full max-w-md space-y-6">
+          <div className="flex items-center justify-between">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 hover:text-teal-600 transition-colors group"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#4B5B7C] hover:text-[#101B36] transition-colors duration-150"
             >
-              <div className="p-1.5 rounded-lg border border-slate-200 group-hover:border-teal-500/40 group-hover:bg-teal-50 transition-all">
-                <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform" />
-              </div>
-              Back to Home
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
+              Back to home
             </Link>
-          </div>
-
-          {/* Mobile Header (Only visible on small screens) */}
-          <div className="flex lg:hidden items-center justify-center mb-8">
-            <Logo href="/" />
-          </div>
-
-          <div className="mb-8">
-            <h2 className="text-3xl font-bold text-slate-900 mb-2">Welcome back</h2>
-            <p className="text-slate-500">Please enter your details to sign in.</p>
-          </div>
-
-          {error && (
-            <div className="mb-6 p-4 bg-red-50 text-red-700 text-sm rounded-xl border border-red-100 flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 shrink-0"></span>
-              <p>{error}</p>
+            <div className="lg:hidden">
+              <Logo href="/" />
             </div>
-          )}
+          </div>
 
-          {needsOtp ? (
-            <form onSubmit={handleVerifyOtp} className="space-y-6">
-              <div className="space-y-2 mb-2">
-                <Label htmlFor="otp" className="font-medium text-slate-700">Verification Code</Label>
-                <p className="text-xs text-slate-500 mb-2">Enter the 6-digit code sent to <span className="font-medium text-slate-700">{email}</span></p>
-                <Input
-                  id="otp"
-                  type="text"
-                  maxLength={6}
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value)}
-                  required
-                  className="text-center text-3xl tracking-[0.5em] h-14 rounded-xl border-slate-200 focus:border-teal-500 focus:ring-teal-500 transition-all font-mono"
-                  placeholder="000000"
-                />
+          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-7 sm:p-8 space-y-6">
+            <div className="space-y-1.5">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#101B36]">
+                {needsOtp ? "Verify your email" : "Sign in"}
+              </h2>
+              <p className="text-sm text-[#4B5B7C]">
+                {needsOtp
+                  ? `Enter the 6-digit code sent to ${email}`
+                  : "Enter your credentials to open your MediAI workspace"}
+              </p>
+            </div>
+
+            {error && (
+              <div className="p-3.5 bg-[#FFF0F0] text-[#B81D1D] text-sm rounded-xl border border-[#FFD1D1]">
+                {error}
               </div>
-              <div className="space-y-3 pt-2">
-                <Button 
-                  type="submit" 
-                  className="w-full h-12 text-base font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition-all" 
-                  disabled={loading}
-                >
-                  {loading ? "Verifying..." : "Verify & Continue"}
-                </Button>
-                <Button 
-                  type="button" 
-                  variant="ghost" 
-                  onClick={() => { setNeedsOtp(false); setOtp(""); setError(""); }} 
-                  className="w-full h-11 text-sm font-medium text-slate-500 hover:text-slate-800 rounded-xl transition-colors"
-                >
-                  Back to Login
-                </Button>
-              </div>
-            </form>
-          ) : (
-            <form onSubmit={handleLogin} className="space-y-5">
-              <div className="space-y-2">
-                <Label htmlFor="email" className="font-medium text-slate-700">Email</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="Enter your email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="h-12 rounded-xl border-slate-200 focus:border-teal-500 focus:ring-teal-500 transition-all bg-white"
-                />
-              </div>
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="password" className="font-medium text-slate-700">Password</Label>
-                  <Link href="/auth/forgot-password" className="text-sm font-medium text-teal-600 hover:text-teal-700 hover:underline transition-colors">Forgot password?</Link>
-                </div>
-                <div className="relative">
+            )}
+
+            {needsOtp ? (
+              <form onSubmit={handleVerifyOtp} className="space-y-5">
+                <div className="space-y-2">
+                  <Label htmlFor="otp" className="text-[#101B36]">Verification code</Label>
                   <Input
-                    id="password"
-                    type={showPassword ? "text" : "password"}
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    id="otp"
+                    type="text"
+                    maxLength={6}
+                    value={otp}
+                    onChange={(e) => setOtp(e.target.value)}
                     required
-                    className="pr-12 h-12 rounded-xl border-slate-200 focus:border-teal-500 focus:ring-teal-500 transition-all bg-white"
+                    className="text-center text-2xl tracking-[0.4em] h-12 rounded-lg border-[#DCE7F5] focus-visible:ring-[#2855FF] font-mono"
+                    placeholder="000000"
                   />
+                </div>
+                <div className="space-y-2">
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full h-11 rounded-lg bg-[#2855FF] hover:bg-[#1E44D9] disabled:opacity-60 text-white text-sm font-medium transition-colors duration-150 cursor-pointer"
+                  >
+                    {loading ? "Verifying..." : "Verify and continue"}
+                  </button>
                   <button
                     type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-slate-400 hover:text-slate-600 transition-colors focus:outline-none"
+                    onClick={() => {
+                      setNeedsOtp(false)
+                      setOtp("")
+                      setError("")
+                    }}
+                    className="w-full h-10 rounded-lg text-sm font-medium text-[#4B5B7C] hover:text-[#101B36] hover:bg-[#F4F8FF] transition-colors duration-150 cursor-pointer"
                   >
-                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    Back to sign in
                   </button>
                 </div>
-              </div>
+              </form>
+            ) : (
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div className="space-y-1.5">
+                  <Label htmlFor="email" className="text-[#101B36]">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    className="h-11 rounded-lg border-[#DCE7F5] focus-visible:ring-[#2855FF] bg-white"
+                  />
+                </div>
 
-              <div className="flex items-center space-x-2 pt-2 pb-2">
-                <input 
-                  type="checkbox" 
-                  id="remember" 
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500 transition-colors" 
-                />
-                <label htmlFor="remember" className="text-sm font-medium text-slate-600 cursor-pointer select-none">
-                  Remember me for 30 days
-                </label>
-              </div>
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="password" className="text-[#101B36]">Password</Label>
+                    <Link
+                      href="/auth/forgot-password"
+                      className="text-xs font-medium text-[#2855FF] hover:underline"
+                    >
+                      Forgot password?
+                    </Link>
+                  </div>
+                  <div className="relative">
+                    <Input
+                      id="password"
+                      type={showPassword ? "text" : "password"}
+                      placeholder="Enter your password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                      className="pr-11 h-11 rounded-lg border-[#DCE7F5] focus-visible:ring-[#2855FF] bg-white"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#4B5B7C] hover:text-[#101B36] cursor-pointer"
+                    >
+                      {showPassword ? <EyeOff size={17} strokeWidth={1.6} /> : <Eye size={17} strokeWidth={1.6} />}
+                    </button>
+                  </div>
+                </div>
 
-              <Button 
-                type="submit" 
-                className="w-full h-12 text-base font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-xl shadow-md transition-all duration-300" 
-                disabled={loading}
-              >
-                {loading ? "Signing in..." : "Sign In"}
-              </Button>
-            </form>
-          )}
+                <div className="flex items-center gap-2 py-1">
+                  <input
+                    type="checkbox"
+                    id="remember"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="h-4 w-4 rounded border-[#DCE7F5] text-[#2855FF] focus:ring-[#2855FF]"
+                  />
+                  <label htmlFor="remember" className="text-sm text-[#4B5B7C] cursor-pointer select-none">
+                    Remember me for 30 days
+                  </label>
+                </div>
 
-          <div className="mt-8 text-center">
-            <p className="text-sm font-medium text-slate-500">
-              Don't have an account?{" "}
-              <Link href={`/auth/register`} className="text-teal-600 font-semibold hover:text-teal-700 hover:underline transition-colors">
-                Sign up
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full h-11 rounded-lg bg-[#2855FF] hover:bg-[#1E44D9] disabled:opacity-60 text-white text-sm font-medium transition-colors duration-150 cursor-pointer"
+                >
+                  {loading ? "Signing in..." : "Sign in"}
+                </button>
+              </form>
+            )}
+
+            <p className="text-center text-sm text-[#4B5B7C] pt-2 border-t border-[#DCE7F5]">
+              Do not have an account?{" "}
+              <Link href="/auth/register" className="text-[#2855FF] font-medium hover:underline">
+                Create account
               </Link>
             </p>
           </div>
-          
         </div>
       </div>
     </div>
@@ -282,7 +266,13 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-slate-50">Loading...</div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-[#F4F8FF] text-sm text-[#4B5B7C]">
+          Loading...
+        </div>
+      }
+    >
       <LoginContent />
     </Suspense>
   )

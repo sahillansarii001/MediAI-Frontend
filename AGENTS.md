@@ -38,6 +38,8 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - Keep reusable UI outside `src/app/` under `src/components/{emergency,landing,layout,shared,ui}/`.
 - Use `.ts` for logic/utilities and `.tsx` for files containing JSX across `src/` (replaced `jsconfig.json` with `tsconfig.json`).
 - Landing page follows the Stitch "MediAI Ecosystem Redesign" palette (`#FFFFFF`, `#F4F8FF`, `#EAF5FF`, `#DCE7F5`, `#101B36`, `#2855FF`, `#262A72`, `#55D8F2`, `#16865D`, `#FF4545`) refined with `unslop` (flat surfaces, sentence-case headlines, no ambient glow blobs or gradient text, consistent `lucide-react` icons).
+- `src/components/shared/Logo.tsx` uses the project's `/logo-icon.png` mark with a clean `Manrope` `MediAI` wordmark.
+- Auth pages (`/auth/login`, `/auth/register`, `/auth/role-selection`) share the same cobalt/ice-blue/indigo palette, `.medical-grid` canvas, and landing imagery.
 - `src/components/landing/LandingData.ts` and `LandingSections.tsx` are actively used by `src/app/page.tsx`.
 - `SosStepCycler.tsx`, `ClinicalReportModal.tsx`, and `faceDetection.ts` remain unimported (kept for reference, not deleted).
 

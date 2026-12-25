@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -24,28 +25,19 @@ export default function Logo({
 
   const content = (
     <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      <span
-        className={cn(
-          "inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#2855FF] text-white shrink-0",
-          imageClassName
-        )}
-        aria-hidden="true"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M12 5V19M5 12H19"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <circle cx="12" cy="12" r="3.5" stroke="#55D8F2" strokeWidth="1.5" />
-        </svg>
-      </span>
+      <Image
+        src="/logo-icon.png"
+        alt="MediAI logo"
+        width={36}
+        height={36}
+        className={cn("h-9 w-9 object-contain shrink-0", imageClassName)}
+        priority
+      />
 
       {!iconOnly && showText && (
         <span
           className={cn(
-            "text-lg font-semibold tracking-tight font-display",
+            "text-xl font-semibold tracking-tight font-display",
             isLight ? "text-white" : "text-[#101B36]",
             textClassName
           )}
