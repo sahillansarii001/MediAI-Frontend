@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MotionConfig } from "framer-motion";
 import Logo from "@/components/shared/Logo";
+import { SplashScreen } from "@/components/shared/SplashScreen";
 import Footer from "@/components/landing/Footer";
 import { GuestSosModal } from "@/components/emergency/GuestSosModal";
 import { FloatingEmergencyScanButton } from "@/components/emergency/FloatingEmergencyScanButton";
@@ -126,6 +127,7 @@ export default function LandingPage() {
         ready ? "hal-ready" : ""
       }`}
     >
+      <SplashScreen />
       <BowlGlowCanvas />
 
       {/* Floating white pill navbar */}
