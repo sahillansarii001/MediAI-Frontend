@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import Logo from "@/components/shared/Logo";
@@ -19,6 +20,15 @@ import {
 } from "@/components/landing/LandingSections";
 
 export default function LandingPage() {
+  useEffect(() => {
+    if (typeof window !== "undefined" && !window.location.hash) {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, []);
+
   const openEmergencySos = () => {
     window.dispatchEvent(new CustomEvent("trigger-open-sos"));
   };

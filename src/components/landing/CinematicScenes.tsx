@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type CSSProperties } from "react";
-import { Building2, Calendar, FileCheck2, ShieldCheck, Stethoscope, User, Video } from "lucide-react";
+import { Building2, FileText, ShieldCheck, Stethoscope, User } from "lucide-react";
 import {
   HaldenActionButton,
   ScrollRevealText,
@@ -26,7 +26,7 @@ function OpeningHeadlineLine({
             key={i}
             aria-hidden="true"
             className="opening-char"
-            style={{ "--delay": `${baseDelayMs + i * 20}ms` } as CSSProperties}
+            style={{ "--delay": `${baseDelayMs + i * 18}ms` } as CSSProperties}
           >
             {char}
           </span>
@@ -36,6 +36,45 @@ function OpeningHeadlineLine({
   );
 }
 
+const ECOSYSTEM_GRID_CELLS = [
+  {
+    id: "patient",
+    index: "01",
+    label: "PATIENT",
+    title: "Personal Health Space",
+    meta: "Appointments · Reminders · SOS",
+    icon: User,
+    accent: "text-[#5B7CF0]",
+  },
+  {
+    id: "doctor",
+    index: "02",
+    label: "DOCTOR",
+    title: "Clinical Consultation",
+    meta: "Video · Voice · Draft approval",
+    icon: Stethoscope,
+    accent: "text-[#3F7CFF]",
+  },
+  {
+    id: "records",
+    index: "03",
+    label: "MEDICAL RECORDS",
+    title: "Organized Health Information",
+    meta: "Structured OCR · Report vault",
+    icon: FileText,
+    accent: "text-[#0B1D3A]",
+  },
+  {
+    id: "hospital",
+    index: "04",
+    label: "HOSPITAL",
+    title: "Connected Healthcare Infrastructure",
+    meta: "Coordination · Verified access",
+    icon: Building2,
+    accent: "text-[#3F7CFF]",
+  },
+] as const;
+
 export function HeroAndBowlScene() {
   const sectionRef = useRef<HTMLElement>(null);
   useScrollProgressVar(sectionRef, "sticky");
@@ -44,156 +83,114 @@ export function HeroAndBowlScene() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative h-[165vh] bg-gradient-to-b from-[#EAF6FF] via-white to-[#EAF6FF] scroll-hero-stage"
+      className="relative h-[135vh] bg-white scroll-hero-stage"
     >
-      <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-center pt-20 pb-8">
-        {/* Luminous Halden-inspired atmospheric bowl glow (enters first, expands on scroll) */}
+      <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col pt-24 pb-8 sm:pt-28 sm:pb-12">
+        {/* Large Halden-style cyan / sky-blue / periwinkle atmospheric bowl glow */}
         <div
           aria-hidden="true"
-          className="bowl-entrance pointer-events-none absolute inset-x-0 -top-24 h-[86vh] flex justify-center"
+          className="bowl-entrance pointer-events-none absolute inset-x-0 -top-20 h-[90vh] flex justify-center"
         >
           <div
-            className="w-[145vw] sm:w-[125vw] h-full rounded-b-[100%] halden-bowl-glow scroll-bowl"
+            className="w-[148vw] sm:w-[126vw] h-full rounded-b-[100%] halden-bowl-glow scroll-bowl"
             style={{ position: "absolute", left: "50%", willChange: "transform, opacity" }}
           />
         </div>
 
-        {/* Continuous sky-blue atmospheric fill triggered as user scrolls */}
+        {/* Continuous sky-blue fill as user scrolls toward the statement */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 scroll-atmosphere"
           style={{
             background:
-              "linear-gradient(180deg, rgba(143,213,241,0.6) 0%, rgba(194,214,255,0.45) 50%, rgba(234,246,255,0.96) 100%)",
+              "linear-gradient(180deg, rgba(143,213,241,0.52) 0%, rgba(194,214,255,0.42) 55%, rgba(234,246,255,0.96) 100%)",
           }}
         />
 
-        <div className="pointer-events-none absolute inset-0 medical-grid opacity-55" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 medical-grid opacity-50" aria-hidden="true" />
 
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-6 sm:gap-9">
-          {/* Opening editorial headline + supporting copy + CTAs */}
-          <div className="scroll-hero-copy max-w-5xl space-y-4 sm:space-y-6">
-            <h1 className="font-display font-semibold tracking-[-0.042em] leading-[0.96] text-[36px] sm:text-6xl lg:text-[82px]">
-              <OpeningHeadlineLine text="HEALTHCARE," baseDelayMs={220} className="text-[#0B1D3A]" />
+        {/* Halden composition: Upper-left headline + Bottom split (Lower-left statement/CTAs | Lower-right 2x2 ecosystem grid) */}
+        <div className="scroll-hero-copy relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 flex-1 flex flex-col justify-between gap-8">
+          {/* UPPER-LEFT oversized left-aligned headline */}
+          <div className="max-w-5xl pt-2 sm:pt-6">
+            <h1 className="font-display font-semibold tracking-[-0.042em] leading-[0.95] text-[36px] sm:text-6xl lg:text-[82px] text-left">
+              <OpeningHeadlineLine text="HEALTHCARE," baseDelayMs={180} className="text-[#0B1D3A]" />
               <OpeningHeadlineLine
                 text="WITHOUT DISCONNECTION."
-                baseDelayMs={420}
+                baseDelayMs={380}
                 className="text-[#3F7CFF]"
               />
             </h1>
+          </div>
 
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-              <p className="opening-sub text-base sm:text-lg text-[#2C4062] max-w-xl leading-relaxed">
-                MediAI brings patients, doctors, and hospitals together in one intelligent healthcare ecosystem.
-              </p>
+          {/* LOWER SPLIT — exact Halden lower-left / lower-right hierarchy */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end border-t border-[#0B1D3A]/10 pt-6 sm:pt-8">
+            {/* Lower-left: Supporting statement, explanation, and CTAs */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="opening-sub space-y-2">
+                <p className="font-display text-lg sm:text-xl font-semibold text-[#0B1D3A] tracking-[-0.02em]">
+                  Healthcare, connected across every touchpoint.
+                </p>
+                <p className="text-sm sm:text-base text-[#2C4062] leading-relaxed max-w-md">
+                  One platform connecting patients, doctors and hospitals through intelligent healthcare experiences.
+                </p>
+              </div>
 
-              <div className="opening-cta flex flex-wrap items-center gap-3 shrink-0">
+              <div className="opening-cta flex flex-wrap items-center gap-3 pt-1">
                 <HaldenActionButton href="#clinical-features" label="Explore MediAI" variant="primary" />
                 <HaldenActionButton href="/register" label="Get Started" variant="secondary" />
               </div>
             </div>
-          </div>
 
-          {/* Unified Connected Healthcare Ecosystem Installation (emerges after headline) */}
-          <div className="scroll-hero-ecosystem opening-ecosystem relative">
-            <div className="relative grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-7 items-center">
-              <svg
-                aria-hidden="true"
-                className="hidden md:block pointer-events-none absolute inset-0 w-full h-full z-0"
-                viewBox="0 0 1200 240"
-                fill="none"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M 300 120 C 375 120, 395 120, 455 120"
-                  stroke="#3F7CFF"
-                  strokeWidth="2.5"
-                  className="pathway-flow"
-                />
-                <path
-                  d="M 745 120 C 810 120, 830 120, 900 120"
-                  stroke="#2FE0D0"
-                  strokeWidth="2.5"
-                  className="pathway-flow"
-                />
-                <circle cx="455" cy="120" r="5" fill="#3F7CFF" />
-                <circle cx="745" cy="120" r="5" fill="#2FE0D0" />
-              </svg>
+            {/* Lower-right: Structured 2x2 Healthcare Ecosystem Grid (replaces partner logo grid) */}
+            <div className="lg:col-span-7 opening-ecosystem relative">
+              <div className="relative rounded-2xl bg-white/82 backdrop-blur-sm border border-[#DCE7F5] overflow-hidden grid grid-cols-1 sm:grid-cols-2">
+                {/* Subtle SVG pathway accent across center intersection */}
+                <svg
+                  aria-hidden="true"
+                  className="hidden sm:block pointer-events-none absolute inset-0 w-full h-full z-10"
+                  viewBox="0 0 600 220"
+                  fill="none"
+                  preserveAspectRatio="none"
+                >
+                  <line x1="300" y1="0" x2="300" y2="220" stroke="#DCE7F5" strokeWidth="1" />
+                  <line x1="0" y1="110" x2="600" y2="110" stroke="#DCE7F5" strokeWidth="1" />
+                  <path d="M 160 110 L 440 110" stroke="#3F7CFF" strokeWidth="1.5" opacity="0.45" className="pathway-flow" />
+                  <circle cx="300" cy="110" r="4" fill="#2FE0D0" />
+                  <circle cx="300" cy="110" r="8" stroke="#3F7CFF" strokeWidth="1" opacity="0.4" />
+                </svg>
 
-              <div className="relative z-10 rounded-2xl bg-white/95 backdrop-blur-sm p-5 ecosystem-panel-shadow space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 text-xs font-mono font-medium text-[#5B7CF0]">
-                    <User size={14} strokeWidth={1.7} />
-                    PATIENT
-                  </span>
-                  <span className="h-2 w-2 rounded-full bg-[#2FE0D0]" />
-                </div>
-                <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5]">
-                    <span className="inline-flex items-center gap-2 text-[#0B1D3A] font-medium">
-                      <Calendar size={13} className="text-[#3F7CFF]" strokeWidth={1.7} />
-                      Scheduled consultation
-                    </span>
-                    <span className="font-mono text-[#4B5B7C] tabular-nums">14:30</span>
-                  </div>
-                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#EAF6FF]/80 border border-[#DCE7F5]">
-                    <span className="text-[#0B1D3A] font-medium">Medical records vault</span>
-                    <span className="text-[#3F7CFF] font-medium">OCR ready</span>
-                  </div>
-                </div>
+                {ECOSYSTEM_GRID_CELLS.map((cell) => {
+                  const Icon = cell.icon;
+                  return (
+                    <div
+                      key={cell.id}
+                      className="group relative p-5 sm:p-6 flex flex-col justify-between gap-3 border-b border-[#DCE7F5] sm:border-b-0 hover:bg-[#EAF6FF]/65 transition-colors duration-200"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.06em] text-[#4B5B7C]">
+                          <Icon size={14} strokeWidth={1.7} className={cell.accent} />
+                          {cell.label}
+                        </span>
+                        <span className="font-mono text-[11px] text-[#8A9BB8] tabular-nums">
+                          {cell.index}
+                        </span>
+                      </div>
+
+                      <div>
+                        <p className="font-display text-base font-semibold text-[#0B1D3A]">
+                          {cell.title}
+                        </p>
+                        <p className="text-xs text-[#4B5B7C] mt-0.5">{cell.meta}</p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
 
-              <div className="relative z-10 rounded-2xl bg-[#0E1F3D] text-white p-5 ecosystem-panel-shadow md:-translate-y-2 space-y-3 border border-white/10">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 text-xs font-mono font-medium text-[#2FE0D0]">
-                    <Stethoscope size={14} strokeWidth={1.7} />
-                    DOCTOR
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] text-[#DCE7F5]">
-                    <Video size={12} className="text-[#2FE0D0]" />
-                    Clinical studio
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white/8 border border-white/12">
-                  <img
-                    src="/landing/doctor-marcus-vance.jpg"
-                    alt="Doctor in live telemedicine studio"
-                    className="h-11 w-11 rounded-lg object-cover border border-white/20 shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-white truncate">Consultation workspace</p>
-                    <p className="text-[11px] text-[#C8D7EC] truncate">Records · Video · Draft report</p>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between text-[11px] text-[#C8D7EC]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <FileCheck2 size={12} className="text-[#2FE0D0]" />
-                    Documentation
-                  </span>
-                  <span className="px-2 py-0.5 rounded bg-white/10 text-white font-mono">
-                    Doctor approval
-                  </span>
-                </div>
-              </div>
-
-              <div className="relative z-10 rounded-2xl bg-white/95 backdrop-blur-sm p-5 ecosystem-panel-shadow space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 text-xs font-mono font-medium text-[#0B1D3A]">
-                    <Building2 size={14} className="text-[#3F7CFF]" strokeWidth={1.7} />
-                    HOSPITAL
-                  </span>
-                  <ShieldCheck size={14} className="text-[#3F7CFF]" strokeWidth={1.7} />
-                </div>
-                <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5]">
-                    <span className="text-[#0B1D3A] font-medium">Clinician coordination</span>
-                    <span className="text-[#3F7CFF] font-medium">Connected</span>
-                  </div>
-                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#EAF6FF]/80 border border-[#DCE7F5]">
-                    <span className="text-[#0B1D3A] font-medium">Records &amp; dispatch</span>
-                    <span className="font-mono text-[#0B1D3A]">AES-256</span>
-                  </div>
-                </div>
+              <div className="flex items-center justify-end gap-2 mt-2.5 text-[11px] text-[#4B5B7C]">
+                <ShieldCheck size={13} className="text-[#3F7CFF]" strokeWidth={1.7} />
+                <span>Connected patient–doctor–hospital workflow</span>
               </div>
             </div>
           </div>
@@ -209,8 +206,9 @@ export function ConnectedStatementScene() {
 
   return (
     <section
+      id="ecosystem-statement"
       ref={sectionRef}
-      className="relative h-[175vh] bg-gradient-to-b from-[#EAF6FF] via-[#D2DAFF]/50 to-white"
+      className="relative h-[165vh] bg-gradient-to-b from-[#EAF6FF] via-[#D2DAFF]/45 to-white"
     >
       <div className="sticky top-0 h-[100svh] flex flex-col items-center justify-center px-4 sm:px-8 overflow-hidden">
         <div
