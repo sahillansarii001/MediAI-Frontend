@@ -131,33 +131,49 @@ export function Sidebar({ role }) {
       {/* Sidebar */}
       <aside className={sidebarClass}>
         <div className={cn(
-          "flex h-16 items-center relative",
+          "flex h-[74px] items-center relative shrink-0",
           collapsed ? "justify-center px-0" : "justify-between px-5"
         )}>
           <div className={cn(
-            "flex items-center",
-            collapsed ? "justify-center mx-auto overflow-visible" : "overflow-hidden"
+            "flex items-center gap-3",
+            collapsed ? "justify-center mx-auto" : "overflow-hidden"
           )}>
-            <Logo
-              href={null}
-              variant="light"
-              iconOnly={collapsed}
-              imageClassName="h-8 w-auto"
-            />
+            <div className="h-10 w-10 rounded-full bg-white ring-2 ring-[#2855FF] flex items-center justify-center shrink-0 shadow-sm">
+              <Logo
+                href={null}
+                variant="light"
+                iconOnly
+                imageClassName="h-6 w-6 object-contain"
+              />
+            </div>
+            {!collapsed && (
+              <div className="min-w-0">
+                <p className="font-display text-[17px] font-bold tracking-tight text-white leading-tight">
+                  MediAI
+                </p>
+                <p className="text-[11.5px] font-medium text-[#9BB0CE] leading-tight capitalize truncate">
+                  {role === "admin"
+                    ? "Hospital Portal"
+                    : role === "super_admin"
+                      ? "Platform Admin"
+                      : `${role} Portal`}
+                </p>
+              </div>
+            )}
           </div>
           <button
             onClick={toggleCollapse}
             className={cn(
-              "hidden sm:flex p-1.5 rounded-lg text-white/50 hover:bg-white/10 hover:text-[#2fe0d0] transition-colors",
+              "hidden sm:flex p-1.5 rounded-lg text-white/45 hover:bg-white/10 hover:text-[#2fe0d0] transition-colors",
               collapsed ? "absolute right-1 top-1/2 -translate-y-1/2 scale-75" : ""
             )}
           >
-            {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+            {collapsed ? <ChevronRight size={17} /> : <ChevronLeft size={17} />}
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto py-3 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
-          <nav className={cn("space-y-1", collapsed ? "px-2.5" : "pl-3 pr-0")}>
+        <div className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+          <nav className={cn("space-y-1 pt-5 pb-5", collapsed ? "px-2.5" : "pl-4 pr-0")}>
             {currentLinks.map((item) => {
               const isActive = pathname.startsWith(item.href)
               const isDestructive = item.variant === "destructive"
@@ -168,8 +184,8 @@ export function Sidebar({ role }) {
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "flex items-center gap-3 py-2.5 text-[13.5px] font-medium transition-all duration-200 group",
-                    collapsed ? "justify-center rounded-xl px-0" : "pl-3.5 pr-4",
+                    "relative flex items-center gap-3 py-2.5 text-[13.5px] font-medium transition-colors duration-200 group",
+                    collapsed ? "justify-center rounded-xl px-0" : "pl-4 pr-4",
                     isActive
                       ? isDestructive
                         ? collapsed
@@ -177,13 +193,36 @@ export function Sidebar({ role }) {
                           : "bg-[#FFF0F0] text-[#B81D1D] font-semibold rounded-l-full"
                         : collapsed
                           ? "bg-[#F8FAFF] text-[#0b1d3a] font-semibold"
-                          : "bg-[#F8FAFF] text-[#0b1d3a] font-semibold rounded-l-full shadow-xs"
+                          : "bg-[#F8FAFF] text-[#0b1d3a] font-semibold rounded-l-full"
                       : isDestructive
                         ? "text-red-300/90 hover:bg-red-500/15 hover:text-red-200 rounded-l-full"
                         : "text-[#C8D7EC] hover:bg-white/10 hover:text-white rounded-l-full"
                   )}
                   title={collapsed ? item.name : undefined}
                 >
+                  {/* Inverted concave corner fillets merging active pill into workspace */}
+                  {isActive && !collapsed && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-5 right-0 h-5 w-5"
+                        style={{
+                          background: isDestructive
+                            ? "radial-gradient(circle at 0 0, transparent 20px, #FFF0F0 20.5px)"
+                            : "radial-gradient(circle at 0 0, transparent 20px, #F8FAFF 20.5px)",
+                        }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -bottom-5 right-0 h-5 w-5"
+                        style={{
+                          background: isDestructive
+                            ? "radial-gradient(circle at 0 100%, transparent 20px, #FFF0F0 20.5px)"
+                            : "radial-gradient(circle at 0 100%, transparent 20px, #F8FAFF 20.5px)",
+                        }}
+                      />
+                    </>
+                  )}
                   <item.icon className={cn(
                     "h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-105",
                     isActive && isDestructive ? "text-[#D92D20]" :
@@ -198,20 +237,26 @@ export function Sidebar({ role }) {
           </nav>
         </div>
 
-        <div className="p-3.5 border-t border-white/10">
+        <div className="px-4 py-3.5 border-t border-white/10 shrink-0">
           {!collapsed ? (
-            <div className="bg-white/8 rounded-2xl p-3 border border-white/10">
-              <p className="text-[10.5px] font-medium text-[#9BB0CE] uppercase tracking-wider mb-0.5">Logged in as</p>
-              <p className="text-sm font-semibold text-white capitalize flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#2fe0d0]"></span>
-                {role === 'admin' ? 'Hospital' : role === 'super_admin' ? 'Platform Admin' : role}
-              </p>
-            </div>
+            <Link
+              href={
+                role === "patient"
+                  ? "/patient/profile/security"
+                  : role === "doctor"
+                    ? "/doctor/settings/security"
+                    : role === "admin"
+                      ? "/admin/settings/security"
+                      : "/super-admin/settings"
+              }
+              className="flex items-center gap-2.5 px-2 py-1.5 text-xs font-medium text-[#9BB0CE] hover:text-white transition-colors"
+            >
+              <ShieldCheck className="h-4 w-4 text-[#2fe0d0] shrink-0" />
+              <span className="truncate">Security &amp; Privacy</span>
+            </Link>
           ) : (
             <div className="flex justify-center">
-              <div className="h-8 w-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-xs font-bold text-[#2fe0d0] uppercase">
-                {role === 'admin' ? 'H' : role === 'super_admin' ? 'A' : role.charAt(0)}
-              </div>
+              <ShieldCheck className="h-4 w-4 text-[#2fe0d0]" />
             </div>
           )}
         </div>
