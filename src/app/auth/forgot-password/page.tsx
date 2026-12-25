@@ -1,119 +1,237 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Input, Label } from "@/components/ui/input"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
-import { Activity, ArrowLeft, Mail, CheckCircle2 } from "lucide-react"
-import Logo from "@/components/shared/Logo"
-import api from "@/lib/apiClient"
-import { toast } from "react-hot-toast"
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, CheckCircle2, Mail } from "lucide-react";
+import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import api from "@/lib/apiClient";
+import { toast } from "react-hot-toast";
+import AuthSplitShell, {
+  AuthPrimaryButton,
+  authInputSx,
+  authLabelSx,
+} from "@/components/auth/AuthSplitShell";
 
 export default function ForgotPasswordPage() {
-  const [email, setEmail] = useState("")
-  const [loading, setLoading] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [resetToken, setResetToken] = useState("")
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [resetToken, setResetToken] = useState("");
+  const [error, setError] = useState("");
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setLoading(true)
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
     try {
-      const response = await api.post('/auth/forgot-password', { email })
+      const response = await api.post("/auth/forgot-password", { email });
       if (response.data.success) {
-        setResetToken(response.data.token || "")
-        setIsSubmitted(true)
-        toast.success("Reset link generated successfully")
+        setResetToken(response.data.token || "");
+        setIsSubmitted(true);
+        toast.success("Reset link generated successfully");
       }
-    } catch (err) {
-      toast.error(err.response?.data?.message || "Failed to send reset link")
+    } catch (err: any) {
+      const msg = err.response?.data?.message || "Failed to send reset link";
+      setError(msg);
+      toast.error(msg);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
-
-  if (isSubmitted) {
-    return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-        <div className="max-w-md w-full">
-          <Card className="text-center shadow-md border-slate-200">
-            <CardHeader>
-              <div className="mx-auto w-12 h-12 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mb-4 border border-emerald-100">
-                <CheckCircle2 className="h-6 w-6" />
-              </div>
-              <CardTitle className="text-2xl font-bold text-slate-900">Check your email</CardTitle>
-              <CardDescription className="text-slate-500">
-                A password reset link has been generated for <span className="font-semibold text-slate-900">{email}</span>.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-sm text-slate-600">
-                In a production environment, this email would contain a secure token link. For this demo, you can click the button below to reset your password directly:
-              </p>
-              {resetToken && (
-                <Button asChild className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold h-11">
-                  <Link href={`/auth/reset-password?token=${resetToken}`}>
-                    Reset Password Direct Link
-                  </Link>
-                </Button>
-              )}
-            </CardContent>
-            <CardFooter className="flex flex-col gap-2 pt-2 border-t border-slate-100">
-              <Button asChild variant="outline" className="w-full h-11">
-                <Link href="/auth/login">Back to Login</Link>
-              </Button>
-            </CardFooter>
-          </Card>
-        </div>
-      </div>
-    )
-  }
+  };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <div className="max-w-md w-full">
-        <div className="text-center mb-8 flex flex-col items-center">
-          <div className="mb-6">
-            <Logo href="/" />
-          </div>
-        </div>
+    <AuthSplitShell>
+      {isSubmitted ? (
+        <Box sx={{ textAlign: "center" }}>
+          <Box
+            sx={{
+              mx: "auto",
+              mb: 2.5,
+              width: 56,
+              height: 56,
+              borderRadius: "9999px",
+              bgcolor: "#ECFDF3",
+              border: "1px solid #ABEFC6",
+              color: "#067647",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <CheckCircle2 size={26} strokeWidth={1.8} />
+          </Box>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Forgot password?</CardTitle>
-            <CardDescription>No worries, we'll send you reset instructions.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="email">Email address</Label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                  <Input
+          <Typography
+            component="h2"
+            sx={{
+              fontFamily: "var(--font-inter-tight), sans-serif",
+              fontSize: { xs: 26, sm: 32 },
+              fontWeight: 600,
+              letterSpacing: "-0.03em",
+              color: "#0b1d3a",
+              lineHeight: 1.15,
+              mb: 1,
+            }}
+          >
+            Check your email
+          </Typography>
+
+          <Typography sx={{ fontSize: 15, color: "#5F636B", mb: 3 }}>
+            A password reset link has been generated for{" "}
+            <Box component="span" sx={{ fontWeight: 600, color: "#0b1d3a" }}>
+              {email}
+            </Box>
+            .
+          </Typography>
+
+          <Box
+            sx={{
+              p: 2,
+              mb: 3,
+              borderRadius: "12px",
+              bgcolor: "#F4F8FF",
+              border: "1px solid #DCE7F5",
+              fontSize: 13.5,
+              lineHeight: 1.5,
+              color: "#4B5B7C",
+            }}
+          >
+            In a production environment, this email contains a secure token link. For this
+            preview, you can continue directly below:
+          </Box>
+
+          <Stack spacing={2}>
+            {resetToken && (
+              <AuthPrimaryButton
+                component={Link}
+                href={`/auth/reset-password?token=${resetToken}`}
+                fullWidth
+              >
+                Reset Password
+              </AuthPrimaryButton>
+            )}
+
+            <Typography
+              component={Link}
+              href="/auth/login"
+              sx={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 0.75,
+                pt: 1,
+                fontSize: 14,
+                fontWeight: 500,
+                color: "#5F636B",
+                textDecoration: "none",
+                "&:hover": { color: "#0b1d3a" },
+              }}
+            >
+              <ArrowLeft size={15} strokeWidth={1.7} />
+              Back to Login
+            </Typography>
+          </Stack>
+        </Box>
+      ) : (
+        <>
+          <Box sx={{ mb: 3.5 }}>
+            <Typography
+              component="h2"
+              sx={{
+                fontFamily: "var(--font-inter-tight), sans-serif",
+                fontSize: { xs: 28, sm: 34 },
+                fontWeight: 600,
+                letterSpacing: "-0.03em",
+                color: "#0b1d3a",
+                lineHeight: 1.12,
+                mb: 0.75,
+              }}
+            >
+              Forgot Password?
+            </Typography>
+            <Typography sx={{ fontSize: 15, color: "#5F636B" }}>
+              No worries, we&apos;ll send you reset instructions.
+            </Typography>
+          </Box>
+
+          {error && (
+            <Box
+              sx={{
+                mb: 2.5,
+                p: 1.75,
+                borderRadius: "10px",
+                bgcolor: "#FFF5F5",
+                border: "1px solid #F7CACA",
+                color: "#B81D1D",
+                fontSize: 13.5,
+              }}
+            >
+              {error}
+            </Box>
+          )}
+
+          <form onSubmit={handleSubmit}>
+            <Stack spacing={2.5}>
+              <Box>
+                <Typography component="label" htmlFor="email" sx={authLabelSx}>
+                  Email address
+                </Typography>
+                <Box sx={{ position: "relative" }}>
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      left: 14,
+                      top: "50%",
+                      transform: "translateY(-50%)",
+                      color: "#898D94",
+                      display: "inline-flex",
+                      pointerEvents: "none",
+                    }}
+                  >
+                    <Mail size={17} strokeWidth={1.7} />
+                  </Box>
+                  <Box
+                    component="input"
                     id="email"
                     type="email"
                     placeholder="Enter your email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
                     required
-                    className="pl-10"
+                    sx={{ ...authInputSx, pl: 5.25 }}
                   />
-                </div>
-              </div>
-              <Button type="submit" className="w-full" disabled={loading}>
+                </Box>
+              </Box>
+
+              <AuthPrimaryButton type="submit" disabled={loading} fullWidth>
                 {loading ? "Sending..." : "Send Reset Link"}
-              </Button>
-            </form>
-          </CardContent>
-          <CardFooter className="flex justify-center border-t border-slate-100 p-4">
-            <Link href="/auth/login" className="flex items-center gap-2 text-sm text-slate-500 hover:text-teal-600 transition-colors">
-              <ArrowLeft className="h-4 w-4" />
+              </AuthPrimaryButton>
+            </Stack>
+          </form>
+
+          <Box sx={{ mt: 3.5, textAlign: "center" }}>
+            <Typography
+              component={Link}
+              href="/auth/login"
+              sx={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 0.75,
+                fontSize: 14,
+                fontWeight: 500,
+                color: "#5F636B",
+                textDecoration: "none",
+                "&:hover": { color: "#0b1d3a" },
+              }}
+            >
+              <ArrowLeft size={15} strokeWidth={1.7} />
               Back to login
-            </Link>
-          </CardFooter>
-        </Card>
-      </div>
-    </div>
-  )
+            </Typography>
+          </Box>
+        </>
+      )}
+    </AuthSplitShell>
+  );
 }

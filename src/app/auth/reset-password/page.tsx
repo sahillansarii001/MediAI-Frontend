@@ -1,157 +1,267 @@
-"use client"
+"use client";
 
-import { useState, Suspense } from "react"
-import { useRouter, useSearchParams } from "next/navigation"
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Input, Label } from "@/components/ui/input"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
-import { Activity, Eye, EyeOff, Lock, CheckCircle2 } from "lucide-react"
-import Logo from "@/components/shared/Logo"
-import api from "@/lib/apiClient"
-import { toast } from "react-hot-toast"
+import { useState, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { CheckCircle2, Eye, EyeOff, Lock } from "lucide-react";
+import Box from "@mui/material/Box";
+import IconButton from "@mui/material/IconButton";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import api from "@/lib/apiClient";
+import { toast } from "react-hot-toast";
+import AuthSplitShell, {
+  AuthPrimaryButton,
+  authInputSx,
+  authLabelSx,
+} from "@/components/auth/AuthSplitShell";
 
 function ResetPasswordContent() {
-  const router = useRouter()
-  const searchParams = useSearchParams()
-  const token = searchParams.get("token")
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const token = searchParams.get("token");
 
-  const [password, setPassword] = useState("")
-  const [confirmPassword, setConfirmPassword] = useState("")
-  const [showPassword, setShowPassword] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [isSuccess, setIsSuccess] = useState(false)
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
     if (password !== confirmPassword) {
-      return toast.error("Passwords do not match")
+      const msg = "Passwords do not match";
+      setError(msg);
+      return toast.error(msg);
     }
     if (password.length < 6) {
-      return toast.error("Password must be at least 6 characters")
+      const msg = "Password must be at least 6 characters";
+      setError(msg);
+      return toast.error(msg);
     }
 
-    setLoading(true)
+    setLoading(true);
     try {
-      const response = await api.post(`/auth/reset-password/${token}`, { password })
+      const response = await api.post(`/auth/reset-password/${token}`, { password });
       if (response.data.success) {
-        setIsSuccess(true)
-        toast.success("Password reset successfully")
-        setTimeout(() => router.push("/auth/login"), 3000)
+        setIsSuccess(true);
+        toast.success("Password reset successfully");
+        setTimeout(() => router.push("/auth/login"), 3000);
       }
-    } catch (err) {
-      toast.error(err.response?.data?.message || "Failed to reset password")
+    } catch (err: any) {
+      const msg = err.response?.data?.message || "Failed to reset password";
+      setError(msg);
+      toast.error(msg);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   if (!token) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-        <Card className="max-w-md w-full text-center">
-          <CardHeader>
-            <CardTitle>Invalid Link</CardTitle>
-            <CardDescription>This password reset link is invalid or has expired.</CardDescription>
-          </CardHeader>
-          <CardFooter>
-            <Button asChild className="w-full">
-              <Link href="/auth/forgot-password">Request new link</Link>
-            </Button>
-          </CardFooter>
-        </Card>
-      </div>
-    )
+      <AuthSplitShell>
+        <Box sx={{ textAlign: "center" }}>
+          <Typography
+            component="h2"
+            sx={{
+              fontFamily: "var(--font-inter-tight), sans-serif",
+              fontSize: { xs: 26, sm: 32 },
+              fontWeight: 600,
+              letterSpacing: "-0.03em",
+              color: "#0b1d3a",
+              mb: 1,
+            }}
+          >
+            Invalid Link
+          </Typography>
+          <Typography sx={{ fontSize: 15, color: "#5F636B", mb: 3 }}>
+            This password reset link is invalid or has expired.
+          </Typography>
+          <AuthPrimaryButton component={Link} href="/auth/forgot-password" fullWidth>
+            Request new link
+          </AuthPrimaryButton>
+        </Box>
+      </AuthSplitShell>
+    );
   }
 
   if (isSuccess) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-        <Card className="max-w-md w-full text-center">
-          <CardHeader>
-            <div className="mx-auto w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-4">
-              <CheckCircle2 className="h-6 w-6" />
-            </div>
-            <CardTitle>Password Reset</CardTitle>
-            <CardDescription>Your password has been reset successfully. Redirecting to login...</CardDescription>
-          </CardHeader>
-          <CardFooter>
-            <Button asChild className="w-full">
-              <Link href="/auth/login">Go to Login</Link>
-            </Button>
-          </CardFooter>
-        </Card>
-      </div>
-    )
+      <AuthSplitShell>
+        <Box sx={{ textAlign: "center" }}>
+          <Box
+            sx={{
+              mx: "auto",
+              mb: 2.5,
+              width: 56,
+              height: 56,
+              borderRadius: "9999px",
+              bgcolor: "#ECFDF3",
+              border: "1px solid #ABEFC6",
+              color: "#067647",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <CheckCircle2 size={26} strokeWidth={1.8} />
+          </Box>
+          <Typography
+            component="h2"
+            sx={{
+              fontFamily: "var(--font-inter-tight), sans-serif",
+              fontSize: { xs: 26, sm: 32 },
+              fontWeight: 600,
+              letterSpacing: "-0.03em",
+              color: "#0b1d3a",
+              mb: 1,
+            }}
+          >
+            Password Reset
+          </Typography>
+          <Typography sx={{ fontSize: 15, color: "#5F636B", mb: 3 }}>
+            Your password has been reset successfully. Redirecting to login...
+          </Typography>
+          <AuthPrimaryButton component={Link} href="/auth/login" fullWidth>
+            Go to Login
+          </AuthPrimaryButton>
+        </Box>
+      </AuthSplitShell>
+    );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <div className="max-w-md w-full">
-        <div className="text-center mb-8 flex flex-col items-center">
-          <div className="mb-6">
-            <Logo href="/" />
-          </div>
-        </div>
+    <AuthSplitShell>
+      <Box sx={{ mb: 3.5 }}>
+        <Typography
+          component="h2"
+          sx={{
+            fontFamily: "var(--font-inter-tight), sans-serif",
+            fontSize: { xs: 28, sm: 34 },
+            fontWeight: 600,
+            letterSpacing: "-0.03em",
+            color: "#0b1d3a",
+            lineHeight: 1.12,
+            mb: 0.75,
+          }}
+        >
+          Set new password
+        </Typography>
+        <Typography sx={{ fontSize: 15, color: "#5F636B" }}>
+          Please enter your new password below.
+        </Typography>
+      </Box>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Set new password</CardTitle>
-            <CardDescription>Please enter your new password below.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="password">New Password</Label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                  <Input
-                    id="password"
-                    type={showPassword ? "text" : "password"}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    className="pl-10 pr-10"
-                    placeholder="Min 6 characters"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-teal-600"
-                  >
-                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                  </button>
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="confirmPassword">Confirm New Password</Label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                  <Input
-                    id="confirmPassword"
-                    type={showPassword ? "text" : "password"}
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    required
-                    className="pl-10 pr-10"
-                  />
-                </div>
-              </div>
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? "Resetting..." : "Reset Password"}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  )
+      {error && (
+        <Box
+          sx={{
+            mb: 2.5,
+            p: 1.75,
+            borderRadius: "10px",
+            bgcolor: "#FFF5F5",
+            border: "1px solid #F7CACA",
+            color: "#B81D1D",
+            fontSize: 13.5,
+          }}
+        >
+          {error}
+        </Box>
+      )}
+
+      <form onSubmit={handleSubmit}>
+        <Stack spacing={2.25}>
+          <Box>
+            <Typography component="label" htmlFor="password" sx={authLabelSx}>
+              New Password
+            </Typography>
+            <Box sx={{ position: "relative" }}>
+              <Box
+                sx={{
+                  position: "absolute",
+                  left: 14,
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  color: "#898D94",
+                  display: "inline-flex",
+                  pointerEvents: "none",
+                }}
+              >
+                <Lock size={17} strokeWidth={1.7} />
+              </Box>
+              <Box
+                component="input"
+                id="password"
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
+                required
+                placeholder="Min 6 characters"
+                sx={{ ...authInputSx, pl: 5.25, pr: 6 }}
+              />
+              <IconButton
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                sx={{
+                  position: "absolute",
+                  right: 8,
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  color: "#768092",
+                  "&:hover": { color: "#0b1d3a", bgcolor: "transparent" },
+                }}
+              >
+                {showPassword ? <EyeOff size={18} strokeWidth={1.7} /> : <Eye size={18} strokeWidth={1.7} />}
+              </IconButton>
+            </Box>
+          </Box>
+
+          <Box>
+            <Typography component="label" htmlFor="confirmPassword" sx={authLabelSx}>
+              Confirm New Password
+            </Typography>
+            <Box sx={{ position: "relative" }}>
+              <Box
+                sx={{
+                  position: "absolute",
+                  left: 14,
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  color: "#898D94",
+                  display: "inline-flex",
+                  pointerEvents: "none",
+                }}
+              >
+                <Lock size={17} strokeWidth={1.7} />
+              </Box>
+              <Box
+                component="input"
+                id="confirmPassword"
+                type={showPassword ? "text" : "password"}
+                value={confirmPassword}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setConfirmPassword(e.target.value)}
+                required
+                placeholder="Re-enter password"
+                sx={{ ...authInputSx, pl: 5.25 }}
+              />
+            </Box>
+          </Box>
+
+          <AuthPrimaryButton type="submit" disabled={loading} fullWidth sx={{ mt: 1 }}>
+            {loading ? "Resetting..." : "Reset Password"}
+          </AuthPrimaryButton>
+        </Stack>
+      </form>
+    </AuthSplitShell>
+  );
 }
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-white">Loading...</div>}>
       <ResetPasswordContent />
     </Suspense>
-  )
+  );
 }

@@ -1,125 +1,231 @@
-"use client"
+"use client";
 
-import { useState, useEffect, Suspense, useRef } from "react"
-import Link from "next/link"
-import { useRouter, useSearchParams } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Input, Label } from "@/components/ui/input"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Activity, Upload, CheckCircle2, Clock, XCircle, AlertCircle, Image as ImageIcon, FileText, Eye, EyeOff, X, ArrowLeft } from "lucide-react"
-import Logo from "@/components/shared/Logo"
-import api from "@/lib/apiClient"
-import { useAuth } from "@/context/AuthContext"
-import { toast } from "react-hot-toast"
+import { useState, useEffect, Suspense, useRef } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Eye,
+  EyeOff,
+  FileText,
+  Image as ImageIcon,
+  ShieldCheck,
+  Stethoscope,
+  Upload,
+  User,
+  X,
+  XCircle,
+} from "lucide-react";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import IconButton from "@mui/material/IconButton";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import { Badge } from "@/components/ui/badge";
+import { Input, Label } from "@/components/ui/input";
+import api from "@/lib/apiClient";
+import { useAuth } from "@/context/AuthContext";
+import { toast } from "react-hot-toast";
+import AuthSplitShell, {
+  AuthPrimaryButton,
+  authInputSx,
+  authLabelSx,
+} from "@/components/auth/AuthSplitShell";
 
-const FileDropzone = ({ id, label, field, accept, required = false, onChange, fileName, recommended = false, placeholder = "Upload File", Icon = Upload, subText = "Max file size: 5MB" }: any) => (
-  <div className="space-y-2">
-    <Label className="text-sm font-medium text-[#101B36]">
+interface FileDropzoneProps {
+  id: string;
+  label: string;
+  field: keyof RegisterFiles;
+  accept?: string;
+  required?: boolean;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>, field: keyof RegisterFiles) => void;
+  fileName?: string;
+  recommended?: boolean;
+  placeholder?: string;
+  Icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  subText?: string;
+}
+
+interface RegisterFiles {
+  governmentId: File | null;
+  degreeCertificate: File | null;
+  medicalLicenseProof: File | null;
+  profilePhoto: File | null;
+  hospitalRegistrationCertificate: File | null;
+  legalEntityProof: File | null;
+  authorizedRepGovId: File | null;
+  authorizationProof: File | null;
+  hospitalAddressProof: File | null;
+  nabhCertificate: File | null;
+  gstCertificate: File | null;
+}
+
+const FileDropzone = ({
+  id,
+  label,
+  field,
+  accept,
+  required = false,
+  onChange,
+  fileName,
+  recommended = false,
+  placeholder = "Upload File",
+  Icon = Upload,
+  subText = "Max file size: 5MB",
+}: FileDropzoneProps) => (
+  <div className="space-y-1.5">
+    <Label className="text-xs font-medium text-[#0b1d3a]">
       {label} {required && <span className="text-[#D92D20]">*</span>}
-      {recommended && <span className="text-[#4B5B7C] font-normal ml-1">(Optional)</span>}
+      {recommended && <span className="text-[#5F636B] font-normal ml-1">(Optional)</span>}
     </Label>
-    <Label htmlFor={id} className="border border-dashed border-[#C6D5EA] bg-[#F4F8FF]/60 rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group">
-      <input type="file" id={id} className="hidden" onChange={(e) => onChange(e, field)} required={required} accept={accept} />
-      <div className="p-2 bg-white border border-[#DCE7F5] rounded-lg mb-2 group-hover:border-[#2855FF] transition-colors">
-        <Icon className="h-5 w-5 text-[#4B5B7C] group-hover:text-[#2855FF]" strokeWidth={1.6} />
+    <Label
+      htmlFor={id}
+      className="border border-dashed border-[#D0D5DD] bg-[#F8FAFF] rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group"
+    >
+      <input
+        type="file"
+        id={id}
+        className="hidden"
+        onChange={(e) => onChange(e, field)}
+        required={required}
+        accept={accept}
+      />
+      <div className="p-2 bg-white border border-[#E2E4E7] rounded-lg mb-2 group-hover:border-[#2855FF] transition-colors">
+        <Icon className="h-4 w-4 text-[#5F636B] group-hover:text-[#2855FF]" strokeWidth={1.6} />
       </div>
-      <span className="text-sm font-medium text-[#101B36] truncate w-full px-2">
-        {fileName ? fileName : placeholder}
+      <span className="text-xs font-medium text-[#0b1d3a] truncate w-full px-2">
+        {fileName || placeholder}
       </span>
-      <span className="text-xs text-[#4B5B7C] mt-1">{subText}</span>
+      <span className="text-[11px] text-[#898D94] mt-0.5">{subText}</span>
     </Label>
   </div>
 );
 
-function RegisterContent() {
-  const router = useRouter()
-  const searchParams = useSearchParams()
-  const [role, setRole] = useState(searchParams.get("role") || null)
+const selectClassName =
+  "flex h-[50px] w-full rounded-[10px] border border-[#E2E4E7] bg-white px-3.5 py-2 text-[15px] text-[#0b1d3a] focus-visible:outline-none focus-visible:border-[#2855FF] focus-visible:ring-2 focus-visible:ring-[#2855FF]/15";
 
-  const { token, authLoaded, login } = useAuth()
-  const [step, setStep] = useState(role ? 1 : 0)
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [verificationStatus, setVerificationStatus] = useState(searchParams.get("status") || "Pending")
-  const [error, setError] = useState("")
-  const [showPassword, setShowPassword] = useState(false)
-  const [otp, setOtp] = useState("")
-  const [resendTimer, setResendTimer] = useState(60) // Start with 60s cooldown initially when they enter step 3
-  const [isLoading, setIsLoading] = useState(false)
+const inputOverrideClassName =
+  "h-[50px] rounded-[10px] border-[#E2E4E7] text-[15px] text-[#0b1d3a] focus-visible:ring-[#2855FF]/20 focus-visible:border-[#2855FF]";
+
+function RegisterContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [role, setRole] = useState<string | null>(searchParams.get("role"));
+
+  const { authLoaded, login } = useAuth();
+  const [step, setStep] = useState<number>(role ? 1 : 0);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [verificationStatus, setVerificationStatus] = useState(
+    searchParams.get("status") || "Pending"
+  );
+  const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [otp, setOtp] = useState("");
+  const [resendTimer, setResendTimer] = useState(60);
+  const [isLoading, setIsLoading] = useState(false);
 
   const [formData, setFormData] = useState({
-    firstName: "", lastName: "", email: "", password: "", confirmPassword: "", phone: "",
-    age: "", sex: "", bloodGroup: "", allergies: "", medications: "", history: "", familyHistory: "", emergencyName: "", emergencyPhone: "",
-    specialization: "", experience: "", license: "", clinic: "", clinicAddress: "",
-    hospitalRegistrationNumber: "", organizationPan: "", hospitalName: "", hospitalContactNumber: "", hospitalMapLink: ""
-  })
+    firstName: "",
+    lastName: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    phone: "",
+    age: "",
+    sex: "",
+    bloodGroup: "",
+    allergies: "",
+    medications: "",
+    history: "",
+    familyHistory: "",
+    emergencyName: "",
+    emergencyPhone: "",
+    specialization: "",
+    experience: "",
+    license: "",
+    clinic: "",
+    clinicAddress: "",
+    hospitalRegistrationNumber: "",
+    organizationPan: "",
+    hospitalName: "",
+    hospitalContactNumber: "",
+    hospitalMapLink: "",
+  });
 
-  const [files, setFiles] = useState({
-    governmentId: null, degreeCertificate: null, medicalLicenseProof: null, profilePhoto: null,
-    hospitalRegistrationCertificate: null, legalEntityProof: null, authorizedRepGovId: null, authorizationProof: null, hospitalAddressProof: null, nabhCertificate: null, gstCertificate: null
-  })
+  const [files, setFiles] = useState<RegisterFiles>({
+    governmentId: null,
+    degreeCertificate: null,
+    medicalLicenseProof: null,
+    profilePhoto: null,
+    hospitalRegistrationCertificate: null,
+    legalEntityProof: null,
+    authorizedRepGovId: null,
+    authorizationProof: null,
+    hospitalAddressProof: null,
+    nabhCertificate: null,
+    gstCertificate: null,
+  });
 
-  const [showCamera, setShowCamera] = useState(false)
-  const videoRef = useRef(null)
-  const canvasRef = useRef(null)
-  const [cameraStream, setCameraStream] = useState(null)
+  const [showCamera, setShowCamera] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
 
+  const isPatient = role === "patient";
+  const isDoctor = role === "doctor";
+  const isAdmin = role === "admin" || role === "hospital";
+  const currentStatus = searchParams.get("status");
+  const isReverifying = isDoctor && !!currentStatus;
 
-  const isPatient = role === "patient"
-  const isDoctor = role === "doctor"
-  const isAdmin = role === "admin" || role === "hospital"
-  const currentStatus = searchParams.get("status")
-  const isReverifying = isDoctor && !!currentStatus
-
-  // If already pending/rejected and not in the "success" state yet, show success state initially for pending
   useEffect(() => {
     if (isDoctor && (currentStatus === "pending" || currentStatus === "Pending") && !isSubmitted) {
-      setIsSubmitted(true)
+      setIsSubmitted(true);
     }
-  }, [isDoctor, currentStatus, isSubmitted])
+  }, [isDoctor, currentStatus, isSubmitted]);
 
-  // Pre-fill email and name if available in sessionStorage (since they just logged in)
   useEffect(() => {
     if (isReverifying && authLoaded) {
-      const storedUser = sessionStorage.getItem('user')
+      const storedUser = sessionStorage.getItem("user");
       if (storedUser) {
         try {
-          const parsed = JSON.parse(storedUser)
-          const u = parsed.user || parsed
-          setFormData(prev => ({
+          const parsed = JSON.parse(storedUser);
+          const u = parsed.user || parsed;
+          setFormData((prev) => ({
             ...prev,
-            firstName: u.fullName?.split(' ')[0] || "",
-            lastName: u.fullName?.split(' ').slice(1).join(' ') || "",
-            email: u.email || ""
-          }))
-        } catch (e) { }
+            firstName: u.fullName?.split(" ")[0] || "",
+            lastName: u.fullName?.split(" ").slice(1).join(" ") || "",
+            email: u.email || "",
+          }));
+        } catch {
+          // ignore malformed session storage
+        }
       }
     }
-  }, [isReverifying, authLoaded])
+  }, [isReverifying, authLoaded]);
 
-
-  // Effect to handle OTP resend timer
   useEffect(() => {
-    let timer;
-    if (resendTimer > 0) {
-      timer = setInterval(() => {
-        setResendTimer(prev => prev - 1);
-      }, 1000);
-    }
+    if (resendTimer <= 0) return;
+    const timer = setInterval(() => {
+      setResendTimer((prev) => prev - 1);
+    }, 1000);
     return () => clearInterval(timer);
   }, [resendTimer]);
 
   useEffect(() => {
     return () => {
       if (cameraStream) {
-        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream.getTracks().forEach((track) => track.stop());
       }
     };
   }, [cameraStream]);
 
   const startCamera = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
       setCameraStream(stream);
       setShowCamera(true);
       setTimeout(() => {
@@ -127,14 +233,14 @@ function RegisterContent() {
           videoRef.current.srcObject = stream;
         }
       }, 100);
-    } catch (err) {
+    } catch {
       toast.error("Could not access camera. Please allow permissions.");
     }
   };
 
   const stopCamera = () => {
     if (cameraStream) {
-      cameraStream.getTracks().forEach(track => track.stop());
+      cameraStream.getTracks().forEach((track) => track.stop());
       setCameraStream(null);
     }
     setShowCamera(false);
@@ -146,482 +252,716 @@ function RegisterContent() {
       const canvas = canvasRef.current;
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
-      const context = canvas.getContext('2d');
-      context.drawImage(video, 0, 0, canvas.width, canvas.height);
-      
-      canvas.toBlob((blob) => {
-        if (blob) {
-          const file = new File([blob], "profile_capture.jpg", { type: "image/jpeg" });
-          setFiles({ ...files, profilePhoto: file });
-          stopCamera();
-        } else {
-          toast.error("Failed to capture image. Please try again.");
-        }
-      }, 'image/jpeg');
+      const context = canvas.getContext("2d");
+      if (context) {
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob((blob) => {
+          if (blob) {
+            const file = new File([blob], "profile_capture.jpg", { type: "image/jpeg" });
+            setFiles((prev) => ({ ...prev, profilePhoto: file }));
+            stopCamera();
+          } else {
+            toast.error("Failed to capture image. Please try again.");
+          }
+        }, "image/jpeg");
+      }
     }
   };
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.id]: e.target.value })
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+    setFormData((prev) => ({ ...prev, [e.target.id]: e.target.value }));
 
-  const handleFileChange = (e, field) => {
+  const handleFileChange = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    field: keyof RegisterFiles
+  ) => {
     if (e.target.files && e.target.files[0]) {
-      setFiles({ ...files, [field]: e.target.files[0] })
+      setFiles((prev) => ({ ...prev, [field]: e.target.files![0] }));
     }
-  }
+  };
 
-  const clearProfilePhoto = (e) => {
+  const clearProfilePhoto = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setFiles({ ...files, profilePhoto: null });
-  }
+    setFiles((prev) => ({ ...prev, profilePhoto: null }));
+  };
 
   const handleResendOtp = async () => {
     if (resendTimer > 0) return;
     setError("");
-
     try {
-      const payload = {
+      const res = await api.post("/auth/resend-otp", {
         email: formData.email,
-        role: isDoctor ? 'doctor' : 'patient'
-      };
-      
-      const res = await api.post('/auth/resend-otp', payload);
-      
+        role: isDoctor ? "doctor" : "patient",
+      });
       if (res.data.success) {
-        setResendTimer(60); // 60 seconds cooldown
+        setResendTimer(60);
       }
-    } catch (err) {
-      setError(err.response?.data?.message || err.message || "Failed to resend OTP. Please try again.");
+    } catch (err: any) {
+      setError(
+        err.response?.data?.message || err.message || "Failed to resend OTP. Please try again."
+      );
     }
   };
 
-  const handleVerifyOtp = async (e) => {
-    e.preventDefault()
-    setError("")
-
+  const handleVerifyOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
     try {
-      const payload = {
+      const res = await api.post("/auth/verify-otp", {
         email: formData.email,
-        otp: otp,
-        role: isDoctor ? 'doctor' : 'patient'
-      }
-
-      const res = await api.post('/auth/verify-otp', payload)
-
+        otp,
+        role: isDoctor ? "doctor" : "patient",
+      });
       if (res.data.success) {
         if (isDoctor) {
-          sessionStorage.setItem('token', res.data.token)
-          sessionStorage.setItem('role', res.data.role)
-          sessionStorage.setItem('user', JSON.stringify(res.data))
-          setIsSubmitted(true)
-          setVerificationStatus(res.data.verificationStatus || "pending")
+          sessionStorage.setItem("token", res.data.token);
+          sessionStorage.setItem("role", res.data.role);
+          sessionStorage.setItem("user", JSON.stringify(res.data));
+          setIsSubmitted(true);
+          setVerificationStatus(res.data.verificationStatus || "pending");
         } else {
-          login(res.data, res.data.token, res.data.role)
+          login(res.data, res.data.token, res.data.role);
         }
       }
-    } catch (err) {
-      setError(err.response?.data?.message || err.message || "OTP Verification failed. Please try again.")
+    } catch (err: any) {
+      setError(
+        err.response?.data?.message || err.message || "OTP Verification failed. Please try again."
+      );
     }
-  }
+  };
 
-  const handleRegister = async (e) => {
-    e.preventDefault()
-    setError("")
+  const handleRegister = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
 
     if (!isReverifying && formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match.")
-      return
+      setError("Passwords do not match.");
+      return;
     }
 
-    setIsLoading(true)
-
+    setIsLoading(true);
     try {
-      const fullName = `${formData.firstName} ${formData.lastName}`.trim()
+      const fullName = `${formData.firstName} ${formData.lastName}`.trim();
 
       if (isDoctor) {
-        const payload = new FormData()
-        payload.append('fullName', fullName)
-        payload.append('email', formData.email)
-        // Only send password if NOT reverifying
+        const payload = new FormData();
+        payload.append("fullName", fullName);
+        payload.append("email", formData.email);
         if (!isReverifying) {
-          payload.append('password', formData.password)
+          payload.append("password", formData.password);
         }
-        payload.append('phone', formData.phone)
-        payload.append('specialization', formData.specialization)
-        payload.append('yearsOfExperience', formData.experience)
-        payload.append('licenseNumber', formData.license)
-        payload.append('hospitalName', formData.clinic)
-        payload.append('clinicAddress', formData.clinicAddress)
+        payload.append("phone", formData.phone);
+        payload.append("specialization", formData.specialization);
+        payload.append("yearsOfExperience", formData.experience);
+        payload.append("licenseNumber", formData.license);
+        payload.append("hospitalName", formData.clinic);
+        payload.append("clinicAddress", formData.clinicAddress);
 
-        if (files.governmentId) payload.append('governmentId', files.governmentId)
-        if (files.degreeCertificate) payload.append('degreeCertificate', files.degreeCertificate)
-        if (files.medicalLicenseProof) payload.append('medicalLicenseProof', files.medicalLicenseProof)
-        if (files.profilePhoto) payload.append('profilePhoto', files.profilePhoto)
+        if (files.governmentId) payload.append("governmentId", files.governmentId);
+        if (files.degreeCertificate) payload.append("degreeCertificate", files.degreeCertificate);
+        if (files.medicalLicenseProof)
+          payload.append("medicalLicenseProof", files.medicalLicenseProof);
+        if (files.profilePhoto) payload.append("profilePhoto", files.profilePhoto);
 
-        let res;
-        if (isReverifying) {
-          // Call reverify endpoint
-          res = await api.put('/auth/doctor/reverify', payload)
-        } else {
-          // Call register endpoint
-          res = await api.post('/auth/doctor/register', payload)
-        }
-
-        console.log('Doctor Request Response:', res.data)
+        const res = isReverifying
+          ? await api.put("/auth/doctor/reverify", payload)
+          : await api.post("/auth/doctor/register", payload);
 
         if (res.data.success) {
           if (res.data.requireOtp) {
-            setStep(2)
+            setStep(2);
           } else {
-            setIsSubmitted(true)
-            setVerificationStatus(res.data.verificationStatus || "pending")
-            toast.success("Verification request submitted successfully!")
+            setIsSubmitted(true);
+            setVerificationStatus(res.data.verificationStatus || "pending");
+            toast.success("Verification request submitted successfully!");
           }
         }
       } else if (isAdmin) {
-        const payload = new FormData()
-        payload.append('hospitalName', formData.hospitalName)
-        payload.append('hospitalContactNumber', formData.hospitalContactNumber)
-        payload.append('hospitalMapLink', formData.hospitalMapLink)
-        payload.append('email', formData.email)
-        payload.append('password', formData.password)
-        payload.append('hospitalRegistrationNumber', formData.hospitalRegistrationNumber)
-        payload.append('organizationPan', formData.organizationPan)
+        const payload = new FormData();
+        payload.append("hospitalName", formData.hospitalName);
+        payload.append("hospitalContactNumber", formData.hospitalContactNumber);
+        payload.append("hospitalMapLink", formData.hospitalMapLink);
+        payload.append("email", formData.email);
+        payload.append("password", formData.password);
+        payload.append("hospitalRegistrationNumber", formData.hospitalRegistrationNumber);
+        payload.append("organizationPan", formData.organizationPan);
 
-        if (files.hospitalRegistrationCertificate) payload.append('hospitalRegistrationCertificate', files.hospitalRegistrationCertificate)
-        if (files.legalEntityProof) payload.append('legalEntityProof', files.legalEntityProof)
-        if (files.authorizedRepGovId) payload.append('authorizedRepGovId', files.authorizedRepGovId)
-        if (files.authorizationProof) payload.append('authorizationProof', files.authorizationProof)
-        if (files.hospitalAddressProof) payload.append('hospitalAddressProof', files.hospitalAddressProof)
-        if (files.nabhCertificate) payload.append('nabhCertificate', files.nabhCertificate)
-        if (files.gstCertificate) payload.append('gstCertificate', files.gstCertificate)
+        if (files.hospitalRegistrationCertificate)
+          payload.append(
+            "hospitalRegistrationCertificate",
+            files.hospitalRegistrationCertificate
+          );
+        if (files.legalEntityProof) payload.append("legalEntityProof", files.legalEntityProof);
+        if (files.authorizedRepGovId)
+          payload.append("authorizedRepGovId", files.authorizedRepGovId);
+        if (files.authorizationProof)
+          payload.append("authorizationProof", files.authorizationProof);
+        if (files.hospitalAddressProof)
+          payload.append("hospitalAddressProof", files.hospitalAddressProof);
+        if (files.nabhCertificate) payload.append("nabhCertificate", files.nabhCertificate);
+        if (files.gstCertificate) payload.append("gstCertificate", files.gstCertificate);
 
-        const res = await api.post('/auth/hospital/register', payload)
-        console.log('Hospital Request Response:', res.data)
-
+        const res = await api.post("/auth/hospital/register", payload);
         if (res.data.success) {
-          setIsSubmitted(true)
-          setVerificationStatus(res.data.verificationStatus || "pending")
-          toast.success("Hospital registration submitted successfully!")
+          setIsSubmitted(true);
+          setVerificationStatus(res.data.verificationStatus || "pending");
+          toast.success("Hospital registration submitted successfully!");
         }
       } else {
         const payload = new FormData();
-        payload.append('fullName', fullName);
-        payload.append('email', formData.email);
-        payload.append('password', formData.password);
-        payload.append('age', formData.age);
-        if (formData.sex) payload.append('sex', formData.sex.toLowerCase());
-        if (formData.bloodGroup) payload.append('bloodGroup', formData.bloodGroup);
-        if (formData.allergies) payload.append('allergies', formData.allergies);
-        if (formData.medications) payload.append('currentMedications', formData.medications);
-        if (formData.history) payload.append('previousDiseaseHistory', formData.history);
-        if (formData.familyHistory) payload.append('familyDiseaseHistory', formData.familyHistory);
-        payload.append('emergencyContact', JSON.stringify({
-          name: formData.emergencyName,
-          phone: formData.emergencyPhone
-        }));
-
+        payload.append("fullName", fullName);
+        payload.append("email", formData.email);
+        payload.append("password", formData.password);
+        payload.append("age", formData.age);
+        if (formData.sex) payload.append("sex", formData.sex.toLowerCase());
+        if (formData.bloodGroup) payload.append("bloodGroup", formData.bloodGroup);
+        if (formData.allergies) payload.append("allergies", formData.allergies);
+        if (formData.medications) payload.append("currentMedications", formData.medications);
+        if (formData.history) payload.append("previousDiseaseHistory", formData.history);
+        if (formData.familyHistory) payload.append("familyDiseaseHistory", formData.familyHistory);
+        payload.append(
+          "emergencyContact",
+          JSON.stringify({
+            name: formData.emergencyName,
+            phone: formData.emergencyPhone,
+          })
+        );
         if (files.profilePhoto) {
-          payload.append('profilePhoto', files.profilePhoto);
+          payload.append("profilePhoto", files.profilePhoto);
         }
 
-        const res = await api.post('/auth/register', payload)
-
-        console.log('Patient Registration Response:', res.data)
-
+        const res = await api.post("/auth/register", payload);
         if (res.data.success) {
           if (res.data.requireOtp) {
-            setStep(2)
+            setStep(2);
           } else {
-            console.log('Patient registered, role:', res.data.role)
-            login(res.data, res.data.token, res.data.role)
+            login(res.data, res.data.token, res.data.role);
           }
         }
       }
-    } catch (err) {
-      console.error("Registration error:", err)
-      const errorMsg = err.response?.data?.message || err.message || "Registration failed. Please try again."
-      setError(errorMsg)
-      toast.error(errorMsg)
+    } catch (err: any) {
+      const errorMsg =
+        err.response?.data?.message || err.message || "Registration failed. Please try again.";
+      setError(errorMsg);
+      toast.error(errorMsg);
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
-  // Effect to poll for verification status changes while on success screen
   useEffect(() => {
-    let interval;
-    if (isSubmitted && isDoctor && (verificationStatus === "pending" || verificationStatus === "Pending")) {
-      interval = setInterval(async () => {
-        try {
-          const res = await api.get('/auth/me')
-          if (res.data.success) {
-            const status = res.data.verificationStatus || res.data.data?.verificationStatus
-            if (status && status !== verificationStatus) {
-              setVerificationStatus(status)
-              // Update session storage too
-              const stored = sessionStorage.getItem('user')
-              if (stored) {
-                const parsed = JSON.parse(stored)
-                if (parsed.user) parsed.user.verificationStatus = status
-                else parsed.verificationStatus = status
-                sessionStorage.setItem('user', JSON.stringify(parsed))
-              }
+    if (
+      !(
+        isSubmitted &&
+        isDoctor &&
+        (verificationStatus === "pending" || verificationStatus === "Pending")
+      )
+    ) {
+      return;
+    }
+
+    const interval = setInterval(async () => {
+      try {
+        const res = await api.get("/auth/me");
+        if (res.data.success) {
+          const status = res.data.verificationStatus || res.data.data?.verificationStatus;
+          if (status && status !== verificationStatus) {
+            setVerificationStatus(status);
+            const stored = sessionStorage.getItem("user");
+            if (stored) {
+              const parsed = JSON.parse(stored);
+              if (parsed.user) parsed.user.verificationStatus = status;
+              else parsed.verificationStatus = status;
+              sessionStorage.setItem("user", JSON.stringify(parsed));
             }
           }
-        } catch (e) { }
-      }, 10000) // Poll every 10s
-    }
-    return () => clearInterval(interval)
-  }, [isSubmitted, isDoctor, verificationStatus])
+        }
+      } catch {
+        // ignore polling error
+      }
+    }, 10000);
 
-  // Prevent rendering if role is admin (will be redirected by useEffect)
+    return () => clearInterval(interval);
+  }, [isSubmitted, isDoctor, verificationStatus]);
+
   if (role === "admin") {
     return null;
   }
 
-  // Render Success State for Doctor
-  if (isSubmitted && isDoctor) {
+  if (isSubmitted && (isDoctor || isAdmin)) {
+    const isPending = verificationStatus === "pending" || verificationStatus === "Pending";
+    const isApproved = verificationStatus === "approved" || verificationStatus === "Approved";
+
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 py-12">
-        <div className="max-w-md w-full">
-          <Card className="text-center shadow-md border-slate-200">
-            <CardContent className="p-8 flex flex-col items-center">
-              {verificationStatus === "pending" || verificationStatus === "Pending" ? (
-                <div className="h-20 w-20 bg-amber-50 rounded-full flex items-center justify-center mb-6">
-                  <Clock className="h-10 w-10 text-amber-500" />
-                </div>
-              ) : verificationStatus === "approved" || verificationStatus === "Approved" ? (
-                <div className="h-20 w-20 bg-emerald-50 rounded-full flex items-center justify-center mb-6">
-                  <CheckCircle2 className="h-10 w-10 text-emerald-600" />
-                </div>
-              ) : (
-                <div className="h-20 w-20 bg-red-50 rounded-full flex items-center justify-center mb-6">
-                  <XCircle className="h-10 w-10 text-red-600" />
-                </div>
-              )}
+      <AuthSplitShell>
+        <Box sx={{ textAlign: "center" }}>
+          <Box
+            sx={{
+              mx: "auto",
+              mb: 2.5,
+              width: 64,
+              height: 64,
+              borderRadius: "9999px",
+              bgcolor: isPending ? "#FEF3C7" : isApproved ? "#ECFDF3" : "#FEF2F2",
+              color: isPending ? "#D97706" : isApproved ? "#059669" : "#DC2626",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            {isPending ? (
+              <Clock size={30} strokeWidth={1.8} />
+            ) : isApproved ? (
+              <CheckCircle2 size={30} strokeWidth={1.8} />
+            ) : (
+              <XCircle size={30} strokeWidth={1.8} />
+            )}
+          </Box>
 
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">Verification Request Submitted</h2>
+          <Typography
+            component="h2"
+            sx={{
+              fontFamily: "var(--font-inter-tight), sans-serif",
+              fontSize: { xs: 24, sm: 30 },
+              fontWeight: 600,
+              letterSpacing: "-0.03em",
+              color: "#0b1d3a",
+              mb: 1.5,
+            }}
+          >
+            Verification Request Submitted
+          </Typography>
 
-              <div className="flex items-center gap-2 mb-6">
-                <span className="text-sm font-medium text-slate-500">Status:</span>
-                <Badge variant={
-                  (verificationStatus === "pending" || verificationStatus === "Pending") ? "warning" :
-                    (verificationStatus === "approved" || verificationStatus === "Approved") ? "success" : "destructive"
-                }>
-                  {(verificationStatus === "pending" || verificationStatus === "Pending") && "Pending Admin Approval"}
-                  {(verificationStatus === "approved" || verificationStatus === "Approved") && "Approved"}
-                  {(verificationStatus === "rejected" || verificationStatus === "Rejected") && "Rejected"}
-                </Badge>
-              </div>
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "center", mb: 3 }}>
+            <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#5F636B" }}>Status:</Typography>
+            <Badge variant={isPending ? "warning" : isApproved ? "success" : "destructive"}>
+              {isPending && "Pending Admin Approval"}
+              {isApproved && "Approved"}
+              {!isPending && !isApproved && "Rejected"}
+            </Badge>
+          </Stack>
 
-              {(verificationStatus === "pending" || verificationStatus === "Pending") && (
-                <p className="text-slate-600 text-sm mb-8">
-                  Your profile is under admin review. Once verified, you will receive an email and gain access to your dashboard.
-                </p>
-              )}
+          {isPending && (
+            <Typography sx={{ fontSize: 14.5, lineHeight: 1.55, color: "#5F636B", mb: 3.5 }}>
+              Your profile is under admin review. Once verified, you will receive an email and gain
+              access to your dashboard.
+            </Typography>
+          )}
 
-              {(verificationStatus === "rejected" || verificationStatus === "Rejected") && (
-                <div className="bg-red-50 border border-red-200 text-red-800 p-4 rounded-lg text-sm text-left w-full mb-8">
-                  <div className="flex items-center gap-2 font-semibold mb-1">
-                    <AlertCircle className="h-4 w-4" /> Rejection Reason
-                  </div>
-                  <p>Please re-upload your documents and ensure they are clear.</p>
-                </div>
-              )}
+          {!isPending && !isApproved && (
+            <Box
+              sx={{
+                bgcolor: "#FEF2F2",
+                border: "1px solid #FECACA",
+                color: "#991B1B",
+                p: 2,
+                borderRadius: "12px",
+                textAlign: "left",
+                fontSize: 13.5,
+                mb: 3.5,
+              }}
+            >
+              <Stack direction="row" spacing={1} sx={{ alignItems: "center", fontWeight: 600, mb: 0.5 }}>
+                <AlertCircle size={15} />
+                <span>Rejection Reason</span>
+              </Stack>
+              <Typography sx={{ fontSize: 13 }}>
+                Please re-upload your documents and ensure they are clear.
+              </Typography>
+            </Box>
+          )}
 
-              <div className="w-full flex flex-col gap-3">
-                {(verificationStatus === "rejected" || verificationStatus === "Rejected") ? (
-                  <Button onClick={() => setIsSubmitted(false)} className="w-full">Update Details</Button>
-                ) : (verificationStatus === "approved" || verificationStatus === "Approved") ? (
-                  <Button onClick={() => router.push("/doctor/dashboard")} className="w-full bg-[#2855FF] hover:bg-[#1E44D9] text-white">Go to Dashboard</Button>
-                ) : (
-                  <div className="space-y-4 w-full">
-                    <Button onClick={() => router.push("/")} variant="outline" className="w-full">Return to Home</Button>
-                    <p className="text-[10px] text-slate-400">Status is updated automatically every 10 seconds</p>
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    )
+          <Stack spacing={1.5}>
+            {!isPending && !isApproved ? (
+              <AuthPrimaryButton onClick={() => setIsSubmitted(false)} fullWidth>
+                Update Details
+              </AuthPrimaryButton>
+            ) : isApproved ? (
+              <AuthPrimaryButton
+                onClick={() => router.push(isDoctor ? "/doctor/dashboard" : "/admin/dashboard")}
+                fullWidth
+              >
+                Go to Dashboard
+              </AuthPrimaryButton>
+            ) : (
+              <>
+                <AuthPrimaryButton onClick={() => router.push("/")} fullWidth>
+                  Return to Home
+                </AuthPrimaryButton>
+                <Typography sx={{ fontSize: 11.5, color: "#898D94" }}>
+                  Status updates automatically every 10 seconds
+                </Typography>
+              </>
+            )}
+          </Stack>
+        </Box>
+      </AuthSplitShell>
+    );
   }
 
+  const roleCards = [
+    {
+      key: "patient",
+      step: "01",
+      title: "Patient",
+      desc: "Access your health records and consult doctors.",
+      icon: User,
+    },
+    {
+      key: "doctor",
+      step: "02",
+      title: "Doctor",
+      desc: "Manage patients and provide consultations.",
+      icon: Stethoscope,
+    },
+    {
+      key: "hospital",
+      step: "03",
+      title: "Hospital",
+      desc: "Manage your institution and staff doctors.",
+      icon: ShieldCheck,
+    },
+  ] as const;
+
   return (
-    <div className="min-h-screen lg:h-screen w-full flex overflow-y-auto lg:overflow-hidden bg-[#F4F8FF] medical-grid font-sans">
-      <div className="hidden lg:flex w-1/2 bg-[#101B36] flex-col justify-between p-12 text-white border-r border-[#DCE7F5]/10">
-        <Logo href="/" variant="light" />
+    <AuthSplitShell cardMaxWidth={500} desktopCardWidth="min(48vw, 660px)">
+      {/* Back navigation */}
+      <Box sx={{ mb: 2.25 }}>
+        {step > 0 ? (
+          <Button
+            type="button"
+            variant="text"
+            onClick={() => {
+              if (step === 2) {
+                setStep(1);
+              } else {
+                setStep(0);
+                setRole(null);
+              }
+            }}
+            startIcon={<ArrowLeft size={15} strokeWidth={1.7} />}
+            sx={{
+              px: 0,
+              minWidth: 0,
+              color: "#5F636B",
+              fontSize: 13.5,
+              fontWeight: 500,
+              textTransform: "none",
+              "&:hover": { color: "#0b1d3a", bgcolor: "transparent" },
+            }}
+          >
+            {step === 2 ? "Back to edit details" : "Back to role selection"}
+          </Button>
+        ) : (
+          <Typography
+            component={Link}
+            href="/"
+            sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 0.75,
+              fontSize: 13.5,
+              fontWeight: 500,
+              color: "#5F636B",
+              textDecoration: "none",
+              "&:hover": { color: "#0b1d3a" },
+            }}
+          >
+            <ArrowLeft size={15} strokeWidth={1.7} />
+            Back to home
+          </Typography>
+        )}
+      </Box>
 
-        <div className="max-w-lg space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 border border-white/15 text-[#55D8F2] text-xs font-medium">
-            <span className="h-2 w-2 rounded-full bg-[#55D8F2]" />
-            Connected healthcare platform
-          </div>
+      {/* Step 0: Role Selection */}
+      {step === 0 && (
+        <Box>
+          <Box sx={{ mb: 3.5 }}>
+            <Typography
+              component="h2"
+              sx={{
+                fontFamily: "var(--font-inter-tight), sans-serif",
+                fontSize: { xs: 28, sm: 34 },
+                fontWeight: 600,
+                letterSpacing: "-0.03em",
+                color: "#0b1d3a",
+                lineHeight: 1.12,
+                mb: 0.75,
+              }}
+            >
+              Join MediAI
+            </Typography>
+            <Typography sx={{ fontSize: 15, color: "#5F636B" }}>
+              How would you like to use our platform?
+            </Typography>
+          </Box>
 
-          <h1 className="font-display text-4xl font-semibold text-white leading-[1.12] tracking-tight">
-            Create your MediAI account
-          </h1>
-
-          <p className="text-sm text-[#C8D7EC] leading-relaxed">
-            Join patients, doctors, and hospitals collaborating through live consultations, OCR medical records, and physician-approved documentation.
-          </p>
-
-          <div className="rounded-xl overflow-hidden border border-white/15 bg-[#19284C]">
-            <img
-              src="/landing/patient-consultation.jpg"
-              alt="Patient in an HD video consultation"
-              className="w-full h-56 object-cover"
-            />
-          </div>
-        </div>
-
-        <p className="text-xs text-[#9BB0CE]">
-          © {new Date().getFullYear()} MediAI. All rights reserved.
-        </p>
-      </div>
-
-      <div className="w-full lg:w-1/2 h-full flex flex-col relative overflow-y-auto">
-        <div className="lg:hidden p-6 pb-0 flex items-center">
-          <Logo href="/" />
-        </div>
-
-        <div className="flex-1 flex flex-col justify-center p-6 sm:p-10">
-          <div className="w-full max-w-xl mx-auto">
-            <div className="mb-6">
-              {step > 0 ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (step === 2) {
-                      setStep(1);
-                    } else {
-                      setStep(0);
-                      setRole(null);
-                    }
+          <Stack spacing={1.75}>
+            {roleCards.map((item) => (
+              <Box
+                key={item.key}
+                component="button"
+                type="button"
+                onClick={() => {
+                  setRole(item.key);
+                  setStep(1);
+                }}
+                sx={{
+                  width: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 2,
+                  p: 2.25,
+                  textAlign: "left",
+                  borderRadius: "14px",
+                  border: "1px solid #E2E4E7",
+                  bgcolor: "#FFFFFF",
+                  cursor: "pointer",
+                  transition:
+                    "border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease, background-color 200ms ease",
+                  "&:hover": {
+                    borderColor: "#2855FF",
+                    bgcolor: "#F8FAFF",
+                    boxShadow: "0 10px 24px -14px rgba(40, 85, 255, 0.35)",
+                    transform: "translateY(-1px)",
+                    "& .role-arrow": {
+                      transform: "translateX(3px)",
+                      color: "#2855FF",
+                    },
+                  },
+                }}
+              >
+                <Box
+                  sx={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: "12px",
+                    bgcolor: "#EAF5FF",
+                    color: "#2855FF",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
                   }}
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#4B5B7C] hover:text-[#101B36] transition-colors cursor-pointer"
                 >
-                  <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
-                  {step === 2 ? "Back to edit details" : "Back to role selection"}
-                </button>
+                  <item.icon size={20} strokeWidth={1.7} />
+                </Box>
+
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.35 }}>
+                    <Typography
+                      sx={{
+                        fontFamily: "var(--font-inter-tight), sans-serif",
+                        fontSize: 16.5,
+                        fontWeight: 600,
+                        color: "#0b1d3a",
+                      }}
+                    >
+                      {item.title}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontFamily: "var(--font-mono), monospace",
+                        fontSize: 11.5,
+                        color: "#898D94",
+                      }}
+                    >
+                      {item.step}
+                    </Typography>
+                  </Stack>
+                  <Typography sx={{ fontSize: 13.5, lineHeight: 1.4, color: "#5F636B" }}>
+                    {item.desc}
+                  </Typography>
+                </Box>
+
+                <ArrowRight
+                  className="role-arrow"
+                  size={18}
+                  strokeWidth={1.8}
+                  style={{
+                    color: "#95999F",
+                    flexShrink: 0,
+                    transition: "transform 200ms ease, color 200ms ease",
+                  }}
+                />
+              </Box>
+            ))}
+          </Stack>
+        </Box>
+      )}
+
+      {/* Step 1 & 2 */}
+      {step > 0 && (
+        <>
+          <Box sx={{ mb: 3 }}>
+            <Typography
+              component="h2"
+              sx={{
+                fontFamily: "var(--font-inter-tight), sans-serif",
+                fontSize: { xs: 26, sm: 32 },
+                fontWeight: 600,
+                letterSpacing: "-0.03em",
+                color: "#0b1d3a",
+                lineHeight: 1.12,
+                mb: 0.75,
+              }}
+            >
+              {step === 2 ? "Verify your email" : "Create an account"}
+            </Typography>
+            <Typography sx={{ fontSize: 14.5, color: "#5F636B" }}>
+              {step === 2 ? (
+                <>
+                  We&apos;ve sent a 6-digit verification code to{" "}
+                  <Box component="span" sx={{ fontWeight: 600, color: "#0b1d3a" }}>
+                    {formData.email}
+                  </Box>
+                </>
               ) : (
-                <Link
-                  href="/"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#4B5B7C] hover:text-[#101B36] transition-colors"
-                >
-                  <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
-                  Back to home
-                </Link>
+                <>
+                  Registering as a{" "}
+                  <Box
+                    component="span"
+                    sx={{ fontWeight: 600, color: "#2855FF", textTransform: "capitalize" }}
+                  >
+                    {role === "admin" ? "hospital" : role}
+                  </Box>
+                  .
+                </>
               )}
-            </div>
+            </Typography>
+          </Box>
 
-            {/* Step 0: Role Selection */}
-            {step === 0 && (
-              <div className="animate-in fade-in slide-in-from-bottom-4">
-                <div className="mb-10 text-center">
-                  <h2 className="text-3xl font-bold text-slate-900 mb-2">Join MediAI</h2>
-                  <p className="text-slate-500">How would you like to use our platform?</p>
-                </div>
+          {error && (
+            <Box
+              sx={{
+                mb: 2.5,
+                p: 1.75,
+                borderRadius: "10px",
+                bgcolor: "#FFF5F5",
+                border: "1px solid #F7CACA",
+                color: "#B81D1D",
+                fontSize: 13.5,
+                display: "flex",
+                alignItems: "flex-start",
+                gap: 1.25,
+              }}
+            >
+              <AlertCircle size={17} style={{ flexShrink: 0, marginTop: 2 }} />
+              <span>{error}</span>
+            </Box>
+          )}
 
-                <div className="grid gap-4 sm:grid-cols-1">
-                  <button
-                    onClick={() => { setRole("patient"); setStep(1); }}
-                    className="flex items-center p-6 bg-white border border-[#DCE7F5] rounded-2xl hover:border-[#2855FF] hover:shadow-md transition-all text-left group"
-                  >
-                    <div className="flex-1">
-                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#2855FF] mb-1">Patient</h3>
-                      <p className="text-sm text-slate-500">Access your health records and consult doctors.</p>
-                    </div>
-                  </button>
+          <form onSubmit={step === 2 ? handleVerifyOtp : handleRegister} className="space-y-6">
+            {step === 1 && (
+              <div className="space-y-6">
+                {/* Basic Details */}
+                <div className="space-y-4">
+                  <div className="border-b border-[#E9EAEC] pb-2">
+                    <h3 className="text-base font-semibold text-[#0b1d3a]">
+                      {isAdmin ? "Hospital Information" : "Basic Details"}
+                    </h3>
+                    <p className="text-xs text-[#5F636B]">
+                      {isAdmin ? "Provide your hospital's basic details." : "Let's get to know you."}
+                    </p>
+                  </div>
 
-                  <button
-                    onClick={() => { setRole("doctor"); setStep(1); }}
-                    className="flex items-center p-6 bg-white border border-[#DCE7F5] rounded-2xl hover:border-[#2855FF] hover:shadow-md transition-all text-left group"
-                  >
-                    <div className="flex-1">
-                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#2855FF] mb-1">Doctor</h3>
-                      <p className="text-sm text-slate-500">Manage patients and provide consultations.</p>
-                    </div>
-                  </button>
-
-                  <button
-                    onClick={() => { setRole("hospital"); setStep(1); }}
-                    className="flex items-center p-6 bg-white border border-[#DCE7F5] rounded-2xl hover:border-[#2855FF] hover:shadow-md transition-all text-left group"
-                  >
-                    <div className="flex-1">
-                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#2855FF] mb-1">Hospital</h3>
-                      <p className="text-sm text-slate-500">Manage your institution and staff doctors.</p>
-                    </div>
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {step > 0 && (
-              <>
-                {/* Header */}
-                <div className="mb-10">
-                  <h2 className="text-3xl font-bold text-slate-900 mb-2">Create an account</h2>
-                  <p className="text-slate-500">
-                    Registering as a <span className="font-semibold text-[#2855FF] capitalize">{role === 'admin' ? 'hospital' : role}</span>.
-                  </p>
-                </div>
-
-            {error && (
-              <div className="mb-6 p-4 bg-red-50 text-red-700 text-sm font-medium rounded-xl border border-red-100 flex items-start gap-3 animate-in fade-in slide-in-from-top-2">
-                <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
-                <p>{error}</p>
-              </div>
-            )}
-            <form onSubmit={step === 2 ? handleVerifyOtp : handleRegister} className="space-y-6">
-              {/* All Details - Step 1 */}
-              {step === 1 && (
-                <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4">
-                  {/* Basic Details */}
-                  <div className="space-y-4">
-                    <div className="border-b border-slate-100 pb-2">
-                      <h3 className="text-lg font-semibold text-slate-900">{isAdmin ? "Hospital Information" : "Basic Details"}</h3>
-                      <p className="text-xs text-slate-500">{isAdmin ? "Provide your hospital's basic details." : "Let's get to know you."}</p>
-                    </div>
-                    {isAdmin ? (
-                      <>
-                        <div className="space-y-2">
-                          <Label htmlFor="hospitalName">Hospital Name <span className="text-red-500">*</span></Label>
-                          <Input id="hospitalName" value={formData.hospitalName} onChange={handleChange} required />
+                  {isAdmin ? (
+                    <>
+                      <div className="space-y-1.5">
+                        <Label htmlFor="hospitalName" className="text-sm font-medium text-[#0b1d3a]">
+                          Hospital Name <span className="text-red-500">*</span>
+                        </Label>
+                        <Input
+                          id="hospitalName"
+                          value={formData.hospitalName}
+                          onChange={handleChange}
+                          required
+                          className={inputOverrideClassName}
+                        />
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <Label
+                            htmlFor="hospitalContactNumber"
+                            className="text-sm font-medium text-[#0b1d3a]"
+                          >
+                            Contact Number <span className="text-red-500">*</span>
+                          </Label>
+                          <Input
+                            id="hospitalContactNumber"
+                            value={formData.hospitalContactNumber}
+                            onChange={handleChange}
+                            required
+                            className={inputOverrideClassName}
+                          />
                         </div>
-                        <div className="grid grid-cols-2 gap-4">
-                          <div className="space-y-2">
-                            <Label htmlFor="hospitalContactNumber">Contact Number <span className="text-red-500">*</span></Label>
-                            <Input id="hospitalContactNumber" value={formData.hospitalContactNumber} onChange={handleChange} required />
-                          </div>
-                          <div className="space-y-2">
-                            <Label htmlFor="hospitalMapLink">Google Maps Link</Label>
-                            <Input id="hospitalMapLink" value={formData.hospitalMapLink} onChange={handleChange} placeholder="https://maps.google.com/..." />
-                          </div>
-                        </div>
-                      </>
-                    ) : (
-                      <div className="grid grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                          <Label htmlFor="firstName">First name <span className="text-red-500">*</span></Label>
-                          <Input id="firstName" value={formData.firstName} onChange={handleChange} required />
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="lastName">Last name <span className="text-red-500">*</span></Label>
-                          <Input id="lastName" value={formData.lastName} onChange={handleChange} required />
+                        <div className="space-y-1.5">
+                          <Label
+                            htmlFor="hospitalMapLink"
+                            className="text-sm font-medium text-[#0b1d3a]"
+                          >
+                            Google Maps Link
+                          </Label>
+                          <Input
+                            id="hospitalMapLink"
+                            value={formData.hospitalMapLink}
+                            onChange={handleChange}
+                            placeholder="https://maps.google.com/..."
+                            className={inputOverrideClassName}
+                          />
                         </div>
                       </div>
-                    )}
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email <span className="text-red-500">*</span></Label>
-                    <Input id="email" type="email" value={formData.email} onChange={handleChange} required />
+                    </>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <Label htmlFor="firstName" className="text-sm font-medium text-[#0b1d3a]">
+                          First name <span className="text-red-500">*</span>
+                        </Label>
+                        <Input
+                          id="firstName"
+                          value={formData.firstName}
+                          onChange={handleChange}
+                          required
+                          className={inputOverrideClassName}
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label htmlFor="lastName" className="text-sm font-medium text-[#0b1d3a]">
+                          Last name <span className="text-red-500">*</span>
+                        </Label>
+                        <Input
+                          id="lastName"
+                          value={formData.lastName}
+                          onChange={handleChange}
+                          required
+                          className={inputOverrideClassName}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="email" className="text-sm font-medium text-[#0b1d3a]">
+                      Email <span className="text-red-500">*</span>
+                    </Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      className={inputOverrideClassName}
+                    />
                   </div>
+
                   {!isReverifying && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="password">Password <span className="text-red-500">*</span></Label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <Label htmlFor="password" className="text-sm font-medium text-[#0b1d3a]">
+                          Password <span className="text-red-500">*</span>
+                        </Label>
                         <div className="relative">
                           <Input
                             id="password"
@@ -629,19 +969,24 @@ function RegisterContent() {
                             value={formData.password}
                             onChange={handleChange}
                             required
-                            className="pr-10"
+                            className={`${inputOverrideClassName} pr-10`}
                           />
                           <button
                             type="button"
-                            onClick={() => setShowPassword(!showPassword)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#2855FF] transition-colors"
+                            onClick={() => setShowPassword((prev) => !prev)}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#768092] hover:text-[#0b1d3a] transition-colors"
                           >
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                           </button>
                         </div>
                       </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="confirmPassword">Confirm Password <span className="text-red-500">*</span></Label>
+                      <div className="space-y-1.5">
+                        <Label
+                          htmlFor="confirmPassword"
+                          className="text-sm font-medium text-[#0b1d3a]"
+                        >
+                          Confirm Password <span className="text-red-500">*</span>
+                        </Label>
                         <div className="relative">
                           <Input
                             id="confirmPassword"
@@ -649,12 +994,12 @@ function RegisterContent() {
                             value={formData.confirmPassword}
                             onChange={handleChange}
                             required
-                            className="pr-10"
+                            className={`${inputOverrideClassName} pr-10`}
                           />
                           <button
                             type="button"
-                            onClick={() => setShowPassword(!showPassword)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#2855FF] transition-colors"
+                            onClick={() => setShowPassword((prev) => !prev)}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#768092] hover:text-[#0b1d3a] transition-colors"
                           >
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                           </button>
@@ -662,493 +1007,742 @@ function RegisterContent() {
                       </div>
                     </div>
                   )}
-                  </div>
+                </div>
 
-                  {/* Patient Specific Details */}
-                  {isPatient && (
-                    <div className="space-y-4 pt-4 border-t border-slate-100">
-                      <div className="border-b border-slate-100 pb-2">
-                        <h3 className="text-lg font-semibold text-slate-900">Medical Information</h3>
-                        <p className="text-xs text-slate-500">Provide your basic health details.</p>
+                {/* Patient Specific Details */}
+                {isPatient && (
+                  <div className="space-y-4 pt-2 border-t border-[#E9EAEC]">
+                    <div className="border-b border-[#E9EAEC] pb-2">
+                      <h3 className="text-base font-semibold text-[#0b1d3a]">
+                        Medical Information
+                      </h3>
+                      <p className="text-xs text-[#5F636B]">Provide your basic health details.</p>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-3">
+                      <div className="space-y-1.5">
+                        <Label htmlFor="age" className="text-sm font-medium text-[#0b1d3a]">
+                          Age
+                        </Label>
+                        <Input
+                          id="age"
+                          type="number"
+                          min="0"
+                          max="120"
+                          value={formData.age}
+                          onChange={handleChange}
+                          required
+                          className={inputOverrideClassName}
+                        />
                       </div>
-                      <div className="grid grid-cols-3 gap-4">
-                        <div className="space-y-2">
-                      <Label htmlFor="age">Age</Label>
-                      <Input id="age" type="number" min="0" max="120" value={formData.age} onChange={handleChange} required />
+                      <div className="space-y-1.5">
+                        <Label htmlFor="sex" className="text-sm font-medium text-[#0b1d3a]">
+                          Sex
+                        </Label>
+                        <select
+                          id="sex"
+                          value={formData.sex}
+                          onChange={handleChange}
+                          className={selectClassName}
+                        >
+                          <option value="">Select</option>
+                          <option value="male">Male</option>
+                          <option value="female">Female</option>
+                          <option value="other">Other</option>
+                        </select>
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label htmlFor="bloodGroup" className="text-sm font-medium text-[#0b1d3a]">
+                          Blood Group
+                        </Label>
+                        <select
+                          id="bloodGroup"
+                          value={formData.bloodGroup}
+                          onChange={handleChange}
+                          className={selectClassName}
+                        >
+                          <option value="">Select</option>
+                          <option value="A+">A+</option>
+                          <option value="A-">A-</option>
+                          <option value="B+">B+</option>
+                          <option value="B-">B-</option>
+                          <option value="O+">O+</option>
+                          <option value="O-">O-</option>
+                          <option value="AB+">AB+</option>
+                          <option value="AB-">AB-</option>
+                        </select>
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="sex">Sex</Label>
-                      <select id="sex" value={formData.sex} onChange={handleChange} className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2855FF]">
-                        <option value="">Select</option>
-                        <option value="male">Male</option>
-                        <option value="female">Female</option>
-                        <option value="other">Other</option>
-                      </select>
+
+                    <div className="space-y-1.5">
+                      <Label htmlFor="allergies" className="text-sm font-medium text-[#0b1d3a]">
+                        Allergies (if any)
+                      </Label>
+                      <Input
+                        id="allergies"
+                        value={formData.allergies}
+                        onChange={handleChange}
+                        placeholder="e.g. Peanuts, Penicillin"
+                        className={inputOverrideClassName}
+                      />
                     </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="bloodGroup">Blood Group</Label>
-                      <select id="bloodGroup" value={formData.bloodGroup} onChange={handleChange} className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2855FF]">
-                        <option value="">Select</option>
-                        <option value="A+">A+</option>
-                        <option value="A-">A-</option>
-                        <option value="B+">B+</option>
-                        <option value="B-">B-</option>
-                        <option value="O+">O+</option>
-                        <option value="O-">O-</option>
-                        <option value="AB+">AB+</option>
-                        <option value="AB-">AB-</option>
-                      </select>
+
+                    <div className="space-y-1.5">
+                      <Label htmlFor="medications" className="text-sm font-medium text-[#0b1d3a]">
+                        Current Medications
+                      </Label>
+                      <Input
+                        id="medications"
+                        value={formData.medications}
+                        onChange={handleChange}
+                        placeholder="e.g. Metformin 500mg"
+                        className={inputOverrideClassName}
+                      />
                     </div>
-                  </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="allergies">Allergies (if any)</Label>
-                    <Input id="allergies" value={formData.allergies} onChange={handleChange} placeholder="e.g. Peanuts, Penicillin" />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="medications">Current Medications</Label>
-                    <Input id="medications" value={formData.medications} onChange={handleChange} placeholder="e.g. Metformin 500mg" />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="history">Previous Disease History</Label>
-                    <Input id="history" value={formData.history} onChange={handleChange} placeholder="e.g. Asthma, Hypertension" />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="familyHistory">Family Disease History</Label>
-                    <Input id="familyHistory" value={formData.familyHistory} onChange={handleChange} placeholder="e.g. Diabetes in mother" />
-                  </div>
-
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="emergencyName">Emergency Contact Name <span className="text-red-500">*</span></Label>
-                      <Input id="emergencyName" value={formData.emergencyName} onChange={handleChange} placeholder="e.g. Jane Doe" required />
+                    <div className="space-y-1.5">
+                      <Label htmlFor="history" className="text-sm font-medium text-[#0b1d3a]">
+                        Previous Disease History
+                      </Label>
+                      <Input
+                        id="history"
+                        value={formData.history}
+                        onChange={handleChange}
+                        placeholder="e.g. Asthma, Hypertension"
+                        className={inputOverrideClassName}
+                      />
                     </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="emergencyPhone">Emergency Contact Phone <span className="text-red-500">*</span></Label>
-                      <Input id="emergencyPhone" value={formData.emergencyPhone} onChange={handleChange} placeholder="e.g. +1 (555) 000-0000" required />
-                    </div>
-                  </div>
 
-                  <div className="space-y-4">
-                    <div className="border-b border-slate-100 pb-2">
-                      <h3 className="text-lg font-semibold text-slate-900">Profile Photo</h3>
-                      <p className="text-xs text-slate-500">Personalize your account (Optional).</p>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="familyHistory" className="text-sm font-medium text-[#0b1d3a]">
+                        Family Disease History
+                      </Label>
+                      <Input
+                        id="familyHistory"
+                        value={formData.familyHistory}
+                        onChange={handleChange}
+                        placeholder="e.g. Diabetes in mother"
+                        className={inputOverrideClassName}
+                      />
                     </div>
-                    <div className="space-y-2 w-full">
+
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <Label
+                          htmlFor="emergencyName"
+                          className="text-sm font-medium text-[#0b1d3a]"
+                        >
+                          Emergency Contact Name <span className="text-red-500">*</span>
+                        </Label>
+                        <Input
+                          id="emergencyName"
+                          value={formData.emergencyName}
+                          onChange={handleChange}
+                          placeholder="e.g. Jane Doe"
+                          required
+                          className={inputOverrideClassName}
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label
+                          htmlFor="emergencyPhone"
+                          className="text-sm font-medium text-[#0b1d3a]"
+                        >
+                          Emergency Contact Phone <span className="text-red-500">*</span>
+                        </Label>
+                        <Input
+                          id="emergencyPhone"
+                          value={formData.emergencyPhone}
+                          onChange={handleChange}
+                          placeholder="e.g. +1 (555) 000-0000"
+                          required
+                          className={inputOverrideClassName}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-3 pt-2">
+                      <div className="border-b border-[#E9EAEC] pb-2">
+                        <h3 className="text-base font-semibold text-[#0b1d3a]">Profile Photo</h3>
+                        <p className="text-xs text-[#5F636B]">Personalize your account (Optional).</p>
+                      </div>
+
                       {showCamera ? (
-                        <div className="border-2 border-slate-200 rounded-lg p-4 flex flex-col items-center">
-                          <video ref={videoRef} autoPlay playsInline className="w-full max-w-sm rounded-lg object-cover bg-black aspect-video mb-4"></video>
-                          <canvas ref={canvasRef} className="hidden"></canvas>
-                          <div className="flex gap-4">
-                            <Button type="button" onClick={capturePhoto} className="bg-[#2855FF] hover:bg-[#1E44D9] text-white">Capture</Button>
-                            <Button type="button" onClick={stopCamera} variant="outline">Cancel</Button>
-                          </div>
+                        <div className="border border-[#E2E4E7] rounded-xl p-4 flex flex-col items-center">
+                          <video
+                            ref={videoRef}
+                            autoPlay
+                            playsInline
+                            className="w-full max-w-sm rounded-lg object-cover bg-black aspect-video mb-4"
+                          />
+                          <canvas ref={canvasRef} className="hidden" />
+                          <Stack direction="row" spacing={1.5}>
+                            <Button
+                              type="button"
+                              onClick={capturePhoto}
+                              variant="contained"
+                              disableElevation
+                              sx={{ bgcolor: "#0b1d3a", textTransform: "none", borderRadius: "999px" }}
+                            >
+                              Capture
+                            </Button>
+                            <Button
+                              type="button"
+                              onClick={stopCamera}
+                              variant="outlined"
+                              sx={{ textTransform: "none", borderRadius: "999px" }}
+                            >
+                              Cancel
+                            </Button>
+                          </Stack>
                         </div>
                       ) : (
-                        <Label htmlFor="file-pho-patient" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group">
-                          <input type="file" id="file-pho-patient" accept="image/*" className="hidden" onChange={(e) => handleFileChange(e, 'profilePhoto')} />
+                        <Label
+                          htmlFor="file-pho-patient"
+                          className="border border-dashed border-[#D0D5DD] bg-[#F8FAFF] rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group"
+                        >
+                          <input
+                            type="file"
+                            id="file-pho-patient"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => handleFileChange(e, "profilePhoto")}
+                          />
                           {files.profilePhoto ? (
                             <div className="flex flex-col items-center relative">
-                              <button type="button" onClick={clearProfilePhoto} className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 shadow-md transition-colors z-10">
+                              <button
+                                type="button"
+                                onClick={clearProfilePhoto}
+                                className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 shadow-md transition-colors z-10"
+                              >
                                 <X className="h-3 w-3" />
                               </button>
-                              <img src={URL.createObjectURL(files.profilePhoto)} alt="Preview" className="w-20 h-20 object-cover rounded-full mb-3 border-2 border-[#2855FF] shadow-md" />
-                              <span className="text-sm font-medium text-[#2855FF] group-hover:text-[#1E44D9] transition-colors">Change Photo</span>
+                              <img
+                                src={URL.createObjectURL(files.profilePhoto)}
+                                alt="Preview"
+                                className="w-20 h-20 object-cover rounded-full mb-2 border-2 border-[#2855FF] shadow-md"
+                              />
+                              <span className="text-xs font-medium text-[#2855FF]">Change Photo</span>
                             </div>
                           ) : (
                             <>
-                              <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-[#EAF5FF] transition-colors">
-                                <ImageIcon className="h-5 w-5 text-slate-500 group-hover:text-[#2855FF]" />
+                              <div className="p-2 bg-white border border-[#E2E4E7] rounded-full mb-2 group-hover:border-[#2855FF]">
+                                <ImageIcon className="h-5 w-5 text-[#5F636B] group-hover:text-[#2855FF]" />
                               </div>
-                              <span className="text-sm font-medium text-slate-700">Upload Photo</span>
-                              <span className="text-xs text-slate-400 mt-1">Clear headshot</span>
+                              <span className="text-sm font-medium text-[#0b1d3a]">Upload Photo</span>
+                              <span className="text-xs text-[#898D94] mt-0.5">Clear headshot</span>
                             </>
                           )}
                         </Label>
                       )}
-                      
+
                       {!showCamera && (
-                        <div className="text-center mt-2">
-                          <Button type="button" variant="ghost" onClick={startCamera} className="text-sm text-[#2855FF] hover:text-[#1E44D9] hover:bg-[#EAF5FF]">
+                        <div className="text-center">
+                          <Button
+                            type="button"
+                            variant="text"
+                            onClick={startCamera}
+                            sx={{
+                              fontSize: 13,
+                              color: "#2855FF",
+                              textTransform: "none",
+                              "&:hover": { bgcolor: "#EAF5FF" },
+                            }}
+                          >
                             Or take a photo with your camera
                           </Button>
                         </div>
                       )}
                     </div>
                   </div>
-                    </div>
-                  )}
+                )}
 
-                  {/* Doctor Specific Details */}
-                  {isDoctor && (
-                    <div className="space-y-8 pt-4 border-t border-slate-100">
-                      {/* Professional Details Section */}
-                  <div className="space-y-4">
-                    <div className="border-b border-slate-100 pb-2">
-                      <h3 className="text-lg font-semibold text-slate-900">Professional Details</h3>
-                      <p className="text-xs text-slate-500">Provide your medical qualifications.</p>
-                    </div>
-
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="specialization">Specialization <span className="text-red-500">*</span></Label>
-                        <select id="specialization" value={formData.specialization} onChange={handleChange} required className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2855FF]">
-                          <option value="">Select Speciality</option>
-                          <option value="cardiology">Cardiology</option>
-                          <option value="dermatology">Dermatology</option>
-                          <option value="general">General Practice</option>
-                          <option value="neurology">Neurology</option>
-                          <option value="pediatrics">Pediatrics</option>
-                          <option value="psychiatry">Psychiatry</option>
-                        </select>
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="experience">Years of Experience <span className="text-red-500">*</span></Label>
-                        <Input id="experience" type="number" value={formData.experience} onChange={handleChange} min="0" required placeholder="e.g. 10" />
-                      </div>
-                    </div>
-
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="license">Medical License Number <span className="text-red-500">*</span></Label>
-                        <Input id="license" value={formData.license} onChange={handleChange} required placeholder="License number" />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="phone">Phone Number <span className="text-red-500">*</span></Label>
-                        <Input id="phone" value={formData.phone} onChange={handleChange} required placeholder="e.g. +1 (555) 000-0000" />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Clinic Details Section */}
-                  <div className="space-y-4">
-                    <div className="border-b border-slate-100 pb-2">
-                      <h3 className="text-lg font-semibold text-slate-900">Clinic Details</h3>
-                      <p className="text-xs text-slate-500">Where do you currently practice?</p>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="clinic">Hospital / Clinic Name <span className="text-red-500">*</span></Label>
-                      <Input id="clinic" value={formData.clinic} onChange={handleChange} required placeholder="e.g. City General Hospital" />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="clinicAddress">Clinic Address <span className="text-red-500">*</span></Label>
-                      <Input id="clinicAddress" value={formData.clinicAddress} onChange={handleChange} required placeholder="Full address" />
-                    </div>
-                  </div>
-
-                  {/* Document Uploads Section */}
-                  <div className="space-y-4">
-                    <div className="border-b border-slate-100 pb-2">
-                      <h3 className="text-lg font-semibold text-slate-900">Verification Documents</h3>
-                      <p className="text-xs text-slate-500">Securely upload documents for admin verification (PDF/JPG/PNG).</p>
-                    </div>
-
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      {/* Government ID */}
-                      <div className="space-y-2">
-                        <Label className="text-sm font-medium">Government ID <span className="text-red-500">*</span></Label>
-                        <Label htmlFor="file-gov" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group">
-                          <input type="file" id="file-gov" className="hidden" onChange={(e) => handleFileChange(e, 'governmentId')} />
-                          <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-[#EAF5FF] transition-colors">
-                            <Upload className="h-5 w-5 text-slate-500 group-hover:text-[#2855FF]" />
-                          </div>
-                          <span className="text-sm font-medium text-slate-700">{files.governmentId ? files.governmentId.name : 'Upload ID Proof'}</span>
-                          <span className="text-xs text-slate-400 mt-1">Max file size: 5MB</span>
-                        </Label>
+                {/* Doctor Specific Details */}
+                {isDoctor && (
+                  <div className="space-y-6 pt-2 border-t border-[#E9EAEC]">
+                    <div className="space-y-4">
+                      <div className="border-b border-[#E9EAEC] pb-2">
+                        <h3 className="text-base font-semibold text-[#0b1d3a]">
+                          Professional Details
+                        </h3>
+                        <p className="text-xs text-[#5F636B]">Provide your medical qualifications.</p>
                       </div>
 
-                      {/* Medical Degree */}
-                      <div className="space-y-2">
-                        <Label className="text-sm font-medium">Medical Degree <span className="text-red-500">*</span></Label>
-                        <Label htmlFor="file-deg" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group">
-                          <input type="file" id="file-deg" className="hidden" onChange={(e) => handleFileChange(e, 'degreeCertificate')} />
-                          <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-[#EAF5FF] transition-colors">
-                            <FileText className="h-5 w-5 text-slate-500 group-hover:text-[#2855FF]" />
-                          </div>
-                          <span className="text-sm font-medium text-slate-700">{files.degreeCertificate ? files.degreeCertificate.name : 'Upload Certificate'}</span>
-                          <span className="text-xs text-slate-400 mt-1">Max file size: 5MB</span>
-                        </Label>
-                      </div>
-
-                      {/* Medical License */}
-                      <div className="space-y-2">
-                        <Label className="text-sm font-medium">Medical License Proof <span className="text-red-500">*</span></Label>
-                        <Label htmlFor="file-lic" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group">
-                          <input type="file" id="file-lic" className="hidden" onChange={(e) => handleFileChange(e, 'medicalLicenseProof')} />
-                          <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-[#EAF5FF] transition-colors">
-                            <FileText className="h-5 w-5 text-slate-500 group-hover:text-[#2855FF]" />
-                          </div>
-                          <span className="text-sm font-medium text-slate-700">{files.medicalLicenseProof ? files.medicalLicenseProof.name : 'Upload License'}</span>
-                          <span className="text-xs text-slate-400 mt-1">Valid registration proof</span>
-                        </Label>
-                      </div>
-
-                      {/* Profile Photo */}
-                      <div className="space-y-2">
-                        <Label className="text-sm font-medium">Profile Photo <span className="text-slate-400 font-normal">(Optional)</span></Label>
-                        {showCamera ? (
-                          <div className="border-2 border-slate-200 rounded-lg p-4 flex flex-col items-center">
-                            <video ref={videoRef} autoPlay playsInline className="w-full max-w-sm rounded-lg object-cover bg-black aspect-video mb-4"></video>
-                            <canvas ref={canvasRef} className="hidden"></canvas>
-                            <div className="flex gap-4">
-                              <Button type="button" onClick={capturePhoto} className="bg-[#2855FF] hover:bg-[#1E44D9] text-white">Capture</Button>
-                              <Button type="button" onClick={stopCamera} variant="outline">Cancel</Button>
-                            </div>
-                          </div>
-                        ) : (
-                          <Label htmlFor="file-pho" className="border-2 border-dashed border-slate-200 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group">
-                            <input type="file" id="file-pho" accept="image/*" className="hidden" onChange={(e) => handleFileChange(e, 'profilePhoto')} />
-                            {files.profilePhoto ? (
-                              <div className="flex flex-col items-center relative">
-                                <button type="button" onClick={clearProfilePhoto} className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 shadow-md transition-colors z-10">
-                                  <X className="h-3 w-3" />
-                                </button>
-                                <img src={URL.createObjectURL(files.profilePhoto)} alt="Preview" className="w-20 h-20 object-cover rounded-full mb-3 border-2 border-[#2855FF] shadow-md" />
-                                <span className="text-sm font-medium text-[#2855FF] group-hover:text-[#1E44D9] transition-colors">Change Photo</span>
-                              </div>
-                            ) : (
-                              <>
-                                <div className="p-2 bg-slate-100 rounded-full mb-2 group-hover:bg-[#EAF5FF] transition-colors">
-                                  <ImageIcon className="h-5 w-5 text-slate-500 group-hover:text-[#2855FF]" />
-                                </div>
-                                <span className="text-sm font-medium text-slate-700">Upload Photo</span>
-                                <span className="text-xs text-slate-400 mt-1">Clear headshot</span>
-                              </>
-                            )}
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <Label
+                            htmlFor="specialization"
+                            className="text-sm font-medium text-[#0b1d3a]"
+                          >
+                            Specialization <span className="text-red-500">*</span>
                           </Label>
-                        )}
-                        {!showCamera && (
-                          <div className="text-center mt-2">
-                            <Button type="button" variant="ghost" onClick={startCamera} className="text-sm text-[#2855FF] hover:text-[#1E44D9] hover:bg-[#EAF5FF]">
-                              Or take a photo with your camera
-                            </Button>
-                          </div>
-                        )}
+                          <select
+                            id="specialization"
+                            value={formData.specialization}
+                            onChange={handleChange}
+                            required
+                            className={selectClassName}
+                          >
+                            <option value="">Select Speciality</option>
+                            <option value="cardiology">Cardiology</option>
+                            <option value="dermatology">Dermatology</option>
+                            <option value="general">General Practice</option>
+                            <option value="neurology">Neurology</option>
+                            <option value="pediatrics">Pediatrics</option>
+                            <option value="psychiatry">Psychiatry</option>
+                          </select>
+                        </div>
+                        <div className="space-y-1.5">
+                          <Label htmlFor="experience" className="text-sm font-medium text-[#0b1d3a]">
+                            Years of Experience <span className="text-red-500">*</span>
+                          </Label>
+                          <Input
+                            id="experience"
+                            type="number"
+                            value={formData.experience}
+                            onChange={handleChange}
+                            min="0"
+                            required
+                            placeholder="e.g. 10"
+                            className={inputOverrideClassName}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <Label htmlFor="license" className="text-sm font-medium text-[#0b1d3a]">
+                            Medical License Number <span className="text-red-500">*</span>
+                          </Label>
+                          <Input
+                            id="license"
+                            value={formData.license}
+                            onChange={handleChange}
+                            required
+                            placeholder="License number"
+                            className={inputOverrideClassName}
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <Label htmlFor="phone" className="text-sm font-medium text-[#0b1d3a]">
+                            Phone Number <span className="text-red-500">*</span>
+                          </Label>
+                          <Input
+                            id="phone"
+                            value={formData.phone}
+                            onChange={handleChange}
+                            required
+                            placeholder="e.g. +1 (555) 000-0000"
+                            className={inputOverrideClassName}
+                          />
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-sm text-amber-800 flex items-start gap-2">
-                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-                    <p>
-                      <strong>Important:</strong> Doctors must be verified by Our Team before accessing consultations. This process typically takes 1-2 business days.
-                    </p>
-                  </div>
-
-                  </div>
-                  )}
-
-                  {/* Admin / Hospital Specific Details */}
-                  {isAdmin && (
-                    <div className="space-y-8 pt-4 border-t border-slate-100">
-                      <div className="space-y-4">
-                        <div className="border-b border-slate-100 pb-2">
-                          <h3 className="text-lg font-semibold text-slate-900">Hospital Details</h3>
-                          <p className="text-xs text-slate-500">Provide your institution's verification details.</p>
-                        </div>
-                        
-                        <div className="grid grid-cols-2 gap-4">
-                          <div className="space-y-2">
-                            <Label htmlFor="hospitalRegistrationNumber">Hospital Registration Number <span className="text-red-500">*</span></Label>
-                            <Input id="hospitalRegistrationNumber" value={formData.hospitalRegistrationNumber} onChange={handleChange} required />
-                          </div>
-                          <div className="space-y-2">
-                            <Label htmlFor="organizationPan">Organization PAN <span className="text-red-500">*</span></Label>
-                            <Input id="organizationPan" value={formData.organizationPan} onChange={handleChange} required />
-                          </div>
-                        </div>
-
-                        <div className="space-y-4 pt-4">
-                          <Label className="text-base font-semibold">Required Verification Documents</Label>
-                          
-                          <div className="grid sm:grid-cols-2 gap-4">
-                            <FileDropzone 
-                              id="file-hospital-registration" 
-                              label="Hospital Registration Certificate" 
-                              field="hospitalRegistrationCertificate" 
-                              required 
-                              accept="image/*,.pdf" 
-                              onChange={handleFileChange} 
-                              fileName={files.hospitalRegistrationCertificate?.name} 
-                              placeholder="Upload Certificate"
-                              Icon={FileText}
-                            />
-                            
-                            <FileDropzone 
-                              id="file-legal-entity" 
-                              label="Legal Entity/Organization Proof" 
-                              field="legalEntityProof" 
-                              required 
-                              accept="image/*,.pdf" 
-                              onChange={handleFileChange} 
-                              fileName={files.legalEntityProof?.name} 
-                              placeholder="Upload Proof"
-                              Icon={FileText}
-                            />
-
-                            <FileDropzone 
-                              id="file-auth-gov-id" 
-                              label="Authorized Rep Government ID" 
-                              field="authorizedRepGovId" 
-                              required 
-                              accept="image/*,.pdf" 
-                              onChange={handleFileChange} 
-                              fileName={files.authorizedRepGovId?.name} 
-                              placeholder="Upload ID Proof"
-                              Icon={Upload}
-                            />
-
-                            <FileDropzone 
-                              id="file-auth-proof" 
-                              label="Authorization Proof" 
-                              field="authorizationProof" 
-                              required 
-                              accept="image/*,.pdf" 
-                              onChange={handleFileChange} 
-                              fileName={files.authorizationProof?.name} 
-                              placeholder="Upload Proof"
-                              Icon={FileText}
-                            />
-
-                            <FileDropzone 
-                              id="file-hospital-address" 
-                              label="Hospital Address Proof" 
-                              field="hospitalAddressProof" 
-                              required 
-                              accept="image/*,.pdf" 
-                              onChange={handleFileChange} 
-                              fileName={files.hospitalAddressProof?.name} 
-                              placeholder="Upload Proof"
-                              Icon={FileText}
-                            />
-                          </div>
-                        </div>
-
-                        <div className="space-y-4 pt-4">
-                          <Label className="text-base font-semibold">Additional Certificates</Label>
-                          
-                          <div className="grid sm:grid-cols-2 gap-4">
-                            <FileDropzone 
-                              id="file-nabh" 
-                              label="NABH Accreditation" 
-                              field="nabhCertificate" 
-                              accept="image/*,.pdf" 
-                              recommended 
-                              onChange={handleFileChange} 
-                              fileName={files.nabhCertificate?.name} 
-                              placeholder="Upload Certificate"
-                              Icon={FileText}
-                            />
-                            
-                            <FileDropzone 
-                              id="file-gst" 
-                              label="GST Certificate" 
-                              field="gstCertificate" 
-                              accept="image/*,.pdf" 
-                              recommended 
-                              onChange={handleFileChange} 
-                              fileName={files.gstCertificate?.name} 
-                              placeholder="Upload Certificate"
-                              Icon={FileText}
-                            />
-                          </div>
-                        </div>
+                    <div className="space-y-4">
+                      <div className="border-b border-[#E9EAEC] pb-2">
+                        <h3 className="text-base font-semibold text-[#0b1d3a]">Clinic Details</h3>
+                        <p className="text-xs text-[#5F636B]">Where do you currently practice?</p>
                       </div>
 
-                      <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-sm text-amber-800 flex items-start gap-2">
-                        <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
-                        <p>
-                          <strong>Important:</strong> Hospitals must be verified by Our Team before gaining access to the platform. This process takes 1-2 business days.
+                      <div className="space-y-1.5">
+                        <Label htmlFor="clinic" className="text-sm font-medium text-[#0b1d3a]">
+                          Hospital / Clinic Name <span className="text-red-500">*</span>
+                        </Label>
+                        <Input
+                          id="clinic"
+                          value={formData.clinic}
+                          onChange={handleChange}
+                          required
+                          placeholder="e.g. City General Hospital"
+                          className={inputOverrideClassName}
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <Label htmlFor="clinicAddress" className="text-sm font-medium text-[#0b1d3a]">
+                          Clinic Address <span className="text-red-500">*</span>
+                        </Label>
+                        <Input
+                          id="clinicAddress"
+                          value={formData.clinicAddress}
+                          onChange={handleChange}
+                          required
+                          placeholder="Full address"
+                          className={inputOverrideClassName}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="border-b border-[#E9EAEC] pb-2">
+                        <h3 className="text-base font-semibold text-[#0b1d3a]">
+                          Verification Documents
+                        </h3>
+                        <p className="text-xs text-[#5F636B]">
+                          Securely upload documents for admin verification (PDF/JPG/PNG).
                         </p>
                       </div>
 
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <FileDropzone
+                          id="file-gov"
+                          label="Government ID"
+                          field="governmentId"
+                          required
+                          accept="image/*,.pdf"
+                          onChange={handleFileChange}
+                          fileName={files.governmentId?.name}
+                          placeholder="Upload ID Proof"
+                          Icon={Upload}
+                        />
+                        <FileDropzone
+                          id="file-deg"
+                          label="Medical Degree"
+                          field="degreeCertificate"
+                          required
+                          accept="image/*,.pdf"
+                          onChange={handleFileChange}
+                          fileName={files.degreeCertificate?.name}
+                          placeholder="Upload Certificate"
+                          Icon={FileText}
+                        />
+                        <FileDropzone
+                          id="file-lic"
+                          label="Medical License Proof"
+                          field="medicalLicenseProof"
+                          required
+                          accept="image/*,.pdf"
+                          onChange={handleFileChange}
+                          fileName={files.medicalLicenseProof?.name}
+                          placeholder="Upload License"
+                          subText="Valid registration proof"
+                          Icon={FileText}
+                        />
+                        <div className="space-y-1.5">
+                          <Label className="text-xs font-medium text-[#0b1d3a]">
+                            Profile Photo <span className="text-[#5F636B] font-normal">(Optional)</span>
+                          </Label>
+                          <Label
+                            htmlFor="file-pho"
+                            className="border border-dashed border-[#D0D5DD] bg-[#F8FAFF] rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group"
+                          >
+                            <input
+                              type="file"
+                              id="file-pho"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => handleFileChange(e, "profilePhoto")}
+                            />
+                            {files.profilePhoto ? (
+                              <div className="flex flex-col items-center relative">
+                                <button
+                                  type="button"
+                                  onClick={clearProfilePhoto}
+                                  className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 shadow-md z-10"
+                                >
+                                  <X className="h-3 w-3" />
+                                </button>
+                                <img
+                                  src={URL.createObjectURL(files.profilePhoto)}
+                                  alt="Preview"
+                                  className="w-12 h-12 object-cover rounded-full mb-1 border border-[#2855FF]"
+                                />
+                                <span className="text-xs font-medium text-[#2855FF]">Change Photo</span>
+                              </div>
+                            ) : (
+                              <>
+                                <div className="p-2 bg-white border border-[#E2E4E7] rounded-lg mb-2 group-hover:border-[#2855FF]">
+                                  <ImageIcon className="h-4 w-4 text-[#5F636B] group-hover:text-[#2855FF]" />
+                                </div>
+                                <span className="text-xs font-medium text-[#0b1d3a]">Upload Photo</span>
+                                <span className="text-[11px] text-[#898D94] mt-0.5">Clear headshot</span>
+                              </>
+                            )}
+                          </Label>
+                        </div>
+                      </div>
                     </div>
-                  )}
 
-                  <div className="flex gap-4 pt-8 border-t border-slate-100 mt-10">
-                    <Button type="button" variant="outline" className="w-1/3 hover:bg-slate-50 transition-colors" onClick={() => { setRole(null); setStep(0); }} disabled={isLoading}>Back</Button>
-                    <Button type="submit" className="w-2/3 bg-[#2855FF] hover:bg-[#1E44D9] text-white transition-all font-semibold" disabled={isLoading}>
-                      {isLoading ? (
-                        <>
-                          <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
-                          Processing...
-                        </>
-                      ) : (
-                        isDoctor || isAdmin ? "Submit Verification Request" : "Create Account"
-                      )}
-                    </Button>
+                    <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex items-start gap-2">
+                      <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                      <p>
+                        <strong>Important:</strong> Doctors must be verified by our team before
+                        accessing consultations. This process typically takes 1-2 business days.
+                      </p>
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* OTP Verification Step */}
-              {step === 2 && (
-                <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4">
-                  <div className="text-center space-y-2">
-                    <div className="mx-auto bg-[#EAF5FF] w-12 h-12 rounded-full flex items-center justify-center mb-4">
-                      <AlertCircle className="h-6 w-6 text-[#2855FF]" />
+                {/* Hospital / Admin Specific Details */}
+                {isAdmin && (
+                  <div className="space-y-6 pt-2 border-t border-[#E9EAEC]">
+                    <div className="space-y-4">
+                      <div className="border-b border-[#E9EAEC] pb-2">
+                        <h3 className="text-base font-semibold text-[#0b1d3a]">Hospital Details</h3>
+                        <p className="text-xs text-[#5F636B]">
+                          Provide your institution&apos;s verification details.
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <Label
+                            htmlFor="hospitalRegistrationNumber"
+                            className="text-sm font-medium text-[#0b1d3a]"
+                          >
+                            Hospital Registration Number <span className="text-red-500">*</span>
+                          </Label>
+                          <Input
+                            id="hospitalRegistrationNumber"
+                            value={formData.hospitalRegistrationNumber}
+                            onChange={handleChange}
+                            required
+                            className={inputOverrideClassName}
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <Label
+                            htmlFor="organizationPan"
+                            className="text-sm font-medium text-[#0b1d3a]"
+                          >
+                            Organization PAN <span className="text-red-500">*</span>
+                          </Label>
+                          <Input
+                            id="organizationPan"
+                            value={formData.organizationPan}
+                            onChange={handleChange}
+                            required
+                            className={inputOverrideClassName}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-3 pt-2">
+                        <Label className="text-sm font-semibold text-[#0b1d3a]">
+                          Required Verification Documents
+                        </Label>
+                        <div className="grid sm:grid-cols-2 gap-4">
+                          <FileDropzone
+                            id="file-hospital-registration"
+                            label="Hospital Registration Certificate"
+                            field="hospitalRegistrationCertificate"
+                            required
+                            accept="image/*,.pdf"
+                            onChange={handleFileChange}
+                            fileName={files.hospitalRegistrationCertificate?.name}
+                            placeholder="Upload Certificate"
+                            Icon={FileText}
+                          />
+                          <FileDropzone
+                            id="file-legal-entity"
+                            label="Legal Entity/Organization Proof"
+                            field="legalEntityProof"
+                            required
+                            accept="image/*,.pdf"
+                            onChange={handleFileChange}
+                            fileName={files.legalEntityProof?.name}
+                            placeholder="Upload Proof"
+                            Icon={FileText}
+                          />
+                          <FileDropzone
+                            id="file-auth-gov-id"
+                            label="Authorized Rep Government ID"
+                            field="authorizedRepGovId"
+                            required
+                            accept="image/*,.pdf"
+                            onChange={handleFileChange}
+                            fileName={files.authorizedRepGovId?.name}
+                            placeholder="Upload ID Proof"
+                            Icon={Upload}
+                          />
+                          <FileDropzone
+                            id="file-auth-proof"
+                            label="Authorization Proof"
+                            field="authorizationProof"
+                            required
+                            accept="image/*,.pdf"
+                            onChange={handleFileChange}
+                            fileName={files.authorizationProof?.name}
+                            placeholder="Upload Proof"
+                            Icon={FileText}
+                          />
+                          <FileDropzone
+                            id="file-hospital-address"
+                            label="Hospital Address Proof"
+                            field="hospitalAddressProof"
+                            required
+                            accept="image/*,.pdf"
+                            onChange={handleFileChange}
+                            fileName={files.hospitalAddressProof?.name}
+                            placeholder="Upload Proof"
+                            Icon={FileText}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-3 pt-2">
+                        <Label className="text-sm font-semibold text-[#0b1d3a]">
+                          Additional Certificates
+                        </Label>
+                        <div className="grid sm:grid-cols-2 gap-4">
+                          <FileDropzone
+                            id="file-nabh"
+                            label="NABH Accreditation"
+                            field="nabhCertificate"
+                            accept="image/*,.pdf"
+                            recommended
+                            onChange={handleFileChange}
+                            fileName={files.nabhCertificate?.name}
+                            placeholder="Upload Certificate"
+                            Icon={FileText}
+                          />
+                          <FileDropzone
+                            id="file-gst"
+                            label="GST Certificate"
+                            field="gstCertificate"
+                            accept="image/*,.pdf"
+                            recommended
+                            onChange={handleFileChange}
+                            fileName={files.gstCertificate?.name}
+                            placeholder="Upload Certificate"
+                            Icon={FileText}
+                          />
+                        </div>
+                      </div>
                     </div>
-                    <h3 className="text-xl font-bold text-slate-900">Verify your email</h3>
-                    <p className="text-sm text-slate-500">We've sent a 6-digit verification code to <br /><span className="font-semibold text-slate-700">{formData.email}</span></p>
+
+                    <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex items-start gap-2">
+                      <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
+                      <p>
+                        <strong>Important:</strong> Hospitals must be verified by our team before
+                        gaining access to the platform. This process takes 1-2 business days.
+                      </p>
+                    </div>
                   </div>
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="otp" className="text-center block">Verification Code</Label>
-                      <Input
-                        id="otp"
-                        type="text"
-                        maxLength={6}
-                        value={otp}
-                        onChange={(e) => setOtp(e.target.value)}
-                        required
-                        className="text-center text-2xl tracking-widest h-14"
-                        placeholder="000000"
-                      />
-                    </div>
-                    <Button type="submit" className="w-full h-12 text-lg">Verify & Continue</Button>
-                    <div className="text-center pt-2">
-                      <p className="text-sm text-slate-500 mb-2">Didn't receive the code?</p>
-                      <Button 
-                        type="button" 
-                        variant="ghost" 
-                        onClick={handleResendOtp} 
-                        disabled={resendTimer > 0}
-                        className="text-[#2855FF] hover:text-[#1E44D9] hover:bg-[#EAF5FF] w-full"
-                      >
-                        {resendTimer > 0 ? `Resend Code in ${resendTimer}s` : "Resend Verification Code"}
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              )}
-              </form>
-              </>
+                )}
+
+                <Stack direction="row" spacing={1.5} sx={{ pt: 2, borderTop: "1px solid #E9EAEC" }}>
+                  <Button
+                    type="button"
+                    variant="outlined"
+                    disabled={isLoading}
+                    onClick={() => {
+                      setRole(null);
+                      setStep(0);
+                    }}
+                    sx={{
+                      width: "32%",
+                      height: 54,
+                      borderRadius: "999px",
+                      borderColor: "#E2E4E7",
+                      color: "#0b1d3a",
+                      fontSize: 15,
+                      fontWeight: 500,
+                      textTransform: "none",
+                      "&:hover": { borderColor: "#0b1d3a", bgcolor: "#F8FAFF" },
+                    }}
+                  >
+                    Back
+                  </Button>
+                  <AuthPrimaryButton type="submit" disabled={isLoading} sx={{ width: "68%" }}>
+                    {isLoading
+                      ? "Processing..."
+                      : isDoctor || isAdmin
+                      ? "Submit Request"
+                      : "Create Account"}
+                  </AuthPrimaryButton>
+                </Stack>
+              </div>
             )}
 
-            <div className="mt-8 text-center">
-              <p className="text-sm font-medium text-slate-500">
-                Already have an account?{" "}
-                <Link href={`/auth/login${role ? `?role=${role}` : ''}`} className="text-[#2855FF] font-semibold hover:text-[#1E44D9] hover:underline transition-colors">
-                  Log in
-                </Link>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
+            {/* Step 2: OTP */}
+            {step === 2 && (
+              <Stack spacing={2.5}>
+                <Box>
+                  <Typography component="label" htmlFor="otp" sx={authLabelSx}>
+                    Verification Code
+                  </Typography>
+                  <Box
+                    component="input"
+                    id="otp"
+                    type="text"
+                    maxLength={6}
+                    value={otp}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setOtp(e.target.value)}
+                    required
+                    placeholder="000000"
+                    sx={{
+                      ...authInputSx,
+                      height: 54,
+                      textAlign: "center",
+                      fontFamily: "var(--font-mono), monospace",
+                      fontSize: 24,
+                      letterSpacing: "0.38em",
+                    }}
+                  />
+                </Box>
+
+                <AuthPrimaryButton type="submit" fullWidth>
+                  Verify & Continue
+                </AuthPrimaryButton>
+
+                <Box sx={{ textAlign: "center" }}>
+                  <Typography sx={{ fontSize: 13.5, color: "#5F636B", mb: 0.75 }}>
+                    Didn&apos;t receive the code?
+                  </Typography>
+                  <Button
+                    type="button"
+                    variant="text"
+                    onClick={handleResendOtp}
+                    disabled={resendTimer > 0}
+                    sx={{
+                      fontSize: 13.5,
+                      fontWeight: 600,
+                      color: "#2855FF",
+                      textTransform: "none",
+                      "&:hover": { bgcolor: "#EAF5FF" },
+                    }}
+                  >
+                    {resendTimer > 0
+                      ? `Resend Code in ${resendTimer}s`
+                      : "Resend Verification Code"}
+                  </Button>
+                </Box>
+              </Stack>
+            )}
+          </form>
+        </>
+      )}
+
+      <Typography sx={{ mt: 3.5, textAlign: "center", fontSize: 14, color: "#5F636B" }}>
+        Already have an account?{" "}
+        <Typography
+          component={Link}
+          href={`/auth/login${role ? `?role=${role}` : ""}`}
+          sx={{
+            fontSize: 14,
+            fontWeight: 600,
+            color: "#2855FF",
+            textDecoration: "none",
+            "&:hover": { textDecoration: "underline" },
+          }}
+        >
+          Log in
+        </Typography>
+      </Typography>
+    </AuthSplitShell>
+  );
 }
 
 export default function RegisterPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-slate-50">Loading...</div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-white">Loading...</div>
+      }
+    >
       <RegisterContent />
     </Suspense>
-  )
+  );
 }

@@ -82,7 +82,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `public/landing/doctor-priya-nair.jpg`: Verified specialist portrait (Internal Medicine).
 - `public/landing/ecosystem-installation.jpg`: Bespoke 3D isometric light-theme connected healthcare ecosystem diorama (Patient, Doctor, Records, Hospital linked to central hub).
 - `public/landing/hero-ecosystem.jpg`: Stitch landing hero ecosystem visual.
-- `public/landing/login-clinical-backdrop.jpg`: Editorial hospital workstation photograph used as the full-bleed `/auth/login` backdrop.
+- `public/landing/login-clinical-backdrop.jpg`: Editorial hospital workstation photograph used as the full-bleed backdrop across auth pages (`/auth/login`, `/auth/register`, `/auth/role-selection`, `/auth/forgot-password`, `/auth/reset-password`).
 - `public/landing/patient-consultation.jpg`: Stitch HD video consultation preview image.
 - `public/models/face_landmark_68_model-shard1`: Browser landmark model weights.
 - `public/models/face_landmark_68_model-weights_manifest.json`: Browser landmark model manifest.
@@ -192,6 +192,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/app/super-admin/settings/page.tsx`: Platform-wide settings editor.
 
 ### `src/components/`
+- `src/components/auth/AuthSplitShell.tsx`: Shared split-screen auth shell with clinical workstation backdrop, interactive pitch slides, floating white card container, and `AuthPrimaryButton` (`#0b1d3a` pill with `#2fe0d0` arrow hover).
 - `src/components/emergency/FloatingEmergencyScanButton.tsx`: Floating link button to `/emergency-scan`.
 - `src/components/emergency/GuestSosModal.tsx`: Public SOS trigger modal sending GPS coordinates without login.
 - `src/components/landing/BowlGlowCanvas.tsx`: Fixed `96×60` signed-distance-field canvas rendering the scroll-reactive sky-cyan bowl glow.
