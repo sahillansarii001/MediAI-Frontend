@@ -62,15 +62,8 @@ function LoginContent() {
         otp: otp.trim(),
       });
 
-      if (res.data.success) {
-        if (res.data.token && res.data.role) {
-          login(res.data, res.data.token, res.data.role, rememberMe);
-        } else {
-          const loginRes = await api.post("/auth/login", { email, password });
-          if (loginRes.data.success) {
-            login(loginRes.data, loginRes.data.token, loginRes.data.role, rememberMe);
-          }
-        }
+      if (res.data.success && res.data.token && res.data.role) {
+        login(res.data, res.data.token, res.data.role, rememberMe);
       }
     } catch (err: any) {
       setError(err.response?.data?.message || "OTP verification failed. Please try again.");
