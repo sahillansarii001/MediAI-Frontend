@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import Logo from "@/components/shared/Logo";
 import { GuestSosModal } from "@/components/emergency/GuestSosModal";
-import { FloatingEmergencyScanButton } from "@/components/emergency/FloatingEmergencyScanButton";
 import { FloatingNavbar, HALDEN_NAV_ITEMS } from "@/components/landing/FloatingNavbar";
 import {
   ConnectedStatementScene,
@@ -97,7 +96,6 @@ export default function LandingPage() {
       </footer>
 
       <GuestSosModal />
-      <FloatingEmergencyScanButton />
     </div>
   );
 }

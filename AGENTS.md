@@ -41,7 +41,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/components/shared/Logo.tsx` uses the project's `/logo-icon.png` mark with a clean `Manrope` `MediAI` wordmark.
 - Auth pages (`/auth/login`, `/auth/register`, `/auth/role-selection`) share the same cobalt/ice-blue/indigo palette, `.medical-grid` canvas, and landing imagery.
 - `src/components/landing/LandingData.ts` and `LandingSections.tsx` are actively used by `src/app/page.tsx`.
-- `SosStepCycler.tsx`, `ClinicalReportModal.tsx`, and `faceDetection.ts` remain unimported (kept for reference, not deleted).
+- `ClinicalReportModal.tsx` and `faceDetection.ts` remain unimported (kept for reference, not deleted).
 
 ## 4. What has been made?
 
@@ -195,7 +195,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/components/landing/FloatingNavbar.tsx`: Floating white pill navbar containing strictly the 5 required section links with `IntersectionObserver` active state and responsive mobile menu.
 - `src/components/landing/LandingData.ts`: Typed data for landing ecosystem workspaces, verified specialists, benchmarks, and FAQ items.
 - `src/components/landing/LandingSections.tsx`: Continuous MediAI landing sections (editorial clinical features, 01–04 workflow with report approval preview, filterable verified doctors, architecture benchmarks/safeguards, FAQ accordion).
-- `src/components/landing/MotionPrimitives.tsx`: Lightweight `requestAnimationFrame` scroll-progress hooks, `prefers-reduced-motion` hook, `LetterReveal` character animator, and `HaldenActionButton` (cyan dot expanding into navy chevron circle).
+- `src/components/landing/MotionPrimitives.tsx`: Single global `requestAnimationFrame` scroll engine writing CSS `--p` variables (zero React re-renders during scroll), `ScrollRevealText` character animator, and `HaldenActionButton` (cyan dot expanding into navy chevron circle).
 - `src/components/landing/SosStepCycler.tsx`: 4-step SOS animation timer wrapper (currently unused by `page.tsx`).
 - `src/components/layout/Sidebar.tsx`: Role-aware navigation sidebar.
 - `src/components/layout/Topbar.tsx`: Top bar with notifications dropdown, status, and logout.
