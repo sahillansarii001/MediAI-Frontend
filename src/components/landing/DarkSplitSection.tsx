@@ -38,8 +38,8 @@ const WORKFLOW_ROWS = [
     lead: "Critical details when seconds matter.",
     body: "Emergency SOS alerts, emergency contacts and opt-in medical ID access.",
     icon: ShieldAlert,
-    accent: "#B81D1D",
-    hoverBg: "#FFF5F5",
+    accent: "#2855FF",
+    hoverBg: "#F4F8FF",
   },
 ] as const;
 

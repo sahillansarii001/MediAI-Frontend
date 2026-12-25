@@ -1692,22 +1692,49 @@ export function WorkflowReportSection() {
             MediAI structures consultation conversations into editable clinical drafts. Every report stays clearly marked as a draft until the attending doctor approves it.
           </Typography>
 
-          <Box>
+          <Box sx={{ position: "relative" }}>
             <Divider sx={{ borderColor: "#DCE7F5" }} />
-            {signOffSteps.map((item) => (
-              <Box key={item.step}>
-                <Stack direction="row" spacing={2} sx={{ py: 1.75, alignItems: "center" }}>
-                  <Typography
+            {signOffSteps.map((item, idx) => (
+              <Box key={item.step} sx={{ position: "relative" }}>
+                {idx < signOffSteps.length - 1 && (
+                  <Box
+                    aria-hidden="true"
                     sx={{
+                      position: "absolute",
+                      left: 11,
+                      top: 34,
+                      bottom: -14,
+                      width: "1.5px",
+                      bgcolor: item.done ? "#2855FF" : "#DCE7F5",
+                      transition: "background-color 220ms ease",
+                      zIndex: 0,
+                    }}
+                  />
+                )}
+                <Stack direction="row" spacing={2} sx={{ py: 1.75, alignItems: "center" }}>
+                  <Box
+                    sx={{
+                      position: "relative",
+                      zIndex: 1,
+                      width: 24,
+                      height: 24,
+                      borderRadius: "9999px",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      bgcolor: item.done ? "#EAF1FF" : "#F8FAFC",
+                      border: "1px solid",
+                      borderColor: item.done ? "#2855FF" : "#DCE7F5",
                       fontFamily: "var(--font-mono), monospace",
-                      fontSize: 11.5,
+                      fontSize: 11,
+                      fontWeight: 600,
                       color: item.done ? "#2855FF" : "#4B5B7C",
                       fontVariantNumeric: "tabular-nums",
-                      width: 24,
+                      flexShrink: 0,
                     }}
                   >
                     {item.step}
-                  </Typography>
+                  </Box>
                   <Box sx={{ flex: 1 }}>
                     <Typography sx={{ fontSize: 14.5, fontWeight: 500, color: "#101B36" }}>
                       {item.title}
@@ -1716,13 +1743,20 @@ export function WorkflowReportSection() {
                   </Box>
                   <Box
                     sx={{
-                      width: 8,
-                      height: 8,
-                      borderRadius: "9999px",
-                      bgcolor: item.done ? "#16865D" : "#DCE7F5",
-                      transition: "background-color 220ms ease",
+                      px: 1.25,
+                      py: 0.35,
+                      borderRadius: "999px",
+                      fontSize: 11,
+                      fontWeight: 500,
+                      bgcolor: item.done ? "#ECFDF5" : "#F4F8FF",
+                      border: "1px solid",
+                      borderColor: item.done ? "#A7F3D0" : "#DCE7F5",
+                      color: item.done ? "#16865D" : "#4B5B7C",
+                      transition: "background-color 220ms ease, border-color 220ms ease, color 220ms ease",
                     }}
-                  />
+                  >
+                    {item.done ? "Completed" : "Pending"}
+                  </Box>
                 </Stack>
                 <Divider sx={{ borderColor: "#DCE7F5" }} />
               </Box>
@@ -1942,10 +1976,9 @@ export function VerifiedDoctorsSection() {
                 sx={{
                   p: { xs: 2.5, sm: 3 },
                   borderRadius: "16px",
-                  bgcolor: "#0b1d3a",
-                  color: "#FFFFFF",
-                  border: "1px solid rgba(47, 224, 208, 0.22)",
-                  boxShadow: "0 20px 44px -22px rgba(11, 29, 58, 0.55)",
+                  bgcolor: "#F8FAFC",
+                  color: "#0b1d3a",
+                  border: "1px solid #DCE7F5",
                 }}
               >
                 <Stack direction="row" spacing={2} sx={{ alignItems: "flex-start" }}>
@@ -1954,9 +1987,9 @@ export function VerifiedDoctorsSection() {
                       width: 40,
                       height: 40,
                       borderRadius: "10px",
-                      bgcolor: "rgba(47, 224, 208, 0.14)",
-                      border: "1px solid rgba(47, 224, 208, 0.45)",
-                      color: "#2fe0d0",
+                      bgcolor: "#EAF1FF",
+                      border: "1px solid #C6D5EA",
+                      color: "#2855FF",
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -1969,21 +2002,20 @@ export function VerifiedDoctorsSection() {
                   <Box>
                     <Typography
                       sx={{
-                        fontFamily: "var(--font-mono), monospace",
-                        fontSize: { xs: 13, sm: 14 },
+                        fontFamily: "var(--font-display), sans-serif",
+                        fontSize: { xs: 14, sm: 15 },
                         fontWeight: 600,
-                        letterSpacing: "0.06em",
-                        color: "#2fe0d0",
-                        mb: 0.75,
+                        color: "#0b1d3a",
+                        mb: 0.5,
                       }}
                     >
-                      NO VERIFICATION. NO PLATFORM ACCESS.
+                      No verification. No platform access.
                     </Typography>
                     <Typography
                       sx={{
                         fontSize: 13.5,
                         lineHeight: 1.55,
-                        color: "rgba(255, 255, 255, 0.84)",
+                        color: "#4B5B7C",
                       }}
                     >
                       Unverified doctors cannot provide consultations or access restricted doctor-side features on MediAI.
@@ -2240,8 +2272,7 @@ export function BenchmarksSection() {
           }}
         >
           {CLINICAL_BENCHMARKS.map((item, idx) => {
-            const isEmergency = item.icon === "emergency";
-            const accent = isEmergency ? "#B81D1D" : "#2855FF";
+            const accent = "#2855FF";
             return (
               <ScrollReveal key={item.id} direction="up" delay={idx * 0.07}>
               <Paper
@@ -2256,7 +2287,7 @@ export function BenchmarksSection() {
                     "background-color 220ms ease, border-color 220ms ease, box-shadow 280ms ease, transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1)",
                   "&:hover": {
                     bgcolor: "#FFFFFF",
-                    borderColor: isEmergency ? "#F3B7B7" : "#2855FF",
+                    borderColor: "#2855FF",
                     boxShadow: "0 16px 32px -18px rgba(16, 27, 54, 0.16)",
                     transform: "translateY(-4px)",
                     "& .bench-icon": {
@@ -2416,16 +2447,21 @@ export function FaqSection() {
                   <Button
                     component={Link}
                     href="/emergency-scan"
-                    variant="text"
+                    variant="outlined"
                     sx={{
                       borderRadius: "999px",
                       color: "#FFFFFF",
-                      px: 1.75,
+                      borderColor: "rgba(255,255,255,0.28)",
+                      bgcolor: "rgba(255,255,255,0.08)",
+                      px: 2.5,
                       py: 0.9,
                       fontSize: 13.5,
                       fontWeight: 500,
                       textTransform: "none",
-                      "&:hover": { bgcolor: "rgba(255,255,255,0.1)" },
+                      "&:hover": {
+                        borderColor: "rgba(255,255,255,0.5)",
+                        bgcolor: "rgba(255,255,255,0.16)",
+                      },
                     }}
                   >
                     Emergency scan

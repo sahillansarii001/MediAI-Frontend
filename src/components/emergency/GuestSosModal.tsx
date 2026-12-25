@@ -126,7 +126,7 @@ export function GuestSosModal() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={handleOpen}
-        className="fixed bottom-5 right-5 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-red-600 text-white shadow-lg shadow-red-600/25 ring-2 ring-white focus:outline-none focus:ring-red-400 cursor-move touch-none"
+        className="fixed bottom-5 right-6 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-red-600 text-white shadow-lg shadow-red-600/25 ring-2 ring-white focus:outline-none focus:ring-red-400 cursor-move touch-none"
       >
         <AlertTriangle className="h-5 w-5 pointer-events-none" />
         <span className="absolute -top-1.5 -right-1 flex items-center justify-center rounded-full bg-red-700 px-1.5 py-0.5 text-[9px] font-semibold leading-none ring-2 ring-white pointer-events-none">

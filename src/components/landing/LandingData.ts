@@ -84,7 +84,7 @@ export const ECOSYSTEM_WORKSPACES: EcosystemWorkspace[] = [
     cardPrimaryLabel: "Cardiology unit",
     cardPrimaryValue: "78% capacity",
     cardSecondaryLabel: "Ambulance fleet",
-    cardSecondaryValue: "Ready",
+    cardSecondaryValue: "12 units active, 2 on call",
     capacityPercent: 78,
   },
 ];
