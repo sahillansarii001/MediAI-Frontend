@@ -138,27 +138,27 @@ export default function LandingPage() {
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-[31px] absolute left-1/2 -translate-x-1/2 text-[14px] font-medium tracking-[-0.005em] whitespace-nowrap"
         >
-          <a href="#statement" className="opacity-[0.92] hover:opacity-55 transition-opacity duration-200">
-            Platform
-          </a>
-          <a href="#clinical-features" className="opacity-[0.92] hover:opacity-55 transition-opacity duration-200">
-            Solutions
-          </a>
-          <a href="#workflow" className="opacity-[0.92] hover:opacity-55 transition-opacity duration-200">
-            Workflow
-          </a>
-          <a href="#verified-doctors" className="opacity-[0.92] hover:opacity-55 transition-opacity duration-200">
-            Doctors
-          </a>
-          <a href="#faq" className="opacity-[0.92] hover:opacity-55 transition-opacity duration-200">
-            FAQ
-          </a>
+          {[
+            { label: "Platform", href: "#statement" },
+            { label: "Solutions", href: "#clinical-features" },
+            { label: "Workflow", href: "#workflow" },
+            { label: "Doctors", href: "#verified-doctors" },
+            { label: "FAQ", href: "#faq" },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="relative py-1 text-[#0b1d3a]/90 hover:text-[#2855FF] transition-all duration-200 hover:-translate-y-[1px] after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:rounded-full after:bg-gradient-to-r after:from-[#2855FF] after:to-[#2fe0d0] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
         <div className="flex items-center shrink-0">
           <Link
             href="/login"
-            className="text-[14px] font-medium whitespace-nowrap transition-[padding,opacity] duration-300 hover:opacity-60 pl-[6px] md:pl-[14px] pr-0"
+            className="relative py-1 text-[14px] font-medium whitespace-nowrap text-[#0b1d3a]/90 hover:text-[#2855FF] transition-all duration-200 hover:-translate-y-[1px] after:content-[''] after:absolute after:left-[6px] md:after:left-[14px] after:right-0 after:bottom-0 after:h-[2px] after:rounded-full after:bg-gradient-to-r after:from-[#2855FF] after:to-[#2fe0d0] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250 pl-[6px] md:pl-[14px] pr-0"
           >
             Login
           </Link>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 
 function LinkedinIcon({ className }: { className?: string }) {
   return (
@@ -106,7 +107,7 @@ function FooterCard() {
                     key={label}
                     href={href}
                     aria-label={label}
-                    className="w-[40px] h-[40px] flex items-center justify-center rounded-xl border border-[#DCE7F5] bg-[#F8FAFF] text-[#101B36] shadow-xs hover:border-[#2855FF] hover:bg-[#EAF5FF] hover:text-[#2855FF] transition-all active:scale-95"
+                    className="w-[40px] h-[40px] flex items-center justify-center rounded-xl border border-[#DCE7F5] bg-[#F8FAFF] text-[#101B36] shadow-xs hover:-translate-y-0.5 hover:border-[#2855FF] hover:bg-[#EAF5FF] hover:text-[#2855FF] hover:shadow-[0_8px_18px_-8px_rgba(40,85,255,0.45)] transition-all duration-200 active:scale-95"
                   >
                     <Icon className="w-4.5 h-4.5" />
                   </a>
@@ -123,21 +124,25 @@ function FooterCard() {
                 <ul className="space-y-3">
                   {column.links.map((item) => {
                     const isAnchor = item.href.startsWith("#");
+                    const linkClasses =
+                      "group relative inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#101B36] hover:text-[#2855FF] transition-all duration-200 hover:translate-x-1";
+                    const content = (
+                      <>
+                        <span className="relative after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[1.5px] after:w-full after:rounded-full after:bg-gradient-to-r after:from-[#2855FF] after:to-[#2fe0d0] after:origin-left after:scale-x-0 group-hover:after:scale-x-100 after:transition-transform after:duration-200">
+                          {item.label}
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#2855FF] opacity-0 -translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
+                      </>
+                    );
                     return (
                       <li key={item.label}>
                         {isAnchor ? (
-                          <a
-                            href={item.href}
-                            className="text-[14.5px] font-medium text-[#101B36] hover:text-[#2855FF] transition-colors"
-                          >
-                            {item.label}
+                          <a href={item.href} className={linkClasses}>
+                            {content}
                           </a>
                         ) : (
-                          <Link
-                            href={item.href}
-                            className="text-[14.5px] font-medium text-[#101B36] hover:text-[#2855FF] transition-colors"
-                          >
-                            {item.label}
+                          <Link href={item.href} className={linkClasses}>
+                            {content}
                           </Link>
                         )}
                       </li>
@@ -155,11 +160,17 @@ function FooterCard() {
             © {new Date().getFullYear()} MediAI. All rights reserved.
           </p>
           <div className="flex gap-6 text-[#4B5B7C] font-medium items-center">
-            <a href="#benchmarks" className="hover:text-[#0b1d3a] transition-colors">
+            <a
+              href="#benchmarks"
+              className="relative py-0.5 hover:text-[#2855FF] transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-full after:rounded-full after:bg-[#2855FF] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200"
+            >
               Legal Center
             </a>
             <div className="w-[1px] h-3.5 bg-[#B8CAE4]" />
-            <a href="#faq" className="hover:text-[#0b1d3a] transition-colors">
+            <a
+              href="#faq"
+              className="relative py-0.5 hover:text-[#2855FF] transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-full after:rounded-full after:bg-[#2855FF] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200"
+            >
               User Agreement
             </a>
           </div>
