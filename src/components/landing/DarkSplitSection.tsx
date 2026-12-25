@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import Link from "next/link";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -56,6 +56,39 @@ export function DarkSplitSection({
   rowOn,
 }: DarkSplitSectionProps) {
   const [hoveredRow, setHoveredRow] = useState<string | null>(null);
+  const [scrollActiveRow, setScrollActiveRow] = useState<string>("patients");
+  const rowRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  useEffect(() => {
+    const updateActiveOnScroll = () => {
+      const targetY = window.innerHeight * 0.52;
+      let closestId = WORKFLOW_ROWS[0].id;
+      let closestDist = Infinity;
+
+      for (const row of WORKFLOW_ROWS) {
+        const el = rowRefs.current[row.id];
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        const dist = Math.abs(center - targetY);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestId = row.id;
+        }
+      }
+      setScrollActiveRow(closestId);
+    };
+
+    updateActiveOnScroll();
+    window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
+    window.addEventListener("resize", updateActiveOnScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateActiveOnScroll);
+      window.removeEventListener("resize", updateActiveOnScroll);
+    };
+  }, []);
+
+  const activeRowId = hoveredRow ?? scrollActiveRow;
 
   return (
     <Box
@@ -123,10 +156,13 @@ export function DarkSplitSection({
             <Divider sx={{ borderColor: "#DCE7F5" }} />
             {WORKFLOW_ROWS.map((row) => {
               const Icon = row.icon;
-              const isActive = hoveredRow === row.id;
+              const isActive = activeRowId === row.id;
               return (
                 <Box key={row.id}>
                   <Box
+                    ref={(el: HTMLDivElement | null) => {
+                      rowRefs.current[row.id] = el;
+                    }}
                     onMouseEnter={() => setHoveredRow(row.id)}
                     onMouseLeave={() => setHoveredRow(null)}
                     sx={{
