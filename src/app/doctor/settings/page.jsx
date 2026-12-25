@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button"
 import { Input, Label } from "@/components/ui/input"
 import { User, Mail, Phone, GraduationCap, Award, Building, MapPin, Edit3, Upload, X, Camera, Shield, Check } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "http://localhost:5000"
@@ -73,7 +73,7 @@ export default function DoctorSettings() {
     setIsEditing(false)
   }
 
-  // ── Photo upload ──────────────────────────────────────────────
+
   const handlePhotoClick = () => {
     fileInputRef.current?.click()
   }
@@ -126,7 +126,7 @@ export default function DoctorSettings() {
     }
   }
 
-  // ── Profile save ─────────────────────────────────────────────
+
   const handleSave = async () => {
     try {
       setIsLoading(true)
@@ -182,7 +182,7 @@ export default function DoctorSettings() {
 
       <div className="flex flex-col lg:flex-row gap-6">
 
-        {/* ── Left: Profile Summary ── */}
+
         <div className="w-full lg:w-80 flex-shrink-0">
           <Card className="overflow-hidden border-slate-200 shadow-sm h-full">
             <div className="h-28 bg-teal-50 border-b border-teal-100"></div>
@@ -243,7 +243,7 @@ export default function DoctorSettings() {
           </Card>
         </div>
 
-        {/* ── Right: Edit Form ── */}
+
         <div className="flex-1">
           <Card className="border-slate-200 shadow-sm h-full">
             <CardHeader className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-slate-50">

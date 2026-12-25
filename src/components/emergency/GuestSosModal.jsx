@@ -5,7 +5,7 @@ import { AlertTriangle, MapPin, X, Phone, User, Activity, Loader2 } from "lucide
 import { toast } from "react-hot-toast"
 import { motion, AnimatePresence } from "framer-motion"
 
-export function GuestSOSModal() {
+export function GuestSosModal() {
   const [isOpen, setIsOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [status, setStatus] = useState("idle") // idle, requesting_location, submitting, success

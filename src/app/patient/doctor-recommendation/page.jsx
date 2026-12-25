@@ -7,10 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Video, Phone, Activity, FileText, CheckCircle2, Clock, Calendar, History, Stethoscope, MessageSquare, Trash2, Camera, Search, MapPin, Star } from "lucide-react";
 import { useRouter } from "next/navigation";
-import api from "@/lib/api";
+import api from "@/lib/apiClient";
 import { Modal } from "@/components/ui/modal";
 import Link from "next/link";
-import { getSocket } from "@/lib/socket";
+import { getSocket } from "@/lib/socketClient";
 import { useAuth } from "@/context/AuthContext";
 import { formatDoctorName } from "@/lib/utils";
 
@@ -379,7 +379,7 @@ export default function DoctorRecommendation() {
         )}
       </div>
 
-      {/* ── Step 1: Select consultation type ── */}
+
       {consultationModalOpen && (
         <Modal isOpen={consultationModalOpen} onClose={() => {
             setConsultationModalOpen(false);
@@ -496,7 +496,7 @@ export default function DoctorRecommendation() {
         </Modal>
       )}
 
-      {/* ── Step 2: Simulated Checkout ── */}
+
       {paymentModalOpen && pendingFeatures && pendingFeatures.length > 0 && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
           <div className="w-full max-w-sm mx-4 rounded-2xl overflow-hidden shadow-2xl">

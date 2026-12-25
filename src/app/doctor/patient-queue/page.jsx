@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Users, Activity, Clock, AlertTriangle, MessageSquare, Video } from "lucide-react"
 import Link from "next/link"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 
 export default function PatientQueue() {
   const [appointments, setAppointments] = useState([])

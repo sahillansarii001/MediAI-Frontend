@@ -1,75 +1,56 @@
-# MediAI Frontend Application
+# MediAI Frontend
 
-The user-facing web portal for MediAI, providing responsive interfaces for Patients, Doctors, Admins, and Super Admins. Built with Next.js App Router, Tailwind CSS, WebRTC video calling, Socket.io real-time alerts, and AI symptom assessment workflows.
+Next.js 16 web application providing portals for patients, doctors, hospital admins, and super admins, plus public landing, authentication, payment, and emergency face-scan pages.
 
----
+## Stack
 
-## 🛠️ Tech Stack & Key Libraries
+- Next.js 16 (App Router) and React 19
+- Tailwind CSS 4, PostCSS, and `lucide-react` icons
+- `framer-motion` animations
+- Axios (`src/lib/apiClient.js`) with JWT bearer attachment and refresh-token retry
+- `socket.io-client` (`src/lib/socketClient.js`) and native WebRTC (`src/components/shared/VideoCallRoom.jsx`)
+- `@vladmandic/face-api` (model files under `public/models/`)
+- `jspdf`, `browser-image-compression`, `react-hot-toast`, `@radix-ui/react-tabs`
 
-- **Framework**: Next.js 16 (App Router, Server & Client Components)
-- **Styling**: Tailwind CSS, PostCSS, Lucide React icons
-- **State & Context**: React Context API (`AuthContext`, `SocketContext`)
-- **Real-Time & Tele-Health**:
-  - `socket.io-client` for live notifications and WebRTC signaling
-  - Native WebRTC for peer-to-peer audio/video consultations
-- **Notifications**: `react-hot-toast` & browser SpeechSynthesis API for audible sirens
-- **HTTP Client**: Axios with centralized authorization interceptors
+## Structure
 
----
-
-## 📁 Directory Structure
-
-```
+```text
 MediAi_Frontend/
-├── public/                 # Static assets, branding, and icons
-├── src/
-│   ├── app/                # Next.js App Router pages & layouts
-│   │   ├── page.jsx        # Landing page with hero, symptom checker CTA, and features
-│   │   ├── auth/           # Login & Registration for all user roles
-│   │   ├── patient/        # Patient portal: dashboard, AI symptom checker, appointments, prescriptions, chat
-│   │   ├── doctor/         # Doctor portal: dashboard, appointments, patient chats, video consults, settings
-│   │   ├── admin/          # Admin portal: doctor verification, system settings
-│   │   └── super-admin/    # Super Admin portal: ambulance tracking, emergency control center, admin management
-│   ├── components/         # Reusable UI components
-│   │   ├── layout/         # Topbar, Sidebar, Navbar, Footer
-│   │   ├── GuestSOSModal.jsx # Instant 1-click Emergency SOS trigger
-│   │   ├── WebRTCCall.jsx  # P2P Video & Audio telemedicine consultation interface
-│   │   └── ...
-│   ├── context/            # AuthContext and state providers
-│   ├── lib/                # API client (`api.js`) and Socket singleton (`socket.js`)
-│   └── styles/             # Global CSS and Tailwind directives
-├── .env.example            # Template for frontend environment variables
-└── package.json            # Dependencies and npm scripts
+  public/               Static images, favicon, and face-api model weights
+  src/
+    app/                Next.js App Router pages and role-based layouts
+      admin/            Hospital admin portal
+      auth/             Login, registration, role selection, forgot/reset password
+      dashboard/        Role-based dashboard redirect
+      doctor/           Doctor portal
+      emergency-scan/   Public emergency face scan page
+      login/            Alias rendering /auth/login
+      patient/          Patient portal
+      payment/          Checkout and payment confirmation pages
+      register/         Alias rendering /auth/register
+      super-admin/      Super admin portal
+      testimonials/     Testimonials page
+    components/
+      emergency/        Floating emergency scan button and guest SOS modal
+      landing/          Landing section components
+      layout/           Sidebar and Topbar
+      shared/           Shared forms, chat, video call, report modal, scanner, upload button
+      ui/               Reusable UI primitives
+    context/            AuthContext.jsx
+    lib/                apiClient.js, socketClient.js, faceDetection.js, utils.js
 ```
 
----
+## Setup
 
-## 🚀 Setup & Execution
-
-### 1. Install Dependencies
 ```bash
 npm install
-```
-
-### 2. Configure Environment
-Copy the example file:
-```bash
 cp .env.example .env.local
-```
-Ensure `NEXT_PUBLIC_API_URL` points to your backend instance (default is `http://localhost:5000/api`).
-
-### 3. Start Development Server
-```bash
+# Confirm NEXT_PUBLIC_API_URL (default: http://localhost:5000/api)
 npm run dev
 ```
 
-Visit [http://localhost:3000](http://localhost:3000) to view the application.
+App runs at `http://localhost:3000`. Production build check:
 
----
-
-## 📱 Responsive Design Standards
-
-MediAI is built to adapt across devices:
-- **Mobile Phones (< 640px)**: Collapsible slide-over drawer menus, mobile-friendly table cards, simplified emergency SOS actions.
-- **Tablets (640px – 1024px)**: Responsive multi-column grid layouts with fluid typography.
-- **Desktop & Large Displays (≥ 1024px)**: Persistent collapsible side navigation, expanded clinical data tables, and high-resolution video consultation viewports.
+```bash
+npm run build
+```

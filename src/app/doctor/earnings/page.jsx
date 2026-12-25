@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { StatCard } from "@/components/shared/StatCard"
 import { DollarSign, TrendingUp, CreditCard, Download, Clock, Wallet } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 
 export default function DoctorEarnings() {
   const [transactions, setTransactions] = useState([])

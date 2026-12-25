@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button"
 import { Input, Label } from "@/components/ui/input"
 import { Clock, CalendarDays, Check } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
 export default function DoctorSchedule() {

@@ -1,7 +1,7 @@
 "use client"
 
 import { Suspense } from "react"
-import ChangePassword from "@/components/shared/ChangePassword"
+import ChangePasswordForm from "@/components/shared/ChangePasswordForm"
 
 export default function AdminSecurityPage() {
   return (
@@ -11,7 +11,7 @@ export default function AdminSecurityPage() {
         <p className="text-slate-500">Manage your password and account security.</p>
       </div>
       <Suspense fallback={<div>Loading...</div>}>
-        <ChangePassword />
+        <ChangePasswordForm />
       </Suspense>
     </div>
   )

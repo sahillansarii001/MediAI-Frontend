@@ -1,7 +1,7 @@
 "use client"
 
-import { WebRTCCall } from "@/components/shared/WebRTCCall"
+import { VideoCallRoom } from "@/components/shared/VideoCallRoom"
 
 export default function DoctorVideoCallPage() {
-  return <WebRTCCall role="doctor" />
+  return <VideoCallRoom role="doctor" />
 }

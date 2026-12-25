@@ -7,9 +7,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Modal } from "@/components/ui/modal"
 import { Ambulance, Plus, Pencil, Trash2, Search, Phone, CreditCard, Car, Sun, Moon, Clock } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
-import { getSocket } from "@/lib/socket"
+import { getSocket } from "@/lib/socketClient"
 
 const STATUS_COLORS = {
   available: "bg-emerald-100 text-emerald-700 border-emerald-200",

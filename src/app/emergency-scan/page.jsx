@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from 'react';
-import ScannerUI from '@/components/shared/ScannerUI';
-import api from '@/lib/api';
+import FaceScanner from '@/components/shared/FaceScanner';
+import api from '@/lib/apiClient';
 import { toast } from 'react-hot-toast';
 import { Phone, HeartPulse, FileText, AlertCircle, ShieldAlert, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
@@ -73,7 +73,7 @@ export default function EmergencyScanPage() {
                 
                 {scanStatus === 'idle' || scanStatus === 'scanning' ? (
                     <div className="w-full max-w-lg">
-                        <ScannerUI 
+                        <FaceScanner 
                             onCapture={handleProcessImage} 
                             onUpload={handleProcessImage} 
                             buttonText="Identify Patient"

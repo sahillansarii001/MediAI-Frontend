@@ -1,6 +1,6 @@
 "use client"
 
-import { getSocket } from "@/lib/socket";
+import { getSocket } from "@/lib/socketClient";
 
 import { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button"
@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input"
 
 import Link from "next/link"
 import { useRouter, usePathname } from "next/navigation"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { useAuth } from "@/context/AuthContext"
 
 export function Topbar({ role: propsRole }) {

@@ -12,7 +12,7 @@ import {
   TrendingUp, Droplet, Thermometer
 } from "lucide-react"
 import Link from "next/link"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import { useAuth } from "@/context/AuthContext"
 import { formatDoctorName } from "@/lib/utils"

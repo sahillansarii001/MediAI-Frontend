@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { FileText, CheckCircle2, XCircle, MapPin, ChevronLeft, ChevronRight, ShieldCheck, AlertCircle } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
 export default function SuperAdminDoctorVerification() {

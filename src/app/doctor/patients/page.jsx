@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/tabs";
 import { Table, TableHeader, TableBody, TableRow, TableCell, TableHead } from "@/components/ui/table";
 import { Users, Search, Calendar, FileText, Activity, HeartPulse, AlertTriangle, User, Phone, Droplet, ShieldAlert, FileClock, MessageSquare } from "lucide-react";
-import api from "@/lib/api";
+import api from "@/lib/apiClient";
 import { toast } from "react-hot-toast";
 
 export default function DoctorPatients() {

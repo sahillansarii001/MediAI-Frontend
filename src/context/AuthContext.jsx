@@ -2,8 +2,8 @@
 
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
-import api from '@/lib/api'
-import { getSocket } from '@/lib/socket'
+import api from '@/lib/apiClient'
+import { getSocket } from '@/lib/socketClient'
 
 const AuthContext = createContext()
 
@@ -15,7 +15,6 @@ export function AuthProvider({ children }) {
   const router = useRouter()
   const pathname = usePathname()
 
-  // Initial load from sessionStorage
   useEffect(() => {
     const loadAuth = () => {
       try {
@@ -60,9 +59,7 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('storage', handleStorageChange)
   }, [])
 
-  // Verify token with backend
   useEffect(() => {
-    let interval;
     if (authLoaded && token && role) {
       const verifyToken = async () => {
         try {
@@ -96,7 +93,6 @@ export function AuthProvider({ children }) {
     }
   }, [authLoaded, token])
 
-  // Listen to profile updates to sync state in real-time across the app
   useEffect(() => {
     const handleProfileUpdated = () => {
       console.log("[AuthContext] Profile updated event received. Synching user state...");
@@ -120,7 +116,6 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener("profileUpdated", handleProfileUpdated)
   }, [])
 
-  // Listen to socket for real-time status updates
   useEffect(() => {
     if (authLoaded && user && role === 'doctor') {
       const socket = getSocket();
@@ -152,16 +147,14 @@ export function AuthProvider({ children }) {
 
   const login = useCallback((userData, userToken, userRole, rememberMe = false) => {
     const storage = rememberMe ? localStorage : sessionStorage;
-    
-    // Set storage FIRST
+
     storage.setItem('token', userToken)
     if (userData.refreshToken) {
       storage.setItem('refreshToken', userData.refreshToken)
     }
     storage.setItem('role', userRole)
     storage.setItem('user', JSON.stringify(userData))
-    
-    // Then set state
+
     setToken(userToken)
     setRole(userRole)
     setUser(userData)

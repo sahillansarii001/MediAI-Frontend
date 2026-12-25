@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { AlertTriangle, MapPin, Phone, Activity, Clock, Shield, Search, Truck, Archive, Check, Trash2 } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import { io } from "socket.io-client"
 

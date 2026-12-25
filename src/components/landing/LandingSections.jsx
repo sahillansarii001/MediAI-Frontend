@@ -11,11 +11,10 @@ import {
   ArrowUpRight, AlertTriangle, Stethoscope, RefreshCw, Calendar, TrendingUp, ShieldAlert
 } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
-import { GuestSOSModal } from "@/components/GuestSOSModal"
-import { SOSAnimatedSection } from "@/app/components/landing/SOSAnimatedSection"
-import { FloatingEmergencyScanButton } from "@/components/FloatingEmergencyScanButton"
+import { GuestSosModal } from "@/components/emergency/GuestSosModal"
+import { SosStepCycler } from "@/components/landing/SosStepCycler"
+import { FloatingEmergencyScanButton } from "@/components/emergency/FloatingEmergencyScanButton"
 
-// Section 2: Trust Card Items
 const trustCards = [
   {
     title: "Emergency Response",
@@ -47,7 +46,6 @@ const trustCards = [
   }
 ]
 
-// Section 9: FAQ Items
 const faqItems = [
   {
     question: "How accurate is the AI Symptom Checker?",
@@ -83,7 +81,7 @@ const faqItems = [
   }
 ]
 
-export default function LazyBelowTheFold({ activeFAQ, setActiveFAQ, handleScroll }) {
+export default function LandingSections({ activeFAQ, setActiveFAQ, handleScroll }) {
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }

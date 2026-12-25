@@ -7,7 +7,7 @@ import { Input, Label } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Plus, MessageCircle, Clock, CheckCircle2, AlertCircle, Trash2, Send, LifeBuoy } from "lucide-react"
 import { Modal } from "@/components/ui/modal"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
 export default function DoctorSupportTickets() {

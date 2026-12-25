@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { StatCard } from "@/components/shared/StatCard"
 import { Users, Stethoscope, Calendar, AlertTriangle, DollarSign, Activity } from "lucide-react"
 import Link from "next/link"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 
 import { toast } from "react-hot-toast"
 

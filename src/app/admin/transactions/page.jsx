@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Search, Filter, FileSpreadsheet, DollarSign, Clock, CheckCircle2, XCircle, ArrowUpRight, ArrowDownRight, Trash2, ChevronLeft, ChevronRight } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
 export default function AdminTransactions() {

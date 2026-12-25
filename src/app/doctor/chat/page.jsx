@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { Card, CardContent } from "@/components/ui/card"
 import { MessageSquare, Users, History, Trash2, Clock, Calendar, Folder } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
 export default function DoctorChatDashboard() {

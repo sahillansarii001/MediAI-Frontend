@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Camera, Upload, RefreshCw, CheckCircle2, Scan } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 
-export default function ScannerUI({ onCapture, onUpload, buttonText = "Scan Face", theme = "dark" }) {
+export default function FaceScanner({ onCapture, onUpload, buttonText = "Scan Face", theme = "dark" }) {
     const videoRef = useRef(null);
     const canvasRef = useRef(null);
     const fileInputRef = useRef(null);

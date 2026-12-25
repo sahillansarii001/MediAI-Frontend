@@ -7,10 +7,10 @@ import { Topbar } from "@/components/layout/Topbar"
 import { Modal } from "@/components/ui/modal"
 import { Button } from "@/components/ui/button"
 import { MessageSquare, Clock, Check, Calendar } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { useAuth } from "@/context/AuthContext"
 import { toast } from "react-hot-toast"
-import { getSocket } from "@/lib/socket"
+import { getSocket } from "@/lib/socketClient"
 import { IncomingCallModal } from "@/components/shared/IncomingCallModal"
 
 export default function DoctorLayout({ children }) {

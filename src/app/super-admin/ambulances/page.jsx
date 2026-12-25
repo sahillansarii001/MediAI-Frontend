@@ -6,9 +6,9 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Modal } from "@/components/ui/modal"
 import { Ambulance, Search, Phone, CreditCard, Car, User, Shield, Sun, Moon, Clock, Plus, Pencil, Trash2, ChevronLeft, ChevronRight } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
-import { getSocket } from "@/lib/socket"
+import { getSocket } from "@/lib/socketClient"
 
 const STATUS_CONFIG = {
   available:   { label: "Available",   color: "bg-emerald-100 text-emerald-700 border-emerald-200" },

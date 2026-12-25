@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { Input, Label } from "@/components/ui/input"
 import { Modal } from "@/components/ui/modal"
 import { Calendar as CalendarIcon, Clock, Video, MapPin, Search, Plus, Filter, XCircle, MessageCircle, BellRing, X, AlertCircle } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -147,7 +147,7 @@ export default function AppointmentsPage() {
     }
   }, [])
 
-  // ── Appointment-time popup checker ─────────────────────────────
+
   useEffect(() => {
     const checkAppointmentTime = () => {
       const now = new Date()
@@ -334,7 +334,7 @@ export default function AppointmentsPage() {
   return (
     <div className="space-y-6">
 
-      {/* ── Appointment Time Popup ── */}
+
       {chatNowAlert && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
           <div className="relative bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden animate-in zoom-in-95 fade-in">

@@ -6,10 +6,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Input, Label } from "@/components/ui/input"
 import { Lock, Eye, EyeOff, AlertCircle, CheckCircle2 } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
-export default function ChangePassword() {
+export default function ChangePasswordForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const mustChange = searchParams.get("mustChange") === "true"

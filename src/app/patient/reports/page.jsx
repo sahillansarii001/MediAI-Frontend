@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Modal } from "@/components/ui/modal"
 import { FileText, Download, Activity, CheckCircle2, AlertCircle, Clock, Eye, Calendar, User, Stethoscope } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { jsPDF } from "jspdf"
 import { formatDoctorName } from "@/lib/utils"
 
@@ -223,7 +223,7 @@ export default function HealthReports() {
         )}
       </div>
 
-      {/* ── View Report Modal ── */}
+
       {selectedReport && (
         <Modal
           isOpen={!!selectedReport}

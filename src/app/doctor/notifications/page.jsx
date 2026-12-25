@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Bell, AlertTriangle, Calendar, CheckCircle2, MessageSquare, Trash2, CreditCard } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 
 export default function DoctorNotifications() {
   const [notifications, setNotifications] = useState([])

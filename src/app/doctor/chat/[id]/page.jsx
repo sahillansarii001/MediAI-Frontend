@@ -7,11 +7,11 @@ import { ChatWindow } from "@/components/shared/ChatWindow";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import MediaUploadButton from "@/app/components/MediaUploadButton";
+import MediaUploadButton from "@/components/shared/MediaUploadButton";
 
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
-import { getSocket } from "@/lib/socket"
+import { getSocket } from "@/lib/socketClient"
 import { useAuth } from "@/context/AuthContext"
 import { IncomingCallModal } from "@/components/shared/IncomingCallModal"
 import { formatDoctorName } from "@/lib/utils"

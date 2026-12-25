@@ -10,7 +10,7 @@ import {
   ShieldCheck, ArrowUpRight, CheckCircle2, Server, TrendingUp, Sparkles, Hospital 
 } from "lucide-react"
 import Link from "next/link"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import { useAuth } from "@/context/AuthContext"
 

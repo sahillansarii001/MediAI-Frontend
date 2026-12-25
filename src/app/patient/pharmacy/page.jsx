@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input, Label } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { ShoppingBag, Plus, Trash2, Clock, CheckCircle, Truck, Package, XCircle, Search } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
 const SearchableMedicineSelect = ({ availableMedicines, selectedId, onChange }) => {

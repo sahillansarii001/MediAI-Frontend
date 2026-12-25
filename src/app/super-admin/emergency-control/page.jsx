@@ -125,7 +125,7 @@ export default function EmergencyControlCenter() {
   return (
     <div className="min-h-full">
 
-      {/* ── Page Header ── */}
+
       <div className="mb-10">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
@@ -150,7 +150,7 @@ export default function EmergencyControlCenter() {
         </div>
       </div>
 
-      {/* ── Stats Strip ── */}
+
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-10">
         <div className="flex items-center gap-4 bg-white border border-red-100 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-red-50">
@@ -181,7 +181,7 @@ export default function EmergencyControlCenter() {
         </div>
       </div>
 
-      {/* ── Filter Tabs ── */}
+
       <div className="flex items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm mb-8 w-fit">
         {[
           { key: 'all', label: 'All', activeClass: 'bg-slate-800 text-white' },
@@ -203,7 +203,7 @@ export default function EmergencyControlCenter() {
         ))}
       </div>
 
-      {/* ── Emergency Cards Grid ── */}
+
       {filteredEmergencies.length === 0 ? (
         <div className="py-20 bg-white rounded-2xl border border-slate-200 text-center shadow-sm">
           <CheckCircle className="w-16 h-16 text-emerald-300 mx-auto mb-4" />

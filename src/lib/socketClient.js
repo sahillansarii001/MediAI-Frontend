@@ -9,10 +9,12 @@ export function getSocket() {
     return socketInstance;
   }
 
-  const isLocalhost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+  const isLocalhost =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1";
   const apiBase = isLocalhost
     ? "http://localhost:5000"
-    : (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000");
+    : process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
   const socketUrl = apiBase.replace(/\/api\/?$/, "").replace(/\/$/, "");
 
@@ -28,10 +30,9 @@ export function getSocket() {
       autoConnect: false,
     });
 
-    socketInstance.on("connect_error", (err) => {
-      // Quiet warning instead of throwing unhandled call stack errors
+    socketInstance.on("connect_error", (error) => {
       if (process.env.NODE_ENV !== "production") {
-        console.warn("[Socket] Connection deferred:", err.message);
+        console.warn("[Socket] Connection deferred:", error.message);
       }
     });
   }
@@ -47,7 +48,7 @@ export function disconnectSocket() {
   if (socketInstance) {
     try {
       socketInstance.disconnect();
-    } catch (e) {}
+    } catch (_) {}
     socketInstance = null;
   }
 }

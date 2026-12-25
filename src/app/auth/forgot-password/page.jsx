@@ -7,7 +7,7 @@ import { Input, Label } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Activity, ArrowLeft, Mail, CheckCircle2 } from "lucide-react"
 import Logo from "@/components/shared/Logo"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
 export default function ForgotPasswordPage() {

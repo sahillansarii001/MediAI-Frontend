@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Modal } from "@/components/ui/modal"
 import { Search, Plus, Edit2, Trash2, Eye, Users, UserCheck, UserX, UserPlus, Activity, Clock, ShieldAlert, ChevronLeft, ChevronRight, HeartPulse } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
 export default function SuperAdminPatients() {

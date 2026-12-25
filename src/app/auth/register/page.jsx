@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Badge } from "@/components/ui/badge"
 import { Activity, Upload, CheckCircle2, Clock, XCircle, AlertCircle, Image as ImageIcon, FileText, Eye, EyeOff, X, ArrowLeft } from "lucide-react"
 import Logo from "@/components/shared/Logo"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { useAuth } from "@/context/AuthContext"
 import { toast } from "react-hot-toast"
 

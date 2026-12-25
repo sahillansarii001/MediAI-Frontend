@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Modal } from "@/components/ui/modal"
 import { Search, Edit2, Trash2, Filter, Calendar, ChevronLeft, ChevronRight } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { formatDoctorName } from "@/lib/utils"
 
 export default function AdminAppointments() {

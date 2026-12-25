@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Activity, Plus, AlertCircle, Stethoscope, Calendar, MessageSquare, History, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import api from "@/lib/api";
+import api from "@/lib/apiClient";
 import { Modal } from "@/components/ui/modal";
 import { formatDoctorName } from "@/lib/utils";
 

@@ -4,10 +4,10 @@ import { useEffect, useState } from "react"
 import { useRouter, usePathname } from "next/navigation"
 import { Sidebar } from "@/components/layout/Sidebar"
 import { Topbar } from "@/components/layout/Topbar"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { useAuth } from "@/context/AuthContext"
 import { toast } from "react-hot-toast"
-import { getSocket } from "@/lib/socket"
+import { getSocket } from "@/lib/socketClient"
 
 export default function AdminLayout({ children }) {
   const router = useRouter()

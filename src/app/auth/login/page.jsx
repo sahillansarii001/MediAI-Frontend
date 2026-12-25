@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input, Label } from "@/components/ui/input"
 import { Activity, Eye, EyeOff, ArrowLeft } from "lucide-react"
 import Logo from "@/components/shared/Logo"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { useAuth } from "@/context/AuthContext"
 
 function LoginContent() {

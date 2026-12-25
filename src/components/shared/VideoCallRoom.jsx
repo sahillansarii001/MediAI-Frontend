@@ -4,11 +4,11 @@ import { useState, useEffect, useRef } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Mic, MicOff, Video, VideoOff, PhoneOff, User, MessageSquare } from "lucide-react"
-import { getSocket } from "@/lib/socket"
+import { getSocket } from "@/lib/socketClient"
 import { useAuth } from "@/context/AuthContext"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 
-export function WebRTCCall({ role }) {
+export function VideoCallRoom({ role }) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const { user } = useAuth()

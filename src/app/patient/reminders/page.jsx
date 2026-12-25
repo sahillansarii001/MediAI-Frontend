@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input, Label } from "@/components/ui/input"
 import { Modal } from "@/components/ui/modal"
 import { Bell, Plus, Check, X, Clock, Settings2, Moon, Sun, Sunrise, Trash2, Edit2 } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
 export default function MedicineReminders() {

@@ -12,8 +12,8 @@ import {
   Menu, X
 } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
-import { GuestSOSModal } from "@/components/GuestSOSModal"
-import { FloatingEmergencyScanButton } from "@/components/FloatingEmergencyScanButton"
+import { GuestSosModal } from "@/components/emergency/GuestSosModal"
+import { FloatingEmergencyScanButton } from "@/components/emergency/FloatingEmergencyScanButton"
 import Logo from "@/components/shared/Logo"
 
 const stats = [
@@ -956,7 +956,7 @@ export default function ProfessionalLandingPage() {
         </div>
       </footer>
 
-      <GuestSOSModal />
+      <GuestSosModal />
       <FloatingEmergencyScanButton />
     </div>
   )

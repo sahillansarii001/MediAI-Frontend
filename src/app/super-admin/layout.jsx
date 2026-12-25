@@ -6,7 +6,7 @@ import { Sidebar } from "@/components/layout/Sidebar"
 import { Topbar } from "@/components/layout/Topbar"
 import { useAuth } from "@/context/AuthContext"
 import { toast } from "react-hot-toast"
-import { getSocket } from "@/lib/socket"
+import { getSocket } from "@/lib/socketClient"
 
 export default function SuperAdminLayout({ children }) {
   const router = useRouter()

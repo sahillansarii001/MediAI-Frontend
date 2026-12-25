@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Modal } from "@/components/ui/modal"
 import { Search, Plus, Pencil, Trash2, BriefcaseMedical, Activity, AlertTriangle, IndianRupee, ChevronLeft, ChevronRight } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import { io } from "socket.io-client"
 

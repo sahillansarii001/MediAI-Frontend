@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Phone, MapPin, AlertCircle, HeartPulse, ShieldAlert, Navigation, Loader2 } from "lucide-react"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 
 export default function EmergencySOS() {
   const [user, setUser] = useState(null)

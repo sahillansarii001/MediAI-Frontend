@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Modal } from "@/components/ui/modal"
 import { Search, Filter, MessageSquare, Clock, CheckCircle2, AlertCircle, Trash2, User, Mail, Tag, Send } from "lucide-react"
 import { Input, Label } from "@/components/ui/input"
-import api from "@/lib/api"
+import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
 export default function AdminSupportTickets() {
