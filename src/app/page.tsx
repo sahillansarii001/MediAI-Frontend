@@ -80,17 +80,17 @@ export default function LandingPage() {
       const q = window.scrollY / vh;
 
       const stmtRect = stmtSectionEl.getBoundingClientRect();
-      const stmtScrolled = clamp((-stmtRect.top + vh * 0.25) / Math.max(stmtRect.height - vh * 0.35, 1), 0, 1);
+      const stmtScrolled = clamp((-stmtRect.top + vh * 0.55) / Math.max(vh * 0.55, 1), 0, 1);
 
-      const sRise = clamp(stmtScrolled / 0.45, 0, 1);
-      const yOff = 0.14 * Math.pow(1 - sRise, 2) * vh;
+      const sRise = clamp(stmtScrolled / 0.35, 0, 1);
+      const yOff = 0.08 * Math.pow(1 - sRise, 2) * vh;
       stmtEl.style.transform = `translateY(${yOff.toFixed(1)}px)`;
 
-      const pStmt = clamp(stmtScrolled / 0.88, 0, 1);
+      const pStmt = clamp(stmtScrolled, 0, 1);
       paintRevealChars(
         stmtChars,
         pStmt,
-        0.14,
+        0.1,
         REVEAL_COLORS.ink,
         REVEAL_COLORS.accent,
         REVEAL_COLORS.white
@@ -214,7 +214,7 @@ export default function LandingPage() {
         </section>
 
         {/* Scene 2: Pinned Statement */}
-        <section ref={stmtSectionRef} id="statement" className="relative h-[180vh] pointer-events-none">
+        <section ref={stmtSectionRef} id="statement" className="relative h-[125vh] pointer-events-none">
           <div className="sticky top-0 h-screen">
             <p
               ref={stmtRef}
