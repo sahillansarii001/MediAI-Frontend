@@ -1,20 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
-
-const inter = Inter({
+const interTight = Inter_Tight({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -30,13 +23,13 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#2855FF",
+  themeColor: "#3F7CFF",
 };
 
 export const metadata: Metadata = {
-  title: "MediAI — Connected Healthcare Platform",
+  title: "MediAI — Connected Healthcare Experience",
   description:
-    "MediAI connects patients, doctors, and hospitals with live consultations, OCR medical records, medicine reminders, and emergency SOS coordination.",
+    "MediAI brings patients, doctors, and hospitals together in one intelligent healthcare ecosystem.",
   icons: {
     icon: "/favicon.ico",
     apple: "/favicon.ico",
@@ -51,9 +44,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased selection:bg-[#EAF5FF] selection:text-[#2855FF]`}
+      className={`${interTight.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased selection:bg-[#EAF6FF] selection:text-[#3F7CFF]`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#101B36] font-sans">
+      <body className="min-h-full flex flex-col bg-white text-[#0B1D3A] font-sans overflow-x-hidden">
         <AuthProvider>
           <Toaster position="top-right" />
           {children}

@@ -27,7 +27,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 ## 2. Which stacks are used?
 
 - Framework: Next.js 16 (App Router, Turbopack, React Compiler enabled), React 19, TypeScript
-- Styling: Tailwind CSS 4, PostCSS, `clsx`, `tailwind-merge`, `lucide-react`, `Manrope` + `Inter` + `JetBrains Mono` fonts
+- Styling: Tailwind CSS 4, PostCSS, `clsx`, `tailwind-merge`, `lucide-react`, `Inter Tight` + `JetBrains Mono` fonts
 - Motion and UI: `framer-motion`, `@radix-ui/react-tabs`, `react-hot-toast`
 - Networking and real-time: Axios (`src/lib/apiClient.ts`), `socket.io-client` (`src/lib/socketClient.ts`), native WebRTC
 - Client ML/media: `@vladmandic/face-api`, `browser-image-compression`, `jspdf`
@@ -191,8 +191,11 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 ### `src/components/`
 - `src/components/emergency/FloatingEmergencyScanButton.tsx`: Floating link button to `/emergency-scan`.
 - `src/components/emergency/GuestSosModal.tsx`: Public SOS trigger modal sending GPS coordinates without login.
-- `src/components/landing/LandingData.ts`: Typed data for landing navigation, ecosystem workspaces, verified specialists, benchmarks, and FAQ items.
-- `src/components/landing/LandingSections.tsx`: Modular Stitch-aligned landing page sections (hero stage, ecosystem switcher, consultation preview, OCR vault & emergency ID, interactive report approval workflow, filterable doctors, benchmarks, FAQ).
+- `src/components/landing/CinematicScenes.tsx`: Halden-inspired Scene 1 hero with scroll-driven bowl-glow transformation and connected Patient/Doctor/Hospital network, Scene 2 pinned letter-by-letter statement, and Scene 3 dark navy split-screen (`58.3% / 41.7%`) with scroll zoom-out photo.
+- `src/components/landing/FloatingNavbar.tsx`: Floating white pill navbar containing strictly the 5 required section links with `IntersectionObserver` active state and responsive mobile menu.
+- `src/components/landing/LandingData.ts`: Typed data for landing ecosystem workspaces, verified specialists, benchmarks, and FAQ items.
+- `src/components/landing/LandingSections.tsx`: Continuous MediAI landing sections (editorial clinical features, 01–04 workflow with report approval preview, filterable verified doctors, architecture benchmarks/safeguards, FAQ accordion).
+- `src/components/landing/MotionPrimitives.tsx`: Lightweight `requestAnimationFrame` scroll-progress hooks, `prefers-reduced-motion` hook, `LetterReveal` character animator, and `HaldenActionButton` (cyan dot expanding into navy chevron circle).
 - `src/components/landing/SosStepCycler.tsx`: 4-step SOS animation timer wrapper (currently unused by `page.tsx`).
 - `src/components/layout/Sidebar.tsx`: Role-aware navigation sidebar.
 - `src/components/layout/Topbar.tsx`: Top bar with notifications dropdown, status, and logout.
