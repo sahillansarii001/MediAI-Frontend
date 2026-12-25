@@ -6,6 +6,17 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import { Button } from "@/components/ui/button"
 import { Bell, Search, User, LogOut, Check, CheckCheck, Clock, Trash2, ArrowUpRight, Stethoscope, Calendar, FileText, Pill, Compass, FolderHeart } from "lucide-react"
 import { Input } from "@/components/ui/input"
+import Avatar from "@mui/material/Avatar"
+import Box from "@mui/material/Box"
+import Divider from "@mui/material/Divider"
+import Fade from "@mui/material/Fade"
+import List from "@mui/material/List"
+import ListItemButton from "@mui/material/ListItemButton"
+import ListItemIcon from "@mui/material/ListItemIcon"
+import ListItemText from "@mui/material/ListItemText"
+import Paper from "@mui/material/Paper"
+import Stack from "@mui/material/Stack"
+import Typography from "@mui/material/Typography"
 
 import Link from "next/link"
 import { useRouter, usePathname } from "next/navigation"
@@ -202,10 +213,21 @@ export function Topbar({ role: propsRole }) {
 
     if (!q) {
       if (activeRole === "patient" && searchCategory === "All" && searchPool.length > 0) {
+        const picked: typeof combined = [];
+        const cats = ["Appointment", "Doctor", "Record", "Report", "Reminder"];
+        for (const c of cats) {
+          picked.push(...searchPool.filter((i) => i.category === c).slice(0, 2));
+        }
         const patientShortcuts = routes.filter((r) =>
-          ["/patient/appointments", "/patient/doctor-recommendation", "/patient/records", "/patient/reports", "/patient/reminders", "/patient/emergency"].includes(r.route)
+          ["/patient/appointments", "/patient/doctor-recommendation", "/patient/records", "/patient/reports", "/patient/reminders"].includes(r.route)
         );
-        return [...searchPool.slice(0, 5), ...patientShortcuts].slice(0, 8);
+        const merged = [...picked, ...patientShortcuts];
+        const seen = new Set<string>();
+        return merged.filter((item) => {
+          if (seen.has(item.id)) return false;
+          seen.add(item.id);
+          return true;
+        }).slice(0, 7);
       }
       return byCategory.slice(0, 7);
     }
@@ -394,39 +416,119 @@ return (
           className="pl-10 h-10 rounded-full bg-white border-[#DCE7F5] text-sm text-[#0b1d3a] placeholder:text-[#898D94] focus-visible:ring-[#2855FF]/25 focus-visible:border-[#2855FF]"
         />
 
-        {searchFocused && (
-          <div className="absolute left-0 right-0 mt-2 bg-white border border-[#DCE7F5] rounded-2xl shadow-[0_20px_50px_-18px_rgba(11,29,58,0.28)] overflow-hidden z-50">
-            <div className="px-3.5 py-2 border-b border-[#F0F4FA] flex items-center justify-between gap-2 text-[11px] font-medium text-[#898D94]">
-              <span>{searchQuery.trim() ? `Results for "${searchQuery.trim()}"` : "Appointments, doctors & records"}</span>
-              <span className="shrink-0">↑↓ · Enter</span>
-            </div>
-            {activeRole === "patient" && (
-              <div className="px-3 py-2 border-b border-[#F0F4FA] flex flex-wrap gap-1.5 bg-[#F8FAFF]">
-                {["All", "Appointment", "Doctor", "Record", "Report", "Reminder"].map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => {
-                      setSearchCategory(cat);
-                      setSearchHighlight(0);
-                    }}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
-                      searchCategory === cat
-                        ? "bg-[#0b1d3a] text-white"
-                        : "bg-white border border-[#DCE7F5] text-[#4B5B7C] hover:border-[#2855FF] hover:text-[#2855FF]"
-                    }`}
-                  >
-                    {cat === "All" ? "All" : `${cat}s`}
-                  </button>
-                ))}
-              </div>
-            )}
+        <Fade in={searchFocused} timeout={160} unmountOnExit>
+          <Paper
+            elevation={0}
+            sx={{
+              position: "absolute",
+              left: 0,
+              mt: 1,
+              width: { xs: "100%", sm: 480 },
+              maxWidth: "calc(100vw - 32px)",
+              bgcolor: "#FFFFFF",
+              border: "1px solid #DCE7F5",
+              borderRadius: "16px",
+              boxShadow: "0 20px 48px -16px rgba(11, 29, 58, 0.22)",
+              overflow: "hidden",
+              zIndex: 50,
+            }}
+          >
+            <Box
+              sx={{
+                px: 2,
+                pt: 1.5,
+                pb: activeRole === "patient" ? 1.25 : 1.5,
+                borderBottom: "1px solid #EEF3FA",
+                bgcolor: "#FFFFFF",
+              }}
+            >
+              <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: activeRole === "patient" ? 1.25 : 0 }}>
+                <Typography
+                  sx={{
+                    fontSize: "12px",
+                    fontWeight: 500,
+                    color: "#5B6B8A",
+                    letterSpacing: "0.01em",
+                  }}
+                >
+                  {searchQuery.trim() ? `Results for "${searchQuery.trim()}"` : "Quick search"}
+                </Typography>
+                <Typography sx={{ fontSize: "11px", fontWeight: 500, color: "#898D94", fontVariantNumeric: "tabular-nums" }}>
+                  {suggestions.length} {suggestions.length === 1 ? "result" : "results"}
+                </Typography>
+              </Stack>
+
+              {activeRole === "patient" && (
+                <Stack
+                  direction="row"
+                  spacing={0.75}
+                  sx={{
+                    overflowX: "auto",
+                    flexWrap: "nowrap",
+                    pb: 0.25,
+                    scrollbarWidth: "none",
+                    "&::-webkit-scrollbar": { display: "none" },
+                  }}
+                >
+                  {["All", "Appointment", "Doctor", "Record", "Report", "Reminder"].map((cat) => {
+                    const active = searchCategory === cat;
+                    return (
+                      <Box
+                        key={cat}
+                        component="button"
+                        type="button"
+                        onClick={() => {
+                          setSearchCategory(cat);
+                          setSearchHighlight(0);
+                        }}
+                        sx={{
+                          px: 1.5,
+                          py: 0.625,
+                          borderRadius: "8px",
+                          fontSize: "12px",
+                          fontWeight: 500,
+                          whiteSpace: "nowrap",
+                          flexShrink: 0,
+                          cursor: "pointer",
+                          border: "1px solid",
+                          borderColor: active ? "#0b1d3a" : "#E6EEF8",
+                          bgcolor: active ? "#0b1d3a" : "#F8FAFF",
+                          color: active ? "#FFFFFF" : "#4B5B7C",
+                          transition: "background-color 140ms ease, border-color 140ms ease, color 140ms ease",
+                          "&:hover": {
+                            borderColor: active ? "#0b1d3a" : "#2855FF",
+                            color: active ? "#FFFFFF" : "#2855FF",
+                          },
+                        }}
+                      >
+                        {cat === "All" ? "All" : `${cat}s`}
+                      </Box>
+                    );
+                  })}
+                </Stack>
+              )}
+            </Box>
+
             {suggestions.length === 0 ? (
-              <div className="p-5 text-center text-xs text-[#4B5B7C]">
-                No matching results found{searchQuery.trim() ? ` for "${searchQuery.trim()}"` : ""}.
-              </div>
+              <Box sx={{ py: 4, px: 3, textAlign: "center" }}>
+                <Typography sx={{ fontSize: "13px", fontWeight: 500, color: "#0b1d3a", mb: 0.5 }}>
+                  No matching results
+                </Typography>
+                <Typography sx={{ fontSize: "12px", color: "#5B6B8A" }}>
+                  Try searching by doctor name, appointment, or report
+                </Typography>
+              </Box>
             ) : (
-              <div className="max-h-80 overflow-y-auto py-1">
+              <List
+                disablePadding
+                sx={{
+                  maxHeight: 336,
+                  overflowY: "auto",
+                  p: 1,
+                  scrollbarWidth: "thin",
+                  scrollbarColor: "#DCE7F5 transparent",
+                }}
+              >
                 {suggestions.map((item, idx) => {
                   const isHighlighted = idx === searchHighlight;
                   const CategoryIcon =
@@ -441,38 +543,189 @@ return (
                             : item.category === "Report"
                               ? FileText
                               : Compass;
+
+                  const initials = item.title
+                    .replace(/^Dr\.\s*/i, "")
+                    .split(" ")
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map((w) => w[0]?.toUpperCase())
+                    .join("");
+
                   return (
-                    <button
+                    <ListItemButton
                       key={item.id}
-                      type="button"
                       onMouseEnter={() => setSearchHighlight(idx)}
                       onClick={() => handleSelectSuggestion(item.route)}
-                      className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
-                        isHighlighted ? "bg-[#F4F8FF]" : "hover:bg-[#F8FAFF]"
-                      }`}
+                      selected={isHighlighted}
+                      sx={{
+                        borderRadius: "10px",
+                        px: 1.5,
+                        py: 1,
+                        mb: 0.25,
+                        gap: 1.5,
+                        transition: "background-color 120ms ease",
+                        "&.Mui-selected": {
+                          bgcolor: "#F2F6FF",
+                        },
+                        "&.Mui-selected:hover": {
+                          bgcolor: "#ECF2FF",
+                        },
+                        "&:hover": {
+                          bgcolor: "#F8FAFF",
+                        },
+                      }}
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-8 h-8 rounded-lg bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center shrink-0">
-                          <CategoryIcon className="w-4 h-4" />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-xs font-semibold text-[#0b1d3a] truncate">{item.title}</p>
-                          <p className="text-[11px] text-[#4B5B7C] truncate">{item.subtitle}</p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="px-2 py-0.5 rounded-full bg-[#F4F8FF] border border-[#DCE7F5] text-[10px] font-medium text-[#4B5B7C]">
+                      <ListItemIcon sx={{ minWidth: 36 }}>
+                        {item.category === "Doctor" ? (
+                          <Avatar
+                            sx={{
+                              width: 34,
+                              height: 34,
+                              fontSize: "12px",
+                              fontWeight: 600,
+                              bgcolor: isHighlighted ? "#2855FF" : "#EAF1FF",
+                              color: isHighlighted ? "#FFFFFF" : "#2855FF",
+                              transition: "background-color 140ms ease, color 140ms ease",
+                            }}
+                          >
+                            {initials || "DR"}
+                          </Avatar>
+                        ) : (
+                          <Box
+                            sx={{
+                              width: 34,
+                              height: 34,
+                              borderRadius: "9px",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              bgcolor: isHighlighted ? "#EAF1FF" : "#F4F7FC",
+                              color: isHighlighted ? "#2855FF" : "#5B6B8A",
+                              transition: "background-color 140ms ease, color 140ms ease",
+                            }}
+                          >
+                            <CategoryIcon size={16} strokeWidth={1.6} />
+                          </Box>
+                        )}
+                      </ListItemIcon>
+
+                      <ListItemText
+                        primary={item.title}
+                        secondary={item.subtitle}
+                        slotProps={{
+                          primary: {
+                            noWrap: true,
+                            sx: {
+                              fontSize: "13px",
+                              fontWeight: 500,
+                              color: "#0b1d3a",
+                            },
+                          },
+                          secondary: {
+                            noWrap: true,
+                            sx: {
+                              fontSize: "12px",
+                              color: "#5B6B8A",
+                            },
+                          },
+                        }}
+                        sx={{ my: 0 }}
+                      />
+
+                      <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexShrink: 0 }}>
+                        <Typography
+                          sx={{
+                            fontSize: "11px",
+                            fontWeight: 500,
+                            color: isHighlighted ? "#2855FF" : "#898D94",
+                          }}
+                        >
                           {item.category}
-                        </span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#898D94]" />
-                      </div>
-                    </button>
+                        </Typography>
+                        <ArrowUpRight
+                          size={14}
+                          strokeWidth={1.75}
+                          style={{
+                            color: isHighlighted ? "#2855FF" : "#9AA7BD",
+                            transform: isHighlighted ? "translate(1px, -1px)" : "none",
+                            transition: "transform 140ms ease, color 140ms ease",
+                          }}
+                        />
+                      </Stack>
+                    </ListItemButton>
                   );
                 })}
-              </div>
+              </List>
             )}
-          </div>
-        )}
+
+            <Divider sx={{ borderColor: "#EEF3FA" }} />
+            <Stack
+              direction="row"
+              sx={{ px: 2, py: 1, bgcolor: "#F8FAFF", alignItems: "center", justifyContent: "space-between" }}
+            >
+              <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+                <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                  <Box
+                    component="kbd"
+                    sx={{
+                      px: 0.75,
+                      py: 0.25,
+                      fontSize: "10px",
+                      fontWeight: 600,
+                      color: "#4B5B7C",
+                      bgcolor: "#FFFFFF",
+                      border: "1px solid #DCE7F5",
+                      borderRadius: "5px",
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    ↑↓
+                  </Box>
+                  <Typography sx={{ fontSize: "11px", color: "#5B6B8A" }}>Navigate</Typography>
+                </Stack>
+                <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                  <Box
+                    component="kbd"
+                    sx={{
+                      px: 0.75,
+                      py: 0.25,
+                      fontSize: "10px",
+                      fontWeight: 600,
+                      color: "#4B5B7C",
+                      bgcolor: "#FFFFFF",
+                      border: "1px solid #DCE7F5",
+                      borderRadius: "5px",
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    ↵
+                  </Box>
+                  <Typography sx={{ fontSize: "11px", color: "#5B6B8A" }}>Open</Typography>
+                </Stack>
+              </Stack>
+              <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                <Box
+                  component="kbd"
+                  sx={{
+                    px: 0.75,
+                    py: 0.25,
+                    fontSize: "10px",
+                    fontWeight: 600,
+                    color: "#4B5B7C",
+                    bgcolor: "#FFFFFF",
+                    border: "1px solid #DCE7F5",
+                    borderRadius: "5px",
+                    lineHeight: 1.2,
+                  }}
+                >
+                  Esc
+                </Box>
+                <Typography sx={{ fontSize: "11px", color: "#5B6B8A" }}>Close</Typography>
+              </Stack>
+            </Stack>
+          </Paper>
+        </Fade>
       </div>
     </div>
 
