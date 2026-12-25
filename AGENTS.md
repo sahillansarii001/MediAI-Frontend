@@ -28,7 +28,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 
 - Framework: Next.js 16 (App Router, Turbopack, React Compiler enabled), React 19, TypeScript
 - Styling: Tailwind CSS 4, PostCSS, `clsx`, `tailwind-merge`, `lucide-react`, `Manrope` + `Inter` + `JetBrains Mono` fonts
-- Motion and UI: `framer-motion`, `@radix-ui/react-tabs`, `react-hot-toast`
+- Motion and UI: `framer-motion`, `@radix-ui/react-tabs`, `@mui/material`, `react-hot-toast`
 - Networking and real-time: Axios (`src/lib/apiClient.ts`), `socket.io-client` (`src/lib/socketClient.ts`), native WebRTC
 - Client ML/media: `@vladmandic/face-api`, `browser-image-compression`, `jspdf`
 
@@ -193,6 +193,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/components/emergency/FloatingEmergencyScanButton.tsx`: Floating link button to `/emergency-scan`.
 - `src/components/emergency/GuestSosModal.tsx`: Public SOS trigger modal sending GPS coordinates without login.
 - `src/components/landing/BowlGlowCanvas.tsx`: Fixed `96×60` signed-distance-field canvas rendering the scroll-reactive sky-cyan bowl glow.
+- `src/components/landing/DarkSplitSection.tsx`: Material UI (`@mui/material`) + `unslop` dark split section with ruled pillar rows, primary/secondary actions, scroll-revealed headline, and full-bleed ecosystem visual.
 - `src/components/landing/LandingData.ts`: Typed data for landing navigation, ecosystem workspaces, verified specialists, benchmarks, and FAQ items.
 - `src/components/landing/LetterReveal.tsx`: Word-preserving character splitter and blur/color reveal painter for hero, statement, and dark-split headlines.
 - `src/components/landing/LandingSections.tsx`: Modular Stitch-aligned landing page sections (hero stage, ecosystem switcher, consultation preview, OCR vault & emergency ID, interactive report approval workflow, filterable doctors, benchmarks, FAQ).

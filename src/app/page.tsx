@@ -7,6 +7,7 @@ import Logo from "@/components/shared/Logo";
 import { GuestSosModal } from "@/components/emergency/GuestSosModal";
 import { FloatingEmergencyScanButton } from "@/components/emergency/FloatingEmergencyScanButton";
 import { BowlGlowCanvas } from "@/components/landing/BowlGlowCanvas";
+import { DarkSplitSection } from "@/components/landing/DarkSplitSection";
 import {
   paintRevealChars,
   REVEAL_COLORS,
@@ -345,48 +346,13 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Scene 3: Dark Split */}
-        <section
-          ref={splitRef}
-          id="split"
-          className="relative z-20 bg-[#0e1f3d] text-white min-h-screen grid grid-cols-1 md:grid-cols-[58.3%_41.7%] grid-rows-[auto_70vh] md:grid-rows-none"
-        >
-          <div className="relative pl-[var(--hal-gut)] md:pb-[10vh] before:content-[''] before:absolute before:left-[var(--hal-gut)] before:top-0 before:bottom-0 before:w-px before:bg-white/[0.12]">
-            <h2
-              ref={h2Ref}
-              className="font-normal text-[clamp(32px,3.15vw,48px)] leading-[1.08] tracking-[-0.03em] pt-[16vh] md:pt-[21vh] pr-[6vw] md:pr-0 pl-[6vw] md:pl-[6.2vw]"
-            >
-              Connected care that works
-              <br />
-              like clinicians do
-            </h2>
-
-            <div
-              className={`hal-row mt-[6.4vh] border-t border-white/[0.12] grid grid-cols-1 md:grid-cols-[1fr_1.05fr] gap-6 pt-[3vh] pr-[6vw] pb-[6vh] md:pb-0 pl-[6vw] md:pl-[6.2vw] ${
-                rowOn ? "on" : ""
-              }`}
-            >
-              <h3 className="font-normal text-[clamp(17px,1.4vw,21px)] tracking-[-0.015em]">
-                Patients &amp; clinicians
-              </h3>
-              <p className="text-[clamp(13px,1.1vw,16px)] leading-[1.38] text-white/50 max-w-[20em]">
-                <strong className="text-white font-medium">
-                  Triage faster. Document less. Stop chasing records.
-                </strong>{" "}
-                MediAI runs scheduling, OCR vaults, video consults, and physician-approved drafts — so your team stays focused on care and safety.
-              </p>
-            </div>
-          </div>
-
-          <div className="relative overflow-hidden bg-[#091426]">
-            <img
-              ref={mediaRef}
-              src="/landing/hero-ecosystem.jpg"
-              alt="Connected hospital clinical wing, physician telemedicine suite, and patient care space"
-              className="absolute inset-0 w-full h-full object-cover origin-[50%_60%] scale-[1.08] will-change-transform"
-            />
-          </div>
-        </section>
+        {/* Scene 3: Dark Split (MUI + unslop) */}
+        <DarkSplitSection
+          splitRef={splitRef}
+          h2Ref={h2Ref}
+          mediaRef={mediaRef}
+          rowOn={rowOn}
+        />
 
         {/* Below-the-fold interactive MediAI sections on solid background */}
         <div className="relative z-20 bg-white font-sans">
