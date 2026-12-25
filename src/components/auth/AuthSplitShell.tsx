@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Box from "@mui/material/Box";
 import Button, { type ButtonProps } from "@mui/material/Button";
@@ -156,7 +157,19 @@ export default function AuthSplitShell({
   desktopCardWidth = "min(45vw, 620px)",
 }: AuthSplitShellProps) {
   const [slideIdx, setSlideIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   const slide = slides[slideIdx] ?? slides[0];
+
+  useEffect(() => {
+    if (slides.length <= 1 || isPaused || prefersReducedMotion) return;
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % slides.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [slides.length, isPaused, prefersReducedMotion, slideIdx]);
+
+  const ease = [0.22, 0.7, 0.2, 1] as const;
 
   return (
     <Box
@@ -287,24 +300,56 @@ export default function AuthSplitShell({
             </Typography>
           </Stack>
 
-          <Box sx={{ maxWidth: 480 }}>
-            <Typography
-              sx={{
-                fontFamily: "var(--font-inter-tight), sans-serif",
-                fontSize: "clamp(22px, 5vw, 32px)",
-                fontWeight: 600,
-                lineHeight: 1.12,
-                letterSpacing: "-0.025em",
-                mb: 1,
-              }}
-            >
-              {slide.line1}
-              <br />
-              {slide.line2}
-            </Typography>
-            <Typography sx={{ fontSize: 13.5, lineHeight: 1.45, color: "rgba(255,255,255,0.85)" }}>
-              {slide.subline}
-            </Typography>
+          <Box
+            sx={{ maxWidth: 480 }}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`m-${slideIdx}`}
+                initial={prefersReducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, transition: { duration: 0.24 } }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    fontSize: "clamp(22px, 5vw, 32px)",
+                    fontWeight: 600,
+                    lineHeight: 1.12,
+                    letterSpacing: "-0.025em",
+                    mb: 1,
+                  }}
+                >
+                  <motion.span
+                    style={{ display: "block" }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.48, delay: 0, ease }}
+                  >
+                    {slide.line1}
+                  </motion.span>
+                  <motion.span
+                    style={{ display: "block" }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.48, delay: 0.11, ease }}
+                  >
+                    {slide.line2}
+                  </motion.span>
+                </Typography>
+                <motion.div
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.48, delay: 0.22, ease }}
+                >
+                  <Typography sx={{ fontSize: 13.5, lineHeight: 1.45, color: "rgba(255,255,255,0.85)" }}>
+                    {slide.subline}
+                  </Typography>
+                </motion.div>
+              </motion.div>
+            </AnimatePresence>
           </Box>
         </Box>
       </Box>
@@ -398,46 +443,68 @@ export default function AuthSplitShell({
         </Stack>
 
         {/* Bottom-left pitch & interactive slider dots */}
-        <Box sx={{ maxWidth: 580 }}>
-          <Typography
-            key={`h-${slideIdx}`}
-            component="h1"
-            sx={{
-              fontFamily: "var(--font-inter-tight), sans-serif",
-              fontSize: "clamp(36px, 3.6vw, 52px)",
-              fontWeight: 600,
-              lineHeight: 1.1,
-              letterSpacing: "-0.03em",
-              color: "#FFFFFF",
-              mb: 1.75,
-              animation: "authFadeUp 420ms cubic-bezier(0.22, 0.7, 0.2, 1)",
-              "@keyframes authFadeUp": {
-                from: { opacity: 0, transform: "translateY(10px)" },
-                to: { opacity: 1, transform: "translateY(0)" },
-              },
-              "@media (prefers-reduced-motion: reduce)": { animation: "none" },
-            }}
-          >
-            {slide.line1}
-            <br />
-            {slide.line2}
-          </Typography>
+        <Box
+          sx={{ maxWidth: 620 }}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`d-${slideIdx}`}
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6, transition: { duration: 0.26, ease } }}
+            >
+              <Typography
+                component="h1"
+                sx={{
+                  fontFamily: "var(--font-inter-tight), sans-serif",
+                  fontSize: "clamp(32px, 3.2vw, 46px)",
+                  fontWeight: 600,
+                  lineHeight: 1.12,
+                  letterSpacing: "-0.03em",
+                  color: "#FFFFFF",
+                  mb: 1.75,
+                }}
+              >
+                <motion.span
+                  style={{ display: "block" }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0, ease }}
+                >
+                  {slide.line1}
+                </motion.span>
+                <motion.span
+                  style={{ display: "block" }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.12, ease }}
+                >
+                  {slide.line2}
+                </motion.span>
+              </Typography>
 
-          <Typography
-            key={`s-${slideIdx}`}
-            sx={{
-              fontFamily: "var(--font-inter-tight), sans-serif",
-              fontSize: 16.5,
-              lineHeight: 1.45,
-              color: "rgba(255,255,255,0.88)",
-              maxWidth: 490,
-              mb: 3.5,
-              animation: "authFadeUp 480ms cubic-bezier(0.22, 0.7, 0.2, 1)",
-              "@media (prefers-reduced-motion: reduce)": { animation: "none" },
-            }}
-          >
-            {slide.subline}
-          </Typography>
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.24, ease }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    fontSize: 16.5,
+                    lineHeight: 1.45,
+                    color: "rgba(255,255,255,0.88)",
+                    maxWidth: 490,
+                    mb: 3.5,
+                  }}
+                >
+                  {slide.subline}
+                </Typography>
+              </motion.div>
+            </motion.div>
+          </AnimatePresence>
 
           <Stack direction="row" spacing={1} sx={{ alignItems: "center" }} role="tablist" aria-label="Platform highlights">
             {slides.map((_, idx) => {
