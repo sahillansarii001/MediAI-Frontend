@@ -128,15 +128,8 @@ export function SplashScreen() {
               </defs>
             </svg>
 
-            {/* Logo hub with shockwave ring */}
+            {/* Logo hub */}
             <div className="relative mb-6 flex items-center justify-center">
-              <motion.div
-                aria-hidden="true"
-                initial={{ scale: 0.65, opacity: 0.85 }}
-                animate={{ scale: 2.1, opacity: 0 }}
-                transition={{ duration: 1.15, delay: 0.25, ease: [0.22, 0.7, 0.2, 1] }}
-                className="absolute h-20 w-20 rounded-2xl border border-[#2fe0d0]/70"
-              />
               <motion.div
                 initial={{ scale: 0.6, opacity: 0, rotate: -10 }}
                 animate={{ scale: 1, opacity: 1, rotate: 0 }}
