@@ -213,6 +213,8 @@ export default function AuthSplitShell({
             height: "100%",
             objectFit: "cover",
             objectPosition: "center",
+            transform: "scale(1.18)",
+            transformOrigin: "100% 50%",
           }}
         />
         {/* Soft readability washes */}
@@ -221,7 +223,7 @@ export default function AuthSplitShell({
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(90deg, rgba(8,18,36,0.68) 0%, rgba(8,18,36,0.22) 48%, rgba(8,18,36,0.12) 100%)",
+              "linear-gradient(90deg, rgba(8,18,36,0.34) 0%, rgba(8,18,36,0.12) 45%, rgba(8,18,36,0.06) 100%)",
           }}
         />
         <Box
@@ -229,7 +231,7 @@ export default function AuthSplitShell({
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(180deg, rgba(8,18,36,0.45) 0%, rgba(8,18,36,0) 24%, rgba(8,18,36,0.78) 100%)",
+              "linear-gradient(180deg, rgba(8,18,36,0.28) 0%, rgba(8,18,36,0) 26%, rgba(8,18,36,0.74) 100%)",
           }}
         />
 
