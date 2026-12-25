@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { useState } from "react"
+import { motion } from "framer-motion"
 import Logo from "@/components/shared/Logo"
 import {
   Activity,
@@ -188,49 +189,62 @@ export function Sidebar({ role }) {
                     collapsed ? "justify-center rounded-xl px-0" : "pl-4 pr-4",
                     isActive
                       ? isDestructive
-                        ? collapsed
-                          ? "bg-red-500/20 text-red-200 font-semibold"
-                          : "bg-[#FFF0F0] text-[#B81D1D] font-semibold rounded-l-full"
-                        : collapsed
-                          ? "bg-[#F8FAFF] text-[#0b1d3a] font-semibold"
-                          : "bg-[#F8FAFF] text-[#0b1d3a] font-semibold rounded-l-full"
+                        ? "z-10 text-[#B81D1D] font-semibold"
+                        : "z-10 text-[#0b1d3a] font-semibold"
                       : isDestructive
-                        ? "text-red-300/90 hover:bg-red-500/15 hover:text-red-200 rounded-l-full"
-                        : "text-[#C8D7EC] hover:bg-white/10 hover:text-white rounded-l-full"
+                        ? "text-red-300/90 hover:bg-red-500/15 hover:text-red-200 rounded-full mr-3"
+                        : "text-[#C8D7EC] hover:bg-white/10 hover:text-white rounded-full mr-3"
                   )}
                   title={collapsed ? item.name : undefined}
                 >
-                  {/* Inverted concave corner fillets merging active pill into workspace */}
-                  {isActive && !collapsed && (
-                    <>
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -top-5 right-0 h-5 w-5"
-                        style={{
-                          background: isDestructive
-                            ? "radial-gradient(circle at 0 0, transparent 20px, #FFF0F0 20.5px)"
-                            : "radial-gradient(circle at 0 0, transparent 20px, #F8FAFF 20.5px)",
-                        }}
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -bottom-5 right-0 h-5 w-5"
-                        style={{
-                          background: isDestructive
-                            ? "radial-gradient(circle at 0 100%, transparent 20px, #FFF0F0 20.5px)"
-                            : "radial-gradient(circle at 0 100%, transparent 20px, #F8FAFF 20.5px)",
-                        }}
-                      />
-                    </>
+                  {/* Smooth gliding active pill + concave corner fillets */}
+                  {isActive && (
+                    <motion.div
+                      layoutId="sidebarActiveTab"
+                      transition={{ duration: 0.34, ease: [0.22, 0.7, 0.2, 1] }}
+                      className={cn(
+                        "pointer-events-none absolute inset-0 z-0",
+                        collapsed
+                          ? isDestructive
+                            ? "rounded-xl bg-red-500/20"
+                            : "rounded-xl bg-[#F8FAFF]"
+                          : isDestructive
+                            ? "rounded-l-full bg-[#FFF0F0]"
+                            : "rounded-l-full bg-[#F8FAFF]"
+                      )}
+                    >
+                      {!collapsed && (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -top-5 right-0 h-5 w-5"
+                            style={{
+                              background: isDestructive
+                                ? "radial-gradient(circle at 0 0, transparent 20px, #FFF0F0 20.5px)"
+                                : "radial-gradient(circle at 0 0, transparent 20px, #F8FAFF 20.5px)",
+                            }}
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -bottom-5 right-0 h-5 w-5"
+                            style={{
+                              background: isDestructive
+                                ? "radial-gradient(circle at 0 100%, transparent 20px, #FFF0F0 20.5px)"
+                                : "radial-gradient(circle at 0 100%, transparent 20px, #F8FAFF 20.5px)",
+                            }}
+                          />
+                        </>
+                      )}
+                    </motion.div>
                   )}
                   <item.icon className={cn(
-                    "h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-105",
+                    "relative z-10 h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-105",
                     isActive && isDestructive ? "text-[#D92D20]" :
                       isActive ? "text-[#2855FF]" :
                         isDestructive ? "text-red-300" :
                           "text-[#9BB0CE] group-hover:text-[#2fe0d0]"
                   )} />
-                  {!collapsed && <span className="truncate">{item.name}</span>}
+                  {!collapsed && <span className="relative z-10 truncate">{item.name}</span>}
                 </Link>
               )
             })}
