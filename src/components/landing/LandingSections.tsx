@@ -2310,85 +2310,231 @@ export function FaqSection() {
   const [expanded, setExpanded] = useState<number | false>(0);
 
   return (
-    <Box component="section" id="faq" sx={{ py: { xs: 8, md: 11 }, bgcolor: "#F4F8FF" }}>
-      <Box className="max-w-3xl mx-auto px-4 sm:px-8 space-y-8">
-        <ScrollReveal direction="up">
-        <Box sx={{ textAlign: "center" }}>
-          <Typography
-            sx={{
-              fontFamily: "var(--font-mono), monospace",
-              fontSize: 12,
-              fontWeight: 500,
-              color: "#2855FF",
-              mb: 1.5,
-              fontVariantNumeric: "tabular-nums",
-            }}
-          >
-            05 FAQ
-          </Typography>
-          <Typography
-            component="h2"
-            sx={{
-              fontFamily: "var(--font-display), sans-serif",
-              fontSize: "clamp(28px, 3vw, 40px)",
-              fontWeight: 600,
-              lineHeight: 1.12,
-              letterSpacing: "-0.025em",
-              color: "#101B36",
-            }}
-          >
-            Clear answers on how MediAI works
-          </Typography>
-        </Box>
-        </ScrollReveal>
-
-        <ScrollReveal direction="up" delay={0.08}>
-        <Stack spacing={1.5}>
-          {LANDING_FAQ_ITEMS.map((item, idx) => (
-            <Accordion
-              key={item.question}
-              expanded={expanded === idx}
-              onChange={(_, isExp) => setExpanded(isExp ? idx : false)}
-              elevation={0}
-              disableGutters
-              sx={{
-                borderRadius: "14px !important",
-                border: "1px solid",
-                borderColor: expanded === idx ? "#2855FF" : "#DCE7F5",
-                bgcolor: "#FFFFFF",
-                overflow: "hidden",
-                transition: "border-color 200ms ease",
-                "&::before": { display: "none" },
-              }}
-            >
-              <AccordionSummary
-                expandIcon={<ChevronDown size={18} strokeWidth={1.6} color="#4B5B7C" />}
+    <Box
+      component="section"
+      id="faq"
+      className="medical-grid"
+      sx={{ py: { xs: 8, md: 11 }, bgcolor: "#F4F8FF" }}
+    >
+      <Box className="max-w-7xl mx-auto px-4 sm:px-8">
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", lg: "0.88fr 1.12fr" },
+            gap: { xs: 4, lg: 6 },
+            alignItems: "start",
+          }}
+        >
+          {/* Left sticky editorial column */}
+          <ScrollReveal direction="left">
+            <Box sx={{ position: { lg: "sticky" }, top: { lg: 104 } }}>
+              <Typography
                 sx={{
-                  px: 2.75,
-                  py: 1,
-                  "& .MuiAccordionSummary-content": { my: 1 },
+                  fontFamily: "var(--font-mono), monospace",
+                  fontSize: 12,
+                  fontWeight: 500,
+                  letterSpacing: "0.08em",
+                  color: "#2855FF",
+                  mb: 1.5,
+                  fontVariantNumeric: "tabular-nums",
+                }}
+              >
+                05 — FAQ
+              </Typography>
+              <Typography
+                component="h2"
+                sx={{
+                  fontFamily: "var(--font-display), sans-serif",
+                  fontSize: "clamp(28px, 3vw, 40px)",
+                  fontWeight: 600,
+                  lineHeight: 1.12,
+                  letterSpacing: "-0.025em",
+                  color: "#0b1d3a",
+                  mb: 1.75,
+                }}
+              >
+                Clear answers on how MediAI works
+              </Typography>
+              <Typography sx={{ fontSize: 15, lineHeight: 1.6, color: "#4B5B7C", mb: 3.5, maxWidth: "42ch" }}>
+                Everything patients and clinicians ask about symptom routing, doctor verification, OCR vaults, and Emergency SOS.
+              </Typography>
+
+              <Paper
+                elevation={0}
+                sx={{
+                  p: 2.75,
+                  borderRadius: "16px",
+                  bgcolor: "#0b1d3a",
+                  color: "#FFFFFF",
+                  border: "1px solid rgba(47, 224, 208, 0.2)",
+                  boxShadow: "0 20px 44px -22px rgba(11, 29, 58, 0.5)",
                 }}
               >
                 <Typography
                   sx={{
                     fontFamily: "var(--font-display), sans-serif",
-                    fontSize: 15.5,
-                    fontWeight: 500,
-                    color: "#101B36",
+                    fontSize: 16.5,
+                    fontWeight: 600,
+                    color: "#FFFFFF",
+                    mb: 0.75,
                   }}
                 >
-                  {item.question}
+                  Ready to explore MediAI?
                 </Typography>
-              </AccordionSummary>
-              <AccordionDetails sx={{ px: 2.75, pt: 0, pb: 2.5 }}>
-                <Typography sx={{ fontSize: 14, lineHeight: 1.6, color: "#4B5B7C" }}>
-                  {item.answer}
+                <Typography sx={{ fontSize: 13.5, lineHeight: 1.5, color: "rgba(255,255,255,0.76)", mb: 2.25 }}>
+                  Create your patient workspace or review the emergency face-scan tool.
                 </Typography>
-              </AccordionDetails>
-            </Accordion>
-          ))}
-        </Stack>
-        </ScrollReveal>
+                <Stack direction="row" spacing={1.5} sx={{ flexWrap: "wrap", alignItems: "center" }}>
+                  <Button
+                    component={Link}
+                    href="/register"
+                    variant="contained"
+                    disableElevation
+                    endIcon={<ArrowRight size={15} strokeWidth={1.8} />}
+                    sx={{
+                      borderRadius: "999px",
+                      bgcolor: "#2fe0d0",
+                      color: "#0b1d3a",
+                      px: 2.25,
+                      py: 0.9,
+                      fontFamily: "var(--font-inter-tight), sans-serif",
+                      fontSize: 13.5,
+                      fontWeight: 600,
+                      textTransform: "none",
+                      transition: "transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 180ms ease",
+                      "&:hover": {
+                        bgcolor: "#4ef0e1",
+                        transform: "translateY(-1.5px)",
+                      },
+                      "&:active": {
+                        transform: "scale(0.965)",
+                      },
+                    }}
+                  >
+                    Get started
+                  </Button>
+                  <Button
+                    component={Link}
+                    href="/emergency-scan"
+                    variant="text"
+                    sx={{
+                      borderRadius: "999px",
+                      color: "#FFFFFF",
+                      px: 1.75,
+                      py: 0.9,
+                      fontSize: 13.5,
+                      fontWeight: 500,
+                      textTransform: "none",
+                      "&:hover": { bgcolor: "rgba(255,255,255,0.1)" },
+                    }}
+                  >
+                    Emergency scan
+                  </Button>
+                </Stack>
+              </Paper>
+            </Box>
+          </ScrollReveal>
+
+          {/* Right numbered accordion stack */}
+          <ScrollReveal direction="right" delay={0.08}>
+            <Stack spacing={1.75}>
+              {LANDING_FAQ_ITEMS.map((item, idx) => {
+                const isOpen = expanded === idx;
+                const stepNum = String(idx + 1).padStart(2, "0");
+                return (
+                  <Accordion
+                    key={item.question}
+                    expanded={isOpen}
+                    onChange={(_, isExp) => setExpanded(isExp ? idx : false)}
+                    elevation={0}
+                    disableGutters
+                    sx={{
+                      borderRadius: "16px !important",
+                      border: "1px solid",
+                      borderColor: isOpen ? "#2855FF" : "#DCE7F5",
+                      bgcolor: "#FFFFFF",
+                      overflow: "hidden",
+                      boxShadow: isOpen
+                        ? "0 18px 40px -22px rgba(40, 85, 255, 0.28)"
+                        : "0 4px 16px -12px rgba(11, 29, 58, 0.08)",
+                      transition:
+                        "border-color 220ms ease, box-shadow 260ms ease, transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                      "&:hover": {
+                        borderColor: isOpen ? "#2855FF" : "#B8CAE4",
+                        transform: "translateY(-1.5px)",
+                      },
+                      "&::before": { display: "none" },
+                    }}
+                  >
+                    <AccordionSummary
+                      expandIcon={
+                        <Box
+                          sx={{
+                            width: 30,
+                            height: 30,
+                            borderRadius: "9999px",
+                            bgcolor: isOpen ? "#0b1d3a" : "#F4F8FF",
+                            color: isOpen ? "#2fe0d0" : "#4B5B7C",
+                            border: "1px solid",
+                            borderColor: isOpen ? "#0b1d3a" : "#DCE7F5",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            transition:
+                              "background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                          }}
+                        >
+                          <ChevronDown size={16} strokeWidth={1.8} />
+                        </Box>
+                      }
+                      sx={{
+                        px: { xs: 2.25, sm: 3 },
+                        py: 1.25,
+                        "& .MuiAccordionSummary-expandIconWrapper": {
+                          transition: "transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                        },
+                        "& .MuiAccordionSummary-content": { my: 0.75 },
+                      }}
+                    >
+                      <Stack direction="row" spacing={1.75} sx={{ alignItems: "center", pr: 1 }}>
+                        <Typography
+                          component="span"
+                          sx={{
+                            fontFamily: "var(--font-mono), monospace",
+                            fontSize: 12,
+                            fontWeight: 600,
+                            color: isOpen ? "#2855FF" : "#898D94",
+                            fontVariantNumeric: "tabular-nums",
+                            flexShrink: 0,
+                          }}
+                        >
+                          {stepNum}
+                        </Typography>
+                        <Typography
+                          sx={{
+                            fontFamily: "var(--font-display), sans-serif",
+                            fontSize: { xs: 15, sm: 16 },
+                            fontWeight: 600,
+                            color: "#0b1d3a",
+                          }}
+                        >
+                          {item.question}
+                        </Typography>
+                      </Stack>
+                    </AccordionSummary>
+                    <AccordionDetails sx={{ px: { xs: 2.25, sm: 3 }, pt: 0, pb: 2.75 }}>
+                      <Box sx={{ pl: { xs: 0, sm: 4.25 }, borderTop: "1px solid #F0F4FA", pt: 1.75 }}>
+                        <Typography sx={{ fontSize: 14, lineHeight: 1.65, color: "#4B5B7C" }}>
+                          {item.answer}
+                        </Typography>
+                      </Box>
+                    </AccordionDetails>
+                  </Accordion>
+                );
+              })}
+            </Stack>
+          </ScrollReveal>
+        </Box>
       </Box>
     </Box>
   );
