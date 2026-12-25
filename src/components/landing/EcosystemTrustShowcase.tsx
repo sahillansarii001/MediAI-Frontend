@@ -79,7 +79,7 @@ export function EcosystemTrustShowcase() {
   const [activeZone, setActiveZone] = useState<ZoneId | null>(null);
 
   return (
-    <div className="w-full max-w-7xl mx-auto mt-10 md:mt-14 space-y-8 md:space-y-10">
+    <div className="w-full max-w-7xl mx-auto mt-16 md:mt-24 space-y-10 md:space-y-14">
       {/* Separate editorial heading & CTA block */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
         <div className="lg:col-span-7 space-y-3">
@@ -131,7 +131,7 @@ export function EcosystemTrustShowcase() {
 
       {/* Main 3D connected healthcare installation */}
       <div
-        className="hal-fade-up relative mt-4 md:mt-8 rounded-[24px] overflow-hidden border border-[#DCE7F5]/90 bg-[#EAF5FF] shadow-[0_28px_70px_-24px_rgba(11,29,58,0.18)]"
+        className="hal-fade-up relative mt-8 md:mt-14 rounded-[24px] overflow-hidden border border-[#DCE7F5]/90 bg-[#EAF5FF] shadow-[0_28px_70px_-24px_rgba(11,29,58,0.18)]"
         style={{ "--d": "1.28s" } as React.CSSProperties}
       >
         <div className="relative aspect-[16/9] w-full">
