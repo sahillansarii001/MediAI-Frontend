@@ -192,25 +192,25 @@ export default function PatientDashboard() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap sm:flex-nowrap shrink-0">
           <button
             type="button"
             onClick={() => setIsManualModalOpen(true)}
-            className="dash-btn inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#0b1d3a] hover:border-[#2855FF] hover:text-[#2855FF] cursor-pointer shadow-2xs"
+            className="dash-btn inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#0b1d3a] hover:border-[#2855FF] hover:text-[#2855FF] cursor-pointer shadow-2xs whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5 text-[#2855FF]" />
             Log Vitals
           </button>
           <Link
             href="/patient/symptom-checker"
-            className="dash-btn inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#0b1d3a] hover:bg-[#142d56] text-white text-xs font-semibold shadow-xs"
+            className="dash-btn inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#0b1d3a] hover:bg-[#142d56] text-white text-xs font-semibold shadow-xs whitespace-nowrap"
           >
             <Activity className="w-3.5 h-3.5 text-[#2fe0d0]" />
             Start AI Checkup
           </Link>
           <Link
             href="/patient/emergency"
-            className="dash-btn inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#FFF0F0] border border-[#F7CACA] text-xs font-semibold text-[#B81D1D] hover:bg-[#FFE3E3]"
+            className="dash-btn inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#FFF0F0] border border-[#F7CACA] text-xs font-semibold text-[#B81D1D] hover:bg-[#FFE3E3] whitespace-nowrap"
           >
             <AlertTriangle className="w-3.5 h-3.5" />
             Emergency SOS
@@ -231,7 +231,7 @@ export default function PatientDashboard() {
           </div>
           <div className="text-2xl sm:text-3xl font-bold text-[#0b1d3a] tabular-nums">
             {latestVitals?.heartRate ? `${latestVitals.heartRate}` : "--"}
-            <span className="text-xs font-medium text-[#898D94] ml-1.5">bpm</span>
+            <span className="text-xs font-medium text-[#64748B] ml-1.5">bpm</span>
           </div>
           <p className="text-xs mt-1.5 font-medium text-[#4B5B7C]">
             {latestVitals?.heartRate
@@ -255,7 +255,7 @@ export default function PatientDashboard() {
             {latestVitals?.systolicBP && latestVitals?.diastolicBP
               ? `${latestVitals.systolicBP}/${latestVitals.diastolicBP}`
               : "--"}
-            <span className="text-xs font-medium text-[#898D94] ml-1.5">mmHg</span>
+            <span className="text-xs font-medium text-[#64748B] ml-1.5">mmHg</span>
           </div>
           <p className="text-xs mt-1.5 font-medium text-[#4B5B7C]">
             {latestVitals?.systolicBP
@@ -277,7 +277,7 @@ export default function PatientDashboard() {
           </div>
           <div className="text-2xl sm:text-3xl font-bold text-[#0b1d3a] tabular-nums">
             {latestVitals?.oxygenLevel ? `${latestVitals.oxygenLevel}` : "--"}
-            <span className="text-xs font-medium text-[#898D94] ml-1.5">%</span>
+            <span className="text-xs font-medium text-[#64748B] ml-1.5">%</span>
           </div>
           <p className="text-xs mt-1.5 font-medium text-[#4B5B7C]">
             {latestVitals?.oxygenLevel
@@ -455,24 +455,36 @@ export default function PatientDashboard() {
               </div>
             ) : (
               <div className="space-y-2.5">
-                {reminders.slice(0, 3).map((rem) => (
-                  <div
-                    key={rem._id}
-                    className="p-3.5 rounded-xl bg-[#F8FAFF] border border-[#DCE7F5] flex items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#0b1d3a] truncate">
-                        {rem.medicineName || rem.name}
-                      </p>
-                      <p className="text-xs text-[#4B5B7C] truncate">
-                        {rem.dosage} • {rem.frequency}
-                      </p>
+                {reminders.slice(0, 3).map((rem) => {
+                  const rawName = String(rem.medicineName || rem.name || "").trim();
+                  const formattedName = rawName
+                    ? rawName.charAt(0).toUpperCase() + rawName.slice(1)
+                    : "Medication";
+                  const scheduleDetails = [rem.dosage, rem.frequency, rem.instructions]
+                    .map((val) => (typeof val === "string" ? val.trim() : ""))
+                    .filter(Boolean)
+                    .join(" • ");
+                  return (
+                    <div
+                      key={rem._id}
+                      className="p-3.5 rounded-xl bg-[#F8FAFF] border border-[#DCE7F5] flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-[#0b1d3a] truncate">
+                          {formattedName}
+                        </p>
+                        {scheduleDetails && (
+                          <p className="text-xs text-[#4B5B7C] truncate">
+                            {scheduleDetails}
+                          </p>
+                        )}
+                      </div>
+                      <span className="px-2.5 py-1 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#16865D] shrink-0 tabular-nums">
+                        {rem.time || "Daily"}
+                      </span>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#16865D] shrink-0 tabular-nums">
-                      {rem.time || "Daily"}
-                    </span>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
@@ -486,14 +498,14 @@ export default function PatientDashboard() {
                 className="p-3.5 rounded-xl bg-white/8 hover:bg-white/14 border border-white/10 transition-colors flex flex-col gap-1.5"
               >
                 <Activity className="w-4 h-4 text-[#2fe0d0]" />
-                <span className="text-xs font-semibold">Symptom Triage</span>
+                <span className="text-xs font-semibold">Symptom Checker</span>
               </Link>
               <Link
                 href="/patient/prescription-ocr"
                 className="p-3.5 rounded-xl bg-white/8 hover:bg-white/14 border border-white/10 transition-colors flex flex-col gap-1.5"
               >
                 <FileText className="w-4 h-4 text-[#55D8F2]" />
-                <span className="text-xs font-semibold">Prescription OCR</span>
+                <span className="text-xs font-semibold">Scan Prescription</span>
               </Link>
               <Link
                 href="/patient/doctor-recommendation"

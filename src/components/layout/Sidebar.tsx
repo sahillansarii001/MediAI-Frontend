@@ -50,7 +50,7 @@ export function Sidebar({ role }) {
       { name: "Notifications", href: "/patient/notifications", icon: Bell },
       { name: "Doctor Chat", href: "/patient/chat", icon: MessageSquare },
       { name: "Health Reports", href: "/patient/reports", icon: FileText },
-      { name: "Prescription OCR", href: "/patient/prescription-ocr", icon: ScanLine },
+      { name: "Scan Prescription", href: "/patient/prescription-ocr", icon: ScanLine },
       { name: "Medicine Reminders", href: "/patient/reminders", icon: Clock },
       { name: "Pharmacy Delivery", href: "/patient/pharmacy", icon: Truck },
       { name: "Health Records", href: "/patient/records", icon: FolderHeart },
@@ -152,18 +152,24 @@ export function Sidebar({ role }) {
                 <p className="font-display text-[17px] font-bold tracking-tight text-white leading-tight">
                   MediAI
                 </p>
-                <p className="text-[11.5px] font-medium text-[#9BB0CE] leading-tight capitalize truncate">
+                <p className="text-[11.5px] font-medium text-[#9BB0CE] leading-tight truncate">
                   {role === "admin"
                     ? "Hospital Portal"
                     : role === "super_admin"
                       ? "Platform Admin"
-                      : `${role} Portal`}
+                      : role === "patient"
+                        ? "Patient Portal"
+                        : role === "doctor"
+                          ? "Doctor Portal"
+                          : `${String(role || "").charAt(0).toUpperCase()}${String(role || "").slice(1)} Portal`}
                 </p>
               </div>
             )}
           </div>
           <button
+            type="button"
             onClick={toggleCollapse}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             className={cn(
               "hidden sm:flex p-1.5 rounded-lg text-white/45 hover:bg-white/10 hover:text-[#2fe0d0] transition-colors",
               collapsed ? "absolute right-1 top-1/2 -translate-y-1/2 scale-75" : ""
