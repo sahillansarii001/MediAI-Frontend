@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useReducedMotion } from "framer-motion";
 import {
   Check,
   ChevronDown,
@@ -536,12 +537,27 @@ export function ConsultationPreviewSection() {
   const [mode, setMode] = useState<"HD video" | "HD voice" | "Live chat">("HD video");
   const [micOn, setMicOn] = useState(true);
   const [camOn, setCamOn] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const modes = [
     { id: "HD video" as const, label: "Video", icon: Video },
     { id: "HD voice" as const, label: "Voice", icon: Phone },
     { id: "Live chat" as const, label: "Chat", icon: MessageSquare },
   ];
+
+  useEffect(() => {
+    if (isPaused || prefersReducedMotion) return;
+    const order: Array<"HD video" | "HD voice" | "Live chat"> = [
+      "HD video",
+      "HD voice",
+      "Live chat",
+    ];
+    const timer = setInterval(() => {
+      setMode((prev) => order[(order.indexOf(prev) + 1) % order.length]);
+    }, 2600);
+    return () => clearInterval(timer);
+  }, [isPaused, prefersReducedMotion, mode]);
 
   return (
     <Box className="max-w-7xl mx-auto px-4 sm:px-8">
@@ -570,6 +586,8 @@ export function ConsultationPreviewSection() {
       <ScrollReveal direction="up" delay={0.08}>
       <Paper
         elevation={0}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
         sx={{
           p: { xs: 2, sm: 3 },
           borderRadius: "20px",
