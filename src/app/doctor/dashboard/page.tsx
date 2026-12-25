@@ -358,7 +358,7 @@ export default function DoctorDashboard() {
               Access telemetry scanner, AI prescription verification, or adjust daily clinic availability.
             </p>
             <div className="space-y-2">
-              <Link href="/doctor/emergency-scanner" className="block">
+              <Link href="/doctor/emergency-scan" className="block">
                 <Button variant="outline" className="w-full justify-start text-xs font-medium border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-slate-200 h-9 rounded-xl">
                   <Activity className="w-3.5 h-3.5 mr-2 text-teal-400" /> Biometric Patient Scanner
                 </Button>
