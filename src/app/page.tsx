@@ -43,7 +43,6 @@ function ChevronIcon() {
 
 export default function LandingPage() {
   const [ready, setReady] = useState(false);
-  const [navOn, setNavOn] = useState(false);
   const [rowOn, setRowOn] = useState(false);
 
   const h1Ref = useRef<HTMLHeadingElement | null>(null);
@@ -90,7 +89,6 @@ export default function LandingPage() {
         REVEAL_COLORS.accent,
         REVEAL_COLORS.white
       );
-      setNavOn(pStmt > 0.4);
 
       const splitTop = splitEl.getBoundingClientRect().top;
       const p2 = clamp((0.8 - splitTop / vh) / 0.65, 0, 1);
@@ -151,9 +149,7 @@ export default function LandingPage() {
 
       {/* Floating white pill navbar */}
       <header
-        className={`hal-nav fixed z-50 top-3 md:top-5 left-[var(--hal-gut)] right-[var(--hal-gut)] h-[54px] md:h-[60px] rounded-full bg-white flex items-center justify-between pl-[18px] md:pl-[22px] pr-[6px] md:pr-[10px] ${
-          navOn ? "on" : ""
-        }`}
+        className="hal-nav on fixed z-50 top-3 md:top-5 left-[var(--hal-gut)] right-[var(--hal-gut)] h-[54px] md:h-[60px] rounded-full bg-white flex items-center justify-between pl-[18px] md:pl-[22px] pr-[6px] md:pr-[10px]"
       >
         <Logo href="#hero" imageClassName="h-7 w-7" textClassName="text-[17px] font-medium tracking-[-0.02em]" />
 
@@ -181,9 +177,7 @@ export default function LandingPage() {
         <div className="flex items-center shrink-0">
           <Link
             href="/login"
-            className={`text-[14px] font-medium whitespace-nowrap transition-[padding,opacity] duration-300 hover:opacity-60 ${
-              navOn ? "pl-[6px] md:pl-[14px] pr-0" : "px-[6px] md:px-[14px]"
-            }`}
+            className="text-[14px] font-medium whitespace-nowrap transition-[padding,opacity] duration-300 hover:opacity-60 pl-[6px] md:pl-[14px] pr-0"
           >
             Login
           </Link>
