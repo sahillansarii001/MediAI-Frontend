@@ -330,12 +330,12 @@ export default function PatientLayout({ children }) {
   };
 
   return (
-    <div className="flex h-screen bg-slate-50 overflow-hidden">
+    <div className="flex h-screen bg-[#0b1d3a] overflow-hidden">
       <Sidebar role="patient" />
-      <div className="flex flex-col flex-1 overflow-hidden">
+      <div className="flex flex-col flex-1 overflow-hidden bg-[#F8FAFF] sm:rounded-l-[28px] shadow-[-12px_0_32px_-14px_rgba(8,20,40,0.4)]">
         <Topbar role="patient" />
-        <main className="flex-1 overflow-y-auto p-4 sm:p-8">
-          <div className="mx-auto max-w-6xl">{children}</div>
+        <main className="flex-1 overflow-y-auto p-4 sm:p-7">
+          <div className="mx-auto max-w-7xl">{children}</div>
         </main>
       </div>
 

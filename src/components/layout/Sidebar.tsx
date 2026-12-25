@@ -105,7 +105,7 @@ export function Sidebar({ role }) {
   const toggleMobile = () => setMobileOpen(!mobileOpen)
 
   const sidebarClass = cn(
-    "fixed inset-y-0 left-0 z-50 flex flex-col bg-white border-r border-slate-100 shadow-sm transition-all duration-300 ease-in-out sm:relative",
+    "fixed inset-y-0 left-0 z-50 flex flex-col bg-[#0b1d3a] text-white transition-all duration-300 ease-in-out sm:relative",
     collapsed ? "w-20" : "w-64",
     mobileOpen ? "translate-x-0" : "-translate-x-full sm:translate-x-0"
   )
@@ -114,16 +114,16 @@ export function Sidebar({ role }) {
     <>
       {/* Mobile Toggle Button - Visible only on small screens when sidebar is hidden */}
       <button
-        className="fixed top-3 left-4 z-50 sm:hidden bg-white p-2 rounded-md shadow-sm border border-slate-200"
+        className="fixed top-3 left-4 z-50 sm:hidden bg-white p-2 rounded-xl shadow-sm border border-[#DCE7F5]"
         onClick={toggleMobile}
       >
-        <Menu className="h-5 w-5 text-slate-700" />
+        <Menu className="h-5 w-5 text-[#0b1d3a]" />
       </button>
 
       {/* Mobile Overlay */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-900/20 backdrop-blur-xs sm:hidden"
+          className="fixed inset-0 z-40 bg-[#0b1d3a]/40 backdrop-blur-xs sm:hidden"
           onClick={toggleMobile}
         />
       )}
@@ -131,8 +131,8 @@ export function Sidebar({ role }) {
       {/* Sidebar */}
       <aside className={sidebarClass}>
         <div className={cn(
-          "flex h-16 items-center border-b border-slate-100 relative bg-white",
-          collapsed ? "justify-center px-0" : "justify-between px-4"
+          "flex h-16 items-center relative",
+          collapsed ? "justify-center px-0" : "justify-between px-5"
         )}>
           <div className={cn(
             "flex items-center",
@@ -140,7 +140,7 @@ export function Sidebar({ role }) {
           )}>
             <Logo
               href={null}
-              variant="dark"
+              variant="light"
               iconOnly={collapsed}
               imageClassName="h-8 w-auto"
             />
@@ -148,7 +148,7 @@ export function Sidebar({ role }) {
           <button
             onClick={toggleCollapse}
             className={cn(
-              "hidden sm:flex p-1.5 rounded-lg text-slate-400 hover:bg-slate-50 hover:text-cyan-600 transition-colors",
+              "hidden sm:flex p-1.5 rounded-lg text-white/50 hover:bg-white/10 hover:text-[#2fe0d0] transition-colors",
               collapsed ? "absolute right-1 top-1/2 -translate-y-1/2 scale-75" : ""
             )}
           >
@@ -156,8 +156,8 @@ export function Sidebar({ role }) {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto py-4 scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
-          <nav className="space-y-1 px-3">
+        <div className="flex-1 overflow-y-auto py-3 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+          <nav className={cn("space-y-1", collapsed ? "px-2.5" : "pl-3 pr-0")}>
             {currentLinks.map((item) => {
               const isActive = pathname.startsWith(item.href)
               const isDestructive = item.variant === "destructive"
@@ -168,21 +168,28 @@ export function Sidebar({ role }) {
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all group",
+                    "flex items-center gap-3 py-2.5 text-[13.5px] font-medium transition-all duration-200 group",
+                    collapsed ? "justify-center rounded-xl px-0" : "pl-3.5 pr-4",
                     isActive
-                      ? isDestructive 
-                        ? "bg-red-50 text-red-600 font-bold shadow-xs" 
-                        : "bg-cyan-50/80 text-cyan-700 font-bold shadow-xs border border-cyan-100/50"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
-                    collapsed && "justify-center px-0"
+                      ? isDestructive
+                        ? collapsed
+                          ? "bg-red-500/20 text-red-200 font-semibold"
+                          : "bg-[#FFF0F0] text-[#B81D1D] font-semibold rounded-l-full"
+                        : collapsed
+                          ? "bg-[#F8FAFF] text-[#0b1d3a] font-semibold"
+                          : "bg-[#F8FAFF] text-[#0b1d3a] font-semibold rounded-l-full shadow-xs"
+                      : isDestructive
+                        ? "text-red-300/90 hover:bg-red-500/15 hover:text-red-200 rounded-l-full"
+                        : "text-[#C8D7EC] hover:bg-white/10 hover:text-white rounded-l-full"
                   )}
                   title={collapsed ? item.name : undefined}
                 >
                   <item.icon className={cn(
-                    "h-5 w-5 shrink-0 transition-colors",
-                    isActive && isDestructive ? "text-red-600" :
-                      isActive ? "text-cyan-600" :
-                        "text-slate-400 group-hover:text-cyan-600"
+                    "h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-105",
+                    isActive && isDestructive ? "text-[#D92D20]" :
+                      isActive ? "text-[#2855FF]" :
+                        isDestructive ? "text-red-300" :
+                          "text-[#9BB0CE] group-hover:text-[#2fe0d0]"
                   )} />
                   {!collapsed && <span className="truncate">{item.name}</span>}
                 </Link>
@@ -191,18 +198,18 @@ export function Sidebar({ role }) {
           </nav>
         </div>
 
-        <div className="p-4 border-t border-slate-100 bg-slate-50/50">
+        <div className="p-3.5 border-t border-white/10">
           {!collapsed ? (
-            <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-2xs">
-              <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-0.5">Logged in as</p>
-              <p className="text-sm font-bold text-slate-900 capitalize flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-cyan-500"></span>
+            <div className="bg-white/8 rounded-2xl p-3 border border-white/10">
+              <p className="text-[10.5px] font-medium text-[#9BB0CE] uppercase tracking-wider mb-0.5">Logged in as</p>
+              <p className="text-sm font-semibold text-white capitalize flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#2fe0d0]"></span>
                 {role === 'admin' ? 'Hospital' : role === 'super_admin' ? 'Platform Admin' : role}
               </p>
             </div>
           ) : (
             <div className="flex justify-center">
-              <div className="h-8 w-8 rounded-xl bg-cyan-50 border border-cyan-100 flex items-center justify-center text-xs font-bold text-cyan-700 uppercase">
+              <div className="h-8 w-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-xs font-bold text-[#2fe0d0] uppercase">
                 {role === 'admin' ? 'H' : role === 'super_admin' ? 'A' : role.charAt(0)}
               </div>
             </div>
