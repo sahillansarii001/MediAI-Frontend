@@ -53,7 +53,7 @@ export function FloatingNavbar() {
     >
       <nav
         aria-label="Primary navigation"
-        className="max-w-5xl mx-auto h-14 px-4 sm:px-5 rounded-full bg-white/92 backdrop-blur-md border border-[#DCE7F5]/90 halden-pill-shadow flex items-center justify-between gap-4"
+        className="max-w-[1380px] mx-auto h-14 px-5 sm:px-6 rounded-full bg-white/95 backdrop-blur-md border border-[#E6ECF5] halden-pill-shadow flex items-center justify-between gap-4"
       >
         <Logo href="#hero" imageClassName="h-7 w-7" textClassName="text-base" />
 

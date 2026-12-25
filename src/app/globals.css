@@ -42,16 +42,13 @@ body {
     linear-gradient(to bottom, rgba(63, 124, 255, 0.04) 1px, transparent 1px);
 }
 
-/* Signature Halden-inspired atmospheric cyan + sky-blue + periwinkle bowl glow */
+/* Signature Halden-exact atmospheric cyan + periwinkle U-bowl glow on crisp white */
 .halden-bowl-glow {
-  background: radial-gradient(
-    ellipse 78% 72% at 50% -10%,
-    #5FC4EE 0%,
-    #8FD5F1 20%,
-    #C2D6FF 44%,
-    #EAF6FF 68%,
-    #FFFFFF 100%
-  );
+  background:
+    radial-gradient(ellipse 46% 52% at 50% 24%, #8BE0F6 0%, #9EE5F7 30%, #C4DCFF 58%, rgba(255, 255, 255, 0) 82%),
+    radial-gradient(ellipse 36% 48% at 14% 12%, #CFCBFF 0%, #DCE0FF 42%, rgba(255, 255, 255, 0) 76%),
+    radial-gradient(ellipse 36% 48% at 86% 10%, #D3CFFF 0%, #E0E2FF 40%, rgba(255, 255, 255, 0) 76%),
+    radial-gradient(ellipse 72% 46% at 50% 0%, #94E2F6 0%, #BEE7FA 42%, rgba(255, 255, 255, 0) 80%);
 }
 
 .scroll-hero-stage {
