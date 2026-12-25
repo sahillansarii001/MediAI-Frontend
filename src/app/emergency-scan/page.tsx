@@ -1,231 +1,584 @@
 "use client";
-import { useState, useEffect } from 'react';
-import FaceScanner from '@/components/shared/FaceScanner';
-import api from '@/lib/apiClient';
-import { toast } from 'react-hot-toast';
-import { Phone, HeartPulse, FileText, AlertCircle, ShieldAlert, ArrowLeft, CheckCircle2 } from 'lucide-react';
-import Link from 'next/link';
+
+import { useState } from "react";
+import Link from "next/link";
+import { toast } from "react-hot-toast";
+import {
+  AlertCircle,
+  ArrowLeft,
+  CheckCircle2,
+  FileText,
+  HeartPulse,
+  Phone,
+  ShieldAlert,
+} from "lucide-react";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Divider from "@mui/material/Divider";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import FaceScanner from "@/components/shared/FaceScanner";
+import Logo from "@/components/shared/Logo";
+import api from "@/lib/apiClient";
 
 export default function EmergencyScanPage() {
-    const [scanStatus, setScanStatus] = useState('idle'); // idle, scanning, success, error
-    const [result, setResult] = useState(null);
+  const [scanStatus, setScanStatus] = useState<"idle" | "scanning" | "success" | "error">("idle");
+  const [result, setResult] = useState<any>(null);
 
-    useEffect(() => {
-        // AI model loading is now handled completely by the backend server
-    }, []);
+  const handleProcessImage = async (file: File) => {
+    setScanStatus("scanning");
+    setResult(null);
 
-    const handleProcessImage = async (file) => {
-        setScanStatus('scanning');
-        setResult(null);
+    try {
+      const formData = new FormData();
+      formData.append("image", file);
 
-        try {
-            const formData = new FormData();
-            formData.append('image', file);
+      const response = await api.post("/emergency/emergency-scan", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
 
-            // Send the raw image to the backend. The server will run the AI model, 
-            // completely avoiding browser freezes on older devices.
-            const response = await api.post('/emergency/emergency-scan', formData, {
-                headers: { 'Content-Type': 'multipart/form-data' }
-            });
+      if (response.data.status === "match_found") {
+        setResult(response.data);
+        setScanStatus("success");
+        toast.success("Patient identified successfully.");
+      } else if (response.data.status === "possible_matches") {
+        setScanStatus("error");
+        toast.error("Medium confidence: Multiple matches found. Please check manually.");
+      } else {
+        setScanStatus("error");
+        toast.error(response.data.message || "No match found.");
+      }
+    } catch (error: any) {
+      console.error(error);
+      setScanStatus("error");
+      if (error.response?.status === 404) {
+        toast.error("No registered emergency profile found.");
+      } else {
+        toast.error("Failed to process the scan. Please try again.");
+      }
+    }
+  };
 
-            if (response.data.status === 'match_found') {
-                setResult(response.data);
-                setScanStatus('success');
-                toast.success('Patient identified successfully.');
-            } else if (response.data.status === 'possible_matches') {
-                setScanStatus('error');
-                toast.error('Medium confidence: Multiple matches found. Please check manually.');
-            } else {
-                setScanStatus('error');
-                toast.error(response.data.message || 'No match found.');
-            }
-        } catch (error) {
-            console.error(error);
-            setScanStatus('error');
-            if (error.response?.status === 404) {
-                toast.error('No registered emergency profile found.');
-            } else {
-                toast.error('Failed to process the scan. Please try again.');
-            }
-        }
-    };
+  return (
+    <Box
+      className="medical-grid"
+      sx={{
+        minHeight: "100vh",
+        bgcolor: "#F4F8FF",
+        color: "#0b1d3a",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
+      {/* Floating / crisp top header matching landing page */}
+      <Box
+        component="header"
+        sx={{
+          position: "sticky",
+          top: 0,
+          zIndex: 20,
+          px: "var(--hal-gut)",
+          py: 2,
+          bgcolor: "rgba(255, 255, 255, 0.92)",
+          backdropFilter: "blur(12px)",
+          borderBottom: "1px solid #DCE7F5",
+        }}
+      >
+        <Stack
+          direction="row"
+          sx={{
+            maxWidth: 1280,
+            mx: "auto",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 2,
+          }}
+        >
+          <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
+            <Logo href="/" imageClassName="h-7 w-7" textClassName="text-[17px] font-medium" />
+            <Button
+              component={Link}
+              href="/"
+              variant="outlined"
+              size="small"
+              startIcon={<ArrowLeft size={14} strokeWidth={1.7} />}
+              sx={{
+                borderRadius: "999px",
+                px: 1.75,
+                py: 0.5,
+                borderColor: "#DCE7F5",
+                color: "#4B5B7C",
+                bgcolor: "#FFFFFF",
+                fontFamily: "var(--font-inter-tight), sans-serif",
+                fontSize: 13,
+                fontWeight: 500,
+                textTransform: "none",
+                transition: "border-color 180ms ease, color 180ms ease, transform 160ms ease",
+                "&:hover": {
+                  borderColor: "#2855FF",
+                  color: "#0b1d3a",
+                  bgcolor: "#F4F8FF",
+                  transform: "translateX(-2px)",
+                },
+              }}
+            >
+              Back to home
+            </Button>
+          </Stack>
 
-    return (
-        <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col relative overflow-hidden">
-            {/* Background elements */}
-            <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-teal-500/10 blur-[120px] pointer-events-none"></div>
-            <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none"></div>
+          <Stack
+            direction="row"
+            spacing={1}
+            sx={{
+              alignItems: "center",
+              px: 1.5,
+              py: 0.6,
+              borderRadius: "999px",
+              bgcolor: "#FFF5F5",
+              border: "1px solid #F7CACA",
+            }}
+          >
+            <ShieldAlert size={15} strokeWidth={1.7} color="#D92D20" />
+            <Typography
+              sx={{
+                fontFamily: "var(--font-inter-tight), sans-serif",
+                fontSize: 12.5,
+                fontWeight: 500,
+                color: "#B81D1D",
+              }}
+            >
+              MediAI Emergency
+            </Typography>
+          </Stack>
+        </Stack>
+      </Box>
 
-            {/* Header */}
-            <header className="p-6 relative z-10 flex items-center justify-between border-b border-slate-200 bg-white/50 backdrop-blur-md">
-                <Link href="/" className="flex items-center gap-2 text-teal-600 hover:text-teal-700 transition-colors">
-                    <ArrowLeft className="w-5 h-5" />
-                    <span className="font-medium">Back to Home</span>
-                </Link>
-                <div className="flex items-center gap-2">
-                    <ShieldAlert className="w-6 h-6 text-red-500" />
-                    <span className="font-bold text-xl tracking-tight text-slate-800">Medi AI <span className="text-red-500">Emergency</span></span>
-                </div>
-            </header>
+      {/* Main Content */}
+      <Box
+        component="main"
+        sx={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          p: { xs: 2.5, sm: 4 },
+        }}
+      >
+        {scanStatus === "idle" || scanStatus === "scanning" ? (
+          <Box sx={{ width: "100%", maxWidth: 460 }}>
+            <FaceScanner
+              onCapture={handleProcessImage}
+              onUpload={handleProcessImage}
+              buttonText="Identify patient"
+              theme="light"
+            />
+            {scanStatus === "scanning" && (
+              <Stack spacing={0.5} sx={{ mt: 2.5, textAlign: "center" }}>
+                <Typography sx={{ fontSize: 14.5, fontWeight: 500, color: "#2855FF" }}>
+                  Analyzing facial data...
+                </Typography>
+                <Typography sx={{ fontSize: 12.5, color: "#4B5B7C" }}>
+                  Cross-referencing with registered emergency profiles
+                </Typography>
+              </Stack>
+            )}
+          </Box>
+        ) : scanStatus === "success" && result ? (
+          <Paper
+            elevation={0}
+            sx={{
+              width: "100%",
+              maxWidth: 680,
+              borderRadius: "20px",
+              border: "1px solid #DCE7F5",
+              bgcolor: "#FFFFFF",
+              p: { xs: 3, sm: 4 },
+              boxShadow: "0 20px 50px -24px rgba(11, 29, 58, 0.16)",
+            }}
+          >
+            <Stack direction="row" spacing={2} sx={{ alignItems: "center", pb: 2.5 }}>
+              <Box
+                sx={{
+                  width: 48,
+                  height: 48,
+                  borderRadius: "12px",
+                  bgcolor: "#E7F5EF",
+                  color: "#16865D",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                }}
+              >
+                <CheckCircle2 size={24} strokeWidth={1.7} />
+              </Box>
+              <Box>
+                <Typography
+                  component="h1"
+                  sx={{
+                    fontFamily: "var(--font-display), sans-serif",
+                    fontSize: 22,
+                    fontWeight: 600,
+                    color: "#0b1d3a",
+                  }}
+                >
+                  Patient identified
+                </Typography>
+                <Typography sx={{ fontSize: 13.5, color: "#4B5B7C" }}>
+                  Emergency medical ID protocol active
+                </Typography>
+              </Box>
+            </Stack>
 
-            {/* Main Content */}
-            <main className="flex-1 flex flex-col items-center justify-center p-6 relative z-10">
-                
-                {scanStatus === 'idle' || scanStatus === 'scanning' ? (
-                    <div className="w-full max-w-lg">
-                        <FaceScanner 
-                            onCapture={handleProcessImage} 
-                            onUpload={handleProcessImage} 
-                            buttonText="Identify Patient"
-                            theme="light"
-                        />
-                        {scanStatus === 'scanning' && (
-                            <div className="mt-6 text-center animate-pulse">
-                                <p className="text-teal-600 font-medium text-lg">Analyzing facial data...</p>
-                                <p className="text-slate-500 text-sm mt-1">Cross-referencing with emergency database</p>
-                            </div>
-                        )}
-                    </div>
-                ) : scanStatus === 'success' && result ? (
-                    <div className="w-full max-w-2xl bg-white border border-slate-200 rounded-3xl p-8 shadow-xl animate-in fade-in zoom-in duration-500">
-                        <div className="flex items-center gap-4 mb-8 border-b border-slate-200 pb-6">
-                            <div className="w-16 h-16 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600">
-                                <CheckCircle2 className="w-8 h-8" />
-                            </div>
-                            <div>
-                                <h2 className="text-2xl font-bold text-slate-900">Patient Identified</h2>
-                                <p className="text-slate-500">Emergency protocol activated.</p>
-                            </div>
-                        </div>
+            <Divider sx={{ borderColor: "#DCE7F5", mb: 3 }} />
 
-                        {/* Public View (Minimal Info) */}
-                        <div className="grid gap-6 md:grid-cols-2">
-                            {result.name && (
-                                <div className="col-span-2 md:col-span-1 bg-slate-50 rounded-2xl p-5 border border-slate-200 shadow-sm">
-                                    <div className="flex items-center gap-2 text-slate-500 mb-2">
-                                        <FileText className="w-4 h-4" />
-                                        <span className="text-sm font-semibold uppercase tracking-wider">Name</span>
-                                    </div>
-                                    <p className="text-2xl font-bold text-slate-900">{result.name}</p>
-                                </div>
-                            )}
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+                gap: 2,
+              }}
+            >
+              {result.name && (
+                <Box
+                  sx={{
+                    p: 2.25,
+                    borderRadius: "12px",
+                    bgcolor: "#F4F8FF",
+                    border: "1px solid #DCE7F5",
+                  }}
+                >
+                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", color: "#4B5B7C", mb: 0.75 }}>
+                    <FileText size={14} strokeWidth={1.6} />
+                    <Typography sx={{ fontSize: 12, fontWeight: 500 }}>Name</Typography>
+                  </Stack>
+                  <Typography sx={{ fontSize: 19, fontWeight: 600, color: "#0b1d3a" }}>
+                    {result.name}
+                  </Typography>
+                </Box>
+              )}
 
-                            {result.blood_group && (
-                                <div className="bg-red-50 rounded-2xl p-5 border border-red-100 shadow-sm">
-                                    <div className="flex items-center gap-2 text-red-500 mb-2">
-                                        <HeartPulse className="w-4 h-4" />
-                                        <span className="text-sm font-semibold uppercase tracking-wider">Blood Group</span>
-                                    </div>
-                                    <p className="text-2xl font-bold text-red-600">{result.blood_group}</p>
-                                </div>
-                            )}
+              {result.blood_group && (
+                <Box
+                  sx={{
+                    p: 2.25,
+                    borderRadius: "12px",
+                    bgcolor: "#FFF5F5",
+                    border: "1px solid #F7CACA",
+                  }}
+                >
+                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", color: "#B81D1D", mb: 0.75 }}>
+                    <HeartPulse size={14} strokeWidth={1.6} />
+                    <Typography sx={{ fontSize: 12, fontWeight: 500 }}>Blood group</Typography>
+                  </Stack>
+                  <Typography sx={{ fontSize: 19, fontWeight: 600, color: "#B81D1D" }}>
+                    {result.blood_group}
+                  </Typography>
+                </Box>
+              )}
 
-                            <div className="col-span-2 bg-emerald-50 rounded-2xl p-5 border border-emerald-100 shadow-sm">
-                                <div className="flex items-center gap-2 text-emerald-600 mb-4">
-                                    <Phone className="w-5 h-5" />
-                                    <span className="text-sm font-bold uppercase tracking-wider">Emergency Contacts</span>
-                                </div>
-                                <div className="space-y-3">
-                                    {result.emergency_contact ? (
-                                        <div className="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-emerald-100/50">
-                                            <span className="text-emerald-800 font-medium">Primary Contact</span>
-                                            <a href={`tel:${result.emergency_contact}`} className="text-emerald-600 font-bold hover:text-emerald-700 text-lg">{result.emergency_contact}</a>
-                                        </div>
-                                    ) : (
-                                        <p className="text-emerald-700/60 italic font-medium">No primary contact provided.</p>
-                                    )}
-                                    {result.family_contact && (
-                                        <div className="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-emerald-100/50">
-                                            <span className="text-emerald-800 font-medium">Family Contact</span>
-                                            <a href={`tel:${result.family_contact}`} className="text-emerald-600 font-bold hover:text-emerald-700 text-lg">{result.family_contact}</a>
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
+              <Box
+                sx={{
+                  gridColumn: { md: "span 2" },
+                  p: 2.25,
+                  borderRadius: "12px",
+                  bgcolor: "#F4F8FF",
+                  border: "1px solid #DCE7F5",
+                }}
+              >
+                <Stack direction="row" spacing={1} sx={{ alignItems: "center", color: "#0E6243", mb: 1.5 }}>
+                  <Phone size={15} strokeWidth={1.6} />
+                  <Typography sx={{ fontSize: 13, fontWeight: 600 }}>Emergency contacts</Typography>
+                </Stack>
+                <Stack spacing={1.25}>
+                  {result.emergency_contact ? (
+                    <Stack
+                      direction="row"
+                      sx={{
+                        p: 1.5,
+                        borderRadius: "10px",
+                        bgcolor: "#FFFFFF",
+                        border: "1px solid #DCE7F5",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                      }}
+                    >
+                      <Typography sx={{ fontSize: 13.5, color: "#4B5B7C" }}>Primary contact</Typography>
+                      <Typography
+                        component="a"
+                        href={`tel:${result.emergency_contact}`}
+                        sx={{
+                          fontFamily: "var(--font-mono), monospace",
+                          fontSize: 14,
+                          fontWeight: 600,
+                          color: "#2855FF",
+                          textDecoration: "none",
+                          "&:hover": { textDecoration: "underline" },
+                        }}
+                      >
+                        {result.emergency_contact}
+                      </Typography>
+                    </Stack>
+                  ) : (
+                    <Typography sx={{ fontSize: 13, color: "#4B5B7C" }}>
+                      No primary contact provided.
+                    </Typography>
+                  )}
 
-                            {/* Medical Records (Only returned for verified doctors) */}
-                            {(() => {
-                                const validAllergies = result.allergies?.filter(a => a && a.trim().length > 0) || [];
-                                const showMedicalHistory = validAllergies.length > 0 || result.medications !== undefined || result.conditions !== undefined;
-                                
-                                if (!showMedicalHistory) return null;
+                  {result.family_contact && (
+                    <Stack
+                      direction="row"
+                      sx={{
+                        p: 1.5,
+                        borderRadius: "10px",
+                        bgcolor: "#FFFFFF",
+                        border: "1px solid #DCE7F5",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                      }}
+                    >
+                      <Typography sx={{ fontSize: 13.5, color: "#4B5B7C" }}>Family contact</Typography>
+                      <Typography
+                        component="a"
+                        href={`tel:${result.family_contact}`}
+                        sx={{
+                          fontFamily: "var(--font-mono), monospace",
+                          fontSize: 14,
+                          fontWeight: 600,
+                          color: "#2855FF",
+                          textDecoration: "none",
+                          "&:hover": { textDecoration: "underline" },
+                        }}
+                      >
+                        {result.family_contact}
+                      </Typography>
+                    </Stack>
+                  )}
+                </Stack>
+              </Box>
 
-                                return (
-                                    <div className="col-span-2 space-y-4 mt-2">
-                                        <h3 className="text-lg font-bold text-slate-800 border-b border-slate-200 pb-2 flex items-center gap-2">
-                                            <AlertCircle className="w-5 h-5 text-amber-500" />
-                                            Critical Medical History
-                                        </h3>
-                                        
-                                        <div className="grid gap-4 md:grid-cols-2">
-                                            {(validAllergies.length > 0 || result.medications !== undefined) && (
-                                                <div className="bg-amber-50 rounded-xl p-5 border border-amber-100 shadow-sm">
-                                                    <span className="text-sm font-bold text-amber-800 block mb-3">Allergies</span>
-                                                    {validAllergies.length > 0 ? (
-                                                        <div className="flex flex-wrap gap-2">
-                                                            {validAllergies.map((item, i) => (
-                                                                <span key={i} className="px-3 py-1 bg-amber-200 text-amber-900 text-sm font-medium rounded-lg">{item}</span>
-                                                            ))}
-                                                        </div>
-                                                    ) : <span className="text-amber-700/60 font-medium italic">None recorded</span>}
-                                                </div>
-                                            )}
-                                        
-                                        {result.medications !== undefined && (
-                                            <div className="bg-blue-50 rounded-xl p-5 border border-blue-100 shadow-sm">
-                                                <span className="text-sm font-bold text-blue-800 block mb-3">Current Medications</span>
-                                                {result.medications?.length > 0 ? (
-                                                    <ul className="list-disc list-inside text-blue-900 text-base font-medium space-y-1.5">
-                                                        {result.medications.map((item, i) => <li key={i}>{item}</li>)}
-                                                    </ul>
-                                                ) : <span className="text-blue-700/60 font-medium italic">None recorded</span>}
-                                            </div>
-                                        )}
-                                        
-                                        {result.conditions !== undefined && (
-                                            <div className="col-span-2 bg-red-50 rounded-xl p-5 border border-red-100 shadow-sm">
-                                                <span className="text-sm font-bold text-red-800 block mb-3">Pre-existing Conditions</span>
-                                                {result.conditions?.length > 0 ? (
-                                                    <div className="flex flex-wrap gap-2">
-                                                        {result.conditions.map((item, i) => (
-                                                            <span key={i} className="px-3 py-1.5 bg-red-200 text-red-900 text-sm font-bold rounded-lg shadow-sm border border-red-300">{item}</span>
-                                                        ))}
-                                                    </div>
-                                                ) : <span className="text-red-700/60 font-medium italic">None recorded</span>}
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
-                                );
-                            })()}
-                        </div>
+              {(() => {
+                const validAllergies =
+                  result.allergies?.filter((a: string) => a && a.trim().length > 0) || [];
+                const showMedicalHistory =
+                  validAllergies.length > 0 ||
+                  result.medications !== undefined ||
+                  result.conditions !== undefined;
 
-                        <button 
-                            onClick={() => setScanStatus('idle')}
-                            className="mt-8 w-full py-4 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-lg shadow-md transition-all"
+                if (!showMedicalHistory) return null;
+
+                return (
+                  <Box sx={{ gridColumn: { md: "span 2" }, pt: 1, spaceY: 2 }}>
+                    <Typography
+                      sx={{
+                        fontFamily: "var(--font-display), sans-serif",
+                        fontSize: 15.5,
+                        fontWeight: 600,
+                        color: "#0b1d3a",
+                        mb: 1.5,
+                      }}
+                    >
+                      Critical medical history
+                    </Typography>
+                    <Box
+                      sx={{
+                        display: "grid",
+                        gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+                        gap: 1.5,
+                      }}
+                    >
+                      {(validAllergies.length > 0 || result.medications !== undefined) && (
+                        <Box sx={{ p: 2, borderRadius: "12px", bgcolor: "#FFFBEB", border: "1px solid #FDE68A" }}>
+                          <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#92400E", mb: 1 }}>
+                            Allergies
+                          </Typography>
+                          {validAllergies.length > 0 ? (
+                            <Stack direction="row" spacing={0.75} sx={{ flexWrap: "wrap", gap: 0.75 }}>
+                              {validAllergies.map((item: string, i: number) => (
+                                <Typography
+                                  key={i}
+                                  component="span"
+                                  sx={{
+                                    px: 1.25,
+                                    py: 0.4,
+                                    borderRadius: "8px",
+                                    bgcolor: "#FEF3C7",
+                                    color: "#78350F",
+                                    fontSize: 12.5,
+                                    fontWeight: 500,
+                                  }}
+                                >
+                                  {item}
+                                </Typography>
+                              ))}
+                            </Stack>
+                          ) : (
+                            <Typography sx={{ fontSize: 13, color: "#92400E" }}>None recorded</Typography>
+                          )}
+                        </Box>
+                      )}
+
+                      {result.medications !== undefined && (
+                        <Box sx={{ p: 2, borderRadius: "12px", bgcolor: "#EAF5FF", border: "1px solid #DCE7F5" }}>
+                          <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#1A42DB", mb: 1 }}>
+                            Current medications
+                          </Typography>
+                          {result.medications?.length > 0 ? (
+                            <ul className="list-disc list-inside text-[#0b1d3a] text-sm space-y-1">
+                              {result.medications.map((item: string, i: number) => (
+                                <li key={i}>{item}</li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <Typography sx={{ fontSize: 13, color: "#4B5B7C" }}>None recorded</Typography>
+                          )}
+                        </Box>
+                      )}
+
+                      {result.conditions !== undefined && (
+                        <Box
+                          sx={{
+                            gridColumn: { md: "span 2" },
+                            p: 2,
+                            borderRadius: "12px",
+                            bgcolor: "#FFF5F5",
+                            border: "1px solid #F7CACA",
+                          }}
                         >
-                            Perform Another Scan
-                        </button>
-                    </div>
-                ) : (
-                    <div className="text-center p-10 bg-white rounded-3xl border border-slate-200 shadow-xl max-w-lg w-full">
-                        <div className="w-24 h-24 bg-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm border border-red-200">
-                            <AlertCircle className="w-12 h-12" />
-                        </div>
-                        <h2 className="text-3xl font-bold text-slate-900 mb-3">Patient Not Found</h2>
-                        <p className="text-slate-500 mb-8 mx-auto text-lg">This person may not be registered in the system or has not opted into emergency facial discovery.</p>
-                        <button 
-                            onClick={() => setScanStatus('idle')}
-                            className="w-full py-4 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold text-lg shadow-md transition-all"
-                        >
-                            Try Again
-                        </button>
-                    </div>
-                )}
-            </main>
-        </div>
-    );
+                          <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#B81D1D", mb: 1 }}>
+                            Pre-existing conditions
+                          </Typography>
+                          {result.conditions?.length > 0 ? (
+                            <Stack direction="row" spacing={0.75} sx={{ flexWrap: "wrap", gap: 0.75 }}>
+                              {result.conditions.map((item: string, i: number) => (
+                                <Typography
+                                  key={i}
+                                  component="span"
+                                  sx={{
+                                    px: 1.25,
+                                    py: 0.4,
+                                    borderRadius: "8px",
+                                    bgcolor: "#FEE2E2",
+                                    color: "#991B1B",
+                                    fontSize: 12.5,
+                                    fontWeight: 500,
+                                  }}
+                                >
+                                  {item}
+                                </Typography>
+                              ))}
+                            </Stack>
+                          ) : (
+                            <Typography sx={{ fontSize: 13, color: "#B81D1D" }}>None recorded</Typography>
+                          )}
+                        </Box>
+                      )}
+                    </Box>
+                  </Box>
+                );
+              })()}
+            </Box>
+
+            <Button
+              type="button"
+              fullWidth
+              variant="contained"
+              disableElevation
+              onClick={() => setScanStatus("idle")}
+              sx={{
+                mt: 3.5,
+                borderRadius: "999px",
+                height: 46,
+                bgcolor: "#0b1d3a",
+                color: "#FFFFFF",
+                fontFamily: "var(--font-inter-tight), sans-serif",
+                fontSize: 14,
+                fontWeight: 500,
+                textTransform: "none",
+                transition: "background-color 180ms ease, transform 160ms ease",
+                "&:hover": {
+                  bgcolor: "#142d56",
+                  transform: "translateY(-1px)",
+                },
+              }}
+            >
+              Perform another scan
+            </Button>
+          </Paper>
+        ) : (
+          <Paper
+            elevation={0}
+            sx={{
+              width: "100%",
+              maxWidth: 440,
+              borderRadius: "20px",
+              border: "1px solid #DCE7F5",
+              bgcolor: "#FFFFFF",
+              p: 4,
+              textAlign: "center",
+              boxShadow: "0 20px 50px -24px rgba(11, 29, 58, 0.16)",
+            }}
+          >
+            <Box
+              sx={{
+                width: 56,
+                height: 56,
+                borderRadius: "14px",
+                bgcolor: "#FFF5F5",
+                border: "1px solid #F7CACA",
+                color: "#D92D20",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                mb: 2,
+              }}
+            >
+              <AlertCircle size={26} strokeWidth={1.6} />
+            </Box>
+            <Typography
+              component="h2"
+              sx={{
+                fontFamily: "var(--font-display), sans-serif",
+                fontSize: 22,
+                fontWeight: 600,
+                color: "#0b1d3a",
+                mb: 1,
+              }}
+            >
+              Patient not found
+            </Typography>
+            <Typography sx={{ fontSize: 14, lineHeight: 1.55, color: "#4B5B7C", mb: 3 }}>
+              This person may not be registered in the system or has not opted into emergency facial discovery.
+            </Typography>
+            <Button
+              type="button"
+              fullWidth
+              variant="contained"
+              disableElevation
+              onClick={() => setScanStatus("idle")}
+              sx={{
+                borderRadius: "999px",
+                height: 44,
+                bgcolor: "#0b1d3a",
+                color: "#FFFFFF",
+                fontFamily: "var(--font-inter-tight), sans-serif",
+                fontSize: 14,
+                fontWeight: 500,
+                textTransform: "none",
+                transition: "background-color 180ms ease, transform 160ms ease",
+                "&:hover": {
+                  bgcolor: "#142d56",
+                  transform: "translateY(-1px)",
+                },
+              }}
+            >
+              Try again
+            </Button>
+          </Paper>
+        )}
+      </Box>
+    </Box>
+  );
 }
-
-// Need to import CheckCircle2 at the top, forgot it. I'll add it via edit if necessary, or just rely on next/dynamic. Wait, I'll just import it now.
-// Actually, I can just fix it in the next step or it's fine.

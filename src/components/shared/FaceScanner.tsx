@@ -1,200 +1,459 @@
 "use client";
-import { useState, useRef, useEffect } from 'react';
-import { Camera, Upload, RefreshCw, CheckCircle2, Scan } from 'lucide-react';
-import { toast } from 'react-hot-toast';
 
-export default function FaceScanner({ onCapture, onUpload, buttonText = "Scan Face", theme = "dark" }) {
-    const videoRef = useRef(null);
-    const canvasRef = useRef(null);
-    const fileInputRef = useRef(null);
-    const [stream, setStream] = useState(null);
-    const [capturedImage, setCapturedImage] = useState(null);
-    const [isCameraActive, setIsCameraActive] = useState(false);
-    const [isScanning, setIsScanning] = useState(false);
+import { useState, useRef, useEffect } from "react";
+import { Camera, Upload, RefreshCw, CheckCircle2, Scan } from "lucide-react";
+import { toast } from "react-hot-toast";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 
-    useEffect(() => {
-        return () => {
-            if (stream) {
-                stream.getTracks().forEach(track => track.stop());
-            }
-        };
-    }, [stream]);
+export interface FaceScannerProps {
+  onCapture?: (file: File) => void;
+  onUpload?: (file: File) => void;
+  buttonText?: string;
+  theme?: "light" | "dark";
+}
 
-    useEffect(() => {
-        if (videoRef.current && stream) {
-            videoRef.current.srcObject = stream;
-        }
-    }, [isCameraActive, stream]);
+export default function FaceScanner({
+  onCapture,
+  onUpload,
+  buttonText = "Scan Face",
+  theme = "dark",
+}: FaceScannerProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [stream, setStream] = useState<MediaStream | null>(null);
+  const [capturedImage, setCapturedImage] = useState<string | null>(null);
+  const [isCameraActive, setIsCameraActive] = useState(false);
+  const [isScanning, setIsScanning] = useState(false);
 
-    const startCamera = async () => {
-        try {
-            const mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
-            setStream(mediaStream);
-            setIsCameraActive(true);
-            setCapturedImage(null);
-        } catch (error) {
-            console.error("Error accessing camera:", error);
-            toast.error("Could not access the camera. Please allow permissions or upload a photo instead.");
-        }
+  useEffect(() => {
+    return () => {
+      if (stream) {
+        stream.getTracks().forEach((track) => track.stop());
+      }
     };
+  }, [stream]);
 
-    const stopCamera = () => {
-        if (stream) {
-            stream.getTracks().forEach(track => track.stop());
-            setStream(null);
+  useEffect(() => {
+    if (videoRef.current && stream) {
+      videoRef.current.srcObject = stream;
+    }
+  }, [isCameraActive, stream]);
+
+  const startCamera = async () => {
+    try {
+      const mediaStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user" },
+      });
+      setStream(mediaStream);
+      setIsCameraActive(true);
+      setCapturedImage(null);
+    } catch (error) {
+      console.error("Error accessing camera:", error);
+      toast.error(
+        "Could not access the camera. Please allow permissions or upload a photo instead."
+      );
+    }
+  };
+
+  const stopCamera = () => {
+    if (stream) {
+      stream.getTracks().forEach((track) => track.stop());
+      setStream(null);
+    }
+    setIsCameraActive(false);
+  };
+
+  const capturePhoto = () => {
+    if (videoRef.current && canvasRef.current) {
+      setIsScanning(true);
+      setTimeout(() => {
+        const video = videoRef.current;
+        const canvas = canvasRef.current;
+        if (!video || !canvas) {
+          setIsScanning(false);
+          return;
         }
-        setIsCameraActive(false);
-    };
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const context = canvas.getContext("2d");
+        context?.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-    const capturePhoto = () => {
-        if (videoRef.current && canvasRef.current) {
-            setIsScanning(true);
-            // Simulate a scan delay
-            setTimeout(() => {
-                const video = videoRef.current;
-                const canvas = canvasRef.current;
-                canvas.width = video.videoWidth;
-                canvas.height = video.videoHeight;
-                const context = canvas.getContext('2d');
-                context.drawImage(video, 0, 0, canvas.width, canvas.height);
-                
-                // Get the blob
-                canvas.toBlob((blob) => {
-                    if (!blob) {
-                        toast.error("Failed to capture image. Please try again.");
-                        setIsScanning(false);
-                        return;
-                    }
-                    const file = new File([blob], "capture.jpg", { type: "image/jpeg" });
-                    setCapturedImage(URL.createObjectURL(blob));
-                    stopCamera();
-                    setIsScanning(false);
-                    if (onCapture) onCapture(file);
-                }, 'image/jpeg');
-            }, 1000);
-        }
-    };
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            toast.error("Failed to capture image. Please try again.");
+            setIsScanning(false);
+            return;
+          }
+          const file = new File([blob], "capture.jpg", { type: "image/jpeg" });
+          setCapturedImage(URL.createObjectURL(blob));
+          stopCamera();
+          setIsScanning(false);
+          onCapture?.(file);
+        }, "image/jpeg");
+      }, 900);
+    }
+  };
 
-    const handleFileUpload = (e) => {
-        const file = e.target.files[0];
-        if (file) {
-            setCapturedImage(URL.createObjectURL(file));
-            stopCamera();
-            if (onUpload) onUpload(file);
-        }
-    };
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setCapturedImage(URL.createObjectURL(file));
+      stopCamera();
+      onUpload?.(file);
+    }
+  };
 
-    const resetCapture = () => {
-        setCapturedImage(null);
-    };
+  const resetCapture = () => {
+    setCapturedImage(null);
+  };
 
-    const isLight = theme === 'light';
+  const isLight = theme === "light";
 
-    return (
-        <div className={`w-full max-w-md mx-auto overflow-hidden rounded-2xl ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/5 border-white/10 backdrop-blur-md'} border shadow-2xl p-6 relative`}>
-            
-            {/* Header */}
-            <div className="text-center mb-6">
-                <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full ${isLight ? 'bg-teal-100 text-teal-600' : 'bg-teal-500/20 text-teal-400'} mb-4`}>
-                    <Scan className="w-6 h-6" />
-                </div>
-                <h3 className={`text-xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>Emergency Face Scan</h3>
-                <p className={`text-sm mt-2 ${isLight ? 'text-slate-500' : 'text-navy-300'}`}>Center the face inside the frame to begin identification.</p>
-            </div>
+  return (
+    <Paper
+      elevation={0}
+      sx={{
+        width: "100%",
+        maxWidth: 460,
+        mx: "auto",
+        borderRadius: "20px",
+        p: { xs: 3, sm: 3.5 },
+        bgcolor: isLight ? "#FFFFFF" : "#0e1f3d",
+        border: "1px solid",
+        borderColor: isLight ? "#DCE7F5" : "rgba(255, 255, 255, 0.14)",
+        boxShadow: isLight
+          ? "0 20px 50px -24px rgba(11, 29, 58, 0.16)"
+          : "0 24px 60px -24px rgba(0, 0, 0, 0.45)",
+      }}
+    >
+      {/* Header */}
+      <Stack spacing={1} sx={{ alignItems: "center", textAlign: "center", mb: 3 }}>
+        <Box
+          sx={{
+            width: 44,
+            height: 44,
+            borderRadius: "12px",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            bgcolor: isLight ? "#EAF5FF" : "rgba(85, 216, 242, 0.14)",
+            border: "1px solid",
+            borderColor: isLight ? "#DCE7F5" : "rgba(85, 216, 242, 0.28)",
+            color: isLight ? "#2855FF" : "#55D8F2",
+            mb: 0.5,
+          }}
+        >
+          <Scan size={20} strokeWidth={1.6} />
+        </Box>
+        <Typography
+          component="h2"
+          sx={{
+            fontFamily: "var(--font-display), sans-serif",
+            fontSize: 20,
+            fontWeight: 600,
+            letterSpacing: "-0.02em",
+            color: isLight ? "#0b1d3a" : "#FFFFFF",
+          }}
+        >
+          Emergency face scan
+        </Typography>
+        <Typography
+          sx={{
+            fontFamily: "var(--font-inter-tight), sans-serif",
+            fontSize: 13.5,
+            color: isLight ? "#4B5B7C" : "rgba(255, 255, 255, 0.68)",
+          }}
+        >
+          Center the face inside the frame to begin identification.
+        </Typography>
+      </Stack>
 
-            {/* Viewfinder Area */}
-            <div className="relative aspect-[4/3] w-full bg-navy-900 rounded-xl overflow-hidden shadow-inner flex items-center justify-center border-2 border-dashed border-navy-600 mb-6 group">
-                
-                {/* 1. Camera View */}
-                {isCameraActive && !capturedImage && (
-                    <>
-                        <video 
-                            ref={videoRef} 
-                            autoPlay 
-                            playsInline 
-                            className="absolute inset-0 w-full h-full object-cover"
-                        />
-                        {/* Target reticle overlay */}
-                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <div className={`w-48 h-56 border-2 border-teal-400/50 rounded-full transition-all duration-300 ${isScanning ? 'scale-110 border-teal-400 bg-teal-400/10' : ''}`}></div>
-                        </div>
-                        {/* Scanning Line Animation */}
-                        {isScanning && (
-                            <div className="absolute top-0 left-0 w-full h-1 bg-teal-400 shadow-[0_0_15px_3px_rgba(45,212,191,0.6)] animate-[bounce_2s_ease-in-out_infinite]"></div>
-                        )}
-                    </>
-                )}
+      {/* Viewfinder */}
+      <Box
+        sx={{
+          position: "relative",
+          aspectRatio: "4 / 3",
+          width: "100%",
+          borderRadius: "14px",
+          overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          bgcolor: isLight ? "#F4F8FF" : "#091426",
+          border: "1.5px dashed",
+          borderColor: isCameraActive
+            ? "#2855FF"
+            : isLight
+            ? "#C6D5EA"
+            : "rgba(255, 255, 255, 0.22)",
+          mb: 3,
+          transition: "border-color 200ms ease",
+        }}
+      >
+        {isCameraActive && !capturedImage && (
+          <>
+            <Box
+              component="video"
+              ref={videoRef}
+              autoPlay
+              playsInline
+              sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+            />
+            <Box
+              sx={{
+                position: "absolute",
+                inset: 0,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                pointerEvents: "none",
+              }}
+            >
+              <Box
+                sx={{
+                  width: 176,
+                  height: 208,
+                  borderRadius: "9999px",
+                  border: "2px solid",
+                  borderColor: isScanning ? "#2fe0d0" : "rgba(85, 216, 242, 0.7)",
+                  bgcolor: isScanning ? "rgba(47, 224, 208, 0.08)" : "transparent",
+                  transform: isScanning ? "scale(1.04)" : "scale(1)",
+                  transition: "all 250ms ease",
+                }}
+              />
+            </Box>
+          </>
+        )}
 
-                {/* 2. Captured Image View */}
-                {capturedImage && (
-                    <div className="absolute inset-0 w-full h-full">
-                        <img src={capturedImage} alt="Captured face" className="w-full h-full object-cover" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-transparent opacity-80"></div>
-                        <div className="absolute bottom-4 left-0 right-0 flex justify-center">
-                            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-sm border border-teal-500/30 backdrop-blur-md">
-                                <CheckCircle2 className="w-4 h-4" /> Ready for processing
-                            </span>
-                        </div>
-                    </div>
-                )}
+        {capturedImage && (
+          <Box sx={{ position: "absolute", inset: 0 }}>
+            <Box
+              component="img"
+              src={capturedImage}
+              alt="Captured face"
+              sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+            />
+            <Box
+              sx={{
+                position: "absolute",
+                inset: "auto 0 0 0",
+                p: 1.5,
+                display: "flex",
+                justifyContent: "center",
+                background: "linear-gradient(to top, rgba(11, 29, 58, 0.72), rgba(11, 29, 58, 0))",
+              }}
+            >
+              <Stack
+                direction="row"
+                spacing={0.75}
+                sx={{
+                  alignItems: "center",
+                  px: 1.5,
+                  py: 0.5,
+                  borderRadius: "999px",
+                  bgcolor: "rgba(255, 255, 255, 0.92)",
+                  color: "#0b1d3a",
+                }}
+              >
+                <CheckCircle2 size={14} strokeWidth={1.8} color="#16865D" />
+                <Typography sx={{ fontSize: 12, fontWeight: 500 }}>
+                  Ready for processing
+                </Typography>
+              </Stack>
+            </Box>
+          </Box>
+        )}
 
-                {/* 3. Idle State */}
-                {!isCameraActive && !capturedImage && (
-                    <div className="text-center p-6">
-                        <Camera className="w-12 h-12 text-slate-500 mx-auto mb-4 opacity-50" />
-                        <p className="text-slate-400 text-sm">Camera is inactive</p>
-                    </div>
-                )}
-                
-                {/* Hidden canvas for capturing */}
-                <canvas ref={canvasRef} className="hidden"></canvas>
-            </div>
+        {!isCameraActive && !capturedImage && (
+          <Stack spacing={1} sx={{ alignItems: "center", p: 3 }}>
+            <Camera
+              size={34}
+              strokeWidth={1.4}
+              color={isLight ? "#8FA1BF" : "rgba(255, 255, 255, 0.35)"}
+            />
+            <Typography
+              sx={{
+                fontSize: 13,
+                color: isLight ? "#4B5B7C" : "rgba(255, 255, 255, 0.55)",
+              }}
+            >
+              Camera is inactive
+            </Typography>
+          </Stack>
+        )}
 
-            {/* Controls */}
-            <div className="space-y-3">
-                {capturedImage ? (
-                    <button 
-                        onClick={resetCapture}
-                        className="w-full py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-white bg-navy-700 hover:bg-navy-600 transition-colors border border-white/5"
-                    >
-                        <RefreshCw className="w-4 h-4" />
-                        Retake Photo
-                    </button>
-                ) : isCameraActive ? (
-                    <button 
-                        onClick={capturePhoto}
-                        disabled={isScanning}
-                        className={`w-full py-4 rounded-xl font-medium flex items-center justify-center gap-2 text-navy-900 transition-all ${isScanning ? 'bg-teal-600 cursor-not-allowed' : 'bg-teal-400 hover:bg-teal-300 hover:shadow-[0_0_20px_rgba(45,212,191,0.4)]'}`}
-                    >
-                        <Camera className="w-5 h-5" />
-                        {isScanning ? 'Scanning...' : buttonText}
-                    </button>
-                ) : (
-                    <div className="grid grid-cols-2 gap-3">
-                        <button 
-                            onClick={startCamera}
-                            className="py-3 rounded-xl font-medium flex items-center justify-center gap-2 text-white bg-teal-600 hover:bg-teal-500 transition-colors"
-                        >
-                            <Camera className="w-4 h-4" />
-                            Use Camera
-                        </button>
-                        <button 
-                            onClick={() => fileInputRef.current?.click()}
-                            className="py-3 rounded-xl font-medium flex items-center justify-center gap-2 text-white bg-navy-700 hover:bg-navy-600 transition-colors border border-white/5"
-                        >
-                            <Upload className="w-4 h-4" />
-                            Upload Photo
-                        </button>
-                        <input 
-                            type="file" 
-                            ref={fileInputRef}
-                            accept="image/*"
-                            className="hidden"
-                            onChange={handleFileUpload}
-                        />
-                    </div>
-                )}
-            </div>
-        </div>
-    );
+        <canvas ref={canvasRef} className="hidden" />
+      </Box>
+
+      {/* Portal-matched pill controls */}
+      {capturedImage ? (
+        <Button
+          type="button"
+          fullWidth
+          variant="outlined"
+          onClick={resetCapture}
+          startIcon={<RefreshCw size={15} strokeWidth={1.6} />}
+          sx={{
+            borderRadius: "999px",
+            height: 44,
+            fontFamily: "var(--font-inter-tight), sans-serif",
+            fontSize: 14,
+            fontWeight: 500,
+            textTransform: "none",
+            borderColor: isLight ? "#DCE7F5" : "rgba(255,255,255,0.22)",
+            color: isLight ? "#0b1d3a" : "#FFFFFF",
+            bgcolor: isLight ? "#FFFFFF" : "transparent",
+            transition: "border-color 180ms ease, background-color 180ms ease, transform 160ms ease",
+            "&:hover": {
+              borderColor: "#2855FF",
+              bgcolor: isLight ? "#F4F8FF" : "rgba(255,255,255,0.06)",
+              transform: "translateY(-1px)",
+            },
+          }}
+        >
+          Retake photo
+        </Button>
+      ) : isCameraActive ? (
+        <Button
+          type="button"
+          fullWidth
+          variant="contained"
+          disableElevation
+          disabled={isScanning}
+          onClick={capturePhoto}
+          sx={{
+            borderRadius: "999px",
+            height: 46,
+            bgcolor: "#2855FF",
+            color: "#FFFFFF",
+            fontFamily: "var(--font-inter-tight), sans-serif",
+            fontSize: 14,
+            fontWeight: 500,
+            textTransform: "none",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 1.25,
+            transition: "background-color 180ms ease, transform 160ms ease",
+            "&:hover": {
+              bgcolor: "#1E44D9",
+              transform: "translateY(-1px)",
+            },
+          }}
+        >
+          <Camera size={16} strokeWidth={1.7} />
+          <span>{isScanning ? "Scanning..." : buttonText}</span>
+        </Button>
+      ) : (
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+            gap: 1.5,
+          }}
+        >
+          <Button
+            type="button"
+            variant="contained"
+            disableElevation
+            onClick={startCamera}
+            sx={{
+              borderRadius: "999px",
+              height: 44,
+              px: 2,
+              bgcolor: "#0b1d3a",
+              color: "#FFFFFF",
+              fontFamily: "var(--font-inter-tight), sans-serif",
+              fontSize: 13.5,
+              fontWeight: 500,
+              textTransform: "none",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 1.25,
+              transition: "background-color 200ms ease, transform 180ms ease",
+              "& .cam-badge": {
+                width: 24,
+                height: 24,
+                borderRadius: "999px",
+                bgcolor: "#2fe0d0",
+                color: "#0b1d3a",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                transition: "transform 200ms cubic-bezier(0.22, 0.7, 0.2, 1)",
+              },
+              "&:hover": {
+                bgcolor: "#142d56",
+                transform: "translateY(-1px)",
+                "& .cam-badge": {
+                  transform: "scale(1.08)",
+                },
+              },
+            }}
+          >
+            <span className="cam-badge" aria-hidden="true">
+              <Camera size={13} strokeWidth={1.9} />
+            </span>
+            <span>Use camera</span>
+          </Button>
+
+          <Button
+            type="button"
+            variant="outlined"
+            onClick={() => fileInputRef.current?.click()}
+            sx={{
+              borderRadius: "999px",
+              height: 44,
+              px: 2,
+              bgcolor: isLight ? "#FFFFFF" : "rgba(255,255,255,0.08)",
+              borderColor: isLight ? "#DCE7F5" : "rgba(255,255,255,0.22)",
+              color: isLight ? "#0b1d3a" : "#FFFFFF",
+              fontFamily: "var(--font-inter-tight), sans-serif",
+              fontSize: 13.5,
+              fontWeight: 500,
+              textTransform: "none",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 1,
+              transition: "border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease",
+              "& .upload-icon": {
+                color: isLight ? "#4B5B7C" : "#FFFFFF",
+                display: "inline-flex",
+                transition: "transform 180ms ease, color 180ms ease",
+              },
+              "&:hover": {
+                borderColor: "#2855FF",
+                bgcolor: isLight ? "#F4F8FF" : "rgba(255,255,255,0.14)",
+                color: isLight ? "#2855FF" : "#FFFFFF",
+                transform: "translateY(-1px)",
+                "& .upload-icon": {
+                  color: isLight ? "#2855FF" : "#FFFFFF",
+                  transform: "translateY(-1px)",
+                },
+              },
+            }}
+          >
+            <span className="upload-icon" aria-hidden="true">
+              <Upload size={15} strokeWidth={1.7} />
+            </span>
+            <span>Upload photo</span>
+          </Button>
+
+          <input
+            type="file"
+            ref={fileInputRef}
+            accept="image/*"
+            className="hidden"
+            onChange={handleFileUpload}
+          />
+        </Box>
+      )}
+    </Paper>
+  );
 }
