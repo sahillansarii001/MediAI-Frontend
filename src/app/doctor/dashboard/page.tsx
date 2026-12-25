@@ -6,7 +6,7 @@ import { StatCard } from "@/components/shared/StatCard"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { 
-  Users, Calendar, FileText, AlertTriangle, ChevronRight, Activity, 
+  Users, Calendar, FileText, AlertTriangle, ChevronRight, ChevronDown, Activity, 
   DollarSign, Clock, Video, CheckCircle2, Stethoscope, Sparkles 
 } from "lucide-react"
 import Link from "next/link"
@@ -202,7 +202,7 @@ export default function DoctorDashboard() {
               </div>
             </div>
             <div className="text-3xl font-black text-slate-900 mb-1">₹{Number(doctorStats.totalEarnings || 0).toLocaleString()}</div>
-            <p className="text-xs text-emerald-600 font-medium flex items-center gap-1">
+            <p className="text-xs text-emerald-800 font-medium flex items-center gap-1">
               Direct consultation revenue
             </p>
           </div>
@@ -221,7 +221,7 @@ export default function DoctorDashboard() {
                 <CardDescription className="text-xs text-slate-500">Direct consultations and booked slots</CardDescription>
               </div>
               <Link href="/doctor/appointments">
-                <Button variant="ghost" size="sm" className="gap-1 text-teal-600 font-semibold text-xs">
+                <Button variant="ghost" size="sm" className="gap-1 text-teal-800 font-semibold text-xs">
                   View All <ChevronRight className="h-4 w-4" />
                 </Button>
               </Link>
@@ -262,7 +262,7 @@ export default function DoctorDashboard() {
                   <div className="text-center py-10 border border-dashed border-slate-200 rounded-xl bg-slate-50/50">
                     <Calendar className="w-8 h-8 text-slate-300 mx-auto mb-2" />
                     <p className="text-sm font-semibold text-slate-600">No appointments scheduled</p>
-                    <p className="text-xs text-slate-400 mt-1">New booking requests from patients will appear here automatically.</p>
+                    <p className="text-xs text-slate-600 mt-1">New booking requests from patients will appear here automatically.</p>
                   </div>
                 )}
               </div>
@@ -276,8 +276,9 @@ export default function DoctorDashboard() {
                 <CardTitle className="text-base font-bold text-slate-900">Consultation Volume</CardTitle>
                 <CardDescription className="text-xs text-slate-500">Weekly patient interaction activity</CardDescription>
               </div>
-              <Badge variant="outline" className="text-xs text-teal-700 border-teal-200 bg-teal-50">
+              <Badge variant="outline" className="text-xs text-teal-800 border-teal-200 bg-teal-50 inline-flex items-center gap-1">
                 This Week
+                <ChevronDown className="w-3.5 h-3.5" />
               </Badge>
             </CardHeader>
             <CardContent className="p-6">
@@ -312,8 +313,8 @@ export default function DoctorDashboard() {
               ) : (
                 <div className="flex flex-col items-center justify-center py-10 text-center border border-dashed border-slate-200 rounded-xl">
                   <Calendar className="w-8 h-8 text-slate-300 mb-2" />
-                  <p className="text-xs font-semibold text-slate-500">No consultations logged this week</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">As patients book and complete visits, your weekly throughput will visualize here.</p>
+                  <p className="text-xs font-semibold text-slate-600">No consultations logged this week</p>
+                  <p className="text-[11px] text-slate-600 mt-0.5">As patients book and complete visits, your weekly activity will appear here.</p>
                 </div>
               )}
             </CardContent>
@@ -327,7 +328,7 @@ export default function DoctorDashboard() {
             <CardHeader className="border-b border-slate-100 bg-slate-50/50 py-4 px-6">
               <CardTitle className="text-base font-bold text-slate-900 flex items-center justify-between">
                 <span>Today's Queue</span>
-                <span className="text-xs font-mono font-semibold text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-mono font-semibold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-full">
                   {todayAppointments.length} Booked
                 </span>
               </CardTitle>
@@ -371,7 +372,7 @@ export default function DoctorDashboard() {
             <div className="space-y-2">
               <Link href="/doctor/emergency-scan" className="block">
                 <Button variant="outline" className="w-full justify-start text-xs font-medium border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-slate-200 h-9 rounded-xl">
-                  <Activity className="w-3.5 h-3.5 mr-2 text-teal-400" /> Biometric Patient Scanner
+                  <Activity className="w-3.5 h-3.5 mr-2 text-teal-400" /> Emergency Scanner
                 </Button>
               </Link>
               <Link href="/doctor/reports" className="block">

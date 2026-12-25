@@ -849,7 +849,7 @@ return (
             <div
               className="text-xs font-bold rounded-full px-3 py-1.5 border select-none transition-all duration-300"
               style={{
-                color: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#10b981' : user?.onlineStatus === 'busy' ? '#ef4444' : '#f97316',
+                color: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#047857' : user?.onlineStatus === 'busy' ? '#b91c1c' : '#c2410c',
                 borderColor: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#a7f3d0' : user?.onlineStatus === 'busy' ? '#fecaca' : '#fed7aa',
                 backgroundColor: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#ecfdf5' : user?.onlineStatus === 'busy' ? '#fef2f2' : '#fff7ed'
               }}
@@ -878,7 +878,7 @@ return (
         )}
         <div className="text-right hidden sm:block">
           <p className="text-sm font-medium text-slate-900 leading-none">{user?.fullName || user?.name || "User"}</p>
-          <p className="text-xs text-slate-500 mt-1 capitalize">{role ? role.replace('_', ' ') : ''}</p>
+          <p className="text-xs text-slate-500 mt-1">{role ? role.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : ''}</p>
         </div>
         <div className="h-9 w-9 rounded-full bg-teal-100 flex items-center justify-center overflow-hidden border border-slate-200 shadow-sm">
           {user?.avatar ? (
