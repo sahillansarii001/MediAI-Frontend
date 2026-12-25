@@ -1145,21 +1145,40 @@ export function ConsultationPreviewSection() {
               </Stack>
             </Box>
 
-            {/* Segmented mode switcher matching portal pill aesthetic */}
+            {/* Segmented mode switcher with sliding dark pill */}
             <Box>
               <Divider sx={{ borderColor: "#DCE7F5", mb: 2 }} />
-              <Stack
-                direction="row"
+              <Box
                 role="group"
                 aria-label="Consultation mode"
                 sx={{
-                  p: 0.5,
+                  position: "relative",
+                  display: "grid",
+                  gridTemplateColumns: "repeat(3, 1fr)",
+                  p: "4px",
                   borderRadius: "999px",
                   bgcolor: "#FFFFFF",
                   border: "1px solid #DCE7F5",
-                  gap: 0.5,
                 }}
               >
+                <Box
+                  aria-hidden="true"
+                  sx={{
+                    position: "absolute",
+                    top: "4px",
+                    bottom: "4px",
+                    left: "4px",
+                    width: "calc((100% - 8px) / 3)",
+                    borderRadius: "999px",
+                    bgcolor: "#0b1d3a",
+                    boxShadow: "0 6px 16px -6px rgba(11, 29, 58, 0.45)",
+                    transform: `translateX(${modes.findIndex((m) => m.id === mode) * 100}%)`,
+                    transition: prefersReducedMotion
+                      ? "none"
+                      : "transform 420ms cubic-bezier(0.22, 0.7, 0.2, 1)",
+                    zIndex: 0,
+                  }}
+                />
                 {modes.map((item) => {
                   const Icon = item.icon;
                   const isActive = mode === item.id;
@@ -1171,19 +1190,21 @@ export function ConsultationPreviewSection() {
                       startIcon={<Icon size={14} strokeWidth={1.6} />}
                       disableElevation
                       sx={{
-                        flex: 1,
+                        position: "relative",
+                        zIndex: 1,
                         borderRadius: "999px",
-                        py: 0.8,
+                        py: 0.85,
                         px: 1.25,
+                        minWidth: 0,
                         fontFamily: "var(--font-inter-tight), sans-serif",
                         fontSize: 13,
                         fontWeight: 500,
                         textTransform: "none",
-                        bgcolor: isActive ? "#0b1d3a" : "transparent",
+                        bgcolor: "transparent",
                         color: isActive ? "#FFFFFF" : "#4B5B7C",
-                        transition: "background-color 220ms ease, color 220ms ease, transform 160ms ease",
+                        transition: "color 280ms ease",
                         "&:hover": {
-                          bgcolor: isActive ? "#142d56" : "#F4F8FF",
+                          bgcolor: "transparent",
                           color: isActive ? "#FFFFFF" : "#0b1d3a",
                         },
                       }}
@@ -1192,7 +1213,7 @@ export function ConsultationPreviewSection() {
                     </Button>
                   );
                 })}
-              </Stack>
+              </Box>
             </Box>
           </Box>
         </Box>
