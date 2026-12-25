@@ -537,7 +537,7 @@ export function ConsultationPreviewSection() {
   const [mode, setMode] = useState<"HD video" | "HD voice" | "Live chat">("HD video");
   const [micOn, setMicOn] = useState(true);
   const [camOn, setCamOn] = useState(true);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isSwitcherHovered, setIsSwitcherHovered] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
   const modes = [
@@ -547,7 +547,7 @@ export function ConsultationPreviewSection() {
   ];
 
   useEffect(() => {
-    if (isPaused || prefersReducedMotion) return;
+    if (isSwitcherHovered) return;
     const order: Array<"HD video" | "HD voice" | "Live chat"> = [
       "HD video",
       "HD voice",
@@ -555,9 +555,9 @@ export function ConsultationPreviewSection() {
     ];
     const timer = setInterval(() => {
       setMode((prev) => order[(order.indexOf(prev) + 1) % order.length]);
-    }, 2600);
+    }, 2400);
     return () => clearInterval(timer);
-  }, [isPaused, prefersReducedMotion, mode]);
+  }, [isSwitcherHovered]);
 
   return (
     <Box className="max-w-7xl mx-auto px-4 sm:px-8">
@@ -586,8 +586,6 @@ export function ConsultationPreviewSection() {
       <ScrollReveal direction="up" delay={0.08}>
       <Paper
         elevation={0}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
         sx={{
           p: { xs: 2, sm: 3 },
           borderRadius: "20px",
@@ -1151,6 +1149,8 @@ export function ConsultationPreviewSection() {
               <Box
                 role="group"
                 aria-label="Consultation mode"
+                onMouseEnter={() => setIsSwitcherHovered(true)}
+                onMouseLeave={() => setIsSwitcherHovered(false)}
                 sx={{
                   position: "relative",
                   display: "grid",
