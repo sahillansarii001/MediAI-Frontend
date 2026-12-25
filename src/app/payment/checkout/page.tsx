@@ -16,27 +16,83 @@ function CheckoutContent() {
   const id = searchParams.get('id')
   const amount = searchParams.get('amount')
   const itemName = searchParams.get('name')
+  const razorpayOrderId = searchParams.get('razorpayOrderId')
 
   const [isProcessing, setIsProcessing] = useState(false)
+
+  const loadRazorpayScript = () =>
+    new Promise((resolve) => {
+      if (typeof window !== 'undefined' && (window as any).Razorpay) {
+        resolve(true)
+        return
+      }
+      const script = document.createElement('script')
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js'
+      script.onload = () => resolve(true)
+      script.onerror = () => resolve(false)
+      document.body.appendChild(script)
+    })
 
   const handleSimulatePayment = async () => {
     setIsProcessing(true)
     try {
-      // Simulate API call for webhook success
-      const res = await api.post('/payment/simulate-webhook', {
-        itemId: id,
-        type: type
-      })
-
-      if (res.data.success) {
-        toast.success("Payment successful!")
-        setTimeout(() => {
-          router.push(`/payment/success?type=${type}`)
-        }, 1500)
+      if (!razorpayOrderId) {
+        const res = await api.post('/payment/simulate-webhook', { itemId: id, type: type })
+        if (res.data.success) {
+          toast.success('Payment successful!')
+          setTimeout(() => router.push(`/payment/success?type=${type}`), 1500)
+        }
+        return
       }
+      const loaded = await loadRazorpayScript()
+      if (!loaded) {
+        toast.error('Failed to load Razorpay checkout')
+        setIsProcessing(false)
+        return
+      }
+
+      const options: any = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        amount: Math.round(Number(amount || 0) * 100),
+        currency: 'INR',
+        name: 'MediAI',
+        description: itemName || 'Payment',
+        order_id: razorpayOrderId,
+        handler: async (response: any) => {
+          try {
+            const res = await api.post('/payment/verify', {
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              itemId: id,
+              type: type
+            })
+            if (res.data.success) {
+              toast.success('Payment successful!')
+              setTimeout(() => {
+                router.push(`/payment/success?type=${type}`)
+              }, 1500)
+            } else {
+              toast.error('Payment verification failed')
+              setIsProcessing(false)
+            }
+          } catch (err) {
+            console.error(err)
+            toast.error('Payment verification failed')
+            setIsProcessing(false)
+          }
+        },
+        modal: {
+          ondismiss: () => setIsProcessing(false)
+        },
+        theme: { color: '#0d9488' }
+      }
+
+      const rzp = new (window as any).Razorpay(options)
+      rzp.open()
     } catch (err) {
       console.error(err)
-      toast.error("Payment failed to process")
+      toast.error('Payment failed to process')
       setIsProcessing(false)
     }
   }
@@ -50,7 +106,7 @@ function CheckoutContent() {
               <ShieldCheck className="w-8 h-8 text-teal-400" />
             </div>
           </div>
-          <h2 className="text-2xl font-bold tracking-tight mb-1">Simulated Checkout</h2>
+          <h2 className="text-2xl font-bold tracking-tight mb-1">Secure Checkout</h2>
           <p className="text-slate-400 text-sm flex items-center justify-center gap-1">
             <Lock className="w-3 h-3" /> Secure Test Environment
           </p>
@@ -92,7 +148,7 @@ function CheckoutContent() {
           </div>
 
           <p className="text-xs text-center text-slate-400">
-            This is a simulated payment gateway. No real money will be charged.
+            Payments are processed securely via Razorpay.
           </p>
         </CardContent>
       </Card>
