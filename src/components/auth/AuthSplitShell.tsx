@@ -93,17 +93,25 @@ export function AuthPrimaryButton({
         letterSpacing: "-0.01em",
         textTransform: "none",
         boxShadow: "0 12px 26px -12px rgba(11, 29, 58, 0.5)",
-        transition: "background-color 220ms ease, box-shadow 220ms ease, transform 220ms ease",
+        transition:
+          "background-color 220ms ease, box-shadow 240ms ease, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)",
         "&:hover": {
           bgcolor: "#08152b",
           boxShadow: "0 16px 32px -12px rgba(11, 29, 58, 0.65)",
-          transform: "translateY(-1px)",
+          transform: "translateY(-1.5px)",
           "& .auth-btn-badge": {
-            transform: "scale(1.08)",
+            transform: "scale(1.1)",
             boxShadow: "0 0 14px rgba(47, 224, 208, 0.65)",
           },
           "& .auth-btn-arrow": {
-            transform: "translateX(2px)",
+            transform: "translateX(2.5px)",
+          },
+        },
+        "&:active": {
+          transform: "scale(0.965) translateY(0.5px)",
+          transitionDuration: "90ms",
+          "& .auth-btn-arrow": {
+            transform: "translateX(-2px)",
           },
         },
         "&.Mui-disabled": {

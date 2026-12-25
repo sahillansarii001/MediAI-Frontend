@@ -33,6 +33,7 @@
   --hal-panel-line: rgba(255, 255, 255, 0.12);
   --hal-gut: clamp(20px, 5.7vw, 82px);
   --hal-ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --hal-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 body {
@@ -111,6 +112,17 @@ body {
   letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
+  transition: transform 0.34s var(--hal-spring), box-shadow 0.28s var(--hal-ease), background-color 0.2s ease;
+}
+
+.hal-btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 14px 28px -12px rgba(11, 29, 58, 0.45);
+}
+
+.hal-btn:active {
+  transform: scale(0.965) translateY(0.5px);
+  transition-duration: 90ms;
 }
 
 .hal-btn .hal-dot {
@@ -126,15 +138,19 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: width 0.45s var(--hal-ease), height 0.45s var(--hal-ease), right 0.45s var(--hal-ease), box-shadow 0.45s var(--hal-ease);
+  transition: width 0.45s var(--hal-spring), height 0.45s var(--hal-spring), right 0.45s var(--hal-spring), box-shadow 0.35s var(--hal-ease);
 }
 
 .hal-btn .hal-dot svg {
   width: 12px;
   height: 12px;
   opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.3s var(--hal-ease) 0.05s, transform 0.3s var(--hal-ease) 0.05s;
+  transform: translateX(-6px);
+  transition: opacity 0.28s var(--hal-ease) 0.06s, transform 0.38s var(--hal-spring) 0.06s;
+}
+
+.hal-btn:active .hal-dot svg {
+  transform: translateX(-3px);
 }
 
 .hal-btn:hover .hal-dot,

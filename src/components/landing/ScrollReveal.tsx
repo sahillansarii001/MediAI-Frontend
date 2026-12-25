@@ -29,13 +29,13 @@ export function ScrollReveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, ...initialOffset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      initial={{ opacity: 0, scale: 0.975, ...initialOffset }}
+      whileInView={{ opacity: 1, scale: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
-        duration: 0.55,
+        duration: 0.58,
         delay,
-        ease: [0.22, 0.7, 0.2, 1],
+        ease: [0.22, 1.06, 0.36, 1],
       }}
       className={className}
     >

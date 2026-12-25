@@ -1977,28 +1977,44 @@ export function VerifiedDoctorsSection() {
                 borderRadius: "16px",
                 border: "1px solid #DCE7F5",
                 bgcolor: "#FFFFFF",
-                transition: "border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease",
+                transition:
+                  "border-color 220ms ease, box-shadow 280ms ease, transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1)",
                 "&:hover": {
                   borderColor: "#2855FF",
-                  boxShadow: "0 14px 32px -18px rgba(40, 85, 255, 0.25)",
-                  transform: "translateY(-2px)",
+                  boxShadow: "0 18px 36px -18px rgba(40, 85, 255, 0.28)",
+                  transform: "translateY(-4px)",
+                  "& .doc-photo": {
+                    transform: "scale(1.04)",
+                  },
+                },
+                "&:active": {
+                  transform: "scale(0.985)",
+                  transitionDuration: "90ms",
                 },
               }}
             >
               <Box
-                component="img"
-                src={doc.image}
-                alt={doc.name}
                 sx={{
-                  width: "100%",
-                  height: 256,
-                  objectFit: "cover",
                   borderRadius: "12px",
                   border: "1px solid #DCE7F5",
+                  overflow: "hidden",
                   mb: 2,
-                  display: "block",
                 }}
-              />
+              >
+                <Box
+                  component="img"
+                  className="doc-photo"
+                  src={doc.image}
+                  alt={doc.name}
+                  sx={{
+                    width: "100%",
+                    height: 256,
+                    objectFit: "cover",
+                    display: "block",
+                    transition: "transform 480ms cubic-bezier(0.22, 0.7, 0.2, 1) 50ms",
+                  }}
+                />
+              </Box>
               <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 1 }}>
                 <Typography
                   sx={{
@@ -2097,15 +2113,18 @@ export function BenchmarksSection() {
                   borderRadius: "16px",
                   border: "1px solid #DCE7F5",
                   bgcolor: "#F4F8FF",
-                  transition: "background-color 200ms ease, border-color 200ms ease, transform 200ms ease",
+                  transition:
+                    "background-color 220ms ease, border-color 220ms ease, box-shadow 280ms ease, transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1)",
                   "&:hover": {
                     bgcolor: "#FFFFFF",
                     borderColor: isEmergency ? "#F3B7B7" : "#2855FF",
-                    transform: "translateY(-2px)",
+                    boxShadow: "0 16px 32px -18px rgba(16, 27, 54, 0.16)",
+                    transform: "translateY(-4px)",
                     "& .bench-icon": {
                       bgcolor: accent,
                       color: "#FFFFFF",
                       borderColor: accent,
+                      transform: "scale(1.1) rotate(-6deg)",
                     },
                   },
                 }}
@@ -2123,7 +2142,8 @@ export function BenchmarksSection() {
                     alignItems: "center",
                     justifyContent: "center",
                     mb: 2,
-                    transition: "background-color 200ms ease, color 200ms ease, border-color 200ms ease",
+                    transition:
+                      "background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1) 50ms",
                   }}
                 >
                   <BenchmarkIcon icon={item.icon} />

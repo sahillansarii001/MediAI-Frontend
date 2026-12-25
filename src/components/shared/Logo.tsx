@@ -24,13 +24,16 @@ export default function Logo({
   const isLight = variant === "light";
 
   const content = (
-    <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
+    <div className={cn("group inline-flex items-center gap-2.5 select-none", className)}>
       <Image
         src="/logo-icon.png"
         alt="MediAI logo"
         width={36}
         height={36}
-        className={cn("h-9 w-9 object-contain shrink-0", imageClassName)}
+        className={cn(
+          "h-9 w-9 object-contain shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-105 group-hover:-rotate-6 group-active:scale-95",
+          imageClassName
+        )}
         priority
       />
 
@@ -52,7 +55,7 @@ export default function Logo({
     return (
       <Link
         href={href}
-        className="inline-flex items-center outline-none focus-visible:ring-2 focus-visible:ring-[#2855FF] rounded-lg"
+        className="inline-flex items-center outline-none focus-visible:ring-2 focus-visible:ring-[#2855FF] rounded-lg active:scale-[0.97] transition-transform duration-150"
       >
         {content}
       </Link>

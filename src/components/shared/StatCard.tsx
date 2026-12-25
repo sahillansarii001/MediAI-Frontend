@@ -14,11 +14,13 @@ export interface StatCardProps {
 
 export function StatCard({ title, value, icon: Icon, description, trend, trendValue, className }: StatCardProps) {
   return (
-    <Card className={cn("overflow-hidden", className)}>
+    <Card className={cn("group overflow-hidden hover:-translate-y-0.5 hover:shadow-md hover:border-[#C6D5EA]", className)}>
       <CardContent className="p-6">
         <div className="flex items-center justify-between space-y-0 pb-2">
           <p className="text-sm font-medium text-slate-500">{title}</p>
-          {Icon && <Icon className="h-4 w-4 text-slate-400" />}
+          {Icon && (
+            <Icon className="h-4 w-4 text-slate-400 transition-all duration-300 delay-75 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-115 group-hover:-rotate-6 group-hover:text-[#2855FF]" />
+          )}
         </div>
         <div className="flex items-baseline space-x-2">
           <h2 className="text-2xl font-semibold tabular-nums text-slate-900">{value}</h2>
