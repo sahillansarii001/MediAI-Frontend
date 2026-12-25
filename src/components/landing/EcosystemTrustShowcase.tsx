@@ -191,7 +191,7 @@ export function EcosystemTrustShowcase() {
 
           {/* Floating circular dimensional MediAI hub inside the central pedestal */}
           <div
-            className={`absolute left-1/2 top-[51%] -translate-x-1/2 -translate-y-1/2 z-20 flex h-12 w-12 sm:h-16 sm:w-16 md:h-[74px] md:w-[74px] rounded-full items-center justify-center bg-white/90 backdrop-blur-md border transition-[border-color,box-shadow,transform] duration-300 ${
+            className={`absolute left-1/2 top-[46.5%] -translate-x-1/2 -translate-y-1/2 z-20 flex h-12 w-12 sm:h-16 sm:w-16 md:h-[74px] md:w-[74px] rounded-full items-center justify-center bg-white/90 backdrop-blur-md border transition-[border-color,box-shadow,transform] duration-300 ${
               activeZone
                 ? "border-[#2855FF] shadow-[0_0_0_8px_rgba(85,216,242,0.22),0_18px_36px_-10px_rgba(40,85,255,0.45)] scale-105"
                 : "border-[#55D8F2]/80 shadow-[0_0_0_6px_rgba(85,216,242,0.16),0_16px_32px_-12px_rgba(11,29,58,0.28)]"
