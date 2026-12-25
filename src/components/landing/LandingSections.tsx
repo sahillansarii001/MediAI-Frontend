@@ -145,35 +145,35 @@ export function EcosystemSection() {
   const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   useEffect(() => {
-    let switchTimer: number | null = null;
+    let rafId = 0;
     const updateActiveOnScroll = () => {
-      const targetY = window.innerHeight * 0.5;
-      let closestId: "patient" | "doctor" | "hospital" = ECOSYSTEM_WORKSPACES[0].id;
-      let closestDist = Infinity;
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const targetY = window.innerHeight * 0.5;
+        let closestId: "patient" | "doctor" | "hospital" = ECOSYSTEM_WORKSPACES[0].id;
+        let closestDist = Infinity;
 
-      for (const workspace of ECOSYSTEM_WORKSPACES) {
-        const el = rowRefs.current[workspace.id];
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        const center = rect.top + rect.height / 2;
-        const dist = Math.abs(center - targetY);
-        if (dist < closestDist) {
-          closestDist = dist;
-          closestId = workspace.id;
+        for (const workspace of ECOSYSTEM_WORKSPACES) {
+          const el = rowRefs.current[workspace.id];
+          if (!el) continue;
+          const rect = el.getBoundingClientRect();
+          const center = rect.top + rect.height / 2;
+          const dist = Math.abs(center - targetY);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestId = workspace.id;
+          }
         }
-      }
-
-      if (switchTimer) window.clearTimeout(switchTimer);
-      switchTimer = window.setTimeout(() => {
-        setScrollId(closestId);
-      }, 220);
+        setScrollId((prev) => (prev === closestId ? prev : closestId));
+      });
     };
 
     updateActiveOnScroll();
     window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
     window.addEventListener("resize", updateActiveOnScroll, { passive: true });
     return () => {
-      if (switchTimer) window.clearTimeout(switchTimer);
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", updateActiveOnScroll);
       window.removeEventListener("resize", updateActiveOnScroll);
     };
