@@ -131,7 +131,7 @@ export function EcosystemTrustShowcase() {
 
       {/* Main 3D connected healthcare installation */}
       <div
-        className="hal-fade-up relative rounded-[24px] overflow-hidden border border-[#DCE7F5]/90 bg-[#EAF5FF] shadow-[0_28px_70px_-24px_rgba(11,29,58,0.18)]"
+        className="hal-fade-up relative mt-4 md:mt-8 rounded-[24px] overflow-hidden border border-[#DCE7F5]/90 bg-[#EAF5FF] shadow-[0_28px_70px_-24px_rgba(11,29,58,0.18)]"
         style={{ "--d": "1.28s" } as React.CSSProperties}
       >
         <div className="relative aspect-[16/9] w-full">
@@ -191,7 +191,7 @@ export function EcosystemTrustShowcase() {
 
           {/* Floating circular dimensional MediAI hub inside the central pedestal */}
           <div
-            className={`absolute left-1/2 top-[48.5%] -translate-x-1/2 -translate-y-1/2 z-20 flex h-12 w-12 sm:h-16 sm:w-16 md:h-[74px] md:w-[74px] rounded-full items-center justify-center bg-white/90 backdrop-blur-md border transition-[border-color,box-shadow,transform] duration-300 ${
+            className={`absolute left-1/2 top-[51%] -translate-x-1/2 -translate-y-1/2 z-20 flex h-12 w-12 sm:h-16 sm:w-16 md:h-[74px] md:w-[74px] rounded-full items-center justify-center bg-white/90 backdrop-blur-md border transition-[border-color,box-shadow,transform] duration-300 ${
               activeZone
                 ? "border-[#2855FF] shadow-[0_0_0_8px_rgba(85,216,242,0.22),0_18px_36px_-10px_rgba(40,85,255,0.45)] scale-105"
                 : "border-[#55D8F2]/80 shadow-[0_0_0_6px_rgba(85,216,242,0.16),0_16px_32px_-12px_rgba(11,29,58,0.28)]"
