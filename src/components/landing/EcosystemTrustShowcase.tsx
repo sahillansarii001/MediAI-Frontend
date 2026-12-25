@@ -4,6 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Calendar, FileText, Hospital, Video } from "lucide-react";
+import Box from "@mui/material/Box";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 
 type ZoneId = "patient" | "doctor" | "records" | "hospital";
 
@@ -207,50 +211,112 @@ export function EcosystemTrustShowcase() {
             />
           </div>
 
-          {/* Desktop/Tablet compact floating glass pins */}
+          {/* Desktop/Tablet compact floating pins (MUI + unslop) */}
           {ECOSYSTEM_ZONES.map((zone) => {
             const Icon = zone.icon;
             const isActive = activeZone === zone.id;
             return (
-              <button
+              <Paper
                 key={zone.id}
+                component="button"
                 type="button"
+                elevation={0}
                 onMouseEnter={() => setActiveZone(zone.id)}
                 onMouseLeave={() => setActiveZone(null)}
                 onFocus={() => setActiveZone(zone.id)}
                 onBlur={() => setActiveZone(null)}
-                className={`hidden md:flex ${zone.posClass} absolute z-20 items-center gap-3 rounded-xl px-3.5 py-2.5 text-left backdrop-blur-md border transition-[border-color,box-shadow,background-color,transform] duration-200 cursor-default ${
-                  isActive
-                    ? "bg-white border-[#2855FF] shadow-[0_14px_30px_-12px_rgba(40,85,255,0.35)] -translate-y-0.5"
-                    : "bg-white/82 border-white/90 shadow-[0_10px_24px_-12px_rgba(11,29,58,0.18)]"
-                }`}
+                className={`hidden md:flex ${zone.posClass}`}
+                sx={{
+                  position: "absolute",
+                  zIndex: 20,
+                  alignItems: "center",
+                  gap: 1.5,
+                  p: 1.25,
+                  pr: 1.75,
+                  textAlign: "left",
+                  borderRadius: "12px",
+                  border: "1px solid",
+                  borderColor: isActive ? "#2855FF" : "rgba(11, 29, 58, 0.09)",
+                  bgcolor: isActive ? "#ffffff" : "rgba(255, 255, 255, 0.9)",
+                  backdropFilter: "blur(12px)",
+                  boxShadow: isActive
+                    ? "0 12px 28px -12px rgba(40, 85, 255, 0.28)"
+                    : "0 6px 18px -10px rgba(11, 29, 58, 0.14)",
+                  transform: isActive ? "translateY(-1px)" : "none",
+                  transition: "border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease",
+                  cursor: "default",
+                  outline: "none",
+                  "&:focus-visible": {
+                    boxShadow: "0 0 0 2px #2855FF",
+                  },
+                }}
               >
-                <span
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg shrink-0 transition-colors duration-200 ${
-                    isActive
-                      ? "bg-[#2855FF] text-white"
-                      : "bg-[#EAF5FF] text-[#2855FF]"
-                  }`}
+                <Box
+                  sx={{
+                    display: "inline-flex",
+                    height: 32,
+                    width: 32,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: "8px",
+                    flexShrink: 0,
+                    bgcolor: isActive ? "#2855FF" : "#F4F8FF",
+                    color: isActive ? "#ffffff" : "#4B5B7C",
+                    transition: "background-color 180ms ease, color 180ms ease",
+                  }}
                 >
-                  <Icon size={15} strokeWidth={1.7} />
-                </span>
-                <div className="leading-tight">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] text-[#4B5B7C] tabular-nums">
+                  <Icon size={16} strokeWidth={1.5} />
+                </Box>
+                <Box sx={{ lineHeight: 1.25 }}>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                    <Typography
+                      component="span"
+                      sx={{
+                        fontFamily: "var(--font-mono), monospace",
+                        fontSize: 11,
+                        fontWeight: 500,
+                        color: "#4B5B7C",
+                        fontVariantNumeric: "tabular-nums",
+                      }}
+                    >
                       {zone.index}
-                    </span>
-                    <span className="text-[13px] font-medium text-[#0b1d3a]">
+                    </Typography>
+                    <Typography
+                      component="span"
+                      sx={{
+                        fontFamily: "var(--font-inter-tight), sans-serif",
+                        fontSize: 13.5,
+                        fontWeight: 500,
+                        color: "#0b1d3a",
+                        letterSpacing: "-0.01em",
+                      }}
+                    >
                       {zone.label}
-                    </span>
-                    <span className="text-[10px] font-medium text-[#1A42DB] bg-[#EAF5FF] px-1.5 py-0.5 rounded">
-                      {zone.badge}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-[#4B5B7C] mt-0.5 whitespace-nowrap">
+                    </Typography>
+                    <Box
+                      component="span"
+                      aria-hidden="true"
+                      sx={{
+                        width: 5,
+                        height: 5,
+                        borderRadius: "9999px",
+                        bgcolor: isActive ? "#2855FF" : "#16865D",
+                      }}
+                    />
+                  </Stack>
+                  <Typography
+                    sx={{
+                      fontFamily: "var(--font-inter-tight), sans-serif",
+                      fontSize: 12,
+                      color: "#4B5B7C",
+                      mt: 0.25,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
                     {zone.detail}
-                  </p>
-                </div>
-              </button>
+                  </Typography>
+                </Box>
+              </Paper>
             );
           })}
         </div>
