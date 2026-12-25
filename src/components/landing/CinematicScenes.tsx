@@ -47,14 +47,14 @@ export function HeroAndBowlScene() {
       className="relative h-[135vh] bg-white scroll-hero-stage"
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-between bg-white">
-        {/* Exact Halden-style soft cyan + periwinkle U-bowl glow over pure white */}
+        {/* Full-width edge-to-edge Halden cyan + periwinkle U-bowl glow (zero seams) */}
         <div
           aria-hidden="true"
-          className="bowl-entrance pointer-events-none absolute inset-x-0 -top-8 h-[78vh] flex justify-center"
+          className="bowl-entrance pointer-events-none absolute inset-x-0 top-0 h-[84vh] w-full overflow-hidden"
         >
           <div
-            className="w-[118vw] max-w-[1900px] h-full halden-bowl-glow scroll-bowl"
-            style={{ position: "absolute", left: "50%", willChange: "transform, opacity" }}
+            className="w-full h-full halden-bowl-glow scroll-bowl"
+            style={{ willChange: "transform, opacity" }}
           />
         </div>
 
@@ -96,15 +96,22 @@ export function HeroAndBowlScene() {
               </div>
             </div>
 
-            {/* Lower-right column: crisp 4×2 hairline MediAI ecosystem capability grid */}
+            {/* Lower-right column: borderless outer edge, pure internal hairline 4×2 grid like Halden */}
             <div className="lg:col-span-6 opening-ecosystem">
-              <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-[#EAEFF5] bg-white/85 backdrop-blur-[2px]">
-                {ECOSYSTEM_TILES.map((tile) => {
+              <div className="grid grid-cols-2 sm:grid-cols-4 bg-white/70">
+                {ECOSYSTEM_TILES.map((tile, idx) => {
                   const Icon = tile.icon;
+                  const isTopRow = idx < 4;
+                  const isLastColDesktop = idx % 4 === 3;
+                  const isLastColMobile = idx % 2 === 1;
                   return (
                     <div
                       key={tile.id}
-                      className="h-24 sm:h-28 px-3 border-r border-b border-[#EAEFF5] flex flex-col items-center justify-center gap-2 text-[#1D2B4A] hover:bg-[#EAF6FF]/60 transition-colors duration-200"
+                      className={`h-24 sm:h-28 px-3 flex flex-col items-center justify-center gap-2 text-[#1D2B4A] hover:bg-[#EAF6FF]/60 transition-colors duration-200 ${
+                        isTopRow ? "border-b border-[#E7EDF5]" : ""
+                      } ${!isLastColDesktop ? "sm:border-r sm:border-[#E7EDF5]" : ""} ${
+                        !isLastColMobile ? "border-r border-[#E7EDF5] sm:border-r-0" : ""
+                      }`}
                     >
                       <Icon size={18} strokeWidth={1.5} className="text-[#3F7CFF]" />
                       <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.06em] text-[#0B1D3A] text-center">

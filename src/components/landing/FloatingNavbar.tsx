@@ -13,7 +13,7 @@ export const HALDEN_NAV_ITEMS = [
 ] as const;
 
 export function FloatingNavbar() {
-  const [activeId, setActiveId] = useState<string>("clinical-features");
+  const [activeId, setActiveId] = useState<string>("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [entered, setEntered] = useState(false);
 
