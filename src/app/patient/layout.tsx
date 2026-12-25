@@ -73,7 +73,6 @@ export default function PatientLayout({ children }) {
 
       // Remove duplicate socket listeners before adding
       patientSocket.off("connect");
-      patientSocket.off("connect_error");
       patientSocket.off("appointmentCancelled");
       patientSocket.off("doctorChatRequest");
       patientSocket.off("userProfileUpdated");
@@ -92,10 +91,6 @@ export default function PatientLayout({ children }) {
       if (patientSocket.connected) {
         patientSocket.emit("joinRoom", `patient_${patientId}`);
       }
-
-      patientSocket.on("connect_error", (err) => {
-        console.error("[Socket] Patient connection error:", err);
-      });
 
       patientSocket.on("appointmentCancelled", (data) => {
         console.log(

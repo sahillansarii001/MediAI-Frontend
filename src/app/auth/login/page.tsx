@@ -33,7 +33,14 @@ function LoginContent() {
 
   useEffect(() => {
     if (authLoaded && token && role) {
-      const dashboard = role === "doctor" ? "/doctor/dashboard" : role === "admin" || role === "super_admin" ? "/admin/dashboard" : "/patient/dashboard";
+      const dashboard =
+        role === "super_admin"
+          ? "/super-admin/dashboard"
+          : role === "admin"
+            ? "/admin/dashboard"
+            : role === "doctor"
+              ? "/doctor/dashboard"
+              : "/patient/dashboard";
       router.replace(dashboard);
     }
   }, [authLoaded, token, role, router]);
