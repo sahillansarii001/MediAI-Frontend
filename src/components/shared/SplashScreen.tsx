@@ -83,23 +83,7 @@ export function SplashScreen() {
             }}
           />
 
-          {/* Rotating concentric telemetry rings */}
-          <motion.div
-            aria-hidden="true"
-            initial={{ opacity: 0, scale: 0.7, rotate: -40 }}
-            animate={{ opacity: 1, scale: 1, rotate: 45 }}
-            transition={{ duration: 1.9, ease: [0.22, 0.7, 0.2, 1] }}
-            className="pointer-events-none absolute h-[340px] w-[340px] sm:h-[400px] sm:w-[400px] rounded-full border border-dashed border-[#2fe0d0]/25"
-          />
-          <motion.div
-            aria-hidden="true"
-            initial={{ opacity: 0, scale: 0.75, rotate: 30 }}
-            animate={{ opacity: 1, scale: 1, rotate: -35 }}
-            transition={{ duration: 1.9, ease: [0.22, 0.7, 0.2, 1] }}
-            className="pointer-events-none absolute h-[250px] w-[250px] sm:h-[296px] sm:w-[296px] rounded-full border border-[#5b7cf0]/30"
-          />
-
-          {/* Centerpiece: ECG sweep + Shockwave + Logo + Wordmark */}
+          {/* Centerpiece: ECG sweep + Logo + Wordmark */}
           <div className="relative z-10 flex flex-col items-center px-6">
             {/* ECG trace behind logo */}
             <svg
@@ -134,14 +118,14 @@ export function SplashScreen() {
                 initial={{ scale: 0.6, opacity: 0, rotate: -10 }}
                 animate={{ scale: 1, opacity: 1, rotate: 0 }}
                 transition={{ type: "spring", stiffness: 280, damping: 20, delay: 0.15 }}
-                className="relative flex h-24 w-24 items-center justify-center"
+                className="relative flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center"
               >
                 <Image
                   src="/logo-icon.png"
                   alt="MediAI"
-                  width={76}
-                  height={76}
-                  className="h-18 w-18 object-contain drop-shadow-[0_12px_28px_rgba(47,224,208,0.45)]"
+                  width={116}
+                  height={116}
+                  className="h-24 w-24 sm:h-28 sm:w-28 object-contain drop-shadow-[0_14px_32px_rgba(47,224,208,0.45)]"
                   priority
                 />
               </motion.div>
