@@ -46,11 +46,18 @@ apiClient.interceptors.response.use(
 
     if (error.response?.status === 401 && !originalRequest._retry && typeof window !== "undefined") {
       const currentPath = window.location.pathname;
+      const reqUrl = originalRequest.url || "";
       const isAuthPage =
+        currentPath === "/login" ||
+        currentPath === "/register" ||
         currentPath.includes("/auth/login") ||
         currentPath.includes("/auth/register") ||
         currentPath.includes("/auth/forgot-password") ||
-        currentPath.includes("/auth/reset-password");
+        currentPath.includes("/auth/reset-password") ||
+        reqUrl.includes("/auth/login") ||
+        reqUrl.includes("/auth/register") ||
+        reqUrl.includes("/auth/verify-otp") ||
+        reqUrl.includes("/auth/refresh");
 
       if (isAuthPage) {
         return Promise.reject(error);
