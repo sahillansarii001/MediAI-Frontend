@@ -82,6 +82,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `public/landing/doctor-priya-nair.jpg`: Verified specialist portrait (Internal Medicine).
 - `public/landing/ecosystem-installation.jpg`: Bespoke 3D isometric light-theme connected healthcare ecosystem diorama (Patient, Doctor, Records, Hospital linked to central hub).
 - `public/landing/hero-ecosystem.jpg`: Stitch landing hero ecosystem visual.
+- `public/landing/login-clinical-backdrop.jpg`: Editorial hospital workstation photograph used as the full-bleed `/auth/login` backdrop.
 - `public/landing/patient-consultation.jpg`: Stitch HD video consultation preview image.
 - `public/models/face_landmark_68_model-shard1`: Browser landmark model weights.
 - `public/models/face_landmark_68_model-weights_manifest.json`: Browser landmark model manifest.
