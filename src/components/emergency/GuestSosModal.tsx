@@ -5,7 +5,7 @@ import { AlertTriangle, MapPin, X, Phone, User, Activity, Loader2 } from "lucide
 import { toast } from "react-hot-toast"
 import { motion, AnimatePresence } from "framer-motion"
 
-export function GuestSosModal({ showFloatingButton = true }: { showFloatingButton?: boolean }) {
+export function GuestSosModal() {
   const [isOpen, setIsOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [status, setStatus] = useState("idle") // idle, requesting_location, submitting, success
@@ -118,23 +118,21 @@ export function GuestSosModal({ showFloatingButton = true }: { showFloatingButto
   return (
     <>
       {/* Floating Action Button */}
-      {showFloatingButton && (
-        <motion.button
-          drag
-          dragMomentum={false}
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={handleOpen}
-          className="fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-red-600 text-white shadow-xl shadow-red-600/30 ring-4 ring-white focus:outline-none focus:ring-red-400 cursor-move touch-none"
-        >
-          <AlertTriangle className="h-7 w-7 pointer-events-none" />
-          <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold ring-2 ring-white pointer-events-none">
-            SOS
-          </span>
-        </motion.button>
-      )}
+      <motion.button
+        drag
+        dragMomentum={false}
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={handleOpen}
+        className="fixed bottom-5 right-5 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-red-600 text-white shadow-lg shadow-red-600/25 ring-2 ring-white focus:outline-none focus:ring-red-400 cursor-move touch-none"
+      >
+        <AlertTriangle className="h-5 w-5 pointer-events-none" />
+        <span className="absolute -top-1.5 -right-1 flex items-center justify-center rounded-full bg-red-700 px-1.5 py-0.5 text-[9px] font-semibold leading-none ring-2 ring-white pointer-events-none">
+          SOS
+        </span>
+      </motion.button>
 
       {/* Modal */}
       <AnimatePresence>

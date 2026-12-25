@@ -16,10 +16,10 @@ export function FloatingEmergencyScanButton() {
       animate={{ scale: 1 }}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-      className="fixed bottom-28 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-teal-600 text-white shadow-xl shadow-teal-600/30 ring-4 ring-white focus:outline-none focus:ring-teal-400 cursor-grab active:cursor-grabbing"
+      className="fixed bottom-[86px] right-5 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-[#0e1f3d] text-white shadow-lg shadow-[#0e1f3d]/25 ring-2 ring-white focus:outline-none focus:ring-[#2855FF] cursor-grab active:cursor-grabbing"
     >
-      <Scan className="h-7 w-7 pointer-events-none" />
-      <span className="absolute -top-2 -left-2 flex items-center justify-center rounded-full bg-teal-500 text-[10px] font-bold ring-2 ring-white pointer-events-none px-2 py-0.5">
+      <Scan className="h-5 w-5 pointer-events-none" />
+      <span className="absolute -top-1.5 -right-1 flex items-center justify-center rounded-full bg-[#2855FF] px-1.5 py-0.5 text-[9px] font-semibold leading-none ring-2 ring-white pointer-events-none">
         SCAN
       </span>
     </motion.button>

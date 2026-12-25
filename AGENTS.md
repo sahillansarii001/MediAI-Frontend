@@ -80,6 +80,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `public/landing/doctor-julian-brooks.jpg`: Verified specialist portrait (Pediatrics).
 - `public/landing/doctor-marcus-vance.jpg`: Verified specialist portrait (Cardiology) and consultation PiP.
 - `public/landing/doctor-priya-nair.jpg`: Verified specialist portrait (Internal Medicine).
+- `public/landing/ecosystem-installation.jpg`: Bespoke 3D isometric light-theme connected healthcare ecosystem diorama (Patient, Doctor, Records, Hospital linked to central hub).
 - `public/landing/hero-ecosystem.jpg`: Stitch landing hero ecosystem visual.
 - `public/landing/patient-consultation.jpg`: Stitch HD video consultation preview image.
 - `public/models/face_landmark_68_model-shard1`: Browser landmark model weights.
@@ -194,7 +195,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/components/emergency/GuestSosModal.tsx`: Public SOS trigger modal sending GPS coordinates without login.
 - `src/components/landing/BowlGlowCanvas.tsx`: Fixed `96×60` signed-distance-field canvas rendering the scroll-reactive sky-cyan bowl glow.
 - `src/components/landing/DarkSplitSection.tsx`: Material UI (`@mui/material`) + `unslop` dark split section with ruled pillar rows, primary/secondary actions, scroll-revealed headline, and full-bleed ecosystem visual.
-- `src/components/landing/EcosystemTrustShowcase.tsx`: Hero two-column ecosystem showcase replacing fake partner logos with 4 varied interactive interface preview modules (Patient, Doctor, Records, Hospital) linked to a central MediAI node.
+- `src/components/landing/EcosystemTrustShowcase.tsx`: 3D connected healthcare ecosystem installation with floating circular MediAI hub, hover-reactive glowing SVG pathways, and compact glass pins for Patient, Doctor, Records, and Hospital.
 - `src/components/landing/LandingData.ts`: Typed data for landing navigation, ecosystem workspaces, verified specialists, benchmarks, and FAQ items.
 - `src/components/landing/LetterReveal.tsx`: Word-preserving character splitter and blur/color reveal painter for hero, statement, and dark-split headlines.
 - `src/components/landing/LandingSections.tsx`: Modular Stitch-aligned landing page sections (hero stage, ecosystem switcher, consultation preview, OCR vault & emergency ID, interactive report approval workflow, filterable doctors, benchmarks, FAQ).

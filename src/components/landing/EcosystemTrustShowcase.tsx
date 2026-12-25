@@ -5,7 +5,61 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Calendar, FileText, Hospital, Video } from "lucide-react";
 
-type ModuleId = "patient" | "doctor" | "records" | "hospital";
+type ZoneId = "patient" | "doctor" | "records" | "hospital";
+
+interface EcosystemZone {
+  id: ZoneId;
+  index: string;
+  label: string;
+  detail: string;
+  badge: string;
+  posClass: string;
+  icon: typeof Calendar;
+  pathD: string;
+}
+
+const ECOSYSTEM_ZONES: EcosystemZone[] = [
+  {
+    id: "patient",
+    index: "01",
+    label: "Patient",
+    detail: "Personal records · Visits · Reminders",
+    badge: "Synced",
+    posClass: "md:left-[2.5%] md:top-[8%]",
+    icon: Calendar,
+    pathD: "M 575 378 L 718 446",
+  },
+  {
+    id: "doctor",
+    index: "02",
+    label: "Doctor",
+    detail: "Video consultation · Patient context",
+    badge: "Live",
+    posClass: "md:right-[2.5%] md:top-[8%]",
+    icon: Video,
+    pathD: "M 1025 378 L 882 446",
+  },
+  {
+    id: "records",
+    index: "03",
+    label: "Records",
+    detail: "OCR vault · Draft for review",
+    badge: "OCR",
+    posClass: "md:left-[2.5%] md:bottom-[8%]",
+    icon: FileText,
+    pathD: "M 580 564 L 722 496",
+  },
+  {
+    id: "hospital",
+    index: "04",
+    label: "Hospital",
+    detail: "Departments · Emergency dispatch",
+    badge: "Active",
+    posClass: "md:right-[2.5%] md:bottom-[8%]",
+    icon: Hospital,
+    pathD: "M 1020 564 L 878 496",
+  },
+];
 
 function ChevronIcon() {
   return (
@@ -22,250 +76,215 @@ function ChevronIcon() {
 }
 
 export function EcosystemTrustShowcase() {
-  const [hovered, setHovered] = useState<ModuleId | null>(null);
-
-  const lineStroke = (id: ModuleId) =>
-    hovered === id ? "#2855FF" : "rgba(40, 85, 255, 0.28)";
-  const lineWidth = (id: ModuleId) => (hovered === id ? 2.2 : 1.4);
-
-  const cardClass = (id: ModuleId, extra = "") =>
-    `hal-fade-up relative rounded-2xl bg-white/88 backdrop-blur-md border p-4 transition-[border-color,box-shadow,transform] duration-200 cursor-default ${
-      hovered === id
-        ? "border-[#2855FF] shadow-[0_14px_34px_-16px_rgba(40,85,255,0.34)] -translate-y-0.5"
-        : "border-[#DCE7F5] shadow-[0_10px_28px_-18px_rgba(11,29,58,0.18)]"
-    } ${extra}`;
+  const [activeZone, setActiveZone] = useState<ZoneId | null>(null);
 
   return (
-    <div className="mt-10 md:mt-0 md:absolute md:left-[var(--hal-gut)] md:right-[var(--hal-gut)] md:top-[44vh] md:bottom-[5vh] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-      {/* Left column (~40%): label, headline, copy, CTA + secondary link */}
-      <div className="lg:col-span-5 space-y-4 max-w-md">
-        <p
-          className="hal-fade-up text-[11px] font-semibold tracking-[0.12em] uppercase text-[#1A42DB]"
-          style={{ "--d": "1.05s" } as React.CSSProperties}
-        >
-          The connected healthcare platform
-        </p>
+    <div className="w-full max-w-7xl mx-auto mt-10 md:mt-14 space-y-8 md:space-y-10">
+      {/* Separate editorial heading & CTA block */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div className="lg:col-span-7 space-y-3">
+          <p
+            className="hal-fade-up text-[11px] font-semibold tracking-[0.12em] uppercase text-[#1A42DB]"
+            style={{ "--d": "1.05s" } as React.CSSProperties}
+          >
+            Connected healthcare ecosystem
+          </p>
 
-        <h2
-          className="hal-fade-up text-[clamp(24px,2.3vw,34px)] font-medium leading-[1.12] tracking-[-0.025em] text-[#0b1d3a]"
-          style={{ "--d": "1.12s" } as React.CSSProperties}
-        >
-          Healthcare moves better when everything connects.
-        </h2>
-
-        <p
-          className="hal-fade-up text-[15px] leading-[1.55] text-[#1d2f4f]/80"
-          style={{ "--d": "1.2s" } as React.CSSProperties}
-        >
-          From finding the right doctor to managing consultations and medical records, MediAI brings essential healthcare experiences together.
-        </p>
+          <h2
+            className="hal-fade-up text-[clamp(30px,3.4vw,50px)] font-medium leading-[1.06] tracking-[-0.03em] text-[#0b1d3a]"
+            style={{ "--d": "1.12s" } as React.CSSProperties}
+          >
+            One ecosystem. Three worlds.{" "}
+            <span className="text-[#2855FF]">One connection.</span>
+          </h2>
+        </div>
 
         <div
-          className="hal-fade-up pt-2 flex flex-wrap items-center gap-5"
-          style={{ "--d": "1.28s" } as React.CSSProperties}
+          className="hal-fade-up lg:col-span-5 space-y-4"
+          style={{ "--d": "1.2s" } as React.CSSProperties}
         >
-          <Link href="/register" className="hal-btn hal-btn-lg !h-[52px] !text-[15px] !pl-6 !pr-14">
-            <span>Get Started</span>
-            <span className="hal-dot" aria-hidden="true">
-              <ChevronIcon />
-            </span>
-          </Link>
+          <p className="text-[15px] leading-[1.55] text-[#1d2f4f]/80 max-w-md">
+            One intelligent platform connecting patients, doctors and hospitals through seamless healthcare experiences.
+          </p>
 
-          <a
-            href="#workflow"
-            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1d2f4f] hover:text-[#2855FF] transition-colors duration-150"
-          >
-            <span>Explore how it works</span>
-            <ArrowRight size={15} strokeWidth={1.7} />
-          </a>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link
+              href="/register"
+              className="hal-btn hal-btn-lg !h-[50px] !text-[15px] !pl-6 !pr-14"
+            >
+              <span>Get Started</span>
+              <span className="hal-dot" aria-hidden="true">
+                <ChevronIcon />
+              </span>
+            </Link>
+
+            <a
+              href="#workflow"
+              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1d2f4f] hover:text-[#2855FF] transition-colors duration-150"
+            >
+              <span>Explore how it works</span>
+              <ArrowRight size={15} strokeWidth={1.7} />
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* Right column (~60%): 4 varied interface modules connected via central MediAI mark */}
-      <div className="lg:col-span-7 relative">
-        {/* Animated SVG connection lines between the 4 modules and central MediAI node */}
-        <svg
-          className="hidden md:block pointer-events-none absolute inset-0 w-full h-full z-0"
-          viewBox="0 0 600 320"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <style>{`
-            @keyframes ecoDash { to { stroke-dashoffset: -24; } }
-            .eco-line { stroke-dasharray: 5 5; animation: ecoDash 2.6s linear infinite; transition: stroke 200ms ease, stroke-width 200ms ease; }
-            @media (prefers-reduced-motion: reduce) { .eco-line { animation: none; } }
-          `}</style>
-          <path d="M 190 92 Q 250 130 300 160" fill="none" stroke={lineStroke("patient")} strokeWidth={lineWidth("patient")} className="eco-line" />
-          <path d="M 410 88 Q 350 128 300 160" fill="none" stroke={lineStroke("doctor")} strokeWidth={lineWidth("doctor")} className="eco-line" />
-          <path d="M 200 236 Q 252 198 300 160" fill="none" stroke={lineStroke("records")} strokeWidth={lineWidth("records")} className="eco-line" />
-          <path d="M 402 232 Q 350 198 300 160" fill="none" stroke={lineStroke("hospital")} strokeWidth={lineWidth("hospital")} className="eco-line" />
-        </svg>
+      {/* Main 3D connected healthcare installation */}
+      <div
+        className="hal-fade-up relative rounded-[24px] overflow-hidden border border-[#DCE7F5]/90 bg-[#EAF5FF] shadow-[0_28px_70px_-24px_rgba(11,29,58,0.18)]"
+        style={{ "--d": "1.28s" } as React.CSSProperties}
+      >
+        <div className="relative aspect-[16/9] w-full">
+          <Image
+            src="/landing/ecosystem-installation.jpg"
+            alt="3D connected healthcare ecosystem showing patient room, doctor telemedicine suite, medical records archive, and hospital wing connected to a central MediAI hub"
+            fill
+            priority
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="object-cover"
+          />
 
-        {/* Central MediAI connection node */}
-        <div
-          className={`hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 h-14 w-14 rounded-2xl bg-white border items-center justify-center transition-[border-color,box-shadow] duration-200 ${
-            hovered
-              ? "border-[#2855FF] shadow-[0_12px_30px_-8px_rgba(40,85,255,0.45)]"
-              : "border-[#DCE7F5] shadow-[0_10px_28px_-10px_rgba(11,29,58,0.22)]"
-          }`}
-          aria-hidden="true"
-        >
-          <Image src="/logo-icon.png" alt="MediAI hub" width={30} height={30} className="h-7 w-7 object-contain" />
+          {/* Glowing animated pathway overlay aligned to recessed floor tracks */}
+          <svg
+            viewBox="0 0 1600 900"
+            className="hidden md:block pointer-events-none absolute inset-0 w-full h-full"
+            aria-hidden="true"
+          >
+            <style>{`
+              @keyframes pathwayFlow {
+                to { stroke-dashoffset: -48; }
+              }
+              .eco-flow {
+                stroke-dasharray: 10 14;
+                animation: pathwayFlow 2.2s linear infinite;
+                transition: opacity 220ms ease, stroke-width 220ms ease, stroke 220ms ease;
+              }
+              @media (prefers-reduced-motion: reduce) {
+                .eco-flow { animation: none; }
+              }
+            `}</style>
+            {ECOSYSTEM_ZONES.map((zone) => {
+              const isActive = activeZone === zone.id;
+              return (
+                <g key={zone.id}>
+                  <path
+                    d={zone.pathD}
+                    fill="none"
+                    stroke={isActive ? "#2855FF" : "#55D8F2"}
+                    strokeWidth={isActive ? 10 : 5}
+                    strokeLinecap="round"
+                    opacity={isActive ? 0.45 : activeZone ? 0.08 : 0.25}
+                  />
+                  <path
+                    d={zone.pathD}
+                    fill="none"
+                    stroke={isActive ? "#2855FF" : "#55D8F2"}
+                    strokeWidth={isActive ? 4 : 2.5}
+                    strokeLinecap="round"
+                    opacity={isActive ? 1 : activeZone ? 0.22 : 0.85}
+                    className="eco-flow"
+                  />
+                </g>
+              );
+            })}
+          </svg>
+
+          {/* Floating circular dimensional MediAI hub inside the central pedestal */}
+          <div
+            className={`absolute left-1/2 top-[48.5%] -translate-x-1/2 -translate-y-1/2 z-20 flex h-12 w-12 sm:h-16 sm:w-16 md:h-[74px] md:w-[74px] rounded-full items-center justify-center bg-white/90 backdrop-blur-md border transition-[border-color,box-shadow,transform] duration-300 ${
+              activeZone
+                ? "border-[#2855FF] shadow-[0_0_0_8px_rgba(85,216,242,0.22),0_18px_36px_-10px_rgba(40,85,255,0.45)] scale-105"
+                : "border-[#55D8F2]/80 shadow-[0_0_0_6px_rgba(85,216,242,0.16),0_16px_32px_-12px_rgba(11,29,58,0.28)]"
+            }`}
+            aria-label="Central MediAI connection hub"
+          >
+            <Image
+              src="/logo-icon.png"
+              alt="MediAI hub"
+              width={40}
+              height={40}
+              className="h-7 w-7 sm:h-9 sm:w-9 md:h-10 md:w-10 object-contain"
+            />
+          </div>
+
+          {/* Desktop/Tablet compact floating glass pins */}
+          {ECOSYSTEM_ZONES.map((zone) => {
+            const Icon = zone.icon;
+            const isActive = activeZone === zone.id;
+            return (
+              <button
+                key={zone.id}
+                type="button"
+                onMouseEnter={() => setActiveZone(zone.id)}
+                onMouseLeave={() => setActiveZone(null)}
+                onFocus={() => setActiveZone(zone.id)}
+                onBlur={() => setActiveZone(null)}
+                className={`hidden md:flex ${zone.posClass} absolute z-20 items-center gap-3 rounded-xl px-3.5 py-2.5 text-left backdrop-blur-md border transition-[border-color,box-shadow,background-color,transform] duration-200 cursor-default ${
+                  isActive
+                    ? "bg-white border-[#2855FF] shadow-[0_14px_30px_-12px_rgba(40,85,255,0.35)] -translate-y-0.5"
+                    : "bg-white/82 border-white/90 shadow-[0_10px_24px_-12px_rgba(11,29,58,0.18)]"
+                }`}
+              >
+                <span
+                  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg shrink-0 transition-colors duration-200 ${
+                    isActive
+                      ? "bg-[#2855FF] text-white"
+                      : "bg-[#EAF5FF] text-[#2855FF]"
+                  }`}
+                >
+                  <Icon size={15} strokeWidth={1.7} />
+                </span>
+                <div className="leading-tight">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[10px] text-[#4B5B7C] tabular-nums">
+                      {zone.index}
+                    </span>
+                    <span className="text-[13px] font-medium text-[#0b1d3a]">
+                      {zone.label}
+                    </span>
+                    <span className="text-[10px] font-medium text-[#1A42DB] bg-[#EAF5FF] px-1.5 py-0.5 rounded">
+                      {zone.badge}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#4B5B7C] mt-0.5 whitespace-nowrap">
+                    {zone.detail}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Varied-proportion 2x2 grid */}
-        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-4 md:gap-5 items-stretch">
-          {/* 01 — PATIENT (wider top-left) */}
-          <div
-            onMouseEnter={() => setHovered("patient")}
-            onMouseLeave={() => setHovered(null)}
-            className={cardClass("patient", "sm:col-span-7")}
-            style={{ "--d": "1.22s" } as React.CSSProperties}
-          >
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#EAF5FF] text-[#2855FF]">
-                  <Calendar size={13} strokeWidth={1.8} />
+        {/* Mobile vertical connected list (zero overlap / overflow) */}
+        <div className="md:hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 bg-white/85 backdrop-blur-md border-t border-[#DCE7F5]">
+          {ECOSYSTEM_ZONES.map((zone) => {
+            const Icon = zone.icon;
+            return (
+              <div
+                key={zone.id}
+                className="flex items-center gap-3 rounded-xl bg-white border border-[#DCE7F5] px-3 py-2.5"
+              >
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF5FF] text-[#2855FF] shrink-0">
+                  <Icon size={15} strokeWidth={1.7} />
                 </span>
-                <span className="font-mono text-[11px] font-medium text-[#1A42DB] tabular-nums">
-                  01 — Patient
-                </span>
-              </div>
-              <span className="text-[11px] font-medium text-[#0E6243] bg-[#E7F5EF] px-2 py-0.5 rounded-md">
-                Synced
-              </span>
-            </div>
-
-            <div className="rounded-xl bg-[#F4F8FF]/90 border border-[#DCE7F5] p-3 space-y-2 text-[12px]">
-              <div className="flex items-center justify-between">
-                <span className="font-medium text-[#0b1d3a]">Personal health dashboard</span>
-                <span className="font-mono text-[11px] text-[#4B5B7C]">Active</span>
-              </div>
-              <div className="grid grid-cols-3 gap-2 pt-1">
-                <div className="rounded-lg bg-white border border-[#DCE7F5] px-2.5 py-1.5">
-                  <div className="text-[10px] text-[#4B5B7C]">Records</div>
-                  <div className="font-medium text-[#0b1d3a]">Vault</div>
-                </div>
-                <div className="rounded-lg bg-white border border-[#DCE7F5] px-2.5 py-1.5">
-                  <div className="text-[10px] text-[#4B5B7C]">Visits</div>
-                  <div className="font-medium text-[#0b1d3a]">Booked</div>
-                </div>
-                <div className="rounded-lg bg-white border border-[#DCE7F5] px-2.5 py-1.5">
-                  <div className="text-[10px] text-[#4B5B7C]">Schedule</div>
-                  <div className="font-medium text-[#0b1d3a]">Reminders</div>
+                <div className="min-w-0 leading-tight">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-mono text-[10px] text-[#4B5B7C] tabular-nums">
+                      {zone.index}
+                    </span>
+                    <span className="text-[13px] font-medium text-[#0b1d3a]">
+                      {zone.label}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#4B5B7C] truncate mt-0.5">
+                    {zone.detail}
+                  </p>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* 02 — DOCTOR (compact top-right) */}
-          <div
-            onMouseEnter={() => setHovered("doctor")}
-            onMouseLeave={() => setHovered(null)}
-            className={cardClass("doctor", "sm:col-span-5")}
-            style={{ "--d": "1.32s" } as React.CSSProperties}
-          >
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#EAF5FF] text-[#2855FF]">
-                  <Video size={13} strokeWidth={1.8} />
-                </span>
-                <span className="font-mono text-[11px] font-medium text-[#1A42DB] tabular-nums">
-                  02 — Doctor
-                </span>
-              </div>
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0E6243]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#16865D]" />
-                Live
-              </span>
-            </div>
-
-            <div className="rounded-xl bg-[#0e1f3d] text-white p-3 space-y-2.5 text-[12px]">
-              <div className="flex items-center justify-between">
-                <span className="font-medium">Consultation studio</span>
-                <span className="text-[10px] font-mono text-[#8fe6f4]">HD</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-[11px] text-white/75">
-                <span className="px-2 py-0.5 rounded bg-white/10">Video</span>
-                <span className="px-2 py-0.5 rounded bg-white/10">Voice</span>
-                <span className="px-2 py-0.5 rounded bg-white/10">Chat</span>
-              </div>
-            </div>
-          </div>
-
-          {/* 03 — MEDICAL RECORDS (compact bottom-left) */}
-          <div
-            onMouseEnter={() => setHovered("records")}
-            onMouseLeave={() => setHovered(null)}
-            className={cardClass("records", "sm:col-span-5")}
-            style={{ "--d": "1.42s" } as React.CSSProperties}
-          >
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#EAF5FF] text-[#262A72]">
-                  <FileText size={13} strokeWidth={1.8} />
-                </span>
-                <span className="font-mono text-[11px] font-medium text-[#262A72] tabular-nums">
-                  03 — Records
-                </span>
-              </div>
-              <span className="text-[10px] font-medium text-[#262A72] bg-[#EAF5FF] px-2 py-0.5 rounded-md">
-                OCR Draft
-              </span>
-            </div>
-
-            <div className="rounded-xl bg-[#F4F8FF]/90 border border-[#DCE7F5] p-3 space-y-1.5 text-[12px]">
-              <div className="flex justify-between gap-2">
-                <span className="text-[#4B5B7C]">Document</span>
-                <span className="font-medium text-[#0b1d3a]">Structured OCR</span>
-              </div>
-              <div className="h-px bg-[#DCE7F5]" />
-              <div className="flex justify-between gap-2">
-                <span className="text-[#4B5B7C]">Documentation</span>
-                <span className="font-medium text-[#1A42DB]">AI-assisted</span>
-              </div>
-            </div>
-          </div>
-
-          {/* 04 — HOSPITAL (wider bottom-right) */}
-          <div
-            onMouseEnter={() => setHovered("hospital")}
-            onMouseLeave={() => setHovered(null)}
-            className={cardClass("hospital", "sm:col-span-7")}
-            style={{ "--d": "1.52s" } as React.CSSProperties}
-          >
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#EAF5FF] text-[#2855FF]">
-                  <Hospital size={13} strokeWidth={1.8} />
-                </span>
-                <span className="font-mono text-[11px] font-medium text-[#1A42DB] tabular-nums">
-                  04 — Hospital
-                </span>
-              </div>
-              <span className="text-[11px] font-medium text-[#4B5B7C]">Coordination</span>
-            </div>
-
-            <div className="rounded-xl bg-[#F4F8FF]/90 border border-[#DCE7F5] p-3 space-y-2.5 text-[12px]">
-              <div className="flex items-center justify-between">
-                <span className="font-medium text-[#0b1d3a]">Operations &amp; emergency dispatch</span>
-                <span className="text-[11px] font-mono text-[#1A42DB]">Unified</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-lg bg-white border border-[#DCE7F5] px-2.5 py-1.5">
-                  <div className="text-[10px] text-[#4B5B7C]">Departments</div>
-                  <div className="font-medium text-[#0b1d3a]">Rosters &amp; capacity</div>
-                </div>
-                <div className="rounded-lg bg-white border border-[#DCE7F5] px-2.5 py-1.5">
-                  <div className="text-[10px] text-[#4B5B7C]">Emergency</div>
-                  <div className="font-medium text-[#0b1d3a]">Ambulance &amp; SOS</div>
-                </div>
-              </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
     </div>
   );
 }
-

@@ -47,6 +47,7 @@ export default function LandingPage() {
   const [rowOn, setRowOn] = useState(false);
 
   const h1Ref = useRef<HTMLHeadingElement | null>(null);
+  const stmtSectionRef = useRef<HTMLElement | null>(null);
   const stmtRef = useRef<HTMLParagraphElement | null>(null);
   const h2Ref = useRef<HTMLHeadingElement | null>(null);
   const splitRef = useRef<HTMLElement | null>(null);
@@ -58,12 +59,13 @@ export default function LandingPage() {
 
   useEffect(() => {
     const h1El = h1Ref.current;
+    const stmtSectionEl = stmtSectionRef.current;
     const stmtEl = stmtRef.current;
     const h2El = h2Ref.current;
     const splitEl = splitRef.current;
     const mediaEl = mediaRef.current;
 
-    if (!h1El || !stmtEl || !h2El || !splitEl || !mediaEl) return;
+    if (!h1El || !stmtSectionEl || !stmtEl || !h2El || !splitEl || !mediaEl) return;
 
     const h1Chars: RevealChar[] = splitRevealChars(h1El);
     const stmtChars: RevealChar[] = splitRevealChars(stmtEl);
@@ -77,11 +79,14 @@ export default function LandingPage() {
       const vh = Math.max(window.innerHeight, 1);
       const q = window.scrollY / vh;
 
-      const sRise = clamp((q - 0.45) / 0.45, 0, 1);
-      const yOff = 0.16 * Math.pow(1 - sRise, 2) * vh;
+      const stmtRect = stmtSectionEl.getBoundingClientRect();
+      const stmtScrolled = clamp((-stmtRect.top + vh * 0.25) / Math.max(stmtRect.height - vh * 0.35, 1), 0, 1);
+
+      const sRise = clamp(stmtScrolled / 0.45, 0, 1);
+      const yOff = 0.14 * Math.pow(1 - sRise, 2) * vh;
       stmtEl.style.transform = `translateY(${yOff.toFixed(1)}px)`;
 
-      const pStmt = clamp((q - 0.45) / 0.95, 0, 1);
+      const pStmt = clamp(stmtScrolled / 0.88, 0, 1);
       paintRevealChars(
         stmtChars,
         pStmt,
@@ -195,10 +200,10 @@ export default function LandingPage() {
 
       <main className="relative z-10 flex-1">
         {/* Scene 1: Bowl-glow Hero */}
-        <section id="hero" className="relative min-h-screen md:h-screen min-h-[640px] w-full px-[var(--hal-gut)] md:px-0 pt-[15vh] pb-12 md:pt-0 md:pb-0">
+        <section id="hero" className="relative w-full px-[var(--hal-gut)] pt-[13vh] md:pt-[15vh] pb-14 md:pb-20">
           <h1
             ref={h1Ref}
-            className="md:absolute md:left-[var(--hal-gut)] md:top-[18vh] font-normal text-[7.4vw] md:text-[clamp(34px,4.4vw,66px)] leading-[1.03] tracking-[-0.035em] md:whitespace-nowrap text-[#0b1d3a]"
+            className="max-w-7xl mx-auto font-normal text-[7.4vw] md:text-[clamp(34px,4.4vw,66px)] leading-[1.03] tracking-[-0.035em] md:whitespace-nowrap text-[#0b1d3a]"
           >
             Meet <span className="hl text-[#5b7cf0]">MediAI</span>, your AI teammate
             <br />
@@ -209,7 +214,7 @@ export default function LandingPage() {
         </section>
 
         {/* Scene 2: Pinned Statement */}
-        <section id="statement" className="relative h-[190vh] -mt-[28vh] pointer-events-none">
+        <section ref={stmtSectionRef} id="statement" className="relative h-[180vh] pointer-events-none">
           <div className="sticky top-0 h-screen">
             <p
               ref={stmtRef}
