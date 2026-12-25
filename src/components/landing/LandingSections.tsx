@@ -585,230 +585,469 @@ export function ConsultationPreviewSection() {
             alignItems: "stretch",
           }}
         >
-          {/* Video consultation stage */}
+          {/* Consultation stage (Video / Voice / Chat) */}
           <Box
             sx={{
               position: "relative",
               borderRadius: "14px",
               overflow: "hidden",
               border: "1px solid #DCE7F5",
-              bgcolor: "#0b1d3a",
-              minHeight: { xs: 300, lg: 396 },
+              bgcolor: mode === "Live chat" ? "#F8FAFF" : "#0b1d3a",
+              minHeight: { xs: 320, lg: 404 },
+              transition: "background-color 280ms ease",
             }}
           >
-            <Box
-              component="img"
-              src="/landing/patient-consultation.jpg"
-              alt="Patient in an HD video consultation"
-              sx={{
-                position: "absolute",
-                inset: 0,
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                opacity: mode === "HD video" && camOn ? 1 : 0.22,
-                filter: mode === "HD video" && camOn ? "none" : "blur(6px)",
-                transition: "opacity 320ms ease, filter 320ms ease",
-              }}
-            />
+            {mode === "HD video" && (
+              <>
+                <Box
+                  component="img"
+                  src="/landing/patient-consultation.jpg"
+                  alt="Patient in an HD video consultation"
+                  sx={{
+                    position: "absolute",
+                    inset: 0,
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    opacity: camOn ? 1 : 0.22,
+                    filter: camOn ? "none" : "blur(6px)",
+                    transition: "opacity 320ms ease, filter 320ms ease",
+                  }}
+                />
 
-            {/* Voice / camera-off quiet overlay */}
-            {(mode !== "HD video" || !camOn) && (
-              <Stack
-                spacing={1}
+                {!camOn && (
+                  <Stack
+                    spacing={1}
+                    sx={{
+                      position: "absolute",
+                      inset: 0,
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "#FFFFFF",
+                      zIndex: 1,
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        width: 56,
+                        height: 56,
+                        borderRadius: "9999px",
+                        bgcolor: "rgba(255,255,255,0.12)",
+                        border: "1px solid rgba(255,255,255,0.22)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <VideoOff size={22} strokeWidth={1.5} />
+                    </Box>
+                    <Typography sx={{ fontSize: 14, fontWeight: 500 }}>Camera paused</Typography>
+                  </Stack>
+                )}
+
+                {/* Doctor picture-in-picture matching the clinician on screen */}
+                <Paper
+                  elevation={0}
+                  sx={{
+                    position: "absolute",
+                    top: 14,
+                    right: 14,
+                    zIndex: 2,
+                    width: { xs: 108, sm: 136 },
+                    borderRadius: "10px",
+                    overflow: "hidden",
+                    border: "1px solid rgba(255,255,255,0.85)",
+                    bgcolor: "#FFFFFF",
+                    boxShadow: "0 10px 24px -10px rgba(11, 29, 58, 0.45)",
+                  }}
+                >
+                  <Box
+                    component="img"
+                    src="/landing/doctor-priya-nair.jpg"
+                    alt="Dr. Priya Nair picture-in-picture"
+                    sx={{
+                      width: "100%",
+                      height: { xs: 76, sm: 92 },
+                      objectFit: "cover",
+                      objectPosition: "center 18%",
+                      display: "block",
+                    }}
+                  />
+                  <Typography
+                    sx={{
+                      px: 1.25,
+                      py: 0.6,
+                      fontSize: 11.5,
+                      fontWeight: 500,
+                      color: "#101B36",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    Dr. P. Nair
+                  </Typography>
+                </Paper>
+              </>
+            )}
+
+            {mode === "HD voice" && (
+              <Box
                 sx={{
                   position: "absolute",
                   inset: 0,
+                  display: "flex",
+                  flexDirection: "column",
                   alignItems: "center",
                   justifyContent: "center",
+                  px: 3,
+                  pb: 6,
                   color: "#FFFFFF",
-                  zIndex: 1,
+                  background:
+                    "radial-gradient(circle at 50% 38%, rgba(47,224,208,0.16) 0%, rgba(40,85,255,0.14) 36%, #0b1d3a 78%)",
                 }}
               >
-                <Box
-                  sx={{
-                    width: 56,
-                    height: 56,
-                    borderRadius: "9999px",
-                    bgcolor: "rgba(255,255,255,0.12)",
-                    border: "1px solid rgba(255,255,255,0.22)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  {mode === "Live chat" ? (
-                    <MessageSquare size={22} strokeWidth={1.5} />
-                  ) : (
-                    <Phone size={22} strokeWidth={1.5} />
-                  )}
+                <Box sx={{ position: "relative", mb: 2 }}>
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      inset: -6,
+                      borderRadius: "9999px",
+                      border: "1.5px solid rgba(47, 224, 208, 0.45)",
+                      animation: "voicePulse 2.2s ease-in-out infinite",
+                      "@keyframes voicePulse": {
+                        "0%, 100%": { transform: "scale(1)", opacity: 0.7 },
+                        "50%": { transform: "scale(1.12)", opacity: 0.2 },
+                      },
+                    }}
+                  />
+                  <Box
+                    component="img"
+                    src="/landing/doctor-priya-nair.jpg"
+                    alt="Dr. Priya Nair"
+                    sx={{
+                      width: 76,
+                      height: 76,
+                      borderRadius: "9999px",
+                      objectFit: "cover",
+                      objectPosition: "center 18%",
+                      border: "2px solid #2fe0d0",
+                    }}
+                  />
                 </Box>
-                <Typography sx={{ fontSize: 14, fontWeight: 500 }}>
-                  {mode === "Live chat"
-                    ? "Chat session active"
-                    : !camOn && mode === "HD video"
-                    ? "Camera paused"
-                    : "HD voice connected"}
-                </Typography>
-              </Stack>
-            )}
 
-            {/* Doctor picture-in-picture */}
-            <Paper
-              elevation={0}
-              sx={{
-                position: "absolute",
-                top: 14,
-                right: 14,
-                zIndex: 2,
-                width: { xs: 108, sm: 136 },
-                borderRadius: "10px",
-                overflow: "hidden",
-                border: "1px solid rgba(255,255,255,0.85)",
-                bgcolor: "#FFFFFF",
-              }}
-            >
-              <Box
-                component="img"
-                src="/landing/doctor-marcus-vance.jpg"
-                alt="Dr. Marcus Vance picture-in-picture"
-                sx={{ width: "100%", height: { xs: 72, sm: 88 }, objectFit: "cover", display: "block" }}
-              />
-              <Typography
-                sx={{
-                  px: 1.25,
-                  py: 0.6,
-                  fontSize: 11.5,
-                  fontWeight: 500,
-                  color: "#101B36",
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                }}
-              >
-                Dr. M. Vance
-              </Typography>
-            </Paper>
-
-            {/* Bottom call control bar */}
-            <Box
-              sx={{
-                position: "absolute",
-                left: 14,
-                right: 14,
-                bottom: 14,
-                zIndex: 2,
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 1.25,
-              }}
-            >
-              <Stack
-                direction="row"
-                spacing={1}
-                sx={{
-                  alignItems: "center",
-                  px: 1.5,
-                  py: 0.85,
-                  borderRadius: "999px",
-                  bgcolor: "rgba(11, 29, 58, 0.78)",
-                  backdropFilter: "blur(12px)",
-                  border: "1px solid rgba(255, 255, 255, 0.14)",
-                  color: "#FFFFFF",
-                }}
-              >
-                <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#2fe0d0" }} />
                 <Typography
                   sx={{
-                    fontFamily: "var(--font-mono), monospace",
-                    fontSize: 11.5,
-                    fontVariantNumeric: "tabular-nums",
+                    fontFamily: "var(--font-display), sans-serif",
+                    fontSize: 17,
+                    fontWeight: 600,
+                    mb: 0.4,
                   }}
                 >
-                  {mode} · 12:44
+                  Dr. Priya Nair, MD
                 </Typography>
-              </Stack>
+                <Typography sx={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)", mb: 2.5 }}>
+                  HD Voice · Encrypted audio active
+                </Typography>
 
-              <Stack
-                direction="row"
-                spacing={1}
+                {/* Live acoustic waveform */}
+                <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", height: 32 }}>
+                  {[12, 22, 16, 28, 20, 30, 18, 24, 14].map((barH, idx) => (
+                    <Box
+                      key={idx}
+                      sx={{
+                        width: 4,
+                        height: micOn ? barH : 6,
+                        borderRadius: "999px",
+                        bgcolor: idx % 2 === 0 ? "#2fe0d0" : "#5b7cf0",
+                        transition: "height 240ms ease",
+                        animation: micOn ? `waveBar ${0.9 + (idx % 3) * 0.22}s ease-in-out infinite alternate` : "none",
+                        "@keyframes waveBar": {
+                          from: { transform: "scaleY(0.55)" },
+                          to: { transform: "scaleY(1.15)" },
+                        },
+                      }}
+                    />
+                  ))}
+                </Stack>
+              </Box>
+            )}
+
+            {mode === "Live chat" && (
+              <Box
                 sx={{
-                  alignItems: "center",
-                  p: 0.6,
-                  borderRadius: "999px",
-                  bgcolor: "rgba(11, 29, 58, 0.78)",
-                  backdropFilter: "blur(12px)",
-                  border: "1px solid rgba(255, 255, 255, 0.14)",
+                  position: "absolute",
+                  inset: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  p: 2.25,
+                  bgcolor: "#F8FAFF",
                 }}
               >
-                <Tooltip title={micOn ? "Mute microphone" : "Unmute microphone"}>
-                  <IconButton
-                    size="small"
-                    onClick={() => setMicOn((prev) => !prev)}
-                    aria-label={micOn ? "Mute microphone" : "Unmute microphone"}
-                    sx={{
-                      width: 34,
-                      height: 34,
-                      color: micOn ? "#FFFFFF" : "#0b1d3a",
-                      bgcolor: micOn ? "rgba(255,255,255,0.12)" : "#FFFFFF",
-                      transition: "background-color 180ms ease, transform 160ms ease",
-                      "&:hover": {
-                        bgcolor: micOn ? "rgba(255,255,255,0.22)" : "#EAF5FF",
-                        transform: "translateY(-1px)",
-                      },
-                    }}
-                  >
-                    {micOn ? <Mic size={16} strokeWidth={1.6} /> : <MicOff size={16} strokeWidth={1.6} />}
-                  </IconButton>
-                </Tooltip>
+                {/* Chat header */}
+                <Stack
+                  direction="row"
+                  sx={{
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    pb: 1.5,
+                    borderBottom: "1px solid #DCE7F5",
+                  }}
+                >
+                  <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+                    <Box
+                      component="img"
+                      src="/landing/doctor-priya-nair.jpg"
+                      alt="Dr. Priya Nair"
+                      sx={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: "9999px",
+                        objectFit: "cover",
+                        objectPosition: "center 18%",
+                        border: "1px solid #DCE7F5",
+                      }}
+                    />
+                    <Box>
+                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#101B36" }}>
+                        Dr. Priya Nair, MD
+                      </Typography>
+                      <Stack direction="row" spacing={0.6} sx={{ alignItems: "center" }}>
+                        <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#16865D" }} />
+                        <Typography sx={{ fontSize: 11.5, color: "#4B5B7C" }}>
+                          Online · Internal Medicine
+                        </Typography>
+                      </Stack>
+                    </Box>
+                  </Stack>
 
-                <Tooltip title={camOn ? "Turn off camera" : "Turn on camera"}>
-                  <IconButton
-                    size="small"
-                    onClick={() => setCamOn((prev) => !prev)}
-                    aria-label={camOn ? "Turn off camera" : "Turn on camera"}
+                  <Box
                     sx={{
-                      width: 34,
-                      height: 34,
-                      color: camOn ? "#FFFFFF" : "#0b1d3a",
-                      bgcolor: camOn ? "rgba(255,255,255,0.12)" : "#FFFFFF",
-                      transition: "background-color 180ms ease, transform 160ms ease",
-                      "&:hover": {
-                        bgcolor: camOn ? "rgba(255,255,255,0.22)" : "#EAF5FF",
-                        transform: "translateY(-1px)",
-                      },
-                    }}
-                  >
-                    {camOn ? <Video size={16} strokeWidth={1.6} /> : <VideoOff size={16} strokeWidth={1.6} />}
-                  </IconButton>
-                </Tooltip>
-
-                <Tooltip title="End consultation">
-                  <IconButton
-                    component={Link}
-                    href="/register"
-                    size="small"
-                    aria-label="End consultation"
-                    sx={{
-                      width: 40,
-                      height: 34,
+                      px: 1.25,
+                      py: 0.4,
                       borderRadius: "999px",
-                      color: "#FFFFFF",
-                      bgcolor: "#D92D20",
-                      transition: "background-color 180ms ease, transform 160ms ease",
-                      "&:hover": {
-                        bgcolor: "#B42318",
-                        transform: "translateY(-1px)",
-                      },
+                      bgcolor: "#EAF5FF",
+                      border: "1px solid #C6D5EA",
+                      fontSize: 11,
+                      fontWeight: 500,
+                      color: "#2855FF",
                     }}
                   >
-                    <PhoneOff size={16} strokeWidth={1.6} />
-                  </IconButton>
-                </Tooltip>
-              </Stack>
-            </Box>
+                    Live chat · 12:44
+                  </Box>
+                </Stack>
+
+                {/* Chat messages */}
+                <Stack spacing={1.5} sx={{ my: "auto", py: 1.5 }}>
+                  <Box
+                    sx={{
+                      alignSelf: "flex-end",
+                      maxWidth: "82%",
+                      px: 1.75,
+                      py: 1.25,
+                      borderRadius: "14px 14px 4px 14px",
+                      bgcolor: "#0b1d3a",
+                      color: "#FFFFFF",
+                      fontSize: 13,
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    Hi Dr. Nair, my heart felt like it raced for ~20 seconds climbing stairs today.
+                  </Box>
+
+                  <Box
+                    sx={{
+                      alignSelf: "flex-start",
+                      maxWidth: "84%",
+                      px: 1.75,
+                      py: 1.25,
+                      borderRadius: "14px 14px 14px 4px",
+                      bgcolor: "#FFFFFF",
+                      border: "1px solid #DCE7F5",
+                      color: "#101B36",
+                      fontSize: 13,
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    Thanks Elena — I&apos;ve reviewed your November ECG. Let&apos;s schedule a 48h Holter monitor check.
+                  </Box>
+
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    sx={{
+                      alignSelf: "flex-start",
+                      alignItems: "center",
+                      px: 1.5,
+                      py: 0.85,
+                      borderRadius: "10px",
+                      bgcolor: "#EAF5FF",
+                      border: "1px solid #C6D5EA",
+                    }}
+                  >
+                    <Box sx={{ width: 7, height: 7, borderRadius: "9999px", bgcolor: "#2855FF" }} />
+                    <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#101B36" }}>
+                      Holter monitor referral draft · Attached
+                    </Typography>
+                  </Stack>
+                </Stack>
+
+                {/* Composer bar */}
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  sx={{
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    px: 1.5,
+                    py: 0.9,
+                    borderRadius: "999px",
+                    bgcolor: "#FFFFFF",
+                    border: "1px solid #DCE7F5",
+                  }}
+                >
+                  <Typography sx={{ fontSize: 12.5, color: "#898D94", pl: 0.5 }}>
+                    Message Dr. Priya Nair...
+                  </Typography>
+                  <Box
+                    sx={{
+                      px: 1.5,
+                      py: 0.55,
+                      borderRadius: "999px",
+                      bgcolor: "#2855FF",
+                      color: "#FFFFFF",
+                      fontSize: 11.5,
+                      fontWeight: 500,
+                    }}
+                  >
+                    Send
+                  </Box>
+                </Stack>
+              </Box>
+            )}
+
+            {/* Bottom call control bar (Video & Voice modes) */}
+            {mode !== "Live chat" && (
+              <Box
+                sx={{
+                  position: "absolute",
+                  left: 14,
+                  right: 14,
+                  bottom: 14,
+                  zIndex: 2,
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 1.25,
+                }}
+              >
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  sx={{
+                    alignItems: "center",
+                    px: 1.5,
+                    py: 0.85,
+                    borderRadius: "999px",
+                    bgcolor: "rgba(11, 29, 58, 0.78)",
+                    backdropFilter: "blur(12px)",
+                    border: "1px solid rgba(255, 255, 255, 0.14)",
+                    color: "#FFFFFF",
+                  }}
+                >
+                  <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#2fe0d0" }} />
+                  <Typography
+                    sx={{
+                      fontFamily: "var(--font-mono), monospace",
+                      fontSize: 11.5,
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
+                    {mode} · 12:44
+                  </Typography>
+                </Stack>
+
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  sx={{
+                    alignItems: "center",
+                    p: 0.6,
+                    borderRadius: "999px",
+                    bgcolor: "rgba(11, 29, 58, 0.78)",
+                    backdropFilter: "blur(12px)",
+                    border: "1px solid rgba(255, 255, 255, 0.14)",
+                  }}
+                >
+                  <Tooltip title={micOn ? "Mute microphone" : "Unmute microphone"}>
+                    <IconButton
+                      size="small"
+                      onClick={() => setMicOn((prev) => !prev)}
+                      aria-label={micOn ? "Mute microphone" : "Unmute microphone"}
+                      sx={{
+                        width: 34,
+                        height: 34,
+                        color: micOn ? "#FFFFFF" : "#0b1d3a",
+                        bgcolor: micOn ? "rgba(255,255,255,0.12)" : "#FFFFFF",
+                        transition: "background-color 180ms ease, transform 160ms ease",
+                        "&:hover": {
+                          bgcolor: micOn ? "rgba(255,255,255,0.22)" : "#EAF5FF",
+                          transform: "translateY(-1px)",
+                        },
+                      }}
+                    >
+                      {micOn ? <Mic size={16} strokeWidth={1.6} /> : <MicOff size={16} strokeWidth={1.6} />}
+                    </IconButton>
+                  </Tooltip>
+
+                  <Tooltip title={camOn ? "Turn off camera" : "Turn on camera"}>
+                    <IconButton
+                      size="small"
+                      onClick={() => setCamOn((prev) => !prev)}
+                      aria-label={camOn ? "Turn off camera" : "Turn on camera"}
+                      sx={{
+                        width: 34,
+                        height: 34,
+                        color: camOn ? "#FFFFFF" : "#0b1d3a",
+                        bgcolor: camOn ? "rgba(255,255,255,0.12)" : "#FFFFFF",
+                        transition: "background-color 180ms ease, transform 160ms ease",
+                        "&:hover": {
+                          bgcolor: camOn ? "rgba(255,255,255,0.22)" : "#EAF5FF",
+                          transform: "translateY(-1px)",
+                        },
+                      }}
+                    >
+                      {camOn ? <Video size={16} strokeWidth={1.6} /> : <VideoOff size={16} strokeWidth={1.6} />}
+                    </IconButton>
+                  </Tooltip>
+
+                  <Tooltip title="End consultation">
+                    <IconButton
+                      component={Link}
+                      href="/register"
+                      size="small"
+                      aria-label="End consultation"
+                      sx={{
+                        width: 40,
+                        height: 34,
+                        borderRadius: "999px",
+                        color: "#FFFFFF",
+                        bgcolor: "#D92D20",
+                        transition: "background-color 180ms ease, transform 160ms ease",
+                        "&:hover": {
+                          bgcolor: "#B42318",
+                          transform: "translateY(-1px)",
+                        },
+                      }}
+                    >
+                      <PhoneOff size={16} strokeWidth={1.6} />
+                    </IconButton>
+                  </Tooltip>
+                </Stack>
+              </Box>
+            )}
           </Box>
 
           {/* Right clinical notes & segmented mode switcher */}
@@ -879,7 +1118,7 @@ export function ConsultationPreviewSection() {
                   }}
                 >
                   <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#2855FF", mb: 0.5 }}>
-                    Dr. Vance
+                    Dr. Nair
                   </Typography>
                   <Typography sx={{ fontSize: 13.5, lineHeight: 1.5, color: "#101B36" }}>
                     Thanks for sharing. Let us review your November ECG and schedule a Holter check.
