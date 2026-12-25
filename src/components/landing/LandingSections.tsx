@@ -156,6 +156,7 @@ const WORKSPACE_META = {
 export function EcosystemSection() {
   const [hoverId, setHoverId] = useState<"patient" | "doctor" | "hospital" | null>(null);
   const [scrollId, setScrollId] = useState<"patient" | "doctor" | "hospital">("patient");
+  const sectionRef = useRef<HTMLDivElement | null>(null);
   const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   useEffect(() => {
@@ -164,6 +165,20 @@ export function EcosystemSection() {
       if (rafId) return;
       rafId = requestAnimationFrame(() => {
         rafId = 0;
+        const container = sectionRef.current;
+        if (!container) return;
+
+        const rect = container.getBoundingClientRect();
+        const scrollable = rect.height - window.innerHeight * 0.72;
+
+        if (window.innerWidth >= 1024 && scrollable > 120) {
+          const progress = Math.max(0, Math.min(1, (-rect.top + window.innerHeight * 0.14) / scrollable));
+          const idx = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
+          const nextId = ECOSYSTEM_WORKSPACES[idx].id;
+          setScrollId((prev) => (prev === nextId ? prev : nextId));
+          return;
+        }
+
         const targetY = window.innerHeight * 0.5;
         let closestId: "patient" | "doctor" | "hospital" = ECOSYSTEM_WORKSPACES[0].id;
         let closestDist = Infinity;
@@ -171,9 +186,8 @@ export function EcosystemSection() {
         for (const workspace of ECOSYSTEM_WORKSPACES) {
           const el = rowRefs.current[workspace.id];
           if (!el) continue;
-          const rect = el.getBoundingClientRect();
-          const center = rect.top + rect.height / 2;
-          const dist = Math.abs(center - targetY);
+          const r = el.getBoundingClientRect();
+          const dist = Math.abs(r.top + r.height / 2 - targetY);
           if (dist < closestDist) {
             closestDist = dist;
             closestId = workspace.id;
@@ -199,7 +213,8 @@ export function EcosystemSection() {
   const ActiveIcon = meta.icon;
 
   return (
-    <Box className="max-w-7xl mx-auto px-4 sm:px-8">
+    <Box ref={sectionRef} className="max-w-7xl mx-auto px-4 sm:px-8 lg:min-h-[195vh]">
+      <Box className="lg:sticky lg:top-[14vh]">
       <ScrollReveal direction="up">
       <Box sx={{ maxWidth: 640, mb: 5 }}>
         <Typography
@@ -497,6 +512,7 @@ export function EcosystemSection() {
           </Box>
         </Paper>
         </ScrollReveal>
+      </Box>
       </Box>
     </Box>
   );
