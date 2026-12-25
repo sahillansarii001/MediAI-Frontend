@@ -73,50 +73,14 @@ export default function LandingPage() {
 
     paintRevealChars(h1Chars, 0, 0.35, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
     paintRevealChars(stmtChars, 1, 0.1, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
-    paintRevealChars(h2Chars, 0, 0.28, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
-
-    let stmtAnimated = false;
-    const stmtObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting) && !stmtAnimated) {
-          stmtAnimated = true;
-          const t0 = performance.now();
-          const animateStmt = (now: number) => {
-            const p = clamp((now - t0) / 650, 0, 1);
-            paintRevealChars(
-              stmtChars,
-              p,
-              0.18,
-              REVEAL_COLORS.ink,
-              REVEAL_COLORS.accent,
-              REVEAL_COLORS.white
-            );
-            if (p < 1) requestAnimationFrame(animateStmt);
-          };
-          requestAnimationFrame(animateStmt);
-          stmtObserver.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    stmtObserver.observe(stmtSectionEl);
+    paintRevealChars(h2Chars, 1, 0.28, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
+    setRowOn(true);
 
     const onScroll = () => {
       const vh = Math.max(window.innerHeight, 1);
       stmtEl.style.transform = "translateY(0px)";
 
       const splitTop = splitEl.getBoundingClientRect().top;
-      const p2 = clamp((0.92 - splitTop / vh) / 0.42, 0, 1);
-      paintRevealChars(
-        h2Chars,
-        p2,
-        0.28,
-        REVEAL_COLORS.ink,
-        REVEAL_COLORS.accent,
-        REVEAL_COLORS.white
-      );
-      setRowOn(p2 > 0.55);
-
       const shipP = clamp(1 - splitTop / vh, 0, 1);
       const scale = 1.04 - 0.04 * shipP;
       mediaEl.style.transform = `scale(${scale.toFixed(4)})`;
@@ -147,7 +111,6 @@ export default function LandingPage() {
     window.addEventListener("resize", onScroll, { passive: true });
 
     return () => {
-      stmtObserver.disconnect();
       cancelAnimationFrame(startRaf);
       cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
