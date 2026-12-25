@@ -4,7 +4,7 @@ import { getSocket } from "@/lib/socketClient";
 
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { Button } from "@/components/ui/button"
-import { Bell, Search, User, LogOut, Check, CheckCheck, Clock, Trash2, ArrowUpRight, Stethoscope, Calendar, FileText, Pill, Compass } from "lucide-react"
+import { Bell, Search, User, LogOut, Check, CheckCheck, Clock, Trash2, ArrowUpRight, Stethoscope, Calendar, FileText, Pill, Compass, FolderHeart } from "lucide-react"
 import { Input } from "@/components/ui/input"
 
 import Link from "next/link"
@@ -75,6 +75,7 @@ export function Topbar({ role: propsRole }) {
   const [searchQuery, setSearchQuery] = useState("")
   const [searchFocused, setSearchFocused] = useState(false)
   const [searchHighlight, setSearchHighlight] = useState(0)
+  const [searchCategory, setSearchCategory] = useState<string>("All")
   const [searchPool, setSearchPool] = useState<Array<{ id: string; title: string; subtitle: string; category: string; route: string }>>([])
   const [searchLoaded, setSearchLoaded] = useState(false)
   const notificationRef = useRef(null)
@@ -138,6 +139,17 @@ export function Topbar({ role: propsRole }) {
             });
           }
         }
+        const docsList = (user as any)?.documents || [];
+        for (let i = 0; i < docsList.length; i++) {
+          const doc = docsList[i];
+          items.push({
+            id: `rec-${doc._id || i}`,
+            title: doc.title || doc.name || doc.fileName || "Medical Record",
+            subtitle: doc.type || doc.category || "Health Record",
+            category: "Record",
+            route: "/patient/records",
+          });
+        }
       } else if (activeRole === "doctor") {
         const [apptsRes, repsRes] = await Promise.allSettled([
           api.get("/appointments/doctor"),
@@ -181,11 +193,24 @@ export function Topbar({ role: propsRole }) {
       route: r.route,
     }));
     const q = searchQuery.trim().toLowerCase();
-    if (!q) {
-      return routes.slice(0, 6);
-    }
     const combined = [...searchPool, ...routes];
-    return combined
+
+    const byCategory =
+      searchCategory === "All"
+        ? combined
+        : combined.filter((item) => item.category === searchCategory);
+
+    if (!q) {
+      if (activeRole === "patient" && searchCategory === "All" && searchPool.length > 0) {
+        const patientShortcuts = routes.filter((r) =>
+          ["/patient/appointments", "/patient/doctor-recommendation", "/patient/records", "/patient/reports", "/patient/reminders", "/patient/emergency"].includes(r.route)
+        );
+        return [...searchPool.slice(0, 5), ...patientShortcuts].slice(0, 8);
+      }
+      return byCategory.slice(0, 7);
+    }
+
+    return byCategory
       .filter(
         (item) =>
           item.title.toLowerCase().includes(q) ||
@@ -193,7 +218,7 @@ export function Topbar({ role: propsRole }) {
           item.category.toLowerCase().includes(q)
       )
       .slice(0, 8);
-  }, [activeRole, searchPool, searchQuery]);
+  }, [activeRole, searchPool, searchQuery, searchCategory]);
 
   const handleSelectSuggestion = (route: string) => {
     setSearchFocused(false);
@@ -371,13 +396,34 @@ return (
 
         {searchFocused && (
           <div className="absolute left-0 right-0 mt-2 bg-white border border-[#DCE7F5] rounded-2xl shadow-[0_20px_50px_-18px_rgba(11,29,58,0.28)] overflow-hidden z-50">
-            <div className="px-3.5 py-2 border-b border-[#F0F4FA] flex items-center justify-between text-[11px] font-medium text-[#898D94]">
-              <span>{searchQuery.trim() ? `Results for "${searchQuery.trim()}"` : "Quick suggestions"}</span>
-              <span>↑↓ navigate · Enter</span>
+            <div className="px-3.5 py-2 border-b border-[#F0F4FA] flex items-center justify-between gap-2 text-[11px] font-medium text-[#898D94]">
+              <span>{searchQuery.trim() ? `Results for "${searchQuery.trim()}"` : "Appointments, doctors & records"}</span>
+              <span className="shrink-0">↑↓ · Enter</span>
             </div>
+            {activeRole === "patient" && (
+              <div className="px-3 py-2 border-b border-[#F0F4FA] flex flex-wrap gap-1.5 bg-[#F8FAFF]">
+                {["All", "Appointment", "Doctor", "Record", "Report", "Reminder"].map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setSearchCategory(cat);
+                      setSearchHighlight(0);
+                    }}
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                      searchCategory === cat
+                        ? "bg-[#0b1d3a] text-white"
+                        : "bg-white border border-[#DCE7F5] text-[#4B5B7C] hover:border-[#2855FF] hover:text-[#2855FF]"
+                    }`}
+                  >
+                    {cat === "All" ? "All" : `${cat}s`}
+                  </button>
+                ))}
+              </div>
+            )}
             {suggestions.length === 0 ? (
               <div className="p-5 text-center text-xs text-[#4B5B7C]">
-                No matching pages, doctors, or records found for &ldquo;{searchQuery}&rdquo;.
+                No matching results found{searchQuery.trim() ? ` for "${searchQuery.trim()}"` : ""}.
               </div>
             ) : (
               <div className="max-h-80 overflow-y-auto py-1">
@@ -390,9 +436,11 @@ return (
                         ? Calendar
                         : item.category === "Reminder"
                           ? Pill
-                          : item.category === "Report"
-                            ? FileText
-                            : Compass;
+                          : item.category === "Record"
+                            ? FolderHeart
+                            : item.category === "Report"
+                              ? FileText
+                              : Compass;
                   return (
                     <button
                       key={item.id}
