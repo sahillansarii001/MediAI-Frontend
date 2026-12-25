@@ -8,6 +8,7 @@ import { GuestSosModal } from "@/components/emergency/GuestSosModal";
 import { FloatingEmergencyScanButton } from "@/components/emergency/FloatingEmergencyScanButton";
 import { BowlGlowCanvas } from "@/components/landing/BowlGlowCanvas";
 import { DarkSplitSection } from "@/components/landing/DarkSplitSection";
+import { EcosystemTrustShowcase } from "@/components/landing/EcosystemTrustShowcase";
 import {
   paintRevealChars,
   REVEAL_COLORS,
@@ -194,135 +195,17 @@ export default function LandingPage() {
 
       <main className="relative z-10 flex-1">
         {/* Scene 1: Bowl-glow Hero */}
-        <section id="hero" className="relative h-screen min-h-[640px] w-full">
+        <section id="hero" className="relative min-h-screen md:h-screen min-h-[640px] w-full px-[var(--hal-gut)] md:px-0 pt-[15vh] pb-12 md:pt-0 md:pb-0">
           <h1
             ref={h1Ref}
-            className="absolute left-[var(--hal-gut)] right-[var(--hal-gut)] md:right-auto top-[17vh] md:top-[21.5vh] font-normal text-[7.4vw] md:text-[clamp(34px,4.65vw,70px)] leading-[1.03] tracking-[-0.035em] md:whitespace-nowrap text-[#0b1d3a]"
+            className="md:absolute md:left-[var(--hal-gut)] md:top-[18vh] font-normal text-[7.4vw] md:text-[clamp(34px,4.4vw,66px)] leading-[1.03] tracking-[-0.035em] md:whitespace-nowrap text-[#0b1d3a]"
           >
             Meet <span className="hl text-[#5b7cf0]">MediAI</span>, your AI teammate
             <br />
             for connected care
           </h1>
 
-          <p
-            className="hal-fade-up absolute left-[var(--hal-gut)] top-[44vh] md:top-[58vh] text-[clamp(15px,1.28vw,19px)] tracking-[-0.015em] text-[#1d2f4f]"
-            style={{ "--d": "1.15s" } as React.CSSProperties}
-          >
-            Patients, doctors, and hospitals trust MediAI
-          </p>
-
-          <Link
-            href="/register"
-            className="hal-btn hal-btn-lg hal-fade-up absolute left-[var(--hal-gut)] bottom-[6vh] md:bottom-[7.5vh]"
-            style={{ "--d": "1.3s" } as React.CSSProperties}
-          >
-            <span>Get started</span>
-            <span className="hal-dot" aria-hidden="true">
-              <ChevronIcon />
-            </span>
-          </Link>
-
-          {/* 4x2 Healthcare Partner / Capability Wordmarks */}
-          <div
-            className="absolute left-0 right-0 md:left-auto w-full md:w-1/2 top-[50vh] bottom-[18vh] md:top-[55vh] md:bottom-0 grid grid-cols-4 grid-rows-2"
-            aria-label="MediAI clinical ecosystem pillars"
-          >
-            {[
-              {
-                delay: "1.25s",
-                content: (
-                  <span className="inline-flex items-center gap-[7px] text-[11px] md:text-[13px] font-semibold tracking-[0.06em] whitespace-nowrap">
-                    <svg className="h-5 w-auto" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-                      <path d="M2 10h5l2.5-5 4 10 2.5-5H26" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    <span className="hidden md:inline">VITALS</span>
-                  </span>
-                ),
-              },
-              {
-                delay: "1.32s",
-                content: (
-                  <span className="font-[Georgia,serif] font-bold italic text-[12px] md:text-[15px] tracking-[0.02em] whitespace-nowrap">
-                    MediCare
-                  </span>
-                ),
-              },
-              {
-                delay: "1.39s",
-                content: (
-                  <span className="inline-flex items-center gap-[7px] text-[11px] md:text-[13px] font-semibold tracking-[0.06em] whitespace-nowrap">
-                    <svg className="h-5 w-auto" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <rect x="2" y="8" width="4" height="10" rx="1" />
-                      <rect x="8" y="3" width="4" height="15" rx="1" />
-                      <rect x="14" y="6" width="4" height="12" rx="1" />
-                    </svg>
-                    <span className="hidden md:inline">REPORTS</span>
-                  </span>
-                ),
-              },
-              {
-                delay: "1.46s",
-                content: (
-                  <span className="inline-flex items-center gap-[7px] text-[11px] font-medium tracking-[0.22em] whitespace-nowrap">
-                    <svg className="h-5 w-auto" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                      <path d="M10 3v14M3 10h14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-                    </svg>
-                    <span className="hidden md:inline">TRIAGE</span>
-                  </span>
-                ),
-              },
-              {
-                delay: "1.42s",
-                content: (
-                  <span className="text-[11px] md:text-[15px] font-extrabold tracking-[-0.02em] border-2 border-current rounded-[4px] px-[5px] md:px-[7px] py-[2px] leading-tight whitespace-nowrap">
-                    TELEMED
-                  </span>
-                ),
-              },
-              {
-                delay: "1.49s",
-                content: (
-                  <span className="inline-flex items-center gap-[7px] text-[11px] md:text-[13px] font-semibold tracking-[0.06em] whitespace-nowrap">
-                    <svg className="h-5 w-auto" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                      <path d="M5 3v14M15 3v14M5 10h10" stroke="currentColor" strokeWidth="2.6" strokeLinecap="square" />
-                    </svg>
-                    <span className="hidden md:inline">HOSPITALS</span>
-                  </span>
-                ),
-              },
-              {
-                delay: "1.56s",
-                content: (
-                  <span className="inline-flex items-center gap-[7px] text-[15px] font-medium whitespace-nowrap">
-                    <svg className="h-5 w-auto" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                      <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="2" />
-                      <circle cx="10" cy="10" r="2.4" fill="currentColor" />
-                    </svg>
-                    <span className="hidden md:inline">ocrvault</span>
-                  </span>
-                ),
-              },
-              {
-                delay: "1.63s",
-                content: (
-                  <span className="inline-flex items-center gap-[7px] text-[11px] font-semibold tracking-[0.2em] whitespace-nowrap">
-                    <svg className="h-5 w-auto" viewBox="0 0 22 20" fill="currentColor" aria-hidden="true">
-                      <path d="M11 2 19 6v5c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6l8-4Z" />
-                    </svg>
-                    <span className="hidden md:inline">SOS CARE</span>
-                  </span>
-                ),
-              },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="hal-fade-up relative flex items-center justify-center text-[#3e4d68] p-2 before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-px before:bg-gradient-to-b before:from-[#0b1d3a]/[0.08] before:to-[#0b1d3a]/[0.05] nth-[n+5]:after:content-[''] nth-[n+5]:after:absolute nth-[n+5]:after:top-0 nth-[n+5]:after:left-0 nth-[n+5]:after:right-0 nth-[n+5]:after:h-px nth-[n+5]:after:bg-[#0b1d3a]/[0.06]"
-                style={{ "--d": item.delay } as React.CSSProperties}
-              >
-                {item.content}
-              </div>
-            ))}
-          </div>
+          <EcosystemTrustShowcase />
         </section>
 
         {/* Scene 2: Pinned Statement */}
