@@ -141,14 +141,14 @@ export function SplashScreen() {
                 initial={{ scale: 0.6, opacity: 0, rotate: -10 }}
                 animate={{ scale: 1, opacity: 1, rotate: 0 }}
                 transition={{ type: "spring", stiffness: 280, damping: 20, delay: 0.15 }}
-                className="relative flex h-20 w-20 items-center justify-center rounded-2xl bg-white shadow-[0_20px_50px_-10px_rgba(47,224,208,0.4)] ring-1 ring-white/40"
+                className="relative flex h-24 w-24 items-center justify-center"
               >
                 <Image
                   src="/logo-icon.png"
                   alt="MediAI"
-                  width={48}
-                  height={48}
-                  className="h-12 w-12 object-contain"
+                  width={76}
+                  height={76}
+                  className="h-18 w-18 object-contain drop-shadow-[0_12px_28px_rgba(47,224,208,0.45)]"
                   priority
                 />
               </motion.div>
