@@ -2067,7 +2067,7 @@ export function VerifiedDoctorsSection() {
             <motion.div
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: 1.0, ease: [0.22, 0.7, 0.2, 1] }}
               style={{
                 width: "100%",
@@ -2092,7 +2092,7 @@ export function VerifiedDoctorsSection() {
                 key={stage.step}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: false, amount: 0.15 }}
                 transition={{
                   duration: 0.48,
                   delay: idx * 0.1,
@@ -2126,7 +2126,7 @@ export function VerifiedDoctorsSection() {
                     <motion.div
                       initial={{ scale: 0.85 }}
                       whileInView={{ scale: 1 }}
-                      viewport={{ once: true, amount: 0.2 }}
+                      viewport={{ once: false, amount: 0.15 }}
                       transition={{ duration: 0.4, delay: idx * 0.1 + 0.12 }}
                     >
                       <Box
