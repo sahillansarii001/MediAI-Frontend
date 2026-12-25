@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Check,
   ChevronDown,
@@ -241,32 +241,48 @@ export function EcosystemSection() {
                     py: 2.5,
                     px: 2,
                     borderRadius: "12px",
-                    bgcolor: isSelected ? "#FFFFFF" : "transparent",
+                    bgcolor: "transparent",
                     cursor: "pointer",
                     display: "grid",
                     gridTemplateColumns: "32px 1fr",
                     gap: 2,
                     alignItems: "start",
-                    transition: "background-color 420ms cubic-bezier(0.22, 0.7, 0.2, 1)",
                     "&:hover": {
-                      bgcolor: isSelected ? "#FFFFFF" : "rgba(255,255,255,0.65)",
-                    },
-                    "&::before": {
-                      content: '""',
-                      position: "absolute",
-                      left: 0,
-                      top: 16,
-                      bottom: 16,
-                      width: 2,
-                      borderRadius: "2px",
-                      bgcolor: "#2855FF",
-                      opacity: isSelected ? 1 : 0,
-                      transition: "opacity 420ms cubic-bezier(0.22, 0.7, 0.2, 1)",
+                      bgcolor: isSelected ? "transparent" : "rgba(255,255,255,0.6)",
                     },
                   }}
                 >
+                  {isSelected && (
+                    <motion.div
+                      layoutId="ecoRowHighlight"
+                      transition={{ duration: 0.42, ease: [0.22, 0.7, 0.2, 1] }}
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        borderRadius: 12,
+                        backgroundColor: "#FFFFFF",
+                        boxShadow: "0 10px 26px -18px rgba(16, 27, 54, 0.22)",
+                        zIndex: 0,
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          position: "absolute",
+                          left: 0,
+                          top: 16,
+                          bottom: 16,
+                          width: 2.5,
+                          borderRadius: "2px",
+                          bgcolor: "#2855FF",
+                        }}
+                      />
+                    </motion.div>
+                  )}
+
                   <Box
                     sx={{
+                      position: "relative",
+                      zIndex: 1,
                       width: 32,
                       height: 32,
                       borderRadius: "8px",
@@ -277,13 +293,13 @@ export function EcosystemSection() {
                       border: "1px solid",
                       borderColor: isSelected ? "#2855FF" : "#DCE7F5",
                       color: isSelected ? "#FFFFFF" : "#4B5B7C",
-                      transition: "background-color 420ms cubic-bezier(0.22, 0.7, 0.2, 1), color 420ms cubic-bezier(0.22, 0.7, 0.2, 1), border-color 420ms cubic-bezier(0.22, 0.7, 0.2, 1)",
+                      transition: "background-color 360ms cubic-bezier(0.22, 0.7, 0.2, 1), color 360ms cubic-bezier(0.22, 0.7, 0.2, 1), border-color 360ms cubic-bezier(0.22, 0.7, 0.2, 1)",
                     }}
                   >
                     <RowIcon size={16} strokeWidth={1.5} />
                   </Box>
 
-                  <Box>
+                  <Box sx={{ position: "relative", zIndex: 1 }}>
                     <Stack direction="row" spacing={1} sx={{ alignItems: "baseline", mb: 0.5 }}>
                       <Typography
                         component="span"
@@ -328,24 +344,34 @@ export function EcosystemSection() {
 
         <ScrollReveal direction="right" delay={0.08}>
         <Paper
-          key={active.id}
           elevation={0}
           sx={{
             p: { xs: 3, sm: 4 },
+            height: "100%",
+            minHeight: { lg: 364 },
             borderRadius: "16px",
             border: "1px solid #DCE7F5",
             bgcolor: "#FFFFFF",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            gap: 3,
-            animation: "ecoPanelFade 420ms cubic-bezier(0.22, 0.7, 0.2, 1)",
-            "@keyframes ecoPanelFade": {
-              from: { opacity: 0, transform: "translateY(8px)" },
-              to: { opacity: 1, transform: "translateY(0)" },
-            },
           }}
         >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.34, ease: [0.22, 0.7, 0.2, 1] }}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: 24,
+                height: "100%",
+              }}
+            >
           <Box>
             <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", justifyContent: "space-between", mb: 2 }}>
               <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
@@ -471,6 +497,8 @@ export function EcosystemSection() {
               </Box>
             )}
           </Box>
+            </motion.div>
+          </AnimatePresence>
         </Paper>
         </ScrollReveal>
       </Box>
