@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -42,25 +42,18 @@ interface DashboardPageTransitionProps {
 
 export function DashboardPageTransition({ children, className }: DashboardPageTransitionProps) {
   const pathname = usePathname();
-  const prefersReducedMotion = useReducedMotion();
 
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  useEffect(() => {
+    const mainEl = document.querySelector("main");
+    if (mainEl) {
+      mainEl.scrollTo({ top: 0 });
+    }
+  }, [pathname]);
 
   return (
-    <motion.div
-      key={pathname}
-      initial={{ opacity: 0, x: 18, y: 12 }}
-      animate={{ opacity: 1, x: 0, y: 0 }}
-      transition={{
-        duration: 0.36,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className={className}
-    >
+    <div key={pathname} className={`dash-page-enter ${className ?? ""}`}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 

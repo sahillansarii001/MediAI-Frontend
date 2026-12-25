@@ -334,6 +334,44 @@ body {
     transform: scale(0.96) translateY(0.5px);
     transition-duration: 85ms;
   }
+
+  .dash-page-enter {
+    animation: dashPageSlideIn 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    will-change: transform, opacity;
+  }
+
+  .dash-page-enter > div > * {
+    animation: dashSectionRise 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .dash-page-enter > div > *:nth-child(1) { animation-delay: 0ms; }
+  .dash-page-enter > div > *:nth-child(2) { animation-delay: 60ms; }
+  .dash-page-enter > div > *:nth-child(3) { animation-delay: 120ms; }
+  .dash-page-enter > div > *:nth-child(4) { animation-delay: 180ms; }
+  .dash-page-enter > div > *:nth-child(5) { animation-delay: 240ms; }
+  .dash-page-enter > div > *:nth-child(n+6) { animation-delay: 280ms; }
+}
+
+@keyframes dashPageSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(26px, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dashSectionRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 ::-webkit-scrollbar {
