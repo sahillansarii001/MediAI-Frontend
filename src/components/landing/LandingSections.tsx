@@ -584,11 +584,22 @@ export function ConsultationPreviewSection() {
               border: "1px solid #DCE7F5",
               bgcolor: mode === "Live chat" ? "#F8FAFF" : "#0b1d3a",
               minHeight: { xs: 320, lg: 404 },
-              transition: "background-color 280ms ease",
+              transition: "background-color 480ms cubic-bezier(0.22, 0.7, 0.2, 1)",
             }}
           >
-            {mode === "HD video" && (
-              <>
+            {/* HD Video layer */}
+            <Box
+              aria-hidden={mode !== "HD video"}
+              sx={{
+                position: "absolute",
+                inset: 0,
+                opacity: mode === "HD video" ? 1 : 0,
+                transform: mode === "HD video" ? "scale(1)" : "scale(0.985)",
+                pointerEvents: mode === "HD video" ? "auto" : "none",
+                transition:
+                  "opacity 480ms cubic-bezier(0.22, 0.7, 0.2, 1), transform 480ms cubic-bezier(0.22, 0.7, 0.2, 1)",
+              }}
+            >
                 <Box
                   component="img"
                   src="/landing/patient-consultation.jpg"
@@ -678,25 +689,30 @@ export function ConsultationPreviewSection() {
                     Dr. P. Nair
                   </Typography>
                 </Paper>
-              </>
-            )}
+            </Box>
 
-            {mode === "HD voice" && (
-              <Box
-                sx={{
-                  position: "absolute",
-                  inset: 0,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  px: 3,
-                  pb: 6,
-                  color: "#FFFFFF",
-                  background:
-                    "radial-gradient(circle at 50% 38%, rgba(47,224,208,0.16) 0%, rgba(40,85,255,0.14) 36%, #0b1d3a 78%)",
-                }}
-              >
+            {/* HD Voice layer */}
+            <Box
+              aria-hidden={mode !== "HD voice"}
+              sx={{
+                position: "absolute",
+                inset: 0,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                px: 3,
+                pb: 6,
+                color: "#FFFFFF",
+                background:
+                  "radial-gradient(circle at 50% 38%, rgba(47,224,208,0.16) 0%, rgba(40,85,255,0.14) 36%, #0b1d3a 78%)",
+                opacity: mode === "HD voice" ? 1 : 0,
+                transform: mode === "HD voice" ? "scale(1)" : "scale(0.985)",
+                pointerEvents: mode === "HD voice" ? "auto" : "none",
+                transition:
+                  "opacity 480ms cubic-bezier(0.22, 0.7, 0.2, 1), transform 480ms cubic-bezier(0.22, 0.7, 0.2, 1)",
+              }}
+            >
                 <Box sx={{ position: "relative", mb: 2 }}>
                   <Box
                     sx={{
@@ -761,20 +777,25 @@ export function ConsultationPreviewSection() {
                   ))}
                 </Stack>
               </Box>
-            )}
 
-            {mode === "Live chat" && (
-              <Box
-                sx={{
-                  position: "absolute",
-                  inset: 0,
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  p: 2.25,
-                  bgcolor: "#F8FAFF",
-                }}
-              >
+            {/* Live Chat layer */}
+            <Box
+              aria-hidden={mode !== "Live chat"}
+              sx={{
+                position: "absolute",
+                inset: 0,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                p: 2.25,
+                bgcolor: "#F8FAFF",
+                opacity: mode === "Live chat" ? 1 : 0,
+                transform: mode === "Live chat" ? "translateY(0) scale(1)" : "translateY(8px) scale(0.988)",
+                pointerEvents: mode === "Live chat" ? "auto" : "none",
+                transition:
+                  "opacity 480ms cubic-bezier(0.22, 0.7, 0.2, 1), transform 480ms cubic-bezier(0.22, 0.7, 0.2, 1)",
+              }}
+            >
                 {/* Chat header */}
                 <Stack
                   direction="row"
@@ -915,11 +936,10 @@ export function ConsultationPreviewSection() {
                   </Box>
                 </Stack>
               </Box>
-            )}
 
             {/* Bottom call control bar (Video & Voice modes) */}
-            {mode !== "Live chat" && (
               <Box
+                aria-hidden={mode === "Live chat"}
                 sx={{
                   position: "absolute",
                   left: 14,
@@ -931,6 +951,11 @@ export function ConsultationPreviewSection() {
                   alignItems: "center",
                   justifyContent: "space-between",
                   gap: 1.25,
+                  opacity: mode === "Live chat" ? 0 : 1,
+                  transform: mode === "Live chat" ? "translateY(8px)" : "translateY(0)",
+                  pointerEvents: mode === "Live chat" ? "none" : "auto",
+                  transition:
+                    "opacity 380ms cubic-bezier(0.22, 0.7, 0.2, 1), transform 380ms cubic-bezier(0.22, 0.7, 0.2, 1)",
                 }}
               >
                 <Stack
@@ -1037,7 +1062,6 @@ export function ConsultationPreviewSection() {
                   </Tooltip>
                 </Stack>
               </Box>
-            )}
           </Box>
 
           {/* Right clinical notes & segmented mode switcher */}
