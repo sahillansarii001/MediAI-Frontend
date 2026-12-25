@@ -72,29 +72,38 @@ export default function LandingPage() {
     const h2Chars: RevealChar[] = splitRevealChars(h2El);
 
     paintRevealChars(h1Chars, 0, 0.35, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
-    paintRevealChars(stmtChars, 0, 0.16, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
+    paintRevealChars(stmtChars, 1, 0.1, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
     paintRevealChars(h2Chars, 0, 0.28, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
+
+    let stmtAnimated = false;
+    const stmtObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting) && !stmtAnimated) {
+          stmtAnimated = true;
+          const t0 = performance.now();
+          const animateStmt = (now: number) => {
+            const p = clamp((now - t0) / 650, 0, 1);
+            paintRevealChars(
+              stmtChars,
+              p,
+              0.18,
+              REVEAL_COLORS.ink,
+              REVEAL_COLORS.accent,
+              REVEAL_COLORS.white
+            );
+            if (p < 1) requestAnimationFrame(animateStmt);
+          };
+          requestAnimationFrame(animateStmt);
+          stmtObserver.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    stmtObserver.observe(stmtSectionEl);
 
     const onScroll = () => {
       const vh = Math.max(window.innerHeight, 1);
-      const q = window.scrollY / vh;
-
-      const stmtRect = stmtSectionEl.getBoundingClientRect();
-      const stmtScrolled = clamp((-stmtRect.top + vh * 0.55) / Math.max(vh * 0.55, 1), 0, 1);
-
-      const sRise = clamp(stmtScrolled / 0.35, 0, 1);
-      const yOff = 0.08 * Math.pow(1 - sRise, 2) * vh;
-      stmtEl.style.transform = `translateY(${yOff.toFixed(1)}px)`;
-
-      const pStmt = clamp(stmtScrolled, 0, 1);
-      paintRevealChars(
-        stmtChars,
-        pStmt,
-        0.1,
-        REVEAL_COLORS.ink,
-        REVEAL_COLORS.accent,
-        REVEAL_COLORS.white
-      );
+      stmtEl.style.transform = "translateY(0px)";
 
       const splitTop = splitEl.getBoundingClientRect().top;
       const p2 = clamp((0.92 - splitTop / vh) / 0.42, 0, 1);
@@ -106,7 +115,7 @@ export default function LandingPage() {
         REVEAL_COLORS.accent,
         REVEAL_COLORS.white
       );
-      setRowOn(p2 > 0.65);
+      setRowOn(p2 > 0.55);
 
       const shipP = clamp(1 - splitTop / vh, 0, 1);
       const scale = 1.04 - 0.04 * shipP;
@@ -138,6 +147,7 @@ export default function LandingPage() {
     window.addEventListener("resize", onScroll, { passive: true });
 
     return () => {
+      stmtObserver.disconnect();
       cancelAnimationFrame(startRaf);
       cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
@@ -213,19 +223,17 @@ export default function LandingPage() {
           <EcosystemTrustShowcase />
         </section>
 
-        {/* Scene 2: Pinned Statement */}
-        <section ref={stmtSectionRef} id="statement" className="relative h-[125vh] pointer-events-none">
-          <div className="sticky top-0 h-screen">
-            <p
-              ref={stmtRef}
-              className="absolute top-[41.5vh] left-0 right-0 text-center font-normal text-[23px] md:text-[clamp(20px,2.8vw,42px)] leading-[1.16] tracking-[-0.03em] text-[#0b1d3a] max-w-[15em] md:max-w-none mx-auto px-4 md:px-0 md:whitespace-nowrap will-change-transform [&_br]:hidden md:[&_br]:inline"
-            >
-              MediAI is an AI healthcare platform
-              <br /> that connects patients, tracks vitals, scans prescriptions,
-              <br /> coordinates doctors, triggers SOS and handles everything
-              <br /> in between to keep care moving
-            </p>
-          </div>
+        {/* Scene 2: Centered Statement (always readable on scroll) */}
+        <section ref={stmtSectionRef} id="statement" className="relative h-[78vh] min-h-[420px] flex items-center justify-center pointer-events-none px-4">
+          <p
+            ref={stmtRef}
+            className="text-center font-normal text-[23px] md:text-[clamp(22px,2.8vw,42px)] leading-[1.18] tracking-[-0.03em] text-[#0b1d3a] max-w-[15em] md:max-w-none mx-auto md:whitespace-nowrap [&_br]:hidden md:[&_br]:inline"
+          >
+            MediAI is an AI healthcare platform
+            <br /> that connects patients, tracks vitals, scans prescriptions,
+            <br /> coordinates doctors, triggers SOS and handles everything
+            <br /> in between to keep care moving
+          </p>
         </section>
 
         {/* Scene 3: Dark Split (MUI + unslop) */}
