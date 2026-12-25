@@ -7,12 +7,18 @@ import {
   HeartPulse,
   Activity,
   Calendar,
-  Clock,
+  CalendarCheck,
   AlertTriangle,
   FileText,
   Pill,
   Stethoscope,
   ArrowUpRight,
+  Bell,
+  ChevronRight,
+  Droplet,
+  Plus,
+  ShieldAlert,
+  UserCheck,
 } from "lucide-react"
 import Link from "next/link"
 import api from "@/lib/apiClient"
@@ -168,291 +174,369 @@ export default function PatientDashboard() {
   const currentUser = user || authUser || {}
   const patientDisplayName = currentUser.fullName || currentUser.firstName || "Patient"
 
-  const now = new Date()
-  const year = now.getFullYear()
-  const month = now.getMonth()
-  const todayDate = now.getDate()
-  const monthLabel = now.toLocaleDateString("en-US", { month: "long", year: "numeric" })
-  const firstDayOfMonth = new Date(year, month, 1).getDay()
-  const daysInMonth = new Date(year, month + 1, 0).getDate()
-  const appointmentDays = new Set(
-    upcomingAppointments
-      .map((a) => new Date(a.date))
-      .filter((d) => d.getFullYear() === year && d.getMonth() === month)
-      .map((d) => d.getDate())
-  )
-
-  const quickActions = [
-    { label: "AI Checkup", href: "/patient/symptom-checker", icon: Activity },
-    { label: "Scan Rx (OCR)", href: "/patient/prescription-ocr", icon: FileText },
-    { label: "Book Doctor", href: "/patient/doctor-recommendation", icon: Stethoscope },
-  ]
-
   return (
-    <div className="space-y-7 animate-in fade-in duration-300">
-      {/* Top Header Row: Greeting + 3 Square Quick Action Cards */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
-        <div className="xl:col-span-6 space-y-3">
-          <h1 className="font-display text-2xl sm:text-[32px] font-bold tracking-tight text-[#0b1d3a] leading-tight">
-            Hello, {String(patientDisplayName || "Patient")}!
-          </h1>
-          <p className="text-sm text-[#4B5B7C] max-w-md">
-            Your vitals, upcoming consultations, and clinical reminders in one calm place.
+    <div className="space-y-6 animate-in fade-in duration-300">
+      {/* Clean Header Bar */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#2855FF] mb-1">
+            Patient Health Workspace
           </p>
-          <div className="pt-1 flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setIsManualModalOpen(true)}
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#0b1d3a] hover:border-[#2855FF] hover:text-[#2855FF] hover:-translate-y-0.5 active:scale-[0.97] transition-all cursor-pointer shadow-2xs"
-            >
-              <HeartPulse className="w-3.5 h-3.5 text-[#2855FF]" />
-              Log New Vitals
-            </button>
-            <Link
-              href="/patient/emergency"
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#FFF0F0] border border-[#F7CACA] text-xs font-semibold text-[#B81D1D] hover:bg-[#FFE3E3] hover:-translate-y-0.5 active:scale-[0.97] transition-all"
-            >
-              <AlertTriangle className="w-3.5 h-3.5" />
-              Emergency SOS
-            </Link>
-          </div>
+          <h1 className="font-display text-2xl sm:text-[30px] font-bold tracking-tight text-[#0b1d3a]">
+            Welcome back, {String(patientDisplayName || "Patient")}
+          </h1>
+          <p className="text-sm text-[#4B5B7C] mt-0.5">
+            Track your vital signs, upcoming doctor consultations, medicine schedule, and clinical reports.
+          </p>
         </div>
 
-        <div className="xl:col-span-6 grid grid-cols-3 gap-3.5">
-          {quickActions.map((action) => {
-            const Icon = action.icon
-            return (
-              <Link
-                key={action.label}
-                href={action.href}
-                className="group rounded-2xl bg-white border border-[#DCE7F5] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 shadow-2xs hover:border-[#2855FF] hover:shadow-[0_14px_30px_-16px_rgba(40,85,255,0.28)] hover:-translate-y-0.5 active:scale-[0.97] transition-all"
-              >
-                <div className="w-11 h-11 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:-rotate-6">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <span className="text-xs sm:text-[13.5px] font-semibold text-[#0b1d3a]">
-                  {action.label}
-                </span>
-              </Link>
-            )
-          })}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setIsManualModalOpen(true)}
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#0b1d3a] hover:border-[#2855FF] hover:text-[#2855FF] hover:-translate-y-0.5 active:scale-[0.97] transition-all cursor-pointer shadow-2xs"
+          >
+            <Plus className="w-3.5 h-3.5 text-[#2855FF]" />
+            Log Vitals
+          </button>
+          <Link
+            href="/patient/symptom-checker"
+            className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#0b1d3a] hover:bg-[#142d56] text-white text-xs font-semibold hover:-translate-y-0.5 active:scale-[0.97] transition-all shadow-xs"
+          >
+            <Activity className="w-3.5 h-3.5 text-[#2fe0d0]" />
+            Start AI Checkup
+          </Link>
+          <Link
+            href="/patient/emergency"
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#FFF0F0] border border-[#F7CACA] text-xs font-semibold text-[#B81D1D] hover:bg-[#FFE3E3] hover:-translate-y-0.5 active:scale-[0.97] transition-all"
+          >
+            <AlertTriangle className="w-3.5 h-3.5" />
+            Emergency SOS
+          </Link>
         </div>
       </div>
 
-      {/* Main 3-Column Bento Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Left Column: Upcoming Visits & Reminders */}
-        <div className="lg:col-span-4 rounded-2xl bg-white border border-[#DCE7F5] p-5 sm:p-6 flex flex-col justify-between shadow-2xs">
-          <div>
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="font-display text-[17px] font-semibold text-[#0b1d3a]">
-                Needs Attention
-              </h2>
-              <Link
-                href="/patient/appointments"
-                className="text-xs font-semibold text-[#2855FF] hover:underline"
-              >
-                See all
-              </Link>
-            </div>
-
-            <div className="space-y-3">
-              {upcomingAppointments.slice(0, 3).map((appt) => (
-                <Link
-                  key={appt._id}
-                  href="/patient/appointments"
-                  className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#DCE7F5] bg-[#F8FAFF] hover:bg-white hover:border-[#2855FF] transition-all"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <Clock className="w-4 h-4 text-[#2855FF] shrink-0" />
-                    <span className="text-[13px] font-semibold text-[#0b1d3a] truncate">
-                      {appt.doctor?.fullName
-                        ? formatDoctorName(appt.doctor.fullName)
-                        : "Doctor Consultation"}
-                    </span>
-                  </div>
-                  <span className="text-xs font-semibold text-[#2855FF] shrink-0 tabular-nums">
-                    {new Date(appt.date).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                    })}
-                  </span>
-                </Link>
-              ))}
-
-              {reminders.slice(0, 2).map((rem) => (
-                <Link
-                  key={rem._id}
-                  href="/patient/reminders"
-                  className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#DCE7F5] bg-white hover:border-[#2855FF] transition-all"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <Pill className="w-4 h-4 text-[#16865D] shrink-0" />
-                    <span className="text-[13px] font-medium text-[#0b1d3a] truncate">
-                      {rem.medicineName || rem.name}
-                    </span>
-                  </div>
-                  <span className="text-xs font-medium text-[#4B5B7C] shrink-0 tabular-nums">
-                    {rem.dosage || rem.time || "Daily"}
-                  </span>
-                </Link>
-              ))}
-
-              {upcomingAppointments.length === 0 && reminders.length === 0 && (
-                <div className="rounded-xl border border-dashed border-[#DCE7F5] p-6 text-center">
-                  <p className="text-xs text-[#4B5B7C]">
-                    No pending visits or medicine reminders right now.
-                  </p>
-                </div>
-              )}
+      {/* 4 Vital Metric KPI Cards */}
+      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="group rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] hover:-translate-y-0.5 transition-all">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs font-semibold text-[#4B5B7C]">Resting Heart Rate</span>
+            <div className="w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+              <HeartPulse className="w-4 h-4" />
             </div>
           </div>
-
-          <div className="pt-5 mt-5 border-t border-[#F0F4FA] flex items-center justify-between text-xs text-[#4B5B7C]">
-            <span>Recent alerts</span>
-            <Link
-              href="/patient/notifications"
-              className="font-semibold text-[#0b1d3a] hover:text-[#2855FF]"
-            >
-              {notifications.length} total →
-            </Link>
+          <div className="text-2xl sm:text-3xl font-bold text-[#0b1d3a] tabular-nums">
+            {latestVitals?.heartRate ? `${latestVitals.heartRate}` : "--"}
+            <span className="text-xs font-medium text-[#898D94] ml-1.5">bpm</span>
           </div>
+          <p className="text-xs mt-1.5 font-medium text-[#4B5B7C]">
+            {latestVitals?.heartRate
+              ? latestVitals.heartRate >= 60 && latestVitals.heartRate <= 100
+                ? "Normal resting pulse"
+                : "Outside 60–100 bpm range"
+              : "No records submitted yet"}
+          </p>
         </div>
 
-        {/* Center Column: Monthly Health Calendar */}
-        <div className="lg:col-span-5 rounded-2xl bg-white border border-[#DCE7F5] p-5 sm:p-6 flex flex-col justify-between shadow-2xs">
-          <div>
-            <div className="flex items-center justify-between mb-5">
-              <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#2855FF]" />
-                <h2 className="font-display text-[17px] font-semibold text-[#0b1d3a]">
-                  {monthLabel}
-                </h2>
+        <div className="group rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] hover:-translate-y-0.5 transition-all">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs font-semibold text-[#4B5B7C]">Blood Pressure</span>
+            <div className="w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+              <Activity className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="text-2xl sm:text-3xl font-bold text-[#0b1d3a] tabular-nums">
+            {latestVitals?.systolicBP && latestVitals?.diastolicBP
+              ? `${latestVitals.systolicBP}/${latestVitals.diastolicBP}`
+              : "--"}
+            <span className="text-xs font-medium text-[#898D94] ml-1.5">mmHg</span>
+          </div>
+          <p className="text-xs mt-1.5 font-medium text-[#4B5B7C]">
+            {latestVitals?.systolicBP
+              ? latestVitals.systolicBP <= 125
+                ? "Optimal pressure"
+                : "Elevated systolic reading"
+              : "Regular checks recommended"}
+          </p>
+        </div>
+
+        <div className="group rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] hover:-translate-y-0.5 transition-all">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs font-semibold text-[#4B5B7C]">Blood Oxygen (SpO2)</span>
+            <div className="w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+              <Droplet className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="text-2xl sm:text-3xl font-bold text-[#0b1d3a] tabular-nums">
+            {latestVitals?.oxygenLevel ? `${latestVitals.oxygenLevel}` : "--"}
+            <span className="text-xs font-medium text-[#898D94] ml-1.5">%</span>
+          </div>
+          <p className="text-xs mt-1.5 font-medium text-[#4B5B7C]">
+            {latestVitals?.oxygenLevel
+              ? latestVitals.oxygenLevel >= 95
+                ? "Healthy oxygenation"
+                : "Low oxygenation"
+              : "Pulse oximeter reading"}
+          </p>
+        </div>
+
+        <Link href="/patient/appointments" className="block group">
+          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] hover:-translate-y-0.5 transition-all h-full">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#4B5B7C]">Upcoming Visits</span>
+              <div className="w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                <Calendar className="w-4 h-4" />
               </div>
-              <Link
-                href="/patient/appointments"
-                className="text-xs font-semibold text-[#2855FF] hover:underline"
-              >
-                Schedule Visit
-              </Link>
             </div>
-
-            <div className="grid grid-cols-7 text-center text-[11px] font-medium text-[#898D94] mb-3">
-              {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
-                <span key={i}>{d}</span>
-              ))}
+            <div className="text-2xl sm:text-3xl font-bold text-[#0b1d3a] tabular-nums">
+              {upcomingAppointments.length}
             </div>
-
-            <div className="grid grid-cols-7 gap-y-2 text-center text-xs font-medium">
-              {Array.from({ length: firstDayOfMonth }).map((_, idx) => (
-                <span key={`empty-${idx}`} />
-              ))}
-              {Array.from({ length: daysInMonth }).map((_, idx) => {
-                const day = idx + 1
-                const isToday = day === todayDate
-                const hasAppt = appointmentDays.has(day)
-                return (
-                  <div key={day} className="flex flex-col items-center justify-center">
-                    <span
-                      className={`w-8 h-8 rounded-lg inline-flex items-center justify-center tabular-nums transition-colors ${
-                        isToday
-                          ? "bg-[#0b1d3a] text-white font-semibold shadow-xs"
-                          : hasAppt
-                            ? "bg-[#EAF5FF] text-[#2855FF] font-semibold"
-                            : "text-[#101B36] hover:bg-[#F4F8FF]"
-                      }`}
-                    >
-                      {day}
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
+            <p className="text-xs mt-1.5 font-semibold text-[#2855FF]">
+              {upcomingAppointments.length > 0
+                ? `Next: ${new Date(upcomingAppointments[0].date).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                  })}`
+                : "Schedule a consultation →"}
+            </p>
           </div>
+        </Link>
+      </div>
 
-          <div className="pt-5 mt-5 border-t border-[#F0F4FA] grid grid-cols-3 text-center text-xs">
-            <div>
-              <span className="font-bold text-[#0b1d3a] tabular-nums">
-                {upcomingAppointments.length}
-              </span>{" "}
-              <span className="text-[#4B5B7C]">visits</span>
-            </div>
-            <div>
-              <span className="font-bold text-[#0b1d3a] tabular-nums">{reminders.length}</span>{" "}
-              <span className="text-[#4B5B7C]">reminders</span>
-            </div>
-            <div>
-              <span className="font-bold text-[#0b1d3a] tabular-nums">{reports.length}</span>{" "}
-              <span className="text-[#4B5B7C]">reports</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Column: Your Vitals + Navy Spotlight Card */}
-        <div className="lg:col-span-3 flex flex-col gap-5">
-          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs flex-1">
+      {/* Main 2-Column Clinical Workspace */}
+      <div className="grid gap-6 grid-cols-1 lg:grid-cols-12">
+        {/* Left Column (7 cols): Upcoming Consultations + Clinical Reports */}
+        <div className="lg:col-span-7 space-y-6">
+          {/* Upcoming Consultations */}
+          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 sm:p-6 shadow-2xs">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-[17px] font-semibold text-[#0b1d3a]">
-                Your Vitals
+              <h2 className="font-display text-base font-semibold text-[#0b1d3a] flex items-center gap-2">
+                <CalendarCheck className="w-4 h-4 text-[#2855FF]" />
+                Upcoming Consultations
               </h2>
-              <button
-                type="button"
-                onClick={() => setIsManualModalOpen(true)}
-                className="text-xs font-semibold text-[#2855FF] hover:underline cursor-pointer"
+              <Link
+                href="/patient/appointments"
+                className="text-xs font-semibold text-[#2855FF] hover:underline inline-flex items-center gap-0.5"
               >
-                Update
-              </button>
+                View all <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
 
-            <div className="space-y-3 text-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-[#4B5B7C]">Heart Rate</span>
-                <span className="font-semibold text-[#0b1d3a] tabular-nums">
-                  {latestVitals?.heartRate ? `${latestVitals.heartRate} bpm` : "--"}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#4B5B7C]">Blood Pressure</span>
-                <span className="font-semibold text-[#0b1d3a] tabular-nums">
-                  {latestVitals?.systolicBP && latestVitals?.diastolicBP
-                    ? `${latestVitals.systolicBP}/${latestVitals.diastolicBP}`
-                    : "--"}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#4B5B7C]">Oxygen (SpO2)</span>
-                <span className="font-semibold text-[#0b1d3a] tabular-nums">
-                  {latestVitals?.oxygenLevel ? `${latestVitals.oxygenLevel}%` : "--"}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#4B5B7C]">Saved Reports</span>
-                <Link
-                  href="/patient/reports"
-                  className="font-semibold text-[#2855FF] hover:underline tabular-nums"
-                >
-                  {reports.length} files
+            {upcomingAppointments.length === 0 ? (
+              <div className="flex flex-col items-center justify-center text-center py-7 border border-dashed border-[#DCE7F5] rounded-xl bg-[#F8FAFF]">
+                <Calendar className="w-7 h-7 text-[#898D94] mb-2" />
+                <p className="text-xs text-[#4B5B7C] font-medium mb-3">
+                  No upcoming consultations scheduled
+                </p>
+                <Link href="/patient/doctor-recommendation">
+                  <Button size="sm" variant="outline" className="text-xs h-8 rounded-full">
+                    Find a Doctor
+                  </Button>
                 </Link>
               </div>
+            ) : (
+              <div className="space-y-3">
+                {upcomingAppointments.slice(0, 4).map((appt) => (
+                  <div
+                    key={appt._id}
+                    className="p-3.5 rounded-xl bg-[#F8FAFF] border border-[#DCE7F5] hover:border-[#2855FF] transition-colors flex items-center justify-between gap-3"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-9 h-9 rounded-lg bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center shrink-0">
+                        <Stethoscope className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-[#0b1d3a] truncate">
+                          {appt.doctor?.fullName
+                            ? formatDoctorName(appt.doctor.fullName)
+                            : "Doctor Consultation"}
+                        </p>
+                        <p className="text-xs text-[#4B5B7C] truncate">
+                          {appt.doctor?.specialization || "Specialist"} • {appt.time}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#2855FF] shrink-0 tabular-nums">
+                      {new Date(appt.date).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                      })}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Physician-Approved Clinical Reports */}
+          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 sm:p-6 shadow-2xs">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display text-base font-semibold text-[#0b1d3a] flex items-center gap-2">
+                <FileText className="w-4 h-4 text-[#2855FF]" />
+                Clinical Reports
+              </h2>
+              <Link
+                href="/patient/reports"
+                className="text-xs font-semibold text-[#2855FF] hover:underline inline-flex items-center gap-0.5"
+              >
+                View all <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {reports.length === 0 ? (
+              <div className="text-center py-7 border border-dashed border-[#DCE7F5] rounded-xl bg-[#F8FAFF]">
+                <p className="text-xs text-[#4B5B7C] font-medium">
+                  No physician-approved reports issued yet
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {reports.slice(0, 3).map((report) => (
+                  <Link
+                    key={report._id}
+                    href="/patient/reports"
+                    className="block p-3.5 rounded-xl bg-[#F8FAFF] border border-[#DCE7F5] hover:border-[#2855FF] transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <p className="text-sm font-semibold text-[#0b1d3a] truncate">
+                        {report.diagnosis || "Consultation Report"}
+                      </p>
+                      <ArrowUpRight className="w-4 h-4 text-[#4B5B7C] shrink-0" />
+                    </div>
+                    <p className="text-xs text-[#4B5B7C]">
+                      {report.doctor?.fullName
+                        ? formatDoctorName(report.doctor.fullName)
+                        : "Attending Physician"}{" "}
+                      • {new Date(report.createdAt).toLocaleDateString()}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Right Column (5 cols): Medicine Schedule, Clinical Tools & Recent Alerts */}
+        <div className="lg:col-span-5 space-y-6">
+          {/* Medicine Schedule */}
+          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 sm:p-6 shadow-2xs">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display text-base font-semibold text-[#0b1d3a] flex items-center gap-2">
+                <Pill className="w-4 h-4 text-[#16865D]" />
+                Medicine Schedule
+              </h2>
+              <Link
+                href="/patient/reminders"
+                className="text-xs font-semibold text-[#2855FF] hover:underline"
+              >
+                Manage
+              </Link>
+            </div>
+
+            {reminders.length === 0 ? (
+              <div className="text-center py-6 border border-dashed border-[#DCE7F5] rounded-xl bg-[#F8FAFF]">
+                <p className="text-xs text-[#4B5B7C] mb-3">No active medicine reminders</p>
+                <Link href="/patient/reminders">
+                  <Button size="sm" variant="outline" className="text-xs h-8 rounded-full">
+                    Add Reminder
+                  </Button>
+                </Link>
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {reminders.slice(0, 3).map((rem) => (
+                  <div
+                    key={rem._id}
+                    className="p-3.5 rounded-xl bg-[#F8FAFF] border border-[#DCE7F5] flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#0b1d3a] truncate">
+                        {rem.medicineName || rem.name}
+                      </p>
+                      <p className="text-xs text-[#4B5B7C] truncate">
+                        {rem.dosage} • {rem.frequency}
+                      </p>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#16865D] shrink-0 tabular-nums">
+                      {rem.time || "Daily"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Clinical Services Panel */}
+          <div className="rounded-2xl bg-[#0b1d3a] p-5 sm:p-6 text-white shadow-[0_18px_40px_-20px_rgba(11,29,58,0.5)]">
+            <h2 className="font-display text-base font-semibold mb-4">Clinical Services</h2>
+            <div className="grid grid-cols-2 gap-3">
+              <Link
+                href="/patient/symptom-checker"
+                className="p-3.5 rounded-xl bg-white/8 hover:bg-white/14 border border-white/10 transition-colors flex flex-col gap-1.5"
+              >
+                <Activity className="w-4 h-4 text-[#2fe0d0]" />
+                <span className="text-xs font-semibold">Symptom Triage</span>
+              </Link>
+              <Link
+                href="/patient/prescription-ocr"
+                className="p-3.5 rounded-xl bg-white/8 hover:bg-white/14 border border-white/10 transition-colors flex flex-col gap-1.5"
+              >
+                <FileText className="w-4 h-4 text-[#55D8F2]" />
+                <span className="text-xs font-semibold">Prescription OCR</span>
+              </Link>
+              <Link
+                href="/patient/doctor-recommendation"
+                className="p-3.5 rounded-xl bg-white/8 hover:bg-white/14 border border-white/10 transition-colors flex flex-col gap-1.5"
+              >
+                <UserCheck className="w-4 h-4 text-[#2fe0d0]" />
+                <span className="text-xs font-semibold">Find Specialists</span>
+              </Link>
+              <Link
+                href="/patient/emergency"
+                className="p-3.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 transition-colors flex flex-col gap-1.5"
+              >
+                <ShieldAlert className="w-4 h-4 text-rose-300" />
+                <span className="text-xs font-semibold text-rose-100">SOS Dispatch</span>
+              </Link>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#0b1d3a] text-white p-5 shadow-[0_18px_40px_-20px_rgba(11,29,58,0.55)] flex flex-col justify-between gap-4">
-            <div>
-              <h3 className="font-display text-lg font-semibold text-white mb-1">
-                AI Care Assistant
-              </h3>
-              <p className="text-xs leading-relaxed text-[#C8D7EC]">
-                Route symptoms to the right specialty or upload prescriptions for instant OCR.
-              </p>
+          {/* Recent Alerts */}
+          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 sm:p-6 shadow-2xs">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display text-base font-semibold text-[#0b1d3a] flex items-center gap-2">
+                <Bell className="w-4 h-4 text-[#2855FF]" />
+                Recent Notifications
+              </h2>
+              <Link
+                href="/patient/notifications"
+                className="text-xs font-semibold text-[#2855FF] hover:underline"
+              >
+                View all
+              </Link>
             </div>
-            <Link
-              href="/patient/symptom-checker"
-              className="inline-flex items-center justify-center gap-2 h-10 rounded-full bg-[#2855FF] hover:bg-[#1E44D9] text-white text-xs font-semibold transition-all hover:-translate-y-0.5 active:scale-[0.97]"
-            >
-              <span>Open AI Helper</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
+
+            {notifications && notifications.slice(0, 3).length > 0 ? (
+              <div className="space-y-2.5">
+                {notifications.slice(0, 3).map((notif) => (
+                  <div
+                    key={notif._id}
+                    className="p-3 rounded-xl bg-[#F8FAFF] border border-[#DCE7F5] text-xs"
+                  >
+                    <p className="font-semibold text-[#0b1d3a]">{notif.title}</p>
+                    <p className="text-[#4B5B7C] mt-0.5 line-clamp-1">{notif.message}</p>
+                    <p className="text-[10px] text-[#898D94] mt-1">
+                      {new Date(notif.createdAt).toLocaleTimeString([], {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-[#898D94] text-center py-4">No recent alerts</p>
+            )}
           </div>
         </div>
       </div>
