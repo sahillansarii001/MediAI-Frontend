@@ -231,7 +231,7 @@ export default function LandingPage() {
         </MotionConfig>
       </main>
 
-      <div className="relative z-20 bg-[#F0F1F3] pt-14 pb-2 px-4 overflow-hidden">
+      <div className="relative z-20 bg-gradient-to-b from-[#F4F8FF] via-[#EAF5FF] to-[#DFECFF] pt-10 pb-2 px-4 overflow-hidden border-t border-[#DCE7F5]">
         <Footer />
       </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 function LinkedinIcon({ className }: { className?: string }) {
@@ -69,26 +70,14 @@ const FOOTER_COLUMNS = [
 
 function LogoIcon() {
   return (
-    <div className="w-8 h-8 bg-[#31A8FF] rounded-[8px] flex items-center justify-center shrink-0">
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path
-          d="M4 20C4 20 4 14 10 10C16 6 20 4 20 4C20 4 18 8 14 14C10 20 4 20 4 20Z"
-          fill="white"
-        />
-        <path
-          d="M4 20L10 14"
-          stroke="white"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </svg>
+    <div className="w-9 h-9 rounded-[10px] bg-[#EAF5FF] border border-[#C6D5EA] flex items-center justify-center shrink-0 shadow-xs">
+      <Image
+        src="/logo-icon.png"
+        alt="MediAI logo"
+        width={24}
+        height={24}
+        className="w-6 h-6 object-contain"
+      />
     </div>
   );
 }
@@ -96,31 +85,31 @@ function LogoIcon() {
 function FooterCard() {
   return (
     <div className="w-full max-w-6xl mx-auto">
-      <div className="bg-[#E9EBEE] rounded-[48px] border border-slate-200 shadow-sm overflow-hidden">
-        <div className="bg-white rounded-[40px] m-2 shadow-sm">
-          <div className="p-8 md:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+      <div className="bg-[#DCE8FA]/85 rounded-[36px] border border-[#C6D5EA] shadow-[0_18px_48px_-22px_rgba(11,29,58,0.16)] overflow-hidden">
+        <div className="bg-white rounded-[30px] m-2 border border-[#E5EEFB] shadow-xs">
+          <div className="p-6 md:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
             {/* Brand Info */}
-            <div className="lg:col-span-2 space-y-8">
+            <div className="lg:col-span-2 space-y-5">
               <Link href="#hero" className="inline-flex items-center gap-2.5">
                 <LogoIcon />
-                <span className="text-[26px] font-bold tracking-tight text-[#0F172A]">
+                <span className="text-[22px] font-bold tracking-tight text-[#0b1d3a]">
                   MediAI
                 </span>
               </Link>
 
-              <p className="text-[#64748B] leading-relaxed text-[16px] font-normal max-w-[320px]">
+              <p className="text-[#4B5B7C] leading-relaxed text-[14.5px] font-normal max-w-[320px]">
                 One connected healthcare platform uniting patients, doctors, and hospitals through live consultations and clinical records.
               </p>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 {SOCIAL_LINKS.map(({ label, href, Icon }) => (
                   <a
                     key={label}
                     href={href}
                     aria-label={label}
-                    className="w-[44px] h-[44px] flex items-center justify-center rounded-xl border border-slate-100 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] hover:bg-slate-50 transition-all active:scale-95 group"
+                    className="w-[40px] h-[40px] flex items-center justify-center rounded-xl border border-[#DCE7F5] bg-[#F8FAFF] text-[#101B36] shadow-xs hover:border-[#2855FF] hover:bg-[#EAF5FF] hover:text-[#2855FF] transition-all active:scale-95"
                   >
-                    <Icon className="w-5 h-5 text-slate-800" />
+                    <Icon className="w-4.5 h-4.5" />
                   </a>
                 ))}
               </div>
@@ -128,11 +117,11 @@ function FooterCard() {
 
             {/* Directory Columns */}
             {FOOTER_COLUMNS.map((column) => (
-              <div key={column.title} className="space-y-6">
-                <h4 className="text-[14px] font-medium text-[#94A3B8]">
+              <div key={column.title} className="space-y-4">
+                <h4 className="text-[13px] font-semibold tracking-wide text-[#2855FF]">
                   {column.title}
                 </h4>
-                <ul className="space-y-4">
+                <ul className="space-y-3">
                   {column.links.map((item) => {
                     const isAnchor = item.href.startsWith("#");
                     return (
@@ -140,14 +129,14 @@ function FooterCard() {
                         {isAnchor ? (
                           <a
                             href={item.href}
-                            className="text-[15px] font-medium text-[#1E293B] hover:text-[#31A8FF] transition-colors"
+                            className="text-[14.5px] font-medium text-[#101B36] hover:text-[#2855FF] transition-colors"
                           >
                             {item.label}
                           </a>
                         ) : (
                           <Link
                             href={item.href}
-                            className="text-[15px] font-medium text-[#1E293B] hover:text-[#31A8FF] transition-colors"
+                            className="text-[14.5px] font-medium text-[#101B36] hover:text-[#2855FF] transition-colors"
                           >
                             {item.label}
                           </Link>
@@ -162,16 +151,16 @@ function FooterCard() {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="px-6 sm:px-12 md:px-16 lg:px-20 py-5 flex flex-col md:flex-row justify-between items-center gap-6 text-[15px]">
-          <p className="text-[#64748B] font-medium">
+        <div className="px-6 sm:px-10 md:px-12 py-4 flex flex-col md:flex-row justify-between items-center gap-4 text-[13.5px]">
+          <p className="text-[#4B5B7C] font-medium">
             © {new Date().getFullYear()} MediAI. All rights reserved.
           </p>
-          <div className="flex gap-8 text-[#64748B] font-medium items-center">
-            <a href="#benchmarks" className="hover:text-[#1E293B] transition-colors">
+          <div className="flex gap-6 text-[#4B5B7C] font-medium items-center">
+            <a href="#benchmarks" className="hover:text-[#0b1d3a] transition-colors">
               Legal Center
             </a>
-            <div className="w-[1px] h-4 bg-slate-300" />
-            <a href="#faq" className="hover:text-[#1E293B] transition-colors">
+            <div className="w-[1px] h-3.5 bg-[#B8CAE4]" />
+            <a href="#faq" className="hover:text-[#0b1d3a] transition-colors">
               User Agreement
             </a>
           </div>
@@ -241,11 +230,11 @@ function GlassText() {
         initial={{ opacity: 0, scale: 0.98 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
-        className="relative"
+        transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+        className="relative pt-4 pb-2"
       >
         <h2
-          className="text-[min(22vw,340px)] font-bold tracking-normal leading-none select-none text-white px-4"
+          className="text-[clamp(64px,11vw,150px)] font-bold tracking-tight leading-none select-none text-[#F4F8FF] px-4"
           style={{ filter: "url(#glass-effect)" }}
         >
           MediAI
