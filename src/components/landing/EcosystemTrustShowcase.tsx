@@ -83,10 +83,10 @@ export function EcosystemTrustShowcase() {
   const [activeZone, setActiveZone] = useState<ZoneId | null>(null);
 
   return (
-    <div className="w-full max-w-7xl mx-auto mt-16 md:mt-24 space-y-10 md:space-y-14">
+    <div className="w-full max-w-7xl mx-auto mt-16 md:mt-24 space-y-12 md:space-y-16">
       {/* Separate editorial heading & CTA block */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-        <div className="lg:col-span-7 space-y-3">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+        <div className="lg:col-span-7 space-y-3.5">
           <p
             className="hal-fade-up text-[11px] font-semibold tracking-[0.12em] uppercase text-[#1A42DB]"
             style={{ "--d": "1.05s" } as React.CSSProperties}
@@ -104,7 +104,7 @@ export function EcosystemTrustShowcase() {
         </div>
 
         <div
-          className="hal-fade-up lg:col-span-5 space-y-4"
+          className="hal-fade-up lg:col-span-5 space-y-6"
           style={{ "--d": "1.2s" } as React.CSSProperties}
         >
           <p className="text-[15px] leading-[1.55] text-[#1d2f4f]/80 max-w-md">
