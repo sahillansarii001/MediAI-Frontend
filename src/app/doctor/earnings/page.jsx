@@ -14,9 +14,7 @@ export default function DoctorEarnings() {
   useEffect(() => {
     const fetchEarnings = async () => {
       try {
-        // In a real app, we'd have a /doctor/transactions or /doctor/earnings endpoint
-        // For now, we'll try to fetch and handle the "no data" case gracefully
-        const res = await api.get('/doctor/transactions').catch(() => ({ data: { success: true, data: [] } }))
+        const res = await api.get('/doctors/transactions').catch(() => ({ data: { success: true, data: [] } }))
         if (res.data.success) {
           setTransactions((res.data.data || []).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)))
         }
@@ -53,9 +51,9 @@ export default function DoctorEarnings() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <StatCard title="Total Earnings" value="$0.00" icon={DollarSign} trend="stable" trendValue="0% this month" className="bg-teal-50 border-teal-100" />
-        <StatCard title="Available Balance" value="$0.00" icon={Wallet} description="Ready for withdrawal" />
-        <StatCard title="Consultations" value="0" icon={TrendingUp} description="Completed sessions" />
+        <StatCard title="Total Earnings" value={`$${transactions.filter(tx => tx.status === 'completed').reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0).toFixed(2)}`} icon={DollarSign} trend="stable" trendValue="All completed transactions" className="bg-teal-50 border-teal-100" />
+        <StatCard title="Available Balance" value={`$${transactions.filter(tx => tx.status === 'completed').reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0).toFixed(2)}`} icon={Wallet} description="Ready for withdrawal" />
+        <StatCard title="Consultations" value={String(transactions.filter(tx => tx.status === 'completed').length)} icon={TrendingUp} description="Completed sessions" />
       </div>
 
       <Card>
@@ -72,12 +70,12 @@ export default function DoctorEarnings() {
                       <CreditCard className="h-5 w-5 text-teal-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900">{tx.user?.fullName || "Patient"}</p>
-                      <p className="text-sm text-slate-500">{new Date(tx.date || tx.createdAt).toLocaleDateString()} • {tx.type || "Consultation"}</p>
+                      <p className="font-semibold text-slate-900">{tx.patient?.fullName || "Patient"}</p>
+                      <p className="text-sm text-slate-500">{new Date(tx.paymentDate || tx.createdAt).toLocaleDateString()} • {tx.transactionType || "Consultation"}</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="font-bold text-slate-900">${tx.amount?.toFixed(2)}</p>
+                    <p className="font-bold text-slate-900">${Number(tx.amount || 0).toFixed(2)}</p>
                     <p className={`text-xs font-medium ${tx.status === 'Success' || tx.status === 'completed' ? 'text-emerald-600' : 'text-amber-600'}`}>
                       {tx.status}
                     </p>

@@ -11,6 +11,19 @@ import { toast } from "react-hot-toast"
 export default function DoctorVerification() {
   const [pendingDoctors, setPendingDoctors] = useState([])
   const [isLoading, setIsLoading] = useState(true)
+  const [canVerify, setCanVerify] = useState(false)
+
+  useEffect(() => {
+    try {
+      const activeStorage = localStorage.getItem('token') ? localStorage : sessionStorage
+      const raw = activeStorage.getItem('user')
+      const currentUser = raw ? JSON.parse(raw) : null
+      const storedRole = activeStorage.getItem('role')
+      setCanVerify((currentUser?.role || storedRole) === 'super_admin')
+    } catch (_) {
+      setCanVerify(false)
+    }
+  }, [])
 
   const fetchPendingDoctors = async (isPolling = false) => {
     try {
@@ -92,6 +105,12 @@ export default function DoctorVerification() {
         </div>
       </div>
 
+      {!canVerify && (
+        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          Only the Platform Super Admin can approve or reject doctors. You can view pending requests here.
+        </div>
+      )}
+
       <div className="space-y-4">
         {isLoading ? (
           <p className="text-slate-500">Loading pending verifications...</p>
@@ -155,14 +174,16 @@ export default function DoctorVerification() {
                     ) : null}
                   </div>
 
-                  <div className="flex lg:flex-col justify-center gap-2 lg:border-l border-slate-100 lg:pl-6">
-                    <Button onClick={() => handleVerify(doc._id, 'approved')} className="flex-1 bg-emerald-600 hover:bg-emerald-700 gap-2">
-                      <CheckCircle2 className="h-4 w-4" /> Approve
-                    </Button>
-                    <Button onClick={() => handleVerify(doc._id, 'rejected')} variant="danger" className="flex-1 bg-white text-red-600 border border-red-200 hover:bg-red-50 gap-2">
-                      <XCircle className="h-4 w-4" /> Reject
-                    </Button>
-                  </div>
+                  {canVerify && (
+                    <div className="flex lg:flex-col justify-center gap-2 lg:border-l border-slate-100 lg:pl-6">
+                      <Button onClick={() => handleVerify(doc._id, 'approved')} className="flex-1 bg-emerald-600 hover:bg-emerald-700 gap-2">
+                        <CheckCircle2 className="h-4 w-4" /> Approve
+                      </Button>
+                      <Button onClick={() => handleVerify(doc._id, 'rejected')} variant="danger" className="flex-1 bg-white text-red-600 border border-red-200 hover:bg-red-50 gap-2">
+                        <XCircle className="h-4 w-4" /> Reject
+                      </Button>
+                    </div>
+                  )}
 
                 </div>
               </CardContent>

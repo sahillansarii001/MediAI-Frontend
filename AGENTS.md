@@ -114,7 +114,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/app/admin/audit-logs/page.jsx`: Searchable audit log viewer.
 - `src/app/admin/cms/page.jsx`: Placeholder CMS page using `EmptySectionPlaceholder`.
 - `src/app/admin/dashboard/page.jsx`: Admin overview metrics and cards.
-- `src/app/admin/doctor-verification/page.jsx`: Doctor verification view (backend enforces `super_admin` on verify action).
+- `src/app/admin/doctor-verification/page.jsx`: Doctor verification view (shows approve/reject only for `super_admin`; backend enforces `super_admin`).
 - `src/app/admin/doctors/page.jsx`: Doctor CRUD and status list.
 - `src/app/admin/emergency-monitoring/page.jsx`: Active emergency case monitor and status updates.
 - `src/app/admin/medicine-stock/page.jsx`: Medicine inventory CRUD and stock adjustments.
@@ -134,7 +134,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/app/doctor/chat/page.jsx`: Doctor chat session list.
 - `src/app/doctor/chat/[id]/page.jsx`: Live doctor chat room, media upload, call controls, report editing.
 - `src/app/doctor/dashboard/page.jsx`: Doctor greeting, status controls, stats, and upcoming work.
-- `src/app/doctor/earnings/page.jsx`: Earnings summary view (calls missing `/doctor/transactions` route; see `TEST_CASES.md`).
+- `src/app/doctor/earnings/page.jsx`: Earnings summary view (uses `/doctors/transactions`).
 - `src/app/doctor/emergency-scan/page.jsx`: Verified doctor emergency face scan with full patient record output.
 - `src/app/doctor/notifications/page.jsx`: Doctor notification feed.
 - `src/app/doctor/patient-queue/page.jsx`: Incoming consultation request queue.
@@ -212,7 +212,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/context/AuthContext.jsx`: Auth state (`user`, `token`, `role`, `authLoaded`), login/logout, storage sync, `/auth/me` verification, doctor status socket sync.
 - `src/lib/apiClient.js`: Axios instance with bearer token injection and refresh-token retry queue.
 - `src/lib/faceDetection.js`: Client-side `@vladmandic/face-api` model loader and 128-d embedding helper (currently unused).
-- `src/lib/socketClient.js`: Singleton `socket.io-client` connection helper.
+- `src/lib/socketClient.js`: Singleton `socket.io-client` connection helper (sends the JWT access token in the handshake `auth`).
 - `src/lib/utils.js`: `cn` Tailwind class merger and `formatDoctorName` helper.
 
 ## 6. Which features are used?

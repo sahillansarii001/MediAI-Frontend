@@ -57,6 +57,7 @@ export default function AdminAppointments() {
 
     return () => {
       window.removeEventListener("appointmentCancelledAdmin", handleCancelledEvent)
+      window.removeEventListener("refreshAdminAppointments", handleRefresh)
     }
   }, [])
 
@@ -178,7 +179,7 @@ export default function AdminAppointments() {
                 }}
               >
                 <option value="All">All Statuses</option>
-                <option value="Confirmed">Confirmed</option>
+                <option value="Scheduled">Scheduled</option>
                 <option value="Pending">Pending</option>
                 <option value="Completed">Completed</option>
                 <option value="Cancelled">Cancelled</option>
@@ -315,7 +316,7 @@ export default function AdminAppointments() {
                 onChange={e => setFormData({ ...formData, status: e.target.value })}
               >
                 <option value="pending">Pending</option>
-                <option value="confirmed">Confirmed</option>
+                <option value="scheduled">Scheduled</option>
                 <option value="completed">Completed</option>
                 <option value="cancelled">Cancelled</option>
               </select>

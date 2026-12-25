@@ -43,7 +43,7 @@ export default function NotificationsPage() {
 
   const handleMarkAsRead = async (id) => {
     try {
-      await api.put(`/notifications/${id}/read`)
+      await api.patch(`/notifications/${id}/read`)
       fetchNotifications()
     } catch (err) {
       console.error("Failed to mark as read:", err)
@@ -62,7 +62,7 @@ export default function NotificationsPage() {
   const handleMarkAllAsRead = async () => {
     try {
       const unreadNotifs = notifications.filter(n => !n.isRead)
-      await Promise.all(unreadNotifs.map(n => api.put(`/notifications/${n._id}/read`)))
+      await Promise.all(unreadNotifs.map(n => api.patch(`/notifications/${n._id}/read`)))
       fetchNotifications()
     } catch (err) {
       console.error("Failed to mark all as read:", err)

@@ -17,9 +17,13 @@ export function getSocket() {
     : process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
   const socketUrl = apiBase.replace(/\/api\/?$/, "").replace(/\/$/, "");
+  const token =
+    window.localStorage.getItem("token") ||
+    window.sessionStorage.getItem("token");
 
   if (!socketInstance) {
     socketInstance = io(socketUrl, {
+      auth: { token },
       withCredentials: true,
       transports: ["polling", "websocket"],
       reconnection: true,
@@ -36,6 +40,9 @@ export function getSocket() {
       }
     });
   }
+
+  // Keep the handshake token in sync with the latest access token.
+  socketInstance.auth = { token };
 
   if (!socketInstance.connected) {
     socketInstance.connect();

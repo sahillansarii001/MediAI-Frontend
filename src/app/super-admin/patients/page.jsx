@@ -459,6 +459,27 @@ export default function SuperAdminPatients() {
               <div className="col-span-2"><span className="font-semibold text-slate-500 uppercase">Current Medications:</span> {Array.isArray(selectedUser.currentMedications) ? selectedUser.currentMedications.join(", ") : (selectedUser.currentMedications || 'None recorded')}</div>
             </div>
 
+            <div>
+              <h4 className="text-sm font-semibold text-slate-700 mb-2">Emergency History</h4>
+              {isEmergenciesLoading ? (
+                <p className="text-xs text-slate-500">Loading emergencies...</p>
+              ) : userEmergencies.length > 0 ? (
+                <div className="space-y-2 max-h-48 overflow-y-auto">
+                  {userEmergencies.map((em) => (
+                    <div key={em._id} className="flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs">
+                      <div>
+                        <p className="font-semibold text-slate-900">{em.symptoms || 'Emergency case'}</p>
+                        <p className="text-slate-500">{new Date(em.createdAt).toLocaleString()} • Risk: {em.riskLevel || 'N/A'}</p>
+                      </div>
+                      <Badge variant={em.status === 'resolved' ? 'success' : 'warning'}>{em.status}</Badge>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-slate-500">No emergency cases recorded for this patient.</p>
+              )}
+            </div>
+
             <div className="flex justify-end">
               <Button onClick={() => setIsViewModalOpen(false)}>Close</Button>
             </div>
