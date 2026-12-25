@@ -7,6 +7,7 @@ import { Topbar } from "@/components/layout/Topbar"
 import { useAuth } from "@/context/AuthContext"
 import { toast } from "react-hot-toast"
 import { getSocket } from "@/lib/socketClient"
+import { DashboardPageTransition } from "@/components/shared/DashboardMotion"
 
 export default function SuperAdminLayout({ children }) {
   const router = useRouter()
@@ -99,10 +100,10 @@ export default function SuperAdminLayout({ children }) {
       <Sidebar role="super_admin" />
       <div className="flex flex-col flex-1 overflow-hidden bg-[#F8FAFF] sm:rounded-l-[28px] shadow-[-12px_0_32px_-14px_rgba(8,20,40,0.4)]">
         <Topbar role="super_admin" />
-        <main className="flex-1 overflow-y-auto p-6 lg:p-8">
-          <div className="mx-auto max-w-7xl">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden p-6 lg:p-8">
+          <DashboardPageTransition className="mx-auto max-w-7xl">
             {children}
-          </div>
+          </DashboardPageTransition>
         </main>
       </div>
     </div>

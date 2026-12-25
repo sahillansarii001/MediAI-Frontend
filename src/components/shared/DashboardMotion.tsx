@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 
 interface DashboardRevealProps {
@@ -33,3 +34,33 @@ export function DashboardReveal({ children, delay = 0, className }: DashboardRev
     </motion.div>
   );
 }
+
+interface DashboardPageTransitionProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export function DashboardPageTransition({ children, className }: DashboardPageTransitionProps) {
+  const pathname = usePathname();
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      key={pathname}
+      initial={{ opacity: 0, x: 18, y: 12 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      transition={{
+        duration: 0.36,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+

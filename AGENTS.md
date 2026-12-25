@@ -209,7 +209,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/components/layout/Topbar.tsx`: Top bar with notifications dropdown, status, and logout.
 - `src/components/shared/ChangePasswordForm.tsx`: Shared password-change form used in admin, doctor, and patient security pages.
 - `src/components/shared/ChatWindow.tsx`: Shared chat message list, read ticks, typing indicator, voice/image input.
-- `src/components/shared/DashboardMotion.tsx`: Spring-based staggered entrance wrapper (`DashboardReveal`) with anticipation windup and reduced-motion support.
+- `src/components/shared/DashboardMotion.tsx`: Spring-based staggered entrance wrapper (`DashboardReveal`) and route-keyed page transition (`DashboardPageTransition`) with reduced-motion support.
 - `src/components/shared/ClinicalReportModal.tsx`: Reusable clinical report editor modal (currently unused).
 - `src/components/shared/EmptySectionPlaceholder.tsx`: Empty-state placeholder used by `/admin/cms`.
 - `src/components/shared/FaceScanner.tsx`: Camera capture and photo upload scanner component.
