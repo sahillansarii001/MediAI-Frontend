@@ -2,15 +2,67 @@
 
 import { getSocket } from "@/lib/socketClient";
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { Button } from "@/components/ui/button"
-import { Bell, Search, User, LogOut, Check, CheckCheck, Clock, Trash2 } from "lucide-react"
+import { Bell, Search, User, LogOut, Check, CheckCheck, Clock, Trash2, ArrowUpRight, Stethoscope, Calendar, FileText, Pill, Compass } from "lucide-react"
 import { Input } from "@/components/ui/input"
 
 import Link from "next/link"
 import { useRouter, usePathname } from "next/navigation"
 import api from "@/lib/apiClient"
 import { useAuth } from "@/context/AuthContext"
+
+const ROLE_SEARCH_ROUTES = {
+  patient: [
+    { title: "Dashboard", subtitle: "Overview & vitals", route: "/patient/dashboard" },
+    { title: "AI Symptom Checker", subtitle: "Triage symptoms", route: "/patient/symptom-checker" },
+    { title: "Doctor Recommendation", subtitle: "Find specialists", route: "/patient/doctor-recommendation" },
+    { title: "Appointments", subtitle: "Manage consultations", route: "/patient/appointments" },
+    { title: "Notifications", subtitle: "Alerts & updates", route: "/patient/notifications" },
+    { title: "Doctor Chat", subtitle: "Live consultation messages", route: "/patient/chat" },
+    { title: "Health Reports", subtitle: "Approved clinical reports", route: "/patient/reports" },
+    { title: "Prescription OCR", subtitle: "Scan paper prescriptions", route: "/patient/prescription-ocr" },
+    { title: "Medicine Reminders", subtitle: "Daily dosage schedule", route: "/patient/reminders" },
+    { title: "Pharmacy Delivery", subtitle: "Order medicines", route: "/patient/pharmacy" },
+    { title: "Health Records", subtitle: "Encrypted medical vault", route: "/patient/records" },
+    { title: "Profile & Settings", subtitle: "Account & medical ID", route: "/patient/profile" },
+    { title: "Support Tickets", subtitle: "Help & support", route: "/patient/support-tickets" },
+    { title: "Emergency SOS", subtitle: "Urgent dispatch", route: "/patient/emergency" },
+  ],
+  doctor: [
+    { title: "Dashboard", subtitle: "Doctor overview", route: "/doctor/dashboard" },
+    { title: "Patient Queue", subtitle: "Incoming requests", route: "/doctor/patient-queue" },
+    { title: "Emergency Scanner", subtitle: "Medical ID lookup", route: "/doctor/emergency-scan" },
+    { title: "Chat with Patients", subtitle: "Live consultations", route: "/doctor/chat" },
+    { title: "Report Verification", subtitle: "Review & approve drafts", route: "/doctor/report-verification" },
+    { title: "Appointments", subtitle: "Consultation schedule", route: "/doctor/appointments" },
+    { title: "Schedule", subtitle: "Availability & breaks", route: "/doctor/schedule" },
+    { title: "Patients", subtitle: "Patient directory", route: "/doctor/patients" },
+    { title: "Reports", subtitle: "Clinical reports", route: "/doctor/reports" },
+    { title: "Earnings", subtitle: "Consultation payouts", route: "/doctor/earnings" },
+    { title: "Settings", subtitle: "Profile & security", route: "/doctor/settings" },
+  ],
+  admin: [
+    { title: "Hospital Dashboard", subtitle: "Facility overview", route: "/admin/dashboard" },
+    { title: "Hospital Doctors", subtitle: "Manage clinicians", route: "/admin/doctors" },
+    { title: "Appointments", subtitle: "Manage visits", route: "/admin/appointments" },
+    { title: "Reports", subtitle: "Clinical reports", route: "/admin/reports" },
+    { title: "Pharmacy Orders", subtitle: "Order queue", route: "/admin/pharmacy" },
+    { title: "Medicine Stock", subtitle: "Inventory management", route: "/admin/medicine-stock" },
+    { title: "Emergency Monitoring", subtitle: "Active SOS cases", route: "/admin/emergency-monitoring" },
+    { title: "Hospital Ambulances", subtitle: "Fleet dispatch", route: "/admin/ambulances" },
+    { title: "Audit Logs", subtitle: "Activity history", route: "/admin/audit-logs" },
+  ],
+  super_admin: [
+    { title: "Admin Dashboard", subtitle: "Platform overview", route: "/super-admin/dashboard" },
+    { title: "Doctor Verification", subtitle: "Approve registrations", route: "/super-admin/doctor-verification" },
+    { title: "Manage Doctors", subtitle: "Global directory", route: "/super-admin/doctors" },
+    { title: "Manage Hospitals", subtitle: "Hospital accounts", route: "/super-admin/admins" },
+    { title: "Manage Patients", subtitle: "Patient directory", route: "/super-admin/patients" },
+    { title: "Emergency Hub", subtitle: "Global SOS control", route: "/super-admin/emergency-control" },
+    { title: "Platform Analytics", subtitle: "Usage metrics", route: "/super-admin/analytics" },
+  ],
+};
 
 export function Topbar({ role: propsRole }) {
   const router = useRouter()
@@ -20,7 +72,134 @@ export function Topbar({ role: propsRole }) {
   const [unreadCount, setUnreadCount] = useState(0)
   const [showNotifications, setShowNotifications] = useState(false)
   const [showBreakModal, setShowBreakModal] = useState(false)
+  const [searchQuery, setSearchQuery] = useState("")
+  const [searchFocused, setSearchFocused] = useState(false)
+  const [searchHighlight, setSearchHighlight] = useState(0)
+  const [searchPool, setSearchPool] = useState<Array<{ id: string; title: string; subtitle: string; category: string; route: string }>>([])
+  const [searchLoaded, setSearchLoaded] = useState(false)
   const notificationRef = useRef(null)
+  const searchRef = useRef<HTMLDivElement>(null)
+
+  const activeRole = (role || propsRole || "patient") as keyof typeof ROLE_SEARCH_ROUTES;
+
+  const loadSearchPool = async () => {
+    if (searchLoaded || !user) return;
+    setSearchLoaded(true);
+    const items: Array<{ id: string; title: string; subtitle: string; category: string; route: string }> = [];
+    try {
+      if (activeRole === "patient") {
+        const [docsRes, apptsRes, remsRes, repsRes] = await Promise.allSettled([
+          api.get("/doctors"),
+          api.get("/appointments/patient"),
+          api.get("/medicines/patient"),
+          api.get("/reports/patient"),
+        ]);
+        if (docsRes.status === "fulfilled" && docsRes.value.data?.success) {
+          for (const d of docsRes.value.data.data || []) {
+            items.push({
+              id: `doc-${d._id}`,
+              title: d.fullName || "Doctor",
+              subtitle: d.specialization || "Verified Specialist",
+              category: "Doctor",
+              route: `/patient/doctor-recommendation?search=${encodeURIComponent(d.fullName || "")}`,
+            });
+          }
+        }
+        if (apptsRes.status === "fulfilled" && apptsRes.value.data?.success) {
+          for (const a of apptsRes.value.data.data || []) {
+            items.push({
+              id: `appt-${a._id}`,
+              title: a.doctor?.fullName ? `Visit with ${a.doctor.fullName}` : "Consultation",
+              subtitle: `${new Date(a.date).toLocaleDateString()} • ${a.status || "Scheduled"}`,
+              category: "Appointment",
+              route: "/patient/appointments",
+            });
+          }
+        }
+        if (remsRes.status === "fulfilled" && remsRes.value.data?.success) {
+          for (const m of remsRes.value.data.data || []) {
+            items.push({
+              id: `med-${m._id}`,
+              title: m.medicineName || m.name || "Medicine",
+              subtitle: `${m.dosage || ""} ${m.time || ""}`.trim() || "Reminder",
+              category: "Reminder",
+              route: "/patient/reminders",
+            });
+          }
+        }
+        if (repsRes.status === "fulfilled" && repsRes.value.data?.success) {
+          for (const r of repsRes.value.data.data || []) {
+            items.push({
+              id: `rep-${r._id}`,
+              title: r.diagnosis || "Clinical Report",
+              subtitle: r.doctor?.fullName ? `By ${r.doctor.fullName}` : "Report",
+              category: "Report",
+              route: "/patient/reports",
+            });
+          }
+        }
+      } else if (activeRole === "doctor") {
+        const [apptsRes, repsRes] = await Promise.allSettled([
+          api.get("/appointments/doctor"),
+          api.get("/reports/doctor"),
+        ]);
+        if (apptsRes.status === "fulfilled" && apptsRes.value.data?.success) {
+          for (const a of apptsRes.value.data.data || []) {
+            items.push({
+              id: `doc-appt-${a._id}`,
+              title: a.patient?.fullName || "Patient Visit",
+              subtitle: `${new Date(a.date).toLocaleDateString()} • ${a.status || ""}`,
+              category: "Appointment",
+              route: "/doctor/appointments",
+            });
+          }
+        }
+        if (repsRes.status === "fulfilled" && repsRes.value.data?.success) {
+          for (const r of repsRes.value.data.data || []) {
+            items.push({
+              id: `doc-rep-${r._id}`,
+              title: r.diagnosis || "Clinical Report",
+              subtitle: r.patient?.fullName || "Report",
+              category: "Report",
+              route: "/doctor/reports",
+            });
+          }
+        }
+      }
+    } catch {
+      // keep route suggestions working even if network fetch fails
+    }
+    setSearchPool(items);
+  };
+
+  const suggestions = useMemo(() => {
+    const routes = (ROLE_SEARCH_ROUTES[activeRole] || ROLE_SEARCH_ROUTES.patient).map((r) => ({
+      id: `route-${r.route}`,
+      title: r.title,
+      subtitle: r.subtitle,
+      category: "Page",
+      route: r.route,
+    }));
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) {
+      return routes.slice(0, 6);
+    }
+    const combined = [...searchPool, ...routes];
+    return combined
+      .filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.subtitle.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+      )
+      .slice(0, 8);
+  }, [activeRole, searchPool, searchQuery]);
+
+  const handleSelectSuggestion = (route: string) => {
+    setSearchFocused(false);
+    setSearchQuery("");
+    router.push(route);
+  };
 
   useEffect(() => {
     fetchNotifications();
@@ -30,6 +209,9 @@ export function Topbar({ role: propsRole }) {
     const handleClickOutside = (event) => {
       if (notificationRef.current && !notificationRef.current.contains(event.target)) {
         setShowNotifications(false);
+      }
+      if (searchRef.current && !searchRef.current.contains(event.target)) {
+        setSearchFocused(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -151,14 +333,98 @@ const getTimeAgo = (date) => {
 
 return (
   <header className="h-16 border-b border-[#DCE7F5] bg-[#F8FAFF]/90 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between gap-4 sticky top-0 z-40">
-    <div className="flex-1 max-w-md hidden sm:block">
+    <div className="flex-1 max-w-md hidden sm:block" ref={searchRef}>
       <div className="relative">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#898D94]" />
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#898D94] pointer-events-none" />
         <Input
           type="search"
+          value={searchQuery}
+          onFocus={() => {
+            setSearchFocused(true);
+            loadSearchPool();
+          }}
+          onChange={(e) => {
+            setSearchQuery(e.target.value);
+            setSearchHighlight(0);
+            if (!searchFocused) setSearchFocused(true);
+            loadSearchPool();
+          }}
+          onKeyDown={(e) => {
+            if (!suggestions.length) return;
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setSearchHighlight((prev) => (prev + 1) % suggestions.length);
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              setSearchHighlight((prev) => (prev - 1 + suggestions.length) % suggestions.length);
+            } else if (e.key === "Enter") {
+              e.preventDefault();
+              const chosen = suggestions[searchHighlight] || suggestions[0];
+              if (chosen) handleSelectSuggestion(chosen.route);
+            } else if (e.key === "Escape") {
+              setSearchFocused(false);
+            }
+          }}
           placeholder="Search records, appointments, or doctors..."
           className="pl-10 h-10 rounded-full bg-white border-[#DCE7F5] text-sm text-[#0b1d3a] placeholder:text-[#898D94] focus-visible:ring-[#2855FF]/25 focus-visible:border-[#2855FF]"
         />
+
+        {searchFocused && (
+          <div className="absolute left-0 right-0 mt-2 bg-white border border-[#DCE7F5] rounded-2xl shadow-[0_20px_50px_-18px_rgba(11,29,58,0.28)] overflow-hidden z-50">
+            <div className="px-3.5 py-2 border-b border-[#F0F4FA] flex items-center justify-between text-[11px] font-medium text-[#898D94]">
+              <span>{searchQuery.trim() ? `Results for "${searchQuery.trim()}"` : "Quick suggestions"}</span>
+              <span>↑↓ navigate · Enter</span>
+            </div>
+            {suggestions.length === 0 ? (
+              <div className="p-5 text-center text-xs text-[#4B5B7C]">
+                No matching pages, doctors, or records found for &ldquo;{searchQuery}&rdquo;.
+              </div>
+            ) : (
+              <div className="max-h-80 overflow-y-auto py-1">
+                {suggestions.map((item, idx) => {
+                  const isHighlighted = idx === searchHighlight;
+                  const CategoryIcon =
+                    item.category === "Doctor"
+                      ? Stethoscope
+                      : item.category === "Appointment"
+                        ? Calendar
+                        : item.category === "Reminder"
+                          ? Pill
+                          : item.category === "Report"
+                            ? FileText
+                            : Compass;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onMouseEnter={() => setSearchHighlight(idx)}
+                      onClick={() => handleSelectSuggestion(item.route)}
+                      className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                        isHighlighted ? "bg-[#F4F8FF]" : "hover:bg-[#F8FAFF]"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center shrink-0">
+                          <CategoryIcon className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-[#0b1d3a] truncate">{item.title}</p>
+                          <p className="text-[11px] text-[#4B5B7C] truncate">{item.subtitle}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span className="px-2 py-0.5 rounded-full bg-[#F4F8FF] border border-[#DCE7F5] text-[10px] font-medium text-[#4B5B7C]">
+                          {item.category}
+                        </span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#898D94]" />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
 
