@@ -111,10 +111,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             activeStorage.setItem('user', JSON.stringify(actualUser))
           }
         } catch (err: any) {
-          console.error("[AuthContext] verifyToken failed:", err?.response?.status)
-          if (err?.response?.status === 401) {
+          const status = err?.response?.status
+          if (status === 401) {
             console.warn("[AuthContext] 401 Unauthorized - logging out")
             logout()
+          } else if (!status) {
+            console.warn("[AuthContext] verifyToken deferred: backend unreachable")
+          } else {
+            console.warn("[AuthContext] verifyToken failed:", status)
           }
         }
       }

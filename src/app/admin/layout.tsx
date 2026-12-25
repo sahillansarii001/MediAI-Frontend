@@ -39,10 +39,6 @@ export default function AdminLayout({ children }) {
         socket.emit("joinRoom", "admin"); // Join the emergency room
       };
 
-      socket.on("connect_error", (err) => {
-        console.error("[Socket] Admin connection error:", err);
-      });
-
       socket.on("emergency_alert", (newEmergency) => {
         console.log(`[Socket] Admin received emergency_alert:`, newEmergency);
         

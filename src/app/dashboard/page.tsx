@@ -11,7 +11,7 @@ export default function DashboardRedirect() {
   useEffect(() => {
     if (authLoaded) {
       if (token && role) {
-        router.replace(`/${role}/dashboard`);
+        router.replace(`/${role.replace("_", "-")}/dashboard`);
       } else {
         router.replace("/login?role=patient");
       }

@@ -38,10 +38,6 @@ export default function SuperAdminLayout({ children }) {
         socket.emit("joinRoom", "admin");
       };
 
-      socket.on("connect_error", (err) => {
-        console.error("[Socket] Super Admin connection error:", err);
-      });
-
       socket.on("emergency_alert", (newEmergency) => {
         console.log(`[Socket] Super Admin received emergency_alert:`, newEmergency);
         
