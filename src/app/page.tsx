@@ -73,7 +73,7 @@ export default function LandingPage() {
 
     paintRevealChars(h1Chars, 0, 0.35, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
     paintRevealChars(stmtChars, 0, 0.16, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
-    paintRevealChars(h2Chars, 0, 0.35, REVEAL_COLORS.white, REVEAL_COLORS.darkAccent, REVEAL_COLORS.darkGhost);
+    paintRevealChars(h2Chars, 0, 0.28, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
 
     const onScroll = () => {
       const vh = Math.max(window.innerHeight, 1);
@@ -102,14 +102,14 @@ export default function LandingPage() {
         h2Chars,
         p2,
         0.28,
-        REVEAL_COLORS.white,
-        REVEAL_COLORS.darkAccent,
-        REVEAL_COLORS.darkGhost
+        REVEAL_COLORS.ink,
+        REVEAL_COLORS.accent,
+        REVEAL_COLORS.white
       );
-      setRowOn(p2 > 0.72);
+      setRowOn(p2 > 0.65);
 
       const shipP = clamp(1 - splitTop / vh, 0, 1);
-      const scale = 1.08 - 0.08 * shipP;
+      const scale = 1.04 - 0.04 * shipP;
       mediaEl.style.transform = `scale(${scale.toFixed(4)})`;
     };
 
