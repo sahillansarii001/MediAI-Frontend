@@ -145,8 +145,9 @@ export function EcosystemSection() {
   const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   useEffect(() => {
+    let switchTimer: number | null = null;
     const updateActiveOnScroll = () => {
-      const targetY = window.innerHeight * 0.52;
+      const targetY = window.innerHeight * 0.5;
       let closestId: "patient" | "doctor" | "hospital" = ECOSYSTEM_WORKSPACES[0].id;
       let closestDist = Infinity;
 
@@ -161,13 +162,18 @@ export function EcosystemSection() {
           closestId = workspace.id;
         }
       }
-      setScrollId(closestId);
+
+      if (switchTimer) window.clearTimeout(switchTimer);
+      switchTimer = window.setTimeout(() => {
+        setScrollId(closestId);
+      }, 220);
     };
 
     updateActiveOnScroll();
     window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
     window.addEventListener("resize", updateActiveOnScroll, { passive: true });
     return () => {
+      if (switchTimer) window.clearTimeout(switchTimer);
       window.removeEventListener("scroll", updateActiveOnScroll);
       window.removeEventListener("resize", updateActiveOnScroll);
     };
@@ -248,7 +254,7 @@ export function EcosystemSection() {
                     gridTemplateColumns: "32px 1fr",
                     gap: 2,
                     alignItems: "start",
-                    transition: "background-color 180ms ease",
+                    transition: "background-color 420ms cubic-bezier(0.22, 0.7, 0.2, 1)",
                     "&:hover": {
                       bgcolor: isSelected ? "#FFFFFF" : "rgba(255,255,255,0.65)",
                     },
@@ -262,7 +268,7 @@ export function EcosystemSection() {
                       borderRadius: "2px",
                       bgcolor: "#2855FF",
                       opacity: isSelected ? 1 : 0,
-                      transition: "opacity 180ms ease",
+                      transition: "opacity 420ms cubic-bezier(0.22, 0.7, 0.2, 1)",
                     },
                   }}
                 >
@@ -278,7 +284,7 @@ export function EcosystemSection() {
                       border: "1px solid",
                       borderColor: isSelected ? "#2855FF" : "#DCE7F5",
                       color: isSelected ? "#FFFFFF" : "#4B5B7C",
-                      transition: "background-color 180ms ease, color 180ms ease, border-color 180ms ease",
+                      transition: "background-color 420ms cubic-bezier(0.22, 0.7, 0.2, 1), color 420ms cubic-bezier(0.22, 0.7, 0.2, 1), border-color 420ms cubic-bezier(0.22, 0.7, 0.2, 1)",
                     }}
                   >
                     <RowIcon size={16} strokeWidth={1.5} />
@@ -327,6 +333,7 @@ export function EcosystemSection() {
         </Box>
 
         <Paper
+          key={active.id}
           elevation={0}
           sx={{
             p: { xs: 3, sm: 4 },
@@ -337,6 +344,11 @@ export function EcosystemSection() {
             flexDirection: "column",
             justifyContent: "space-between",
             gap: 3,
+            animation: "ecoPanelFade 480ms cubic-bezier(0.22, 0.7, 0.2, 1)",
+            "@keyframes ecoPanelFade": {
+              from: { opacity: 0.45, transform: "translateY(6px)" },
+              to: { opacity: 1, transform: "translateY(0)" },
+            },
           }}
         >
           <Box>
