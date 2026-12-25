@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ChevronDown,
@@ -140,7 +140,40 @@ const WORKSPACE_META = {
 } as const;
 
 export function EcosystemSection() {
-  const [activeId, setActiveId] = useState<"patient" | "doctor" | "hospital">("patient");
+  const [hoverId, setHoverId] = useState<"patient" | "doctor" | "hospital" | null>(null);
+  const [scrollId, setScrollId] = useState<"patient" | "doctor" | "hospital">("patient");
+  const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    const updateActiveOnScroll = () => {
+      const targetY = window.innerHeight * 0.52;
+      let closestId: "patient" | "doctor" | "hospital" = ECOSYSTEM_WORKSPACES[0].id;
+      let closestDist = Infinity;
+
+      for (const workspace of ECOSYSTEM_WORKSPACES) {
+        const el = rowRefs.current[workspace.id];
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        const dist = Math.abs(center - targetY);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestId = workspace.id;
+        }
+      }
+      setScrollId(closestId);
+    };
+
+    updateActiveOnScroll();
+    window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
+    window.addEventListener("resize", updateActiveOnScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateActiveOnScroll);
+      window.removeEventListener("resize", updateActiveOnScroll);
+    };
+  }, []);
+
+  const activeId = hoverId ?? scrollId;
   const active = ECOSYSTEM_WORKSPACES.find((w) => w.id === activeId) ?? ECOSYSTEM_WORKSPACES[0];
   const meta = WORKSPACE_META[active.id];
   const ActiveIcon = meta.icon;
@@ -195,8 +228,12 @@ export function EcosystemSection() {
                 <Box
                   component="button"
                   type="button"
-                  onClick={() => setActiveId(workspace.id)}
-                  onMouseEnter={() => setActiveId(workspace.id)}
+                  ref={(el: HTMLButtonElement | null) => {
+                    rowRefs.current[workspace.id] = el;
+                  }}
+                  onClick={() => setHoverId(workspace.id)}
+                  onMouseEnter={() => setHoverId(workspace.id)}
+                  onMouseLeave={() => setHoverId(null)}
                   sx={{
                     position: "relative",
                     width: "100%",
