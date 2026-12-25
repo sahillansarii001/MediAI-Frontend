@@ -15,16 +15,28 @@ import AuthSplitShell, {
   authLabelSx,
 } from "@/components/auth/AuthSplitShell";
 
+type ResetStep = "email" | "otp" | "password";
+
 export default function ForgotPasswordPage() {
   const router = useRouter();
-  const [step, setStep] = useState<"email" | "reset">("email");
+  const [step, setStep] = useState<ResetStep>("email");
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
+  const [resetToken, setResetToken] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const resetFlow = () => {
+    setStep("email");
+    setOtp("");
+    setResetToken("");
+    setPassword("");
+    setConfirmPassword("");
+    setError("");
+  };
 
   const handleSendOtp = async (event: FormEvent) => {
     event.preventDefault();
@@ -33,7 +45,8 @@ export default function ForgotPasswordPage() {
     try {
       const response = await api.post("/auth/forgot-password", { email });
       if (response.data.success) {
-        setStep("reset");
+        setOtp("");
+        setStep("otp");
         toast.success("OTP sent to your email");
       }
     } catch (err: any) {
@@ -45,9 +58,38 @@ export default function ForgotPasswordPage() {
     }
   };
 
-  const handleReset = async (event: FormEvent) => {
+  const handleVerifyOtp = async (event: FormEvent) => {
     event.preventDefault();
     setError("");
+    if (otp.trim().length !== 6) {
+      const message = "Enter the 6-digit verification code";
+      setError(message);
+      return toast.error(message);
+    }
+    setLoading(true);
+    try {
+      const response = await api.post("/auth/verify-reset-otp", { email, otp: otp.trim() });
+      if (response.data.success && response.data.token) {
+        setResetToken(response.data.token);
+        setStep("password");
+        toast.success("OTP verified");
+      }
+    } catch (err: any) {
+      const message = err.response?.data?.message || "Invalid or expired OTP";
+      setError(message);
+      toast.error(message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResetPassword = async (event: FormEvent) => {
+    event.preventDefault();
+    setError("");
+    if (!resetToken) {
+      resetFlow();
+      return toast.error("Please verify your OTP again");
+    }
     if (password !== confirmPassword) {
       const message = "Passwords do not match";
       setError(message);
@@ -60,7 +102,7 @@ export default function ForgotPasswordPage() {
     }
     setLoading(true);
     try {
-      const response = await api.post("/auth/reset-password-otp", { email, otp, password });
+      const response = await api.post(`/auth/reset-password/${resetToken}`, { password });
       if (response.data.success) {
         toast.success("Password reset successfully");
         setTimeout(() => router.push("/auth/login"), 1500);
@@ -73,6 +115,15 @@ export default function ForgotPasswordPage() {
       setLoading(false);
     }
   };
+
+  const heading =
+    step === "email" ? "Forgot Password?" : step === "otp" ? "Verify OTP" : "Set New Password";
+  const subtitle =
+    step === "email"
+      ? "No worries, we'll send you a reset OTP."
+      : step === "otp"
+        ? `Enter the 6-digit OTP sent to ${email}.`
+        : "Create a new password for your account.";
 
   return (
     <AuthSplitShell>
@@ -89,13 +140,9 @@ export default function ForgotPasswordPage() {
             mb: 0.75,
           }}
         >
-          {step === "email" ? "Forgot Password?" : "Reset Password"}
+          {heading}
         </Typography>
-        <Typography sx={{ fontSize: 15, color: "#5F636B" }}>
-          {step === "email"
-            ? "No worries, we'll send you a reset OTP."
-            : `Enter the OTP sent to ${email} and your new password.`}
-        </Typography>
+        <Typography sx={{ fontSize: 15, color: "#5F636B" }}>{subtitle}</Typography>
       </Box>
 
       {error && (
@@ -114,7 +161,7 @@ export default function ForgotPasswordPage() {
         </Box>
       )}
 
-      {step === "email" ? (
+      {step === "email" && (
         <form onSubmit={handleSendOtp}>
           <Stack spacing={2.5}>
             <Box>
@@ -153,8 +200,10 @@ export default function ForgotPasswordPage() {
             </AuthPrimaryButton>
           </Stack>
         </form>
-      ) : (
-        <form onSubmit={handleReset}>
+      )}
+
+      {step === "otp" && (
+        <form onSubmit={handleVerifyOtp}>
           <Stack spacing={2.25}>
             <Box>
               <Typography component="label" htmlFor="otp" sx={authLabelSx}>
@@ -164,10 +213,13 @@ export default function ForgotPasswordPage() {
                 component="input"
                 id="otp"
                 type="text"
+                inputMode="numeric"
                 maxLength={6}
                 placeholder="000000"
                 value={otp}
-                onChange={(e: ChangeEvent<HTMLInputElement>) => setOtp(e.target.value)}
+                onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                  setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
+                }
                 required
                 sx={{
                   ...authInputSx,
@@ -179,6 +231,52 @@ export default function ForgotPasswordPage() {
               />
             </Box>
 
+            <AuthPrimaryButton type="submit" disabled={loading || otp.length !== 6} fullWidth>
+              {loading ? "Verifying..." : "Verify OTP"}
+            </AuthPrimaryButton>
+
+            <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
+              <Typography
+                component="button"
+                type="button"
+                disabled={loading}
+                onClick={handleSendOtp}
+                sx={{
+                  bgcolor: "transparent",
+                  border: 0,
+                  cursor: "pointer",
+                  fontSize: 14,
+                  fontWeight: 500,
+                  color: "#2855FF",
+                  "&:hover": { textDecoration: "underline" },
+                }}
+              >
+                Resend OTP
+              </Typography>
+              <Typography
+                component="button"
+                type="button"
+                onClick={resetFlow}
+                sx={{
+                  bgcolor: "transparent",
+                  border: 0,
+                  cursor: "pointer",
+                  fontSize: 14,
+                  fontWeight: 500,
+                  color: "#5F636B",
+                  "&:hover": { color: "#0b1d3a" },
+                }}
+              >
+                Change email
+              </Typography>
+            </Stack>
+          </Stack>
+        </form>
+      )}
+
+      {step === "password" && (
+        <form onSubmit={handleResetPassword}>
+          <Stack spacing={2.25}>
             <Box>
               <Typography component="label" htmlFor="password" sx={authLabelSx}>
                 New password
@@ -268,13 +366,7 @@ export default function ForgotPasswordPage() {
             <Typography
               component="button"
               type="button"
-              onClick={() => {
-                setStep("email");
-                setOtp("");
-                setPassword("");
-                setConfirmPassword("");
-                setError("");
-              }}
+              onClick={resetFlow}
               sx={{
                 bgcolor: "transparent",
                 border: 0,

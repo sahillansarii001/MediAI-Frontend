@@ -76,8 +76,12 @@ function CheckoutContent() {
               toast.error('Payment verification failed')
               setIsProcessing(false)
             }
-          } catch (err) {
+          } catch (err: any) {
             console.error(err)
+            if (err?.response?.status === 401) {
+              window.location.href = '/auth/login'
+              return
+            }
             toast.error('Payment verification failed')
             setIsProcessing(false)
           }
@@ -90,8 +94,12 @@ function CheckoutContent() {
 
       const rzp = new (window as any).Razorpay(options)
       rzp.open()
-    } catch (err) {
+    } catch (err: any) {
       console.error(err)
+      if (err?.response?.status === 401) {
+        window.location.href = '/auth/login'
+        return
+      }
       toast.error('Payment failed to process')
       setIsProcessing(false)
     }
