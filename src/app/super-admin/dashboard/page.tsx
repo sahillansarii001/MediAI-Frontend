@@ -9,6 +9,7 @@ import {
 } from "lucide-react"
 import { toast } from "react-hot-toast"
 import Link from "next/link"
+import { DashboardReveal } from "@/components/shared/DashboardMotion"
 
 export default function SuperAdminDashboard() {
   const { token, user } = useAuth()
@@ -52,6 +53,7 @@ export default function SuperAdminDashboard() {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Executive Command Banner */}
+      <DashboardReveal delay={0}>
       <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-slate-950 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white shadow-xl border border-indigo-900/50">
         <div className="absolute right-0 top-0 -mt-10 -mr-10 w-96 h-96 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -70,26 +72,28 @@ export default function SuperAdminDashboard() {
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={handleManualRefresh}
-              className="inline-flex items-center gap-2 px-4 h-11 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-xs transition-all"
+              className="dash-btn inline-flex items-center gap-2 px-4 h-11 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-xs cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} /> Sync Metrics
             </button>
             <Link href="/super-admin/emergency-control">
-              <button className="inline-flex items-center gap-2 px-5 h-11 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg shadow-red-600/30 transition-all">
+              <button className="dash-btn inline-flex items-center gap-2 px-5 h-11 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg shadow-red-600/30 cursor-pointer">
                 <AlertTriangle className="w-4 h-4" /> Live SOS Dispatch
               </button>
             </Link>
           </div>
         </div>
       </div>
+      </DashboardReveal>
 
       {/* KPI Cards Grid */}
       <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         {/* Total Users */}
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-blue-300 transition-all">
+        <DashboardReveal delay={0.05}>
+        <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Global Patients</span>
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="dash-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
               <Users className="w-5 h-5" />
             </div>
           </div>
@@ -100,12 +104,14 @@ export default function SuperAdminDashboard() {
             <TrendingUp className="w-3.5 h-3.5" /> Registered citizen records
           </p>
         </div>
+        </DashboardReveal>
 
         {/* Active Doctors */}
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all">
+        <DashboardReveal delay={0.1}>
+        <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-emerald-300 h-full">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Active Specialists</span>
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div className="dash-icon w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <UserCheck className="w-5 h-5" />
             </div>
           </div>
@@ -116,13 +122,15 @@ export default function SuperAdminDashboard() {
             <CheckCircle className="w-3.5 h-3.5" /> On-duty credentialed doctors
           </p>
         </div>
+        </DashboardReveal>
 
         {/* Registered Hospitals */}
-        <Link href="/super-admin/admins" className="block group">
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-purple-300 transition-all h-full">
+        <DashboardReveal delay={0.15}>
+        <Link href="/super-admin/admins" className="block h-full">
+          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-purple-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Hospital Centers</span>
-              <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
                 <Hospital className="w-5 h-5" />
               </div>
             </div>
@@ -134,13 +142,15 @@ export default function SuperAdminDashboard() {
             </p>
           </div>
         </Link>
+        </DashboardReveal>
 
         {/* Active Emergencies */}
-        <Link href="/super-admin/emergency-control" className="block group">
-          <div className="p-5 rounded-2xl bg-red-50/20 border border-red-200/80 shadow-xs hover:shadow-md hover:border-red-400 transition-all h-full">
+        <DashboardReveal delay={0.2}>
+        <Link href="/super-admin/emergency-control" className="block h-full">
+          <div className="dash-card p-5 rounded-2xl bg-red-50/20 border border-red-200/80 shadow-xs hover:border-red-400 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-red-700">Active Emergencies</span>
-              <div className="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center">
                 <AlertTriangle className="w-5 h-5" />
               </div>
             </div>
@@ -152,6 +162,7 @@ export default function SuperAdminDashboard() {
             </p>
           </div>
         </Link>
+        </DashboardReveal>
       </div>
 
       {/* Main Grid: System Health & Infrastructure vs Fast Navigation Hub */}

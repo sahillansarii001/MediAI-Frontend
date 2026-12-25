@@ -275,6 +275,65 @@ body {
     mask-composite: exclude;
     pointer-events: none;
   }
+
+  .dash-card {
+    transition:
+      transform 340ms var(--hal-spring),
+      border-color 220ms ease,
+      box-shadow 260ms ease,
+      background-color 220ms ease;
+  }
+
+  .dash-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px -20px rgba(40, 85, 255, 0.25);
+  }
+
+  .dash-card:active {
+    transform: scale(0.975) translateY(0.5px);
+    transition-duration: 90ms;
+  }
+
+  .dash-card .dash-icon {
+    transition: transform 360ms var(--hal-spring) 55ms, background-color 220ms ease, color 220ms ease;
+  }
+
+  .dash-card:hover .dash-icon {
+    transform: scale(1.12) rotate(-6deg);
+  }
+
+  .dash-row {
+    transition:
+      transform 280ms var(--hal-spring),
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .dash-row:hover {
+    transform: translateX(3px);
+  }
+
+  .dash-row:active {
+    transform: scale(0.985);
+    transition-duration: 80ms;
+  }
+
+  .dash-btn {
+    transition:
+      transform 300ms var(--hal-spring),
+      box-shadow 240ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .dash-btn:hover {
+    transform: translateY(-1.5px);
+  }
+
+  .dash-btn:active {
+    transform: scale(0.96) translateY(0.5px);
+    transition-duration: 85ms;
+  }
 }
 
 ::-webkit-scrollbar {

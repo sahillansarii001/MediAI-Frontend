@@ -13,6 +13,7 @@ import Link from "next/link"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import { useAuth } from "@/context/AuthContext"
+import { DashboardReveal } from "@/components/shared/DashboardMotion"
 
 export default function AdminDashboard() {
   const { user } = useAuth()
@@ -40,6 +41,7 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Header Banner */}
+      <DashboardReveal delay={0}>
       <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white shadow-xl border border-indigo-900/40">
         <div className="absolute right-0 top-0 -mt-8 -mr-8 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -69,14 +71,16 @@ export default function AdminDashboard() {
           </div>
         </div>
       </div>
+      </DashboardReveal>
 
       {/* KPI Cards Grid */}
       <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-        <Link href="/admin/users" className="block group">
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-blue-300 transition-all">
+        <DashboardReveal delay={0.05}>
+        <Link href="/admin/users" className="block h-full">
+          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Registered Patients</span>
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                 <Users className="w-5 h-5" />
               </div>
             </div>
@@ -86,12 +90,14 @@ export default function AdminDashboard() {
             </p>
           </div>
         </Link>
+        </DashboardReveal>
 
-        <Link href="/admin/doctors" className="block group">
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all">
+        <DashboardReveal delay={0.1}>
+        <Link href="/admin/doctors" className="block h-full">
+          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-emerald-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Active Doctors</span>
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <Stethoscope className="w-5 h-5" />
               </div>
             </div>
@@ -101,27 +107,31 @@ export default function AdminDashboard() {
             </p>
           </div>
         </Link>
+        </DashboardReveal>
 
-        <Link href="/admin/appointments" className="block group">
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-purple-300 transition-all">
+        <DashboardReveal delay={0.15}>
+        <Link href="/admin/appointments" className="block h-full">
+          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-purple-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Appointments</span>
-              <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
                 <Calendar className="w-5 h-5" />
               </div>
             </div>
             <div className="text-3xl font-black text-slate-900 mb-1">{stats?.appointments ?? "--"}</div>
             <p className="text-xs text-purple-600 font-medium flex items-center gap-1">
-              Booked telemedicine & clinic visits
+              Booked telemedicine &amp; clinic visits
             </p>
           </div>
         </Link>
+        </DashboardReveal>
 
-        <Link href="/admin/emergency-monitoring" className="block group">
-          <div className="p-5 rounded-2xl bg-white border border-red-200/80 shadow-xs hover:shadow-md hover:border-red-400 transition-all bg-red-50/20">
+        <DashboardReveal delay={0.2}>
+        <Link href="/admin/emergency-monitoring" className="block h-full">
+          <div className="dash-card p-5 rounded-2xl bg-red-50/20 border border-red-200/80 shadow-xs hover:border-red-400 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-red-700">Emergency Dispatches</span>
-              <div className="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center">
                 <AlertTriangle className="w-5 h-5" />
               </div>
             </div>
@@ -131,26 +141,30 @@ export default function AdminDashboard() {
             </p>
           </div>
         </Link>
+        </DashboardReveal>
 
-        <Link href="/admin/reports" className="block group">
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-teal-300 transition-all">
+        <DashboardReveal delay={0.25}>
+        <Link href="/admin/reports" className="block h-full">
+          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-teal-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Clinical Reports</span>
-              <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
                 <FileText className="w-5 h-5" />
               </div>
             </div>
             <div className="text-3xl font-black text-slate-900 mb-1">{stats?.reports ?? "--"}</div>
             <p className="text-xs text-teal-600 font-medium flex items-center gap-1">
-              AI Prescriptions & Lab OCR records
+              AI Prescriptions &amp; Lab OCR records
             </p>
           </div>
         </Link>
+        </DashboardReveal>
 
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+        <DashboardReveal delay={0.3}>
+        <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs h-full">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Platform Uptime</span>
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div className="dash-icon w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <Server className="w-5 h-5" />
             </div>
           </div>
@@ -159,6 +173,7 @@ export default function AdminDashboard() {
             <CheckCircle2 className="w-3.5 h-3.5" /> High-availability WebSocket cluster
           </p>
         </div>
+        </DashboardReveal>
       </div>
 
       {/* Analytics & System Health */}

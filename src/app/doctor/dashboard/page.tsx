@@ -14,6 +14,7 @@ import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import { useAuth } from "@/context/AuthContext"
 import { formatDoctorName } from "@/lib/utils"
+import { DashboardReveal } from "@/components/shared/DashboardMotion"
 
 export default function DoctorDashboard() {
   const { user: authUser } = useAuth()
@@ -89,6 +90,7 @@ export default function DoctorDashboard() {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Hero Welcome Banner */}
+      <DashboardReveal delay={0}>
       <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-teal-900 via-slate-900 to-indigo-950 p-6 sm:p-8 text-white shadow-xl border border-teal-800/40">
         <div className="absolute right-0 top-0 -mt-12 -mr-12 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -118,6 +120,7 @@ export default function DoctorDashboard() {
           </div>
         </div>
       </div>
+      </DashboardReveal>
 
       {/* Verification Notice if not approved */}
       {currentDoctor.verificationStatus && currentDoctor.verificationStatus !== 'approved' && (
@@ -138,11 +141,12 @@ export default function DoctorDashboard() {
 
       {/* KPI Stat Cards Grid */}
       <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-        <Link href="/doctor/patient-queue" className="block group">
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-teal-300 transition-all">
+        <DashboardReveal delay={0.05}>
+        <Link href="/doctor/patient-queue" className="block h-full">
+          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-teal-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Total Patients</span>
-              <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
                 <Users className="w-5 h-5" />
               </div>
             </div>
@@ -152,12 +156,14 @@ export default function DoctorDashboard() {
             </p>
           </div>
         </Link>
+        </DashboardReveal>
 
-        <Link href="/doctor/appointments" className="block group">
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-blue-300 transition-all">
+        <DashboardReveal delay={0.1}>
+        <Link href="/doctor/appointments" className="block h-full">
+          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Today's Schedule</span>
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Today&apos;s Schedule</span>
+              <div className="dash-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                 <Calendar className="w-5 h-5" />
               </div>
             </div>
@@ -167,12 +173,14 @@ export default function DoctorDashboard() {
             </p>
           </div>
         </Link>
+        </DashboardReveal>
 
-        <Link href="/doctor/reports" className="block group">
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-indigo-300 transition-all">
+        <DashboardReveal delay={0.15}>
+        <Link href="/doctor/reports" className="block h-full">
+          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-indigo-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Pending Reports</span>
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                 <FileText className="w-5 h-5" />
               </div>
             </div>
@@ -182,12 +190,14 @@ export default function DoctorDashboard() {
             </p>
           </div>
         </Link>
+        </DashboardReveal>
 
-        <Link href="/doctor/earnings" className="block group">
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all">
+        <DashboardReveal delay={0.2}>
+        <Link href="/doctor/earnings" className="block h-full">
+          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-emerald-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Consultation Wallet</span>
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <DollarSign className="w-5 h-5" />
               </div>
             </div>
@@ -197,6 +207,7 @@ export default function DoctorDashboard() {
             </p>
           </div>
         </Link>
+        </DashboardReveal>
       </div>
 
       {/* Main Content Layout */}

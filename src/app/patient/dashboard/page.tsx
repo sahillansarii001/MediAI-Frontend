@@ -25,6 +25,7 @@ import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import { useAuth } from "@/context/AuthContext"
 import { formatDoctorName } from "@/lib/utils"
+import { DashboardReveal } from "@/components/shared/DashboardMotion"
 
 export default function PatientDashboard() {
   const { user: authUser } = useAuth()
@@ -177,6 +178,7 @@ export default function PatientDashboard() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Clean Header Bar */}
+      <DashboardReveal delay={0}>
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#2855FF] mb-1">
@@ -194,34 +196,36 @@ export default function PatientDashboard() {
           <button
             type="button"
             onClick={() => setIsManualModalOpen(true)}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#0b1d3a] hover:border-[#2855FF] hover:text-[#2855FF] hover:-translate-y-0.5 active:scale-[0.97] transition-all cursor-pointer shadow-2xs"
+            className="dash-btn inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#0b1d3a] hover:border-[#2855FF] hover:text-[#2855FF] cursor-pointer shadow-2xs"
           >
             <Plus className="w-3.5 h-3.5 text-[#2855FF]" />
             Log Vitals
           </button>
           <Link
             href="/patient/symptom-checker"
-            className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#0b1d3a] hover:bg-[#142d56] text-white text-xs font-semibold hover:-translate-y-0.5 active:scale-[0.97] transition-all shadow-xs"
+            className="dash-btn inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#0b1d3a] hover:bg-[#142d56] text-white text-xs font-semibold shadow-xs"
           >
             <Activity className="w-3.5 h-3.5 text-[#2fe0d0]" />
             Start AI Checkup
           </Link>
           <Link
             href="/patient/emergency"
-            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#FFF0F0] border border-[#F7CACA] text-xs font-semibold text-[#B81D1D] hover:bg-[#FFE3E3] hover:-translate-y-0.5 active:scale-[0.97] transition-all"
+            className="dash-btn inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#FFF0F0] border border-[#F7CACA] text-xs font-semibold text-[#B81D1D] hover:bg-[#FFE3E3]"
           >
             <AlertTriangle className="w-3.5 h-3.5" />
             Emergency SOS
           </Link>
         </div>
       </div>
+      </DashboardReveal>
 
       {/* 4 Vital Metric KPI Cards */}
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="group rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] hover:-translate-y-0.5 transition-all">
+        <DashboardReveal delay={0.05}>
+        <div className="dash-card rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] h-full">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-semibold text-[#4B5B7C]">Resting Heart Rate</span>
-            <div className="w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+            <div className="dash-icon w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center">
               <HeartPulse className="w-4 h-4" />
             </div>
           </div>
@@ -237,11 +241,13 @@ export default function PatientDashboard() {
               : "No records submitted yet"}
           </p>
         </div>
+        </DashboardReveal>
 
-        <div className="group rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] hover:-translate-y-0.5 transition-all">
+        <DashboardReveal delay={0.1}>
+        <div className="dash-card rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] h-full">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-semibold text-[#4B5B7C]">Blood Pressure</span>
-            <div className="w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+            <div className="dash-icon w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center">
               <Activity className="w-4 h-4" />
             </div>
           </div>
@@ -259,11 +265,13 @@ export default function PatientDashboard() {
               : "Regular checks recommended"}
           </p>
         </div>
+        </DashboardReveal>
 
-        <div className="group rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] hover:-translate-y-0.5 transition-all">
+        <DashboardReveal delay={0.15}>
+        <div className="dash-card rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] h-full">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-semibold text-[#4B5B7C]">Blood Oxygen (SpO2)</span>
-            <div className="w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+            <div className="dash-icon w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center">
               <Droplet className="w-4 h-4" />
             </div>
           </div>
@@ -279,12 +287,14 @@ export default function PatientDashboard() {
               : "Pulse oximeter reading"}
           </p>
         </div>
+        </DashboardReveal>
 
-        <Link href="/patient/appointments" className="block group">
-          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] hover:-translate-y-0.5 transition-all h-full">
+        <DashboardReveal delay={0.2}>
+        <Link href="/patient/appointments" className="block h-full">
+          <div className="dash-card rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-semibold text-[#4B5B7C]">Upcoming Visits</span>
-              <div className="w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+              <div className="dash-icon w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center">
                 <Calendar className="w-4 h-4" />
               </div>
             </div>
@@ -301,6 +311,7 @@ export default function PatientDashboard() {
             </p>
           </div>
         </Link>
+        </DashboardReveal>
       </div>
 
       {/* Main 2-Column Clinical Workspace */}
