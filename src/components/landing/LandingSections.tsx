@@ -8,6 +8,7 @@ import {
   ChevronDown,
   FileCheck2,
   Hospital,
+  Lock,
   MessageSquare,
   Mic,
   MicOff,
@@ -19,6 +20,7 @@ import {
   ShieldCheck,
   Stethoscope,
   User,
+  UserCheck,
   Video,
   VideoOff,
   ArrowRight,
@@ -37,12 +39,12 @@ import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import {
   CLINICAL_BENCHMARKS,
+  DOCTOR_VERIFICATION_STAGES,
   ECOSYSTEM_WORKSPACES,
   LANDING_FAQ_ITEMS,
-  VERIFIED_SPECIALISTS,
   type BenchmarkItem,
+  type VerificationStage,
 } from "@/components/landing/LandingData";
-import type { SpecialistCard } from "@/types";
 import { ScrollReveal } from "@/components/landing/ScrollReveal";
 
 export function HeroEcosystemStage() {
@@ -1852,21 +1854,14 @@ export function WorkflowReportSection() {
   );
 }
 
+function VerificationStageIcon({ icon }: { icon: VerificationStage["icon"] }) {
+  if (icon === "identity") return <UserCheck size={17} strokeWidth={1.6} />;
+  if (icon === "credentials") return <FileCheck2 size={17} strokeWidth={1.6} />;
+  if (icon === "approval") return <ShieldCheck size={17} strokeWidth={1.6} />;
+  return <Lock size={17} strokeWidth={1.6} />;
+}
+
 export function VerifiedDoctorsSection() {
-  const [selectedSpecialty, setSelectedSpecialty] = useState<"all" | SpecialistCard["specialty"]>("all");
-
-  const visibleDoctors =
-    selectedSpecialty === "all"
-      ? VERIFIED_SPECIALISTS
-      : VERIFIED_SPECIALISTS.filter((doc) => doc.specialty === selectedSpecialty);
-
-  const filters: Array<"all" | SpecialistCard["specialty"]> = [
-    "all",
-    "Cardiology",
-    "Internal Medicine",
-    "Pediatrics",
-  ];
-
   return (
     <Box
       component="section"
@@ -1874,174 +1869,318 @@ export function VerifiedDoctorsSection() {
       className="medical-grid"
       sx={{ py: { xs: 8, md: 11 }, bgcolor: "#F4F8FF", borderBottom: "1px solid #DCE7F5" }}
     >
-      <Box className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
-        <ScrollReveal direction="up">
-        <Stack
-          direction={{ xs: "column", lg: "row" }}
-          spacing={3}
-          sx={{ alignItems: { xs: "flex-start", lg: "flex-end" }, justifyContent: "space-between" }}
-        >
-          <Box sx={{ maxWidth: 620 }}>
-            <Typography
-              sx={{
-                fontFamily: "var(--font-mono), monospace",
-                fontSize: 12,
-                fontWeight: 500,
-                color: "#2855FF",
-                mb: 1.5,
-                fontVariantNumeric: "tabular-nums",
-              }}
-            >
-              03 Verified doctors
-            </Typography>
-            <Typography
-              component="h2"
-              sx={{
-                fontFamily: "var(--font-display), sans-serif",
-                fontSize: "clamp(28px, 3vw, 40px)",
-                fontWeight: 600,
-                lineHeight: 1.12,
-                letterSpacing: "-0.025em",
-                color: "#101B36",
-                mb: 1.5,
-              }}
-            >
-              The right care starts with the right connection
-            </Typography>
-            <Typography sx={{ fontSize: 15, color: "#4B5B7C" }}>
-              Describe what you are experiencing and connect with verified specialists without automated diagnosis.
-            </Typography>
-          </Box>
-
-          {/* Cohesive segmented specialty filter */}
-          <Stack
-            direction="row"
-            role="group"
-            aria-label="Filter doctors by specialty"
-            sx={{
-              flexWrap: "wrap",
-              p: 0.5,
-              borderRadius: "999px",
-              bgcolor: "#FFFFFF",
-              border: "1px solid #DCE7F5",
-              gap: 0.5,
-            }}
-          >
-            {filters.map((spec) => {
-              const isActive = selectedSpecialty === spec;
-              return (
-                <Button
-                  key={spec}
-                  type="button"
-                  onClick={() => setSelectedSpecialty(spec)}
-                  disableElevation
-                  sx={{
-                    borderRadius: "999px",
-                    py: 0.7,
-                    px: 1.75,
-                    fontFamily: "var(--font-inter-tight), sans-serif",
-                    fontSize: 12.5,
-                    fontWeight: 500,
-                    textTransform: "none",
-                    whiteSpace: "nowrap",
-                    bgcolor: isActive ? "#0b1d3a" : "transparent",
-                    color: isActive ? "#FFFFFF" : "#4B5B7C",
-                    transition: "background-color 200ms ease, color 200ms ease",
-                    "&:hover": {
-                      bgcolor: isActive ? "#142d56" : "#F4F8FF",
-                      color: isActive ? "#FFFFFF" : "#0b1d3a",
-                    },
-                  }}
-                >
-                  {spec === "all" ? "All specialties" : spec}
-                </Button>
-              );
-            })}
-          </Stack>
-        </Stack>
-        </ScrollReveal>
-
+      <Box className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10 md:space-y-12">
+        {/* Editorial two-column layout */}
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
-            gap: 3,
+            gridTemplateColumns: { xs: "1fr", lg: "1.05fr 0.95fr" },
+            gap: { xs: 4, lg: 6 },
+            alignItems: "center",
           }}
         >
-          {visibleDoctors.map((doc, idx) => (
-            <ScrollReveal key={doc.id} direction="up" delay={idx * 0.08}>
-            <Paper
-              elevation={0}
-              sx={{
-                p: 2.25,
-                borderRadius: "16px",
-                border: "1px solid #DCE7F5",
-                bgcolor: "#FFFFFF",
-                transition:
-                  "border-color 220ms ease, box-shadow 280ms ease, transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1)",
-                "&:hover": {
-                  borderColor: "#2855FF",
-                  boxShadow: "0 18px 36px -18px rgba(40, 85, 255, 0.28)",
-                  transform: "translateY(-4px)",
-                  "& .doc-photo": {
-                    transform: "scale(1.04)",
-                  },
-                },
-                "&:active": {
-                  transform: "scale(0.985)",
-                  transitionDuration: "90ms",
-                },
-              }}
-            >
-              <Box
-                sx={{
-                  borderRadius: "12px",
-                  border: "1px solid #DCE7F5",
-                  overflow: "hidden",
-                  mb: 2,
-                }}
-              >
-                <Box
-                  component="img"
-                  className="doc-photo"
-                  src={doc.image}
-                  alt={doc.name}
-                  sx={{
-                    width: "100%",
-                    height: 256,
-                    objectFit: "cover",
-                    display: "block",
-                    transition: "transform 480ms cubic-bezier(0.22, 0.7, 0.2, 1) 50ms",
-                  }}
-                />
-              </Box>
-              <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 1 }}>
+          {/* Left editorial statement + prominent trust banner */}
+          <ScrollReveal direction="left">
+            <Stack spacing={3}>
+              <Box>
                 <Typography
                   sx={{
                     fontFamily: "var(--font-mono), monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
+                    fontWeight: 500,
+                    letterSpacing: "0.08em",
                     color: "#2855FF",
+                    mb: 1.5,
+                    fontVariantNumeric: "tabular-nums",
                   }}
                 >
-                  {doc.specialty}
+                  03 — TRUST &amp; VERIFICATION
                 </Typography>
-                <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                  <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#16865D" }} />
-                  <Typography sx={{ fontSize: 12, color: "#4B5B7C" }}>{doc.availability}</Typography>
-                </Stack>
-              </Stack>
-              <Typography
-                component="h3"
-                sx={{ fontFamily: "var(--font-display), sans-serif", fontSize: 18, fontWeight: 600, color: "#101B36", mb: 0.75 }}
+
+                <Typography
+                  component="h2"
+                  sx={{
+                    fontFamily: "var(--font-display), sans-serif",
+                    fontSize: "clamp(30px, 3.2vw, 44px)",
+                    fontWeight: 600,
+                    lineHeight: 1.1,
+                    letterSpacing: "-0.03em",
+                    color: "#0b1d3a",
+                    mb: 1.5,
+                  }}
+                >
+                  Your health deserves verified professionals.
+                </Typography>
+
+                <Typography
+                  sx={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    fontSize: { xs: 18, md: 20 },
+                    fontWeight: 500,
+                    color: "#2855FF",
+                    mb: 2,
+                  }}
+                >
+                  Trust is earned. Never assumed.
+                </Typography>
+
+                <Typography
+                  sx={{
+                    fontSize: 15,
+                    lineHeight: 1.65,
+                    color: "#4B5B7C",
+                    maxWidth: "54ch",
+                  }}
+                >
+                  Every doctor must complete MediAI&apos;s verification process before being permitted to work on the platform. Your healthcare experience starts with accountability.
+                </Typography>
+              </Box>
+
+              {/* Prominent Navy Trust Statement */}
+              <Paper
+                elevation={0}
+                sx={{
+                  p: { xs: 2.5, sm: 3 },
+                  borderRadius: "16px",
+                  bgcolor: "#0b1d3a",
+                  color: "#FFFFFF",
+                  border: "1px solid rgba(47, 224, 208, 0.22)",
+                  boxShadow: "0 20px 44px -22px rgba(11, 29, 58, 0.55)",
+                }}
               >
-                {doc.name}
-              </Typography>
-              <Typography sx={{ fontSize: 13.5, lineHeight: 1.5, color: "#4B5B7C" }}>
-                {doc.summary}
-              </Typography>
+                <Stack direction="row" spacing={2} sx={{ alignItems: "flex-start" }}>
+                  <Box
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: "10px",
+                      bgcolor: "rgba(47, 224, 208, 0.14)",
+                      border: "1px solid rgba(47, 224, 208, 0.45)",
+                      color: "#2fe0d0",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                      mt: 0.25,
+                    }}
+                  >
+                    <ShieldCheck size={20} strokeWidth={1.75} />
+                  </Box>
+                  <Box>
+                    <Typography
+                      sx={{
+                        fontFamily: "var(--font-mono), monospace",
+                        fontSize: { xs: 13, sm: 14 },
+                        fontWeight: 600,
+                        letterSpacing: "0.06em",
+                        color: "#2fe0d0",
+                        mb: 0.75,
+                      }}
+                    >
+                      NO VERIFICATION. NO PLATFORM ACCESS.
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontSize: 13.5,
+                        lineHeight: 1.55,
+                        color: "rgba(255, 255, 255, 0.84)",
+                      }}
+                    >
+                      Unverified doctors cannot provide consultations or access restricted doctor-side features on MediAI.
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Paper>
+            </Stack>
+          </ScrollReveal>
+
+          {/* Right realistic healthcare credential verification photograph */}
+          <ScrollReveal direction="right" delay={0.08}>
+            <Paper
+              elevation={0}
+              sx={{
+                position: "relative",
+                borderRadius: "18px",
+                overflow: "hidden",
+                border: "1px solid #DCE7F5",
+                bgcolor: "#FFFFFF",
+                boxShadow: "0 24px 56px -24px rgba(11, 29, 58, 0.22)",
+              }}
+            >
+              <Box
+                component="img"
+                src="/landing/doctor-verification-review.jpg"
+                alt="Medical credentialing desk with registration forms, verification checklist tablet, and stethoscope"
+                sx={{
+                  width: "100%",
+                  height: { xs: 280, sm: 340, lg: 390 },
+                  objectFit: "cover",
+                  display: "block",
+                }}
+              />
+              <Box
+                sx={{
+                  position: "absolute",
+                  inset: "auto 0 0 0",
+                  p: 2.25,
+                  background:
+                    "linear-gradient(180deg, rgba(11,29,58,0) 0%, rgba(11,29,58,0.82) 100%)",
+                  color: "#FFFFFF",
+                }}
+              >
+                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                  <Box
+                    sx={{
+                      width: 7,
+                      height: 7,
+                      borderRadius: "9999px",
+                      bgcolor: "#2fe0d0",
+                      flexShrink: 0,
+                    }}
+                  />
+                  <Typography sx={{ fontSize: 12.5, fontWeight: 500, color: "#FFFFFF" }}>
+                    Credential &amp; identity review required before doctor-side access is granted
+                  </Typography>
+                </Stack>
+              </Box>
             </Paper>
-            </ScrollReveal>
-          ))}
+          </ScrollReveal>
+        </Box>
+
+        {/* Connected 4-stage verification journey */}
+        <Box sx={{ position: "relative" }}>
+          {/* Animated horizontal connecting line (desktop) */}
+          <Box
+            aria-hidden="true"
+            sx={{
+              display: { xs: "none", lg: "block" },
+              position: "absolute",
+              top: 30,
+              left: "8%",
+              right: "8%",
+              height: 2,
+              bgcolor: "#DCE7F5",
+              overflow: "hidden",
+              zIndex: 0,
+            }}
+          >
+            <motion.div
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 1.0, ease: [0.22, 0.7, 0.2, 1] }}
+              style={{
+                width: "100%",
+                height: "100%",
+                transformOrigin: "left",
+                background: "linear-gradient(90deg, #2855FF 0%, #2fe0d0 100%)",
+              }}
+            />
+          </Box>
+
+          <Box
+            sx={{
+              position: "relative",
+              zIndex: 1,
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" },
+              gap: 2.5,
+            }}
+          >
+            {DOCTOR_VERIFICATION_STAGES.map((stage, idx) => (
+              <motion.div
+                key={stage.step}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.48,
+                  delay: idx * 0.1,
+                  ease: [0.22, 0.7, 0.2, 1],
+                }}
+              >
+                <Paper
+                  elevation={0}
+                  sx={{
+                    p: 2.5,
+                    height: "100%",
+                    borderRadius: "14px",
+                    border: "1px solid #DCE7F5",
+                    bgcolor: "#FFFFFF",
+                    transition:
+                      "border-color 220ms ease, box-shadow 260ms ease, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                    "&:hover": {
+                      borderColor: "#2855FF",
+                      boxShadow: "0 16px 34px -18px rgba(40, 85, 255, 0.24)",
+                      transform: "translateY(-3px)",
+                      "& .stage-icon": {
+                        bgcolor: "#2855FF",
+                        color: "#FFFFFF",
+                        borderColor: "#2855FF",
+                        transform: "scale(1.08)",
+                      },
+                    },
+                  }}
+                >
+                  <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 1.75 }}>
+                    <motion.div
+                      initial={{ scale: 0.85 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.4, delay: idx * 0.1 + 0.12 }}
+                    >
+                      <Box
+                        className="stage-icon"
+                        sx={{
+                          width: 36,
+                          height: 36,
+                          borderRadius: "10px",
+                          bgcolor: "#EAF5FF",
+                          border: "1px solid #C6D5EA",
+                          color: "#2855FF",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          transition:
+                            "background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                        }}
+                      >
+                        <VerificationStageIcon icon={stage.icon} />
+                      </Box>
+                    </motion.div>
+                    <Typography
+                      sx={{
+                        fontFamily: "var(--font-mono), monospace",
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: "#2855FF",
+                        fontVariantNumeric: "tabular-nums",
+                      }}
+                    >
+                      {stage.step}
+                    </Typography>
+                  </Stack>
+
+                  <Typography
+                    component="h3"
+                    sx={{
+                      fontFamily: "var(--font-display), sans-serif",
+                      fontSize: 16.5,
+                      fontWeight: 600,
+                      color: "#0b1d3a",
+                      mb: 0.75,
+                    }}
+                  >
+                    {stage.title}
+                  </Typography>
+
+                  <Typography sx={{ fontSize: 13.5, lineHeight: 1.55, color: "#4B5B7C" }}>
+                    {stage.description}
+                  </Typography>
+                </Paper>
+              </motion.div>
+            ))}
+          </Box>
         </Box>
       </Box>
     </Box>

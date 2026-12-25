@@ -1,5 +1,3 @@
-import type { SpecialistCard } from "@/types";
-
 export interface EcosystemWorkspace {
   id: "patient" | "doctor" | "hospital";
   step: string;
@@ -13,6 +11,13 @@ export interface EcosystemWorkspace {
   cardSecondaryLabel: string;
   cardSecondaryValue: string;
   capacityPercent?: number;
+}
+
+export interface VerificationStage {
+  step: string;
+  title: string;
+  description: string;
+  icon: "identity" | "credentials" | "approval" | "restricted";
 }
 
 export interface BenchmarkItem {
@@ -30,7 +35,7 @@ export interface FaqEntry {
 export const LANDING_NAV_ITEMS = [
   { href: "#clinical-features", label: "Clinical features" },
   { href: "#workflow", label: "Workflow" },
-  { href: "#verified-doctors", label: "Verified doctors" },
+  { href: "#verified-doctors", label: "Trust & verification" },
   { href: "#clinical-benchmarks", label: "Benchmarks" },
   { href: "#faq", label: "FAQ" },
 ] as const;
@@ -84,30 +89,34 @@ export const ECOSYSTEM_WORKSPACES: EcosystemWorkspace[] = [
   },
 ];
 
-export const VERIFIED_SPECIALISTS: SpecialistCard[] = [
+export const DOCTOR_VERIFICATION_STAGES: VerificationStage[] = [
   {
-    id: "dr-marcus-vance",
-    name: "Dr. Marcus Vance, MD",
-    specialty: "Cardiology",
-    availability: "Available today",
-    summary: "Preventive cardiology, palpitations, and hypertension follow-ups.",
-    image: "/landing/doctor-marcus-vance.jpg",
+    step: "01",
+    title: "Identity Verification",
+    description:
+      "Doctor identity and submitted professional information are checked.",
+    icon: "identity",
   },
   {
-    id: "dr-priya-nair",
-    name: "Dr. Priya Nair, MD",
-    specialty: "Internal Medicine",
-    availability: "Next slot 16:00",
-    summary: "Metabolic health, lab panel reviews, and chronic care coordination.",
-    image: "/landing/doctor-priya-nair.jpg",
+    step: "02",
+    title: "Credential Review",
+    description:
+      "Medical qualifications and applicable professional registration credentials are reviewed.",
+    icon: "credentials",
   },
   {
-    id: "dr-julian-brooks",
-    name: "Dr. Julian Brooks, MD",
-    specialty: "Pediatrics",
-    availability: "Tomorrow 09:30",
-    summary: "Family medicine, pediatric care, and seasonal respiratory visits.",
-    image: "/landing/doctor-julian-brooks.jpg",
+    step: "03",
+    title: "Manual Approval",
+    description:
+      "Submitted details undergo the platform's approval process.",
+    icon: "approval",
+  },
+  {
+    step: "04",
+    title: "Restricted Platform Access",
+    description:
+      "Only successfully verified and approved doctors receive access to doctor-side MediAI functionality.",
+    icon: "restricted",
   },
 ];
 

@@ -80,6 +80,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `public/landing/doctor-julian-brooks.jpg`: Verified specialist portrait (Pediatrics).
 - `public/landing/doctor-marcus-vance.jpg`: Verified specialist portrait (Cardiology) and consultation PiP.
 - `public/landing/doctor-priya-nair.jpg`: Verified specialist portrait (Internal Medicine).
+- `public/landing/doctor-verification-review.jpg`: Editorial daylight photograph of a medical credentialing desk used in the `03 — TRUST & VERIFICATION` landing section.
 - `public/landing/ecosystem-installation.jpg`: Bespoke 3D isometric light-theme connected healthcare ecosystem diorama (Patient, Doctor, Records, Hospital linked to central hub).
 - `public/landing/hero-ecosystem.jpg`: Stitch landing hero ecosystem visual.
 - `public/landing/login-clinical-backdrop.jpg`: Editorial hospital workstation photograph used as the full-bleed backdrop across auth pages (`/auth/login`, `/auth/register`, `/auth/role-selection`, `/auth/forgot-password`, `/auth/reset-password`).

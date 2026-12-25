@@ -44,7 +44,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Features", href: "#features" },
       { label: "Solutions", href: "#workflow" },
-      { label: "Verified Doctors", href: "#doctors" },
+      { label: "Trust & Verification", href: "#verified-doctors" },
       { label: "Updates", href: "#faq" },
     ],
   },

@@ -142,7 +142,7 @@ export default function LandingPage() {
             { label: "Platform", href: "#statement" },
             { label: "Solutions", href: "#clinical-features" },
             { label: "Workflow", href: "#workflow" },
-            { label: "Doctors", href: "#verified-doctors" },
+            { label: "Verification", href: "#verified-doctors" },
             { label: "FAQ", href: "#faq" },
           ].map((item) => (
             <a

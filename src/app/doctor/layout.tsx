@@ -80,11 +80,14 @@ export default function DoctorLayout({ children }) {
         router.push('/auth/login?role=doctor')
       } else if (role !== 'doctor') {
         router.push(`/${role}/dashboard`)
+      } else if (user?.verificationStatus !== 'approved') {
+        const status = user?.verificationStatus || 'pending'
+        router.push(`/auth/register?role=doctor&status=${status}`)
       } else {
         setIsReady(true)
       }
     }
-  }, [authLoaded, token, role, router])
+  }, [authLoaded, token, role, user?.verificationStatus, router])
 
   // Socket.io Setup
   useEffect(() => {
