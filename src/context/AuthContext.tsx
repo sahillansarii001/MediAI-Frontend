@@ -1,0 +1,208 @@
+"use client"
+
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react'
+import { useRouter } from 'next/navigation'
+import api from '@/lib/apiClient'
+import { getSocket } from '@/lib/socketClient'
+import type { AuthUser, UserRole } from '@/types'
+
+export interface AuthContextValue {
+  user: AuthUser | null
+  token: string | null
+  role: UserRole | string | null
+  authLoaded: boolean
+  login: (userData: AuthUser & { refreshToken?: string }, userToken: string, userRole: string, rememberMe?: boolean) => void
+  logout: () => void
+}
+
+const AuthContext = createContext<AuthContextValue>({
+  user: null,
+  token: null,
+  role: null,
+  authLoaded: false,
+  login: () => {},
+  logout: () => {},
+})
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<AuthUser | null>(null)
+  const [token, setToken] = useState<string | null>(null)
+  const [role, setRole] = useState<string | null>(null)
+  const [authLoaded, setAuthLoaded] = useState(false)
+  const router = useRouter()
+
+  const logout = useCallback(() => {
+    sessionStorage.removeItem('token')
+    sessionStorage.removeItem('refreshToken')
+    sessionStorage.removeItem('role')
+    sessionStorage.removeItem('user')
+    localStorage.removeItem('token')
+    localStorage.removeItem('refreshToken')
+    localStorage.removeItem('role')
+    localStorage.removeItem('user')
+    setToken(null)
+    setRole(null)
+    setUser(null)
+    router.push('/auth/login')
+  }, [router])
+
+  useEffect(() => {
+    const loadAuth = () => {
+      try {
+        const activeStorage = localStorage.getItem('token') ? localStorage : sessionStorage
+        const storedToken = activeStorage.getItem('token')
+        const storedRole = activeStorage.getItem('role')
+        const storedUser = activeStorage.getItem('user')
+
+        if (storedToken && storedRole) {
+          setToken(storedToken)
+          setRole(storedRole)
+          if (storedUser) {
+            try {
+              setUser(JSON.parse(storedUser))
+            } catch {
+              console.error("[AuthContext] Failed to parse stored user")
+            }
+          }
+        } else {
+          setToken(null)
+          setRole(null)
+          setUser(null)
+        }
+      } catch (e) {
+        console.error("[AuthContext] Failed to load auth from storage:", e)
+      } finally {
+        setAuthLoaded(true)
+      }
+    }
+
+    loadAuth()
+
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === 'token' || e.key === 'role' || e.key === null) {
+        loadAuth()
+      }
+    }
+
+    window.addEventListener('storage', handleStorageChange)
+    return () => window.removeEventListener('storage', handleStorageChange)
+  }, [])
+
+  useEffect(() => {
+    if (authLoaded && token && role) {
+      const verifyToken = async () => {
+        try {
+          const res = await api.get('/auth/me')
+          if (res.data.success) {
+            const actualUser = res.data.data
+            setUser(prevUser => {
+              if (JSON.stringify(prevUser) === JSON.stringify(actualUser)) {
+                return prevUser
+              }
+              return actualUser
+            })
+            const activeStorage = localStorage.getItem('token') ? localStorage : sessionStorage
+            if (actualUser.role) {
+              setRole(actualUser.role)
+              activeStorage.setItem('role', actualUser.role)
+            }
+            activeStorage.setItem('user', JSON.stringify(actualUser))
+          }
+        } catch (err: any) {
+          console.error("[AuthContext] verifyToken failed:", err?.response?.status)
+          if (err?.response?.status === 401) {
+            console.warn("[AuthContext] 401 Unauthorized - logging out")
+            logout()
+          }
+        }
+      }
+
+      verifyToken()
+    }
+  }, [authLoaded, token, role, logout])
+
+  useEffect(() => {
+    const handleProfileUpdated = () => {
+      const activeStorage = localStorage.getItem('token') ? localStorage : sessionStorage
+      const storedUser = activeStorage.getItem('user')
+      if (storedUser) {
+        try {
+          const parsedUser = JSON.parse(storedUser)
+          setUser(prevUser => {
+            if (JSON.stringify(prevUser) === JSON.stringify(parsedUser)) {
+              return prevUser
+            }
+            return parsedUser
+          })
+        } catch (e) {
+          console.error("[AuthContext] Failed to parse updated user from storage", e)
+        }
+      }
+    }
+    window.addEventListener("profileUpdated", handleProfileUpdated)
+    return () => window.removeEventListener("profileUpdated", handleProfileUpdated)
+  }, [])
+
+  useEffect(() => {
+    if (authLoaded && user && role === 'doctor') {
+      const socket = getSocket()
+      if (!socket) return
+
+      const handleDoctorStatus = (data: { doctorId?: string; status?: string; breakExpiresAt?: string }) => {
+        if (data.doctorId === user._id || data.doctorId === user.id) {
+          setUser(prev => {
+            if (!prev || prev.onlineStatus === data.status) return prev
+            const updated: AuthUser = { ...prev, onlineStatus: data.status }
+            if (data.breakExpiresAt) {
+              updated.breakExpiresAt = data.breakExpiresAt
+            } else if (data.status !== 'break') {
+              updated.breakExpiresAt = undefined
+            }
+            const activeStorage = localStorage.getItem('token') ? localStorage : sessionStorage
+            activeStorage.setItem('user', JSON.stringify(updated))
+            return updated
+          })
+        }
+      }
+
+      socket.on('doctorStatusChanged', handleDoctorStatus)
+      return () => {
+        socket.off('doctorStatusChanged', handleDoctorStatus)
+      }
+    }
+  }, [authLoaded, user?._id, user?.id, role])
+
+  const login = useCallback(
+    (userData: AuthUser & { refreshToken?: string }, userToken: string, userRole: string, rememberMe = false) => {
+      const storage = rememberMe ? localStorage : sessionStorage
+
+      storage.setItem('token', userToken)
+      if (userData.refreshToken) {
+        storage.setItem('refreshToken', userData.refreshToken)
+      }
+      storage.setItem('role', userRole)
+      storage.setItem('user', JSON.stringify(userData))
+
+      setToken(userToken)
+      setRole(userRole)
+      setUser(userData)
+
+      const routePath = userRole.replace('_', '-')
+      router.push(`/${routePath}/dashboard`)
+    },
+    [router]
+  )
+
+  const contextValue = useMemo<AuthContextValue>(
+    () => ({ user, token, role, authLoaded, login, logout }),
+    [user, token, role, authLoaded, login, logout]
+  )
+
+  return (
+    <AuthContext.Provider value={contextValue}>
+      {children}
+    </AuthContext.Provider>
+  )
+}
+
+export const useAuth = () => useContext(AuthContext)

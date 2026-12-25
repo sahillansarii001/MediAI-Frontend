@@ -26,21 +26,20 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 
 ## 2. Which stacks are used?
 
-- Framework: Next.js 16 (App Router, Turbopack, React Compiler enabled), React 19
-- Styling: Tailwind CSS 4, PostCSS, `clsx`, `tailwind-merge`, `lucide-react`
+- Framework: Next.js 16 (App Router, Turbopack, React Compiler enabled), React 19, TypeScript
+- Styling: Tailwind CSS 4, PostCSS, `clsx`, `tailwind-merge`, `lucide-react`, `Manrope` + `Inter` + `JetBrains Mono` fonts
 - Motion and UI: `framer-motion`, `@radix-ui/react-tabs`, `react-hot-toast`
-- Networking and real-time: Axios (`src/lib/apiClient.js`), `socket.io-client` (`src/lib/socketClient.js`), native WebRTC
+- Networking and real-time: Axios (`src/lib/apiClient.ts`), `socket.io-client` (`src/lib/socketClient.ts`), native WebRTC
 - Client ML/media: `@vladmandic/face-api`, `browser-image-compression`, `jspdf`
 
 ## 3. What is decided?
 
 - Keep all App Router URL segments unchanged (`/admin`, `/super-admin`, `/patient`, `/doctor`, `/auth`, `/login`, `/register`, `/dashboard`, `/emergency-scan`, `/payment`, `/testimonials`).
 - Keep reusable UI outside `src/app/` under `src/components/{emergency,landing,layout,shared,ui}/`.
-- Use `.jsx` for files containing JSX (`src/app/layout.jsx`, `src/context/AuthContext.jsx`).
-- Name shared clients explicitly (`apiClient.js`, `socketClient.js`, `faceDetection.js`).
-- Keep `src/components/ui/` in lowercase/kebab-case and domain/shared components in PascalCase.
-- Preserve both Next.js generated blocks at the top of this file verbatim.
-- `LandingSections.jsx`, `SosStepCycler.jsx`, `ClinicalReportModal.jsx`, and `faceDetection.js` are currently unimported (kept for reference, not deleted).
+- Use `.ts` for logic/utilities and `.tsx` for files containing JSX across `src/` (replaced `jsconfig.json` with `tsconfig.json`).
+- Landing page follows the Stitch "MediAI Ecosystem Redesign" palette (`#FFFFFF`, `#F4F8FF`, `#EAF5FF`, `#DCE7F5`, `#101B36`, `#2855FF`, `#262A72`, `#55D8F2`, `#16865D`, `#FF4545`) refined with `unslop` (flat surfaces, sentence-case headlines, no ambient glow blobs or gradient text, consistent `lucide-react` icons).
+- `src/components/landing/LandingData.ts` and `LandingSections.tsx` are actively used by `src/app/page.tsx`.
+- `SosStepCycler.tsx`, `ClinicalReportModal.tsx`, and `faceDetection.ts` remain unimported (kept for reference, not deleted).
 
 ## 4. What has been made?
 
@@ -62,18 +61,24 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `CLAUDE.md`: Points Claude tools to `@AGENTS.md`.
 - `README.md`: Frontend setup and structure summary.
 - `eslint.config.mjs`: ESLint flat configuration for Next.js.
-- `jsconfig.json`: `@/*` path alias to `src/*`.
 - `next-env.d.ts`: Generated Next.js ambient types.
 - `next.config.mjs`: Next.js config with React Compiler, `@` webpack alias, and Turbopack root.
 - `package.json`: Frontend dependencies and `dev`, `build`, `start`, `lint` scripts.
 - `package-lock.json`: Locked npm dependency tree.
 - `postcss.config.mjs`: Tailwind CSS 4 PostCSS plugin config.
+- `tsconfig.json`: TypeScript configuration with `@/*` path alias to `src/*`.
 
 ### `public/`
 - `public/favicon.ico`: Browser tab icon.
 - `public/hero_doctor.png`: Hero doctor image used on the landing page.
 - `public/logo.png`: Full MediAI logo image.
 - `public/logo-icon.png`: Compact MediAI icon mark.
+- `public/landing/ai-clinical-processor.jpg`: Stitch landing workflow visual.
+- `public/landing/doctor-julian-brooks.jpg`: Verified specialist portrait (Pediatrics).
+- `public/landing/doctor-marcus-vance.jpg`: Verified specialist portrait (Cardiology) and consultation PiP.
+- `public/landing/doctor-priya-nair.jpg`: Verified specialist portrait (Internal Medicine).
+- `public/landing/hero-ecosystem.jpg`: Stitch landing hero ecosystem visual.
+- `public/landing/patient-consultation.jpg`: Stitch HD video consultation preview image.
 - `public/models/face_landmark_68_model-shard1`: Browser landmark model weights.
 - `public/models/face_landmark_68_model-weights_manifest.json`: Browser landmark model manifest.
 - `public/models/face_recognition_model-shard1`: Browser face recognition weights shard 1.
@@ -89,131 +94,136 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/app/apple-icon.png`: Apple touch icon metadata asset.
 - `src/app/globals.css`: Tailwind v4 import and global CSS theme styles.
 - `src/app/icon.png`: App Router favicon metadata asset.
-- `src/app/layout.jsx`: Root layout loading fonts, `AuthProvider`, and `Toaster`.
-- `src/app/page.jsx`: Landing page with SOS modal and emergency scan shortcut.
-- `src/app/dashboard/page.jsx`: Redirects authenticated users to their role dashboard.
-- `src/app/emergency-scan/page.jsx`: Public emergency face scan page using `FaceScanner`.
-- `src/app/login/page.jsx`: Route alias re-exporting `/auth/login`.
-- `src/app/register/page.jsx`: Route alias re-exporting `/auth/register`.
-- `src/app/testimonials/page.jsx`: Patient and doctor testimonials page.
+- `src/app/layout.tsx`: Root layout loading fonts, `AuthProvider`, and `Toaster`.
+- `src/app/page.tsx`: Landing page with SOS modal and emergency scan shortcut.
+- `src/app/dashboard/page.tsx`: Redirects authenticated users to their role dashboard.
+- `src/app/emergency-scan/page.tsx`: Public emergency face scan page using `FaceScanner`.
+- `src/app/login/page.tsx`: Route alias re-exporting `/auth/login`.
+- `src/app/register/page.tsx`: Route alias re-exporting `/auth/register`.
+- `src/app/testimonials/page.tsx`: Patient and doctor testimonials page.
 
 ### `src/app/auth/` and `src/app/payment/`
-- `src/app/auth/forgot-password/page.jsx`: Password reset request form.
-- `src/app/auth/login/page.jsx`: Login and doctor/user OTP verification form.
-- `src/app/auth/register/page.jsx`: Multi-role registration wizard (patient, doctor, hospital).
-- `src/app/auth/reset-password/page.jsx`: Reset password submission using URL token.
-- `src/app/auth/role-selection/page.jsx`: Role chooser linking to registration flows.
-- `src/app/payment/checkout/page.jsx`: Simulated payment checkout page.
-- `src/app/payment/success/page.jsx`: Payment confirmation screen.
+- `src/app/auth/forgot-password/page.tsx`: Password reset request form.
+- `src/app/auth/login/page.tsx`: Login and doctor/user OTP verification form.
+- `src/app/auth/register/page.tsx`: Multi-role registration wizard (patient, doctor, hospital).
+- `src/app/auth/reset-password/page.tsx`: Reset password submission using URL token.
+- `src/app/auth/role-selection/page.tsx`: Role chooser linking to registration flows.
+- `src/app/payment/checkout/page.tsx`: Simulated payment checkout page.
+- `src/app/payment/success/page.tsx`: Payment confirmation screen.
 
 ### `src/app/admin/` (Hospital Admin portal)
-- `src/app/admin/layout.jsx`: Admin auth guard, socket listeners, sidebar, and topbar.
-- `src/app/admin/page.jsx`: Redirects `/admin` to `/admin/dashboard`.
-- `src/app/admin/ambulances/page.jsx`: Ambulance fleet management UI.
-- `src/app/admin/appointments/page.jsx`: Appointment list, edit, and cancellation UI.
-- `src/app/admin/audit-logs/page.jsx`: Searchable audit log viewer.
-- `src/app/admin/cms/page.jsx`: Placeholder CMS page using `EmptySectionPlaceholder`.
-- `src/app/admin/dashboard/page.jsx`: Admin overview metrics and cards.
-- `src/app/admin/doctor-verification/page.jsx`: Doctor verification view (shows approve/reject only for `super_admin`; backend enforces `super_admin`).
-- `src/app/admin/doctors/page.jsx`: Doctor CRUD and status list.
-- `src/app/admin/emergency-monitoring/page.jsx`: Active emergency case monitor and status updates.
-- `src/app/admin/medicine-stock/page.jsx`: Medicine inventory CRUD and stock adjustments.
-- `src/app/admin/pharmacy/page.jsx`: Pharmacy order tracking and status updates.
-- `src/app/admin/reports/page.jsx`: Medical reports listing, modal viewer, and PDF export.
-- `src/app/admin/settings/page.jsx`: Hospital admin settings form.
-- `src/app/admin/settings/security/page.jsx`: Admin password change page.
-- `src/app/admin/support-tickets/page.jsx`: Support ticket queue and replies.
-- `src/app/admin/transactions/page.jsx`: Payment transaction table and management.
-- `src/app/admin/users/page.jsx`: Patient account CRUD and suspension controls.
+- `src/app/admin/layout.tsx`: Admin auth guard, socket listeners, sidebar, and topbar.
+- `src/app/admin/page.tsx`: Redirects `/admin` to `/admin/dashboard`.
+- `src/app/admin/ambulances/page.tsx`: Ambulance fleet management UI.
+- `src/app/admin/appointments/page.tsx`: Appointment list, edit, and cancellation UI.
+- `src/app/admin/audit-logs/page.tsx`: Searchable audit log viewer.
+- `src/app/admin/cms/page.tsx`: Placeholder CMS page using `EmptySectionPlaceholder`.
+- `src/app/admin/dashboard/page.tsx`: Admin overview metrics and cards.
+- `src/app/admin/doctor-verification/page.tsx`: Doctor verification view (shows approve/reject only for `super_admin`; backend enforces `super_admin`).
+- `src/app/admin/doctors/page.tsx`: Doctor CRUD and status list.
+- `src/app/admin/emergency-monitoring/page.tsx`: Active emergency case monitor and status updates.
+- `src/app/admin/medicine-stock/page.tsx`: Medicine inventory CRUD and stock adjustments.
+- `src/app/admin/pharmacy/page.tsx`: Pharmacy order tracking and status updates.
+- `src/app/admin/reports/page.tsx`: Medical reports listing, modal viewer, and PDF export.
+- `src/app/admin/settings/page.tsx`: Hospital admin settings form.
+- `src/app/admin/settings/security/page.tsx`: Admin password change page.
+- `src/app/admin/support-tickets/page.tsx`: Support ticket queue and replies.
+- `src/app/admin/transactions/page.tsx`: Payment transaction table and management.
+- `src/app/admin/users/page.tsx`: Patient account CRUD and suspension controls.
 
 ### `src/app/doctor/` (Doctor portal)
-- `src/app/doctor/layout.jsx`: Doctor auth guard, incoming request/call alerts, sidebar, topbar.
-- `src/app/doctor/page.jsx`: Redirects `/doctor` to `/doctor/dashboard`.
-- `src/app/doctor/ai-diagnosis/page.jsx`: Doctor-side AI diagnostic helper view.
-- `src/app/doctor/appointments/page.jsx`: Approve, reschedule, and manage appointments.
-- `src/app/doctor/chat/page.jsx`: Doctor chat session list.
-- `src/app/doctor/chat/[id]/page.jsx`: Live doctor chat room, media upload, call controls, report editing.
-- `src/app/doctor/dashboard/page.jsx`: Doctor greeting, status controls, stats, and upcoming work.
-- `src/app/doctor/earnings/page.jsx`: Earnings summary view (uses `/doctors/transactions`).
-- `src/app/doctor/emergency-scan/page.jsx`: Verified doctor emergency face scan with full patient record output.
-- `src/app/doctor/notifications/page.jsx`: Doctor notification feed.
-- `src/app/doctor/patient-queue/page.jsx`: Incoming consultation request queue.
-- `src/app/doctor/patients/page.jsx`: Doctor's patient directory and history drawer.
-- `src/app/doctor/report-verification/page.jsx`: Review and approve draft reports.
-- `src/app/doctor/reports/page.jsx`: Doctor reports list and actions.
-- `src/app/doctor/schedule/page.jsx`: Weekly availability and break schedule editor.
-- `src/app/doctor/settings/page.jsx`: Doctor profile and break settings.
-- `src/app/doctor/settings/security/page.jsx`: Doctor password change page.
-- `src/app/doctor/support-tickets/page.jsx`: Doctor support ticket submission and history.
-- `src/app/doctor/video-call/page.jsx`: Mounts `VideoCallRoom` with `role="doctor"`.
+- `src/app/doctor/layout.tsx`: Doctor auth guard, incoming request/call alerts, sidebar, topbar.
+- `src/app/doctor/page.tsx`: Redirects `/doctor` to `/doctor/dashboard`.
+- `src/app/doctor/ai-diagnosis/page.tsx`: Doctor-side AI diagnostic helper view.
+- `src/app/doctor/appointments/page.tsx`: Approve, reschedule, and manage appointments.
+- `src/app/doctor/chat/page.tsx`: Doctor chat session list.
+- `src/app/doctor/chat/[id]/page.tsx`: Live doctor chat room, media upload, call controls, report editing.
+- `src/app/doctor/dashboard/page.tsx`: Doctor greeting, status controls, stats, and upcoming work.
+- `src/app/doctor/earnings/page.tsx`: Earnings summary view (uses `/doctors/transactions`).
+- `src/app/doctor/emergency-scan/page.tsx`: Verified doctor emergency face scan with full patient record output.
+- `src/app/doctor/notifications/page.tsx`: Doctor notification feed.
+- `src/app/doctor/patient-queue/page.tsx`: Incoming consultation request queue.
+- `src/app/doctor/patients/page.tsx`: Doctor's patient directory and history drawer.
+- `src/app/doctor/report-verification/page.tsx`: Review and approve draft reports.
+- `src/app/doctor/reports/page.tsx`: Doctor reports list and actions.
+- `src/app/doctor/schedule/page.tsx`: Weekly availability and break schedule editor.
+- `src/app/doctor/settings/page.tsx`: Doctor profile and break settings.
+- `src/app/doctor/settings/security/page.tsx`: Doctor password change page.
+- `src/app/doctor/support-tickets/page.tsx`: Doctor support ticket submission and history.
+- `src/app/doctor/video-call/page.tsx`: Mounts `VideoCallRoom` with `role="doctor"`.
 
 ### `src/app/patient/` (Patient portal)
-- `src/app/patient/layout.jsx`: Patient auth guard, incoming consultation/call/follow-up modals, sidebar, topbar.
-- `src/app/patient/appointments/page.jsx`: Book, pay, reschedule, cancel, and join appointments.
-- `src/app/patient/chat/page.jsx`: Patient chat dashboard and active consultation room.
-- `src/app/patient/chat/[id]/page.jsx`: Redirects `/patient/chat/:id` to `/patient/chat?doctorId=:id`.
-- `src/app/patient/dashboard/page.jsx`: Vitals overview, reminders, upcoming appointments, and alerts.
-- `src/app/patient/doctor-recommendation/page.jsx`: Specialist search, instant consult, and booking modal.
-- `src/app/patient/emergency/page.jsx`: Patient SOS trigger and emergency history.
-- `src/app/patient/notifications/page.jsx`: Patient notification list.
-- `src/app/patient/pharmacy/page.jsx`: Browse stock, place medicine orders, and track delivery.
-- `src/app/patient/prescription-ocr/page.jsx`: Upload prescription image, run OCR, review/edit extracted drugs.
-- `src/app/patient/profile/page.jsx`: Profile, medical history, avatar, and face-scan enrollment.
-- `src/app/patient/profile/security/page.jsx`: Patient password change page.
-- `src/app/patient/records/page.jsx`: Uploaded medical documents vault.
-- `src/app/patient/reminders/page.jsx`: Medicine reminder CRUD and taken/skipped status.
-- `src/app/patient/reports/page.jsx`: View approved reports and download PDFs.
-- `src/app/patient/support-tickets/page.jsx`: Patient support tickets.
-- `src/app/patient/symptom-checker/page.jsx`: Conversational AI symptom checker with specialist suggestions.
-- `src/app/patient/video-call/page.jsx`: Mounts `VideoCallRoom` with `role="patient"`.
+- `src/app/patient/layout.tsx`: Patient auth guard, incoming consultation/call/follow-up modals, sidebar, topbar.
+- `src/app/patient/appointments/page.tsx`: Book, pay, reschedule, cancel, and join appointments.
+- `src/app/patient/chat/page.tsx`: Patient chat dashboard and active consultation room.
+- `src/app/patient/chat/[id]/page.tsx`: Redirects `/patient/chat/:id` to `/patient/chat?doctorId=:id`.
+- `src/app/patient/dashboard/page.tsx`: Vitals overview, reminders, upcoming appointments, and alerts.
+- `src/app/patient/doctor-recommendation/page.tsx`: Specialist search, instant consult, and booking modal.
+- `src/app/patient/emergency/page.tsx`: Patient SOS trigger and emergency history.
+- `src/app/patient/notifications/page.tsx`: Patient notification list.
+- `src/app/patient/pharmacy/page.tsx`: Browse stock, place medicine orders, and track delivery.
+- `src/app/patient/prescription-ocr/page.tsx`: Upload prescription image, run OCR, review/edit extracted drugs.
+- `src/app/patient/profile/page.tsx`: Profile, medical history, avatar, and face-scan enrollment.
+- `src/app/patient/profile/security/page.tsx`: Patient password change page.
+- `src/app/patient/records/page.tsx`: Uploaded medical documents vault.
+- `src/app/patient/reminders/page.tsx`: Medicine reminder CRUD and taken/skipped status.
+- `src/app/patient/reports/page.tsx`: View approved reports and download PDFs.
+- `src/app/patient/support-tickets/page.tsx`: Patient support tickets.
+- `src/app/patient/symptom-checker/page.tsx`: Conversational AI symptom checker with specialist suggestions.
+- `src/app/patient/video-call/page.tsx`: Mounts `VideoCallRoom` with `role="patient"`.
 
 ### `src/app/super-admin/` (Super Admin portal)
-- `src/app/super-admin/layout.jsx`: Super admin auth guard, global emergency socket listener, sidebar, topbar.
-- `src/app/super-admin/page.jsx`: Server redirect from `/super-admin` to `/super-admin/dashboard`.
-- `src/app/super-admin/admins/page.jsx`: Hospital/admin account CRUD and verification actions.
-- `src/app/super-admin/admins/[id]/page.jsx`: Per-admin resource statistics page.
-- `src/app/super-admin/ambulances/page.jsx`: Global ambulance fleet tracking and management.
-- `src/app/super-admin/analytics/page.jsx`: Platform-wide analytics cards and metrics.
-- `src/app/super-admin/dashboard/page.jsx`: Super admin overview dashboard.
-- `src/app/super-admin/doctor-verification/page.jsx`: Approve/reject pending doctor registrations.
-- `src/app/super-admin/doctors/page.jsx`: Global doctor directory and controls.
-- `src/app/super-admin/emergency-control/page.jsx`: Assign, dispatch, and resolve SOS cases.
-- `src/app/super-admin/patients/page.jsx`: Global patient directory and management.
-- `src/app/super-admin/settings/page.jsx`: Platform-wide settings editor.
+- `src/app/super-admin/layout.tsx`: Super admin auth guard, global emergency socket listener, sidebar, topbar.
+- `src/app/super-admin/page.tsx`: Server redirect from `/super-admin` to `/super-admin/dashboard`.
+- `src/app/super-admin/admins/page.tsx`: Hospital/admin account CRUD and verification actions.
+- `src/app/super-admin/admins/[id]/page.tsx`: Per-admin resource statistics page.
+- `src/app/super-admin/ambulances/page.tsx`: Global ambulance fleet tracking and management.
+- `src/app/super-admin/analytics/page.tsx`: Platform-wide analytics cards and metrics.
+- `src/app/super-admin/dashboard/page.tsx`: Super admin overview dashboard.
+- `src/app/super-admin/doctor-verification/page.tsx`: Approve/reject pending doctor registrations.
+- `src/app/super-admin/doctors/page.tsx`: Global doctor directory and controls.
+- `src/app/super-admin/emergency-control/page.tsx`: Assign, dispatch, and resolve SOS cases.
+- `src/app/super-admin/patients/page.tsx`: Global patient directory and management.
+- `src/app/super-admin/settings/page.tsx`: Platform-wide settings editor.
 
 ### `src/components/`
-- `src/components/emergency/FloatingEmergencyScanButton.jsx`: Floating link button to `/emergency-scan`.
-- `src/components/emergency/GuestSosModal.jsx`: Public SOS trigger modal sending GPS coordinates without login.
-- `src/components/landing/LandingSections.jsx`: Secondary landing sections and FAQ (currently unused).
-- `src/components/landing/SosStepCycler.jsx`: 4-step SOS animation timer wrapper (currently unused by `page.jsx`).
-- `src/components/layout/Sidebar.jsx`: Role-aware navigation sidebar.
-- `src/components/layout/Topbar.jsx`: Top bar with notifications dropdown, status, and logout.
-- `src/components/shared/ChangePasswordForm.jsx`: Shared password-change form used in admin, doctor, and patient security pages.
-- `src/components/shared/ChatWindow.jsx`: Shared chat message list, read ticks, typing indicator, voice/image input.
-- `src/components/shared/ClinicalReportModal.jsx`: Reusable clinical report editor modal (currently unused).
-- `src/components/shared/EmptySectionPlaceholder.jsx`: Empty-state placeholder used by `/admin/cms`.
-- `src/components/shared/FaceScanner.jsx`: Camera capture and photo upload scanner component.
-- `src/components/shared/IncomingCallModal.jsx`: Ringing call prompt with accept/decline actions.
-- `src/components/shared/Logo.jsx`: Brand logo link component.
-- `src/components/shared/MediaUploadButton.jsx`: Image picker uploading symptom/chat images to `/ai/upload-symptom-image`.
-- `src/components/shared/StatCard.jsx`: Reusable KPI stat card.
-- `src/components/shared/VideoCallRoom.jsx`: Peer-to-peer WebRTC audio/video room over Socket.IO signaling.
-- `src/components/ui/badge.jsx`: Styled status badge primitive.
-- `src/components/ui/button.jsx`: Styled button primitive.
-- `src/components/ui/card.jsx`: Card layout primitives.
-- `src/components/ui/empty-state.jsx`: Empty-list UI helper.
-- `src/components/ui/input.jsx`: Form input and label primitives.
-- `src/components/ui/modal.jsx`: Accessible dialog/modal wrapper.
-- `src/components/ui/skeleton.jsx`: Loading skeleton block.
-- `src/components/ui/table.jsx`: Table layout primitives.
-- `src/components/ui/tabs.jsx`: Tab switcher wrapping `@radix-ui/react-tabs`.
+- `src/components/emergency/FloatingEmergencyScanButton.tsx`: Floating link button to `/emergency-scan`.
+- `src/components/emergency/GuestSosModal.tsx`: Public SOS trigger modal sending GPS coordinates without login.
+- `src/components/landing/LandingData.ts`: Typed data for landing navigation, ecosystem workspaces, verified specialists, benchmarks, and FAQ items.
+- `src/components/landing/LandingSections.tsx`: Modular Stitch-aligned landing page sections (hero stage, ecosystem switcher, consultation preview, OCR vault & emergency ID, interactive report approval workflow, filterable doctors, benchmarks, FAQ).
+- `src/components/landing/SosStepCycler.tsx`: 4-step SOS animation timer wrapper (currently unused by `page.tsx`).
+- `src/components/layout/Sidebar.tsx`: Role-aware navigation sidebar.
+- `src/components/layout/Topbar.tsx`: Top bar with notifications dropdown, status, and logout.
+- `src/components/shared/ChangePasswordForm.tsx`: Shared password-change form used in admin, doctor, and patient security pages.
+- `src/components/shared/ChatWindow.tsx`: Shared chat message list, read ticks, typing indicator, voice/image input.
+- `src/components/shared/ClinicalReportModal.tsx`: Reusable clinical report editor modal (currently unused).
+- `src/components/shared/EmptySectionPlaceholder.tsx`: Empty-state placeholder used by `/admin/cms`.
+- `src/components/shared/FaceScanner.tsx`: Camera capture and photo upload scanner component.
+- `src/components/shared/IncomingCallModal.tsx`: Ringing call prompt with accept/decline actions.
+- `src/components/shared/Logo.tsx`: Brand logo link component.
+- `src/components/shared/MediaUploadButton.tsx`: Image picker uploading symptom/chat images to `/ai/upload-symptom-image`.
+- `src/components/shared/StatCard.tsx`: Reusable KPI stat card.
+- `src/components/shared/VideoCallRoom.tsx`: Peer-to-peer WebRTC audio/video room over Socket.IO signaling.
+- `src/components/ui/badge.tsx`: Styled status badge primitive.
+- `src/components/ui/button.tsx`: Styled button primitive.
+- `src/components/ui/card.tsx`: Card layout primitives.
+- `src/components/ui/empty-state.tsx`: Empty-list UI helper.
+- `src/components/ui/input.tsx`: Form input and label primitives.
+- `src/components/ui/modal.tsx`: Accessible dialog/modal wrapper.
+- `src/components/ui/skeleton.tsx`: Loading skeleton block.
+- `src/components/ui/table.tsx`: Table layout primitives.
+- `src/components/ui/tabs.tsx`: Tab switcher wrapping `@radix-ui/react-tabs`.
 
 ### `src/context/` and `src/lib/`
-- `src/context/AuthContext.jsx`: Auth state (`user`, `token`, `role`, `authLoaded`), login/logout, storage sync, `/auth/me` verification, doctor status socket sync.
-- `src/lib/apiClient.js`: Axios instance with bearer token injection and refresh-token retry queue.
-- `src/lib/faceDetection.js`: Client-side `@vladmandic/face-api` model loader and 128-d embedding helper (currently unused).
-- `src/lib/socketClient.js`: Singleton `socket.io-client` connection helper (sends the JWT access token in the handshake `auth`).
-- `src/lib/utils.js`: `cn` Tailwind class merger and `formatDoctorName` helper.
+- `src/context/AuthContext.tsx`: Auth state (`user`, `token`, `role`, `authLoaded`), login/logout, storage sync, `/auth/me` verification, doctor status socket sync.
+- `src/lib/apiClient.ts`: Axios instance with bearer token injection and refresh-token retry queue.
+- `src/lib/faceDetection.ts`: Client-side `@vladmandic/face-api` model loader and 128-d embedding helper (currently unused).
+- `src/lib/socketClient.ts`: Singleton `socket.io-client` connection helper (sends the JWT access token in the handshake `auth`).
+- `src/lib/utils.ts`: `cn` Tailwind class merger and `formatDoctorName` helper.
+
+### `src/types/`
+- `src/types/global.d.ts`: Window augmentation for `webkitAudioContext`, WebRTC audio ref, active chat ID, and SpeechRecognition.
+- `src/types/index.ts`: Shared frontend domain types (`UserRole`, `DailyBreakConfig`, `AuthUser`, `SpecialistCard`, `ConsultationReportDraft`).
 
 ## 6. Which features are used?
 

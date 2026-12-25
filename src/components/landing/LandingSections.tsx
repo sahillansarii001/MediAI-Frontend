@@ -1,0 +1,696 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  ChevronDown,
+  FileCheck2,
+  Route,
+  ScanText,
+  ShieldAlert,
+  ShieldCheck,
+  Video,
+  ArrowRight,
+} from "lucide-react";
+import {
+  CLINICAL_BENCHMARKS,
+  ECOSYSTEM_WORKSPACES,
+  LANDING_FAQ_ITEMS,
+  VERIFIED_SPECIALISTS,
+  type BenchmarkItem,
+} from "@/components/landing/LandingData";
+import type { SpecialistCard } from "@/types";
+
+export function HeroEcosystemStage() {
+  return (
+    <div className="relative space-y-4">
+      <div className="relative rounded-2xl overflow-hidden border border-[#DCE7F5] bg-[#EAF5FF] frame-shadow">
+        <img
+          src="/landing/hero-ecosystem.jpg"
+          alt="Connected hospital clinical wing, physician telemedicine suite, and patient care space"
+          className="w-full h-72 sm:h-80 lg:h-[420px] object-cover object-center"
+        />
+
+        <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/95 border border-[#DCE7F5] text-[#101B36] text-xs font-medium absolute bottom-5 left-6">
+          <span className="h-2 w-2 rounded-full bg-[#2855FF]" />
+          <span>Hospital infrastructure</span>
+        </div>
+
+        <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#262A72]/95 border border-white/20 text-white text-xs font-medium absolute top-5 left-1/2 -translate-x-1/2">
+          <span className="h-2 w-2 rounded-full bg-[#55D8F2]" />
+          <span>Doctor telemedicine studio</span>
+        </div>
+
+        <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/95 border border-[#DCE7F5] text-[#101B36] text-xs font-medium absolute bottom-5 right-6">
+          <span className="h-2 w-2 rounded-full bg-[#16865D]" />
+          <span>Patient care space</span>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:px-6 lg:-mt-8 relative z-10">
+        <div className="rounded-xl bg-white border border-[#DCE7F5] p-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF5FF] text-[#2855FF] shrink-0">
+              <Video size={17} strokeWidth={1.6} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs text-[#4B5B7C]">Live consultation</p>
+              <p className="text-sm font-medium text-[#101B36] truncate">
+                HD video with Dr. Vance
+              </p>
+            </div>
+          </div>
+          <span className="text-xs font-medium text-[#0E6243] bg-[#E7F5EF] px-2.5 py-1 rounded-md shrink-0">
+            Active
+          </span>
+        </div>
+
+        <div className="rounded-xl bg-white border border-[#DCE7F5] p-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF5FF] text-[#262A72] shrink-0">
+              <ScanText size={17} strokeWidth={1.6} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs text-[#4B5B7C]">Medical records</p>
+              <p className="text-sm font-medium text-[#101B36] truncate">
+                Lipid panel OCR
+              </p>
+            </div>
+          </div>
+          <span className="text-xs font-medium text-[#1A42DB] bg-[#EAF5FF] px-2.5 py-1 rounded-md shrink-0">
+            Synced
+          </span>
+        </div>
+
+        <div className="rounded-xl bg-white border border-[#DCE7F5] p-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF5FF] text-[#2855FF] shrink-0">
+              <FileCheck2 size={17} strokeWidth={1.6} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs text-[#4B5B7C]">Consultation report</p>
+              <p className="text-sm font-medium text-[#101B36] truncate">
+                Awaiting doctor approval
+              </p>
+            </div>
+          </div>
+          <span className="text-xs font-medium text-[#262A72] bg-[#F4F8FF] border border-[#DCE7F5] px-2.5 py-1 rounded-md shrink-0">
+            Draft
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function EcosystemSection() {
+  const [activeId, setActiveId] = useState<"patient" | "doctor" | "hospital">("patient");
+  const active = ECOSYSTEM_WORKSPACES.find((w) => w.id === activeId) ?? ECOSYSTEM_WORKSPACES[0];
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-12">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="max-w-2xl space-y-3">
+          <p className="text-xs font-medium text-[#2855FF] font-mono tabular-nums">
+            01 Clinical features
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#101B36]">
+            One ecosystem across patients, doctors, and hospitals
+          </h2>
+        </div>
+
+        <div className="rounded-xl bg-white border border-[#DCE7F5] px-4 py-3 max-w-md">
+          <p className="text-xs font-medium text-[#2855FF]">{active.inspectorLabel}</p>
+          <p className="text-sm text-[#4B5B7C] mt-1">{active.inspectorSummary}</p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {ECOSYSTEM_WORKSPACES.map((workspace) => {
+          const isSelected = workspace.id === activeId;
+          return (
+            <button
+              key={workspace.id}
+              type="button"
+              onClick={() => setActiveId(workspace.id)}
+              onMouseEnter={() => setActiveId(workspace.id)}
+              className={`text-left rounded-2xl bg-white border p-6 flex flex-col justify-between gap-6 transition-[border-color,background-color] duration-150 cursor-pointer ${
+                isSelected ? "border-[#2855FF]" : "border-[#DCE7F5] hover:border-[#9EB7E5]"
+              }`}
+            >
+              <div className="space-y-3">
+                <span className="inline-block px-2.5 py-1 rounded-md bg-[#EAF5FF] text-[#1A42DB] text-xs font-medium font-mono tabular-nums">
+                  {workspace.step} {workspace.label}
+                </span>
+                <h3 className="font-display text-xl font-semibold text-[#101B36]">
+                  {workspace.title}
+                </h3>
+                <p className="text-sm text-[#4B5B7C] leading-relaxed">
+                  {workspace.description}
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-[#F4F8FF] border border-[#DCE7F5] p-4 space-y-2.5">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-medium text-[#101B36]">{workspace.cardPrimaryLabel}</span>
+                  <span className="text-[#0E6243] bg-[#E7F5EF] px-2 py-0.5 rounded font-medium tabular-nums">
+                    {workspace.cardPrimaryValue}
+                  </span>
+                </div>
+                {typeof workspace.capacityPercent === "number" ? (
+                  <div className="w-full h-2 rounded-full bg-[#DCE7F5] overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-[#2855FF]"
+                      style={{ width: `${workspace.capacityPercent}%` }}
+                    />
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between text-xs text-[#4B5B7C]">
+                    <span>{workspace.cardSecondaryLabel}</span>
+                    <span className="font-mono tabular-nums text-[#2855FF]">
+                      {workspace.cardSecondaryValue}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function ConsultationPreviewSection() {
+  const [mode, setMode] = useState<"HD video" | "HD voice" | "Live chat">("HD video");
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
+      <div className="max-w-2xl space-y-2">
+        <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#101B36]">
+          Every conversation brings care closer
+        </h3>
+        <p className="text-sm sm:text-base text-[#4B5B7C]">
+          Switch between HD video, voice, and live chat with patient records and notes in the same workspace.
+        </p>
+      </div>
+
+      <div className="rounded-2xl bg-white border border-[#DCE7F5] p-4 sm:p-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-8 relative rounded-xl overflow-hidden border border-[#DCE7F5] bg-[#101B36]">
+            <img
+              src="/landing/patient-consultation.jpg"
+              alt="Patient in an HD video consultation"
+              className="w-full h-80 lg:h-[380px] object-cover"
+            />
+            <div className="absolute top-4 right-4 w-28 sm:w-36 rounded-lg overflow-hidden border-2 border-white bg-white">
+              <img
+                src="/landing/doctor-marcus-vance.jpg"
+                alt="Dr. Marcus Vance picture-in-picture"
+                className="w-full h-20 sm:h-24 object-cover"
+              />
+              <div className="px-2 py-1 text-xs font-medium text-[#101B36] truncate">
+                Dr. M. Vance
+              </div>
+            </div>
+
+            <div className="absolute bottom-4 inset-x-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="px-3 py-1.5 rounded-lg bg-white/95 text-[#101B36] text-xs font-medium inline-flex items-center gap-2 font-mono tabular-nums">
+                <span className="h-2 w-2 rounded-full bg-[#16865D]" />
+                <span>{mode} · 12:44</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="px-3 py-1.5 rounded-lg bg-white/95 text-[#101B36] text-xs font-medium">
+                  Mic on
+                </span>
+                <span className="px-3 py-1.5 rounded-lg bg-white/95 text-[#101B36] text-xs font-medium">
+                  Camera on
+                </span>
+                <span className="px-3 py-1.5 rounded-lg bg-[#FF4545] text-white text-xs font-medium">
+                  End
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5] p-5 flex flex-col justify-between gap-5">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#DCE7F5]">
+                <span className="font-display text-base font-semibold text-[#101B36]">
+                  Elena Martinez
+                </span>
+                <span className="px-2.5 py-0.5 rounded-md bg-[#EAF5FF] text-[#1A42DB] text-xs font-mono tabular-nums">
+                  BP 122/78
+                </span>
+              </div>
+
+              <div className="space-y-3 text-sm">
+                <div className="p-3 rounded-lg bg-white border border-[#DCE7F5] text-[#101B36]">
+                  <span className="text-xs font-medium text-[#1A42DB] block mb-1">
+                    Patient
+                  </span>
+                  My heart feels like it races for 20 seconds on stairs.
+                </div>
+                <div className="p-3 rounded-lg bg-[#EAF5FF] border border-[#DCE7F5] text-[#101B36]">
+                  <span className="text-xs font-medium text-[#262A72] block mb-1">
+                    Dr. Vance
+                  </span>
+                  Thanks for sharing. Let us review your November ECG and schedule a Holter check.
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 pt-3 border-t border-[#DCE7F5]" role="group" aria-label="Consultation mode">
+              {(["HD video", "HD voice", "Live chat"] as const).map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setMode(item)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer ${
+                    mode === item
+                      ? "bg-[#2855FF] text-white"
+                      : "bg-white border border-[#DCE7F5] text-[#101B36] hover:border-[#2855FF]"
+                  }`}
+                >
+                  {item.replace("HD ", "").replace("Live ", "")}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function RecordsAndEmergencySection({ onOpenSos }: { onOpenSos: () => void }) {
+  const [taken, setTaken] = useState(false);
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="rounded-2xl bg-white border border-[#DCE7F5] p-6 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-display text-xl font-semibold text-[#101B36]">
+              OCR medical document vault
+            </h3>
+            <span className="px-2.5 py-1 rounded-md bg-[#E7F5EF] text-[#0E6243] text-xs font-medium">
+              OCR active
+            </span>
+          </div>
+          <p className="text-sm text-[#4B5B7C]">
+            Scan prescriptions, lab panels, and discharge summaries into structured, editable health records.
+          </p>
+          <dl className="p-4 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5] space-y-2.5 text-sm">
+            <div className="flex justify-between gap-2">
+              <dt className="text-[#4B5B7C]">Document</dt>
+              <dd className="font-medium text-[#101B36]">Comprehensive lipid panel</dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt className="text-[#4B5B7C]">Total cholesterol</dt>
+              <dd className="font-mono tabular-nums text-[#101B36]">176 mg/dL</dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt className="text-[#4B5B7C]">HDL cholesterol</dt>
+              <dd className="font-mono tabular-nums text-[#0E6243]">58 mg/dL</dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt className="text-[#4B5B7C]">LDL cholesterol</dt>
+              <dd className="font-mono tabular-nums text-[#101B36]">98 mg/dL</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="rounded-2xl bg-white border border-[#DCE7F5] p-6 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-display text-xl font-semibold text-[#101B36]">
+              Medicine reminders
+            </h3>
+            <span className="text-xs text-[#4B5B7C]">Daily schedule</span>
+          </div>
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5]">
+              <div>
+                <p className="text-sm font-medium text-[#101B36]">Metoprolol 25mg</p>
+                <p className="text-xs text-[#4B5B7C] font-mono tabular-nums">08:00</p>
+              </div>
+              <span className="px-2.5 py-1 rounded-md bg-[#E7F5EF] text-[#0E6243] text-xs font-medium">
+                Completed
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#FFF0F0] border border-[#FFD1D1]">
+              <div>
+                <p className="text-sm font-medium text-[#101B36]">Vitamin D3 1000 IU</p>
+                <p className="text-xs text-[#4B5B7C] font-mono tabular-nums">12:30</p>
+              </div>
+              <span className="px-2.5 py-1 rounded-md bg-white text-[#B81D1D] text-xs font-medium">
+                Missed
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#EAF5FF] border border-[#DCE7F5]">
+              <div>
+                <p className="text-sm font-medium text-[#101B36]">Atorvastatin 10mg</p>
+                <p className="text-xs text-[#4B5B7C] font-mono tabular-nums">20:00</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setTaken((prev) => !prev)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer ${
+                  taken
+                    ? "bg-[#E7F5EF] text-[#0E6243]"
+                    : "bg-[#2855FF] text-white hover:bg-[#1E44D9]"
+                }`}
+              >
+                {taken ? "Taken" : "Mark taken"}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="rounded-2xl bg-[#FFF0F0] border border-[#FFD1D1] p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7 space-y-4">
+          <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white border border-[#FFD1D1] text-xs font-medium text-[#B81D1D]">
+            <ShieldAlert size={14} strokeWidth={1.6} />
+            Emergency SOS and scanner
+          </span>
+          <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#101B36]">
+            When every moment matters
+          </h3>
+          <p className="text-sm sm:text-base text-[#4B5B7C] leading-relaxed max-w-2xl">
+            Trigger an immediate SOS alert to notify emergency contacts and surface critical medical ID details via the Emergency Scanner. MediAI supports coordination and does not replace local emergency services.
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              onClick={onOpenSos}
+              className="h-10 px-5 rounded-lg bg-[#D92D20] hover:bg-[#B42318] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors duration-150 cursor-pointer"
+            >
+              <ShieldAlert size={16} strokeWidth={1.6} />
+              Test emergency SOS
+            </button>
+            <Link
+              href="/emergency-scan"
+              className="h-10 px-5 rounded-lg bg-white border border-[#DCE7F5] hover:border-[#2855FF] text-[#101B36] text-sm font-medium inline-flex items-center gap-2 transition-colors duration-150"
+            >
+              Open emergency scan
+              <ArrowRight size={15} strokeWidth={1.6} />
+            </Link>
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 rounded-xl bg-white border border-[#DCE7F5] p-5 space-y-3">
+          <div className="flex items-center justify-between pb-2.5 border-b border-[#DCE7F5]">
+            <span className="font-display text-base font-semibold text-[#101B36]">
+              Emergency medical ID
+            </span>
+            <span className="px-2.5 py-0.5 rounded-md bg-[#FFF0F0] text-[#B81D1D] text-xs font-medium">
+              Scanner ready
+            </span>
+          </div>
+          <dl className="space-y-2 text-sm">
+            <div className="flex justify-between gap-2">
+              <dt className="text-[#4B5B7C]">Blood type</dt>
+              <dd className="font-medium text-[#101B36]">O positive (O+)</dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt className="text-[#4B5B7C]">Allergies</dt>
+              <dd className="font-medium text-[#B81D1D]">Penicillin</dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt className="text-[#4B5B7C]">Primary contact</dt>
+              <dd className="font-medium text-[#101B36]">Daniel Lin (spouse)</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function WorkflowReportSection() {
+  const [reportState, setReportState] = useState<"draft" | "reviewed" | "approved">("draft");
+
+  const statusText =
+    reportState === "draft"
+      ? "Draft, pending doctor review"
+      : reportState === "reviewed"
+      ? "Reviewed, ready for sign-off"
+      : "Approved and shared";
+
+  const statusClass =
+    reportState === "approved"
+      ? "bg-[#E7F5EF] text-[#0E6243]"
+      : reportState === "reviewed"
+      ? "bg-[#EAF5FF] text-[#262A72]"
+      : "bg-[#F4F8FF] text-[#1A42DB] border border-[#DCE7F5]";
+
+  return (
+    <section id="workflow" className="py-16 sm:py-24 bg-white border-b border-[#DCE7F5]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="lg:col-span-5 space-y-5">
+          <p className="text-xs font-medium text-[#2855FF] font-mono tabular-nums">
+            02 Clinical workflow
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#101B36]">
+            Conversations become meaningful records
+          </h2>
+          <p className="text-sm sm:text-base text-[#4B5B7C] leading-relaxed">
+            MediAI structures consultation conversations into editable clinical drafts. Every report stays clearly marked as a draft until the attending doctor approves it.
+          </p>
+          <div className="rounded-xl overflow-hidden border border-[#DCE7F5] bg-[#F4F8FF]">
+            <img
+              src="/landing/ai-clinical-processor.jpg"
+              alt="MediAI structured clinical documentation workflow"
+              className="w-full h-52 object-cover"
+            />
+          </div>
+        </div>
+
+        <div className="lg:col-span-7 rounded-2xl bg-white border border-[#DCE7F5] p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#DCE7F5]">
+            <div>
+              <h3 className="font-display text-lg font-semibold text-[#101B36]">
+                Consultation report for Elena Martinez
+              </h3>
+              <p className="text-xs text-[#4B5B7C] mt-0.5">
+                AI-generated draft requiring physician review and approval
+              </p>
+            </div>
+            <span className={`px-3 py-1 rounded-md text-xs font-medium ${statusClass}`}>
+              {statusText}
+            </span>
+          </div>
+
+          <div className="space-y-3">
+            <div className="p-4 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5]">
+              <p className="text-xs font-medium text-[#2855FF]">Chief complaint</p>
+              <p className="text-sm text-[#101B36] mt-1">
+                Exertional palpitations lasting about 20 seconds when climbing stairs; no chest pressure or dizziness reported.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5]">
+              <p className="text-xs font-medium text-[#2855FF]">Clinical observations</p>
+              <p className="text-sm text-[#101B36] mt-1">
+                Lipid panel within target (LDL 98 mg/dL); prior baseline ECG shows normal sinus rhythm.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5]">
+              <p className="text-xs font-medium text-[#2855FF]">Follow-up plan</p>
+              <p className="text-sm text-[#101B36] mt-1">
+                48-hour ambulatory Holter monitor; continue Metoprolol 25mg daily; follow-up in 2 weeks.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#DCE7F5]">
+            <span className="text-xs text-[#4B5B7C]">Human-in-the-loop clinical sign-off</span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setReportState("reviewed")}
+                className="px-4 py-2 rounded-lg bg-[#EAF5FF] text-[#1A42DB] hover:bg-[#DCEBFF] text-xs font-medium transition-colors duration-150 cursor-pointer"
+              >
+                Mark reviewed
+              </button>
+              <button
+                type="button"
+                onClick={() => setReportState("approved")}
+                className="px-4 py-2 rounded-lg bg-[#2855FF] text-white hover:bg-[#1E44D9] text-xs font-medium transition-colors duration-150 cursor-pointer"
+              >
+                Approve and share
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function VerifiedDoctorsSection() {
+  const [selectedSpecialty, setSelectedSpecialty] = useState<"all" | SpecialistCard["specialty"]>("all");
+
+  const visibleDoctors =
+    selectedSpecialty === "all"
+      ? VERIFIED_SPECIALISTS
+      : VERIFIED_SPECIALISTS.filter((doc) => doc.specialty === selectedSpecialty);
+
+  const filters: Array<"all" | SpecialistCard["specialty"]> = [
+    "all",
+    "Cardiology",
+    "Internal Medicine",
+    "Pediatrics",
+  ];
+
+  return (
+    <section id="verified-doctors" className="py-16 sm:py-24 bg-[#F4F8FF] border-b border-[#DCE7F5] medical-grid">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs font-medium text-[#2855FF] font-mono tabular-nums">
+              03 Verified doctors
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#101B36]">
+              The right care starts with the right connection
+            </h2>
+            <p className="text-sm sm:text-base text-[#4B5B7C]">
+              Describe what you are experiencing and connect with verified specialists without automated diagnosis.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter doctors by specialty">
+            {filters.map((spec) => (
+              <button
+                key={spec}
+                type="button"
+                onClick={() => setSelectedSpecialty(spec)}
+                className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer ${
+                  selectedSpecialty === spec
+                    ? "bg-[#2855FF] text-white"
+                    : "bg-white border border-[#DCE7F5] text-[#101B36] hover:border-[#2855FF]"
+                }`}
+              >
+                {spec === "all" ? "All specialties" : spec}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {visibleDoctors.map((doc) => (
+            <article
+              key={doc.id}
+              className="rounded-2xl bg-white border border-[#DCE7F5] p-5 space-y-4"
+            >
+              <img
+                src={doc.image}
+                alt={doc.name}
+                className="w-full h-64 object-cover rounded-xl border border-[#DCE7F5]"
+              />
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#EAF5FF] text-[#1A42DB] font-medium">
+                    {doc.specialty}
+                  </span>
+                  <span className="text-[#0E6243] font-medium">{doc.availability}</span>
+                </div>
+                <h3 className="font-display text-lg font-semibold text-[#101B36]">
+                  {doc.name}
+                </h3>
+                <p className="text-sm text-[#4B5B7C] leading-relaxed">{doc.summary}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BenchmarkIcon({ icon }: { icon: BenchmarkItem["icon"] }) {
+  if (icon === "verified") return <ShieldCheck size={18} strokeWidth={1.6} />;
+  if (icon === "route") return <Route size={18} strokeWidth={1.6} />;
+  if (icon === "scanner") return <ScanText size={18} strokeWidth={1.6} />;
+  return <ShieldAlert size={18} strokeWidth={1.6} />;
+}
+
+export function BenchmarksSection() {
+  return (
+    <section id="clinical-benchmarks" className="py-16 sm:py-24 bg-white border-b border-[#DCE7F5]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
+        <div className="max-w-2xl space-y-3">
+          <p className="text-xs font-medium text-[#2855FF] font-mono tabular-nums">
+            04 Clinical benchmarks
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#101B36]">
+            Built around clinical accountability
+          </h2>
+          <p className="text-sm sm:text-base text-[#4B5B7C]">
+            Every capability keeps licensed physicians in control of clinical decisions while reducing friction between visits.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {CLINICAL_BENCHMARKS.map((item) => (
+            <div
+              key={item.id}
+              className="rounded-2xl bg-[#F4F8FF] border border-[#DCE7F5] p-6 space-y-3"
+            >
+              <span
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-[#DCE7F5] ${
+                  item.icon === "emergency" ? "text-[#B81D1D]" : "text-[#2855FF]"
+                }`}
+              >
+                <BenchmarkIcon icon={item.icon} />
+              </span>
+              <h3 className="font-display text-base font-semibold text-[#101B36]">
+                {item.title}
+              </h3>
+              <p className="text-sm text-[#4B5B7C] leading-relaxed">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FaqSection() {
+  return (
+    <section id="faq" className="py-16 sm:py-24 bg-[#F4F8FF]">
+      <div className="max-w-3xl mx-auto px-4 sm:px-8 space-y-10">
+        <div className="text-center space-y-3">
+          <p className="text-xs font-medium text-[#2855FF] font-mono tabular-nums">
+            05 FAQ
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#101B36]">
+            Clear answers on how MediAI works
+          </h2>
+        </div>
+
+        <div className="space-y-3">
+          {LANDING_FAQ_ITEMS.map((item, idx) => (
+            <details
+              key={item.question}
+              open={idx === 0}
+              className="group rounded-xl bg-white border border-[#DCE7F5] p-5"
+            >
+              <summary className="font-display text-base font-medium text-[#101B36] cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>{item.question}</span>
+                <ChevronDown
+                  size={18}
+                  strokeWidth={1.6}
+                  className="text-[#4B5B7C] shrink-0 transition-transform duration-150 group-open:rotate-180"
+                />
+              </summary>
+              <p className="text-sm text-[#4B5B7C] leading-relaxed mt-3">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
