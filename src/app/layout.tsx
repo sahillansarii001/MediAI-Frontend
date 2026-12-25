@@ -1,13 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Manrope, Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
-const interTight = Inter_Tight({
+const manrope = Manrope({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -23,13 +37,13 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#3F7CFF",
+  themeColor: "#2855FF",
 };
 
 export const metadata: Metadata = {
-  title: "MediAI — Connected Healthcare Experience",
+  title: "MediAI — Connected Healthcare Platform",
   description:
-    "MediAI brings patients, doctors, and hospitals together in one intelligent healthcare ecosystem.",
+    "MediAI connects patients, doctors, and hospitals with live consultations, OCR medical records, medicine reminders, and emergency SOS coordination.",
   icons: {
     icon: "/favicon.ico",
     apple: "/favicon.ico",
@@ -44,9 +58,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${interTight.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased selection:bg-[#EAF6FF] selection:text-[#3F7CFF]`}
+      className={`${manrope.variable} ${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased selection:bg-[#EAF5FF] selection:text-[#2855FF]`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#0B1D3A] font-sans overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-white text-[#101B36] font-sans">
         <AuthProvider>
           <Toaster position="top-right" />
           {children}

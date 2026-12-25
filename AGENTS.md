@@ -27,7 +27,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 ## 2. Which stacks are used?
 
 - Framework: Next.js 16 (App Router, Turbopack, React Compiler enabled), React 19, TypeScript
-- Styling: Tailwind CSS 4, PostCSS, `clsx`, `tailwind-merge`, `lucide-react`, `Inter Tight` + `JetBrains Mono` fonts
+- Styling: Tailwind CSS 4, PostCSS, `clsx`, `tailwind-merge`, `lucide-react`, `Manrope` + `Inter` + `JetBrains Mono` fonts
 - Motion and UI: `framer-motion`, `@radix-ui/react-tabs`, `react-hot-toast`
 - Networking and real-time: Axios (`src/lib/apiClient.ts`), `socket.io-client` (`src/lib/socketClient.ts`), native WebRTC
 - Client ML/media: `@vladmandic/face-api`, `browser-image-compression`, `jspdf`
@@ -39,9 +39,10 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - Use `.ts` for logic/utilities and `.tsx` for files containing JSX across `src/` (replaced `jsconfig.json` with `tsconfig.json`).
 - Landing page follows the Stitch "MediAI Ecosystem Redesign" palette (`#FFFFFF`, `#F4F8FF`, `#EAF5FF`, `#DCE7F5`, `#101B36`, `#2855FF`, `#262A72`, `#55D8F2`, `#16865D`, `#FF4545`) refined with `unslop` (flat surfaces, sentence-case headlines, no ambient glow blobs or gradient text, consistent `lucide-react` icons).
 - `src/components/shared/Logo.tsx` uses the project's `/logo-icon.png` mark with a clean `Manrope` `MediAI` wordmark.
+- Top landing experience uses the bowl-glow `96×60` canvas (`BowlGlowCanvas.tsx`), letter-by-letter reveals (`LetterReveal.tsx`), floating white pill navbar with scroll-triggered dot-to-arrow CTA, pinned statement, and `#0e1f3d` dark split (`Inter Tight` 400/500/600), flowing directly into the interactive MediAI sections below.
 - Auth pages (`/auth/login`, `/auth/register`, `/auth/role-selection`) share the same cobalt/ice-blue/indigo palette, `.medical-grid` canvas, and landing imagery.
 - `src/components/landing/LandingData.ts` and `LandingSections.tsx` are actively used by `src/app/page.tsx`.
-- `ClinicalReportModal.tsx` and `faceDetection.ts` remain unimported (kept for reference, not deleted).
+- `SosStepCycler.tsx`, `ClinicalReportModal.tsx`, and `faceDetection.ts` remain unimported (kept for reference, not deleted).
 
 ## 4. What has been made?
 
@@ -191,11 +192,10 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 ### `src/components/`
 - `src/components/emergency/FloatingEmergencyScanButton.tsx`: Floating link button to `/emergency-scan`.
 - `src/components/emergency/GuestSosModal.tsx`: Public SOS trigger modal sending GPS coordinates without login.
-- `src/components/landing/CinematicScenes.tsx`: Halden-inspired Scene 1 hero with scroll-driven bowl-glow transformation and connected Patient/Doctor/Hospital network, Scene 2 pinned letter-by-letter statement, and Scene 3 dark navy split-screen (`58.3% / 41.7%`) with scroll zoom-out photo.
-- `src/components/landing/FloatingNavbar.tsx`: Floating white pill navbar containing strictly the 5 required section links with `IntersectionObserver` active state and responsive mobile menu.
-- `src/components/landing/LandingData.ts`: Typed data for landing ecosystem workspaces, verified specialists, benchmarks, and FAQ items.
-- `src/components/landing/LandingSections.tsx`: Continuous MediAI landing sections (editorial clinical features, 01–04 workflow with report approval preview, filterable verified doctors, architecture benchmarks/safeguards, FAQ accordion).
-- `src/components/landing/MotionPrimitives.tsx`: Single global `requestAnimationFrame` scroll engine writing CSS `--p` variables (zero React re-renders during scroll), `ScrollRevealText` character animator, and `HaldenActionButton` (cyan dot expanding into navy chevron circle).
+- `src/components/landing/BowlGlowCanvas.tsx`: Fixed `96×60` signed-distance-field canvas rendering the scroll-reactive sky-cyan bowl glow.
+- `src/components/landing/LandingData.ts`: Typed data for landing navigation, ecosystem workspaces, verified specialists, benchmarks, and FAQ items.
+- `src/components/landing/LetterReveal.tsx`: Word-preserving character splitter and blur/color reveal painter for hero, statement, and dark-split headlines.
+- `src/components/landing/LandingSections.tsx`: Modular Stitch-aligned landing page sections (hero stage, ecosystem switcher, consultation preview, OCR vault & emergency ID, interactive report approval workflow, filterable doctors, benchmarks, FAQ).
 - `src/components/landing/SosStepCycler.tsx`: 4-step SOS animation timer wrapper (currently unused by `page.tsx`).
 - `src/components/layout/Sidebar.tsx`: Role-aware navigation sidebar.
 - `src/components/layout/Topbar.tsx`: Top bar with notifications dropdown, status, and logout.
