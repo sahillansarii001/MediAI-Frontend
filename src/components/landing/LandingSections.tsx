@@ -158,6 +158,19 @@ export function EcosystemSection() {
   const [selectedId, setSelectedId] = useState<"patient" | "doctor" | "hospital">("patient");
   const [hoverId, setHoverId] = useState<"patient" | "doctor" | "hospital" | null>(null);
 
+  useEffect(() => {
+    if (hoverId !== null) return;
+    const order: Array<"patient" | "doctor" | "hospital"> = [
+      "patient",
+      "doctor",
+      "hospital",
+    ];
+    const timer = setInterval(() => {
+      setSelectedId((prev) => order[(order.indexOf(prev) + 1) % order.length]);
+    }, 2400);
+    return () => clearInterval(timer);
+  }, [hoverId]);
+
   const activeId = hoverId ?? selectedId;
   const active = ECOSYSTEM_WORKSPACES.find((w) => w.id === activeId) ?? ECOSYSTEM_WORKSPACES[0];
   const meta = WORKSPACE_META[active.id];
@@ -326,9 +339,9 @@ export function EcosystemSection() {
             flexDirection: "column",
             justifyContent: "space-between",
             gap: 3,
-            animation: "ecoPanelFade 480ms cubic-bezier(0.22, 0.7, 0.2, 1)",
+            animation: "ecoPanelFade 420ms cubic-bezier(0.22, 0.7, 0.2, 1)",
             "@keyframes ecoPanelFade": {
-              from: { opacity: 0.45, transform: "translateY(6px)" },
+              from: { opacity: 0, transform: "translateY(8px)" },
               to: { opacity: 1, transform: "translateY(0)" },
             },
           }}
