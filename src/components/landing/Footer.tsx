@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 
 function LinkedinIcon({ className }: { className?: string }) {
   return (
@@ -84,7 +83,7 @@ function LogoIcon() {
 
 function FooterCard() {
   return (
-    <div className="w-full max-w-6xl mx-auto">
+    <div className="w-full max-w-7xl mx-auto">
       <div className="bg-[#DCE8FA]/85 rounded-[36px] border border-[#C6D5EA] shadow-[0_18px_48px_-22px_rgba(11,29,58,0.16)] overflow-hidden">
         <div className="bg-white rounded-[30px] m-2 border border-[#E5EEFB] shadow-xs">
           <div className="p-6 md:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
@@ -170,85 +169,10 @@ function FooterCard() {
   );
 }
 
-function GlassText() {
-  return (
-    <div className="relative w-full flex items-center justify-center select-none pt-0">
-      <svg className="absolute w-0 h-0" aria-hidden="true" focusable="false">
-        <defs>
-          <filter id="glass-effect" x="-50%" y="-50%" width="200%" height="200%">
-            <feDropShadow
-              dx="0"
-              dy="4"
-              stdDeviation="6"
-              floodColor="#000000"
-              floodOpacity="0.25"
-              result="outer-shadow"
-            />
-            <feComponentTransfer in="SourceAlpha" result="alpha">
-              <feFuncA type="linear" slope="1" />
-            </feComponentTransfer>
-            <feOffset in="alpha" dx="0" dy="4" result="offset-white" />
-            <feGaussianBlur in="offset-white" stdDeviation="4" result="blur-white" />
-            <feComposite
-              in="alpha"
-              in2="blur-white"
-              operator="out"
-              result="inner-white-mask"
-            />
-            <feFlood floodColor="#ffffff" floodOpacity="0.25" result="white-fill" />
-            <feComposite
-              in="white-fill"
-              in2="inner-white-mask"
-              operator="in"
-              result="inner-white-final"
-            />
-            <feGaussianBlur in="alpha" stdDeviation="6" result="blur-black" />
-            <feComposite
-              in="alpha"
-              in2="blur-black"
-              operator="out"
-              result="inner-black-mask"
-            />
-            <feFlood floodColor="#000000" floodOpacity="0.25" result="black-fill" />
-            <feComposite
-              in="black-fill"
-              in2="inner-black-mask"
-              operator="in"
-              result="inner-black-final"
-            />
-            <feMerge>
-              <feMergeNode in="outer-shadow" />
-              <feMergeNode in="SourceGraphic" />
-              <feMergeNode in="inner-white-final" />
-              <feMergeNode in="inner-black-final" />
-            </feMerge>
-          </filter>
-        </defs>
-      </svg>
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-        className="relative pt-4 pb-2"
-      >
-        <h2
-          className="text-[clamp(64px,11vw,150px)] font-bold tracking-tight leading-none select-none text-[#F4F8FF] px-4"
-          style={{ filter: "url(#glass-effect)" }}
-        >
-          MediAI
-        </h2>
-      </motion.div>
-    </div>
-  );
-}
-
 export default function Footer() {
   return (
-    <footer className="w-full flex flex-col items-center gap-0">
+    <footer className="w-full flex flex-col items-center">
       <FooterCard />
-      <GlassText />
     </footer>
   );
 }
