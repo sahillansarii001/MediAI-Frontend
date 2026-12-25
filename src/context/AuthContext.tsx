@@ -11,7 +11,7 @@ export interface AuthContextValue {
   token: string | null
   role: UserRole | string | null
   authLoaded: boolean
-  login: (userData: AuthUser & { refreshToken?: string }, userToken: string, userRole: string, rememberMe?: boolean) => void
+  login: (userData: AuthUser, userToken: string, userRole: string, rememberMe?: boolean) => void
   logout: () => void
 }
 
@@ -32,6 +32,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter()
 
   const logout = useCallback(() => {
+    // Revoke the refresh cookie and all sessions on the server.
+    api.post('/auth/logout', {}).catch(() => {})
     sessionStorage.removeItem('token')
     sessionStorage.removeItem('refreshToken')
     sessionStorage.removeItem('role')
@@ -173,13 +175,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [authLoaded, user?._id, user?.id, role])
 
   const login = useCallback(
-    (userData: AuthUser & { refreshToken?: string }, userToken: string, userRole: string, rememberMe = false) => {
+    (userData: AuthUser, userToken: string, userRole: string, rememberMe = false) => {
       const storage = rememberMe ? localStorage : sessionStorage
 
       storage.setItem('token', userToken)
-      if (userData.refreshToken) {
-        storage.setItem('refreshToken', userData.refreshToken)
-      }
       storage.setItem('role', userRole)
       storage.setItem('user', JSON.stringify(userData))
 

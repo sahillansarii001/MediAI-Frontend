@@ -9,12 +9,7 @@ export function getSocket() {
     return socketInstance;
   }
 
-  const isLocalhost =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1";
-  const apiBase = isLocalhost
-    ? "http://localhost:5000"
-    : process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+  const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
   const socketUrl = apiBase.replace(/\/api\/?$/, "").replace(/\/$/, "");
   const token =

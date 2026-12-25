@@ -10,6 +10,7 @@ const buildBaseUrl = () => {
 
 const apiClient = axios.create({
   baseURL: buildBaseUrl(),
+  withCredentials: true,
 });
 
 let isRefreshing = false;
@@ -23,9 +24,6 @@ const flushQueue = (error, token = null) => {
   pendingQueue = [];
 };
 
-const getActiveStorage = () => {
-  return localStorage.getItem("token") ? localStorage : sessionStorage;
-};
 
 apiClient.interceptors.request.use(
   (config) => {
@@ -70,31 +68,19 @@ apiClient.interceptors.response.use(
       originalRequest._retry = true;
       isRefreshing = true;
 
-      const refreshToken =
-        localStorage.getItem("refreshToken") ||
-        sessionStorage.getItem("refreshToken");
-
-      if (!refreshToken) {
-        isRefreshing = false;
-        sessionStorage.clear();
-        localStorage.clear();
-        window.location.href = "/auth/login";
-        return Promise.reject(error);
-      }
-
       try {
-        // Call base axios directly to bypass this interceptor during token refresh.
+        // Refresh token is stored in an httpOnly cookie and sent automatically.
         const refreshResponse = await axios.post(
           `${apiClient.defaults.baseURL}/auth/refresh`,
-          { refreshToken },
+          {},
+          { withCredentials: true },
         );
 
         if (refreshResponse.data.success) {
-          const { token: newToken, refreshToken: newRefreshToken } = refreshResponse.data;
-          const activeStorage = getActiveStorage();
+          const { token: newToken } = refreshResponse.data;
+          const activeStorage = localStorage.getItem("token") ? localStorage : sessionStorage;
 
           activeStorage.setItem("token", newToken);
-          activeStorage.setItem("refreshToken", newRefreshToken);
           originalRequest.headers.Authorization = `Bearer ${newToken}`;
 
           flushQueue(null, newToken);
