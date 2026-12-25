@@ -139,9 +139,9 @@ body {
 
 .hal-btn:hover .hal-dot,
 .hal-btn:focus-visible .hal-dot {
-  width: 32px;
-  height: 32px;
-  right: 5px;
+  width: 28px;
+  height: 28px;
+  right: 7px;
   box-shadow: none;
 }
 
@@ -170,8 +170,8 @@ body {
 
 .hal-btn-lg:hover .hal-dot,
 .hal-btn-lg:focus-visible .hal-dot {
-  width: 48px;
-  height: 48px;
+  width: 36px;
+  height: 36px;
   right: 7px;
 }
 
