@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  Check,
   ChevronDown,
   FileCheck2,
   Hospital,
@@ -21,6 +22,9 @@ import {
   VideoOff,
   ArrowRight,
 } from "lucide-react";
+import Accordion from "@mui/material/Accordion";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import AccordionSummary from "@mui/material/AccordionSummary";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
@@ -903,147 +907,379 @@ export function ConsultationPreviewSection() {
 export function RecordsAndEmergencySection({ onOpenSos }: { onOpenSos: () => void }) {
   const [taken, setTaken] = useState(false);
 
+  const lipidRows = [
+    { label: "Document", value: "Comprehensive lipid panel", mono: false },
+    { label: "Total cholesterol", value: "176 mg/dL", mono: true },
+    { label: "HDL cholesterol", value: "58 mg/dL", mono: true, good: true },
+    { label: "LDL cholesterol", value: "98 mg/dL", mono: true },
+  ];
+
+  const idRows = [
+    { label: "Blood type", value: "O positive (O+)", alert: false },
+    { label: "Allergies", value: "Penicillin", alert: true },
+    { label: "Primary contact", value: "Daniel Lin (spouse)", alert: false },
+  ];
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl bg-white border border-[#DCE7F5] p-6 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display text-xl font-semibold text-[#101B36]">
-              OCR medical document vault
-            </h3>
-            <span className="px-2.5 py-1 rounded-md bg-[#E7F5EF] text-[#0E6243] text-xs font-medium">
-              OCR active
-            </span>
-          </div>
-          <p className="text-sm text-[#4B5B7C]">
+    <Box className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", lg: "1fr 1fr" },
+          gap: 3,
+        }}
+      >
+        {/* OCR Medical Document Vault */}
+        <Paper
+          elevation={0}
+          sx={{
+            p: 3.5,
+            borderRadius: "16px",
+            border: "1px solid #DCE7F5",
+            bgcolor: "#FFFFFF",
+            display: "flex",
+            flexDirection: "column",
+            gap: 2.5,
+            transition: "border-color 200ms ease",
+            "&:hover": { borderColor: "#9EB7E5" },
+          }}
+        >
+          <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 2 }}>
+            <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+              <Box
+                sx={{
+                  width: 32,
+                  height: 32,
+                  borderRadius: "8px",
+                  bgcolor: "#F4F8FF",
+                  border: "1px solid #DCE7F5",
+                  color: "#2855FF",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <ScanText size={16} strokeWidth={1.5} />
+              </Box>
+              <Typography
+                component="h3"
+                sx={{
+                  fontFamily: "var(--font-display), sans-serif",
+                  fontSize: 19,
+                  fontWeight: 600,
+                  color: "#101B36",
+                }}
+              >
+                OCR medical document vault
+              </Typography>
+            </Stack>
+            <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", flexShrink: 0 }}>
+              <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#16865D" }} />
+              <Typography sx={{ fontSize: 12, color: "#4B5B7C", fontWeight: 500 }}>
+                OCR active
+              </Typography>
+            </Stack>
+          </Stack>
+
+          <Typography sx={{ fontSize: 14, lineHeight: 1.55, color: "#4B5B7C" }}>
             Scan prescriptions, lab panels, and discharge summaries into structured, editable health records.
-          </p>
-          <dl className="p-4 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5] space-y-2.5 text-sm">
-            <div className="flex justify-between gap-2">
-              <dt className="text-[#4B5B7C]">Document</dt>
-              <dd className="font-medium text-[#101B36]">Comprehensive lipid panel</dd>
-            </div>
-            <div className="flex justify-between gap-2">
-              <dt className="text-[#4B5B7C]">Total cholesterol</dt>
-              <dd className="font-mono tabular-nums text-[#101B36]">176 mg/dL</dd>
-            </div>
-            <div className="flex justify-between gap-2">
-              <dt className="text-[#4B5B7C]">HDL cholesterol</dt>
-              <dd className="font-mono tabular-nums text-[#0E6243]">58 mg/dL</dd>
-            </div>
-            <div className="flex justify-between gap-2">
-              <dt className="text-[#4B5B7C]">LDL cholesterol</dt>
-              <dd className="font-mono tabular-nums text-[#101B36]">98 mg/dL</dd>
-            </div>
-          </dl>
-        </div>
+          </Typography>
 
-        <div className="rounded-2xl bg-white border border-[#DCE7F5] p-6 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display text-xl font-semibold text-[#101B36]">
+          <Box
+            sx={{
+              borderRadius: "12px",
+              border: "1px solid #DCE7F5",
+              bgcolor: "#F4F8FF",
+              overflow: "hidden",
+            }}
+          >
+            {lipidRows.map((row, idx) => (
+              <Box key={row.label}>
+                <Stack
+                  direction="row"
+                  sx={{
+                    px: 2.25,
+                    py: 1.4,
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 2,
+                  }}
+                >
+                  <Typography sx={{ fontSize: 13, color: "#4B5B7C" }}>{row.label}</Typography>
+                  <Typography
+                    sx={{
+                      fontSize: 13.5,
+                      fontWeight: 500,
+                      fontFamily: row.mono ? "var(--font-mono), monospace" : "inherit",
+                      fontVariantNumeric: "tabular-nums",
+                      color: row.good ? "#0E6243" : "#101B36",
+                    }}
+                  >
+                    {row.value}
+                  </Typography>
+                </Stack>
+                {idx < lipidRows.length - 1 && <Divider sx={{ borderColor: "#DCE7F5" }} />}
+              </Box>
+            ))}
+          </Box>
+        </Paper>
+
+        {/* Medicine Reminders */}
+        <Paper
+          elevation={0}
+          sx={{
+            p: 3.5,
+            borderRadius: "16px",
+            border: "1px solid #DCE7F5",
+            bgcolor: "#FFFFFF",
+            display: "flex",
+            flexDirection: "column",
+            gap: 2.5,
+            transition: "border-color 200ms ease",
+            "&:hover": { borderColor: "#9EB7E5" },
+          }}
+        >
+          <Stack direction="row" sx={{ alignItems: "baseline", justifyContent: "space-between" }}>
+            <Typography
+              component="h3"
+              sx={{
+                fontFamily: "var(--font-display), sans-serif",
+                fontSize: 19,
+                fontWeight: 600,
+                color: "#101B36",
+              }}
+            >
               Medicine reminders
-            </h3>
-            <span className="text-xs text-[#4B5B7C]">Daily schedule</span>
-          </div>
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5]">
-              <div>
-                <p className="text-sm font-medium text-[#101B36]">Metoprolol 25mg</p>
-                <p className="text-xs text-[#4B5B7C] font-mono tabular-nums">08:00</p>
-              </div>
-              <span className="px-2.5 py-1 rounded-md bg-[#E7F5EF] text-[#0E6243] text-xs font-medium">
-                Completed
-              </span>
-            </div>
+            </Typography>
+            <Typography sx={{ fontSize: 12, color: "#4B5B7C" }}>Daily schedule</Typography>
+          </Stack>
 
-            <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#FFF0F0] border border-[#FFD1D1]">
-              <div>
-                <p className="text-sm font-medium text-[#101B36]">Vitamin D3 1000 IU</p>
-                <p className="text-xs text-[#4B5B7C] font-mono tabular-nums">12:30</p>
-              </div>
-              <span className="px-2.5 py-1 rounded-md bg-white text-[#B81D1D] text-xs font-medium">
-                Missed
-              </span>
-            </div>
+          <Box
+            sx={{
+              borderRadius: "12px",
+              border: "1px solid #DCE7F5",
+              bgcolor: "#F4F8FF",
+              overflow: "hidden",
+            }}
+          >
+            <Stack
+              direction="row"
+              sx={{ px: 2.25, py: 1.75, alignItems: "center", justifyContent: "space-between", gap: 2 }}
+            >
+              <Box>
+                <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#101B36" }}>
+                  Metoprolol 25mg
+                </Typography>
+                <Typography sx={{ fontFamily: "var(--font-mono), monospace", fontSize: 11.5, color: "#4B5B7C" }}>
+                  08:00
+                </Typography>
+              </Box>
+              <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#16865D" }} />
+                <Typography sx={{ fontSize: 12, color: "#0E6243", fontWeight: 500 }}>Completed</Typography>
+              </Stack>
+            </Stack>
 
-            <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#EAF5FF] border border-[#DCE7F5]">
-              <div>
-                <p className="text-sm font-medium text-[#101B36]">Atorvastatin 10mg</p>
-                <p className="text-xs text-[#4B5B7C] font-mono tabular-nums">20:00</p>
-              </div>
-              <button
+            <Divider sx={{ borderColor: "#DCE7F5" }} />
+
+            <Stack
+              direction="row"
+              sx={{ px: 2.25, py: 1.75, bgcolor: "#FFF5F5", alignItems: "center", justifyContent: "space-between", gap: 2 }}
+            >
+              <Box>
+                <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#101B36" }}>
+                  Vitamin D3 1000 IU
+                </Typography>
+                <Typography sx={{ fontFamily: "var(--font-mono), monospace", fontSize: 11.5, color: "#4B5B7C" }}>
+                  12:30
+                </Typography>
+              </Box>
+              <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#B81D1D" }} />
+                <Typography sx={{ fontSize: 12, color: "#B81D1D", fontWeight: 500 }}>Missed</Typography>
+              </Stack>
+            </Stack>
+
+            <Divider sx={{ borderColor: "#DCE7F5" }} />
+
+            <Stack
+              direction="row"
+              sx={{ px: 2.25, py: 1.75, bgcolor: "#FFFFFF", alignItems: "center", justifyContent: "space-between", gap: 2 }}
+            >
+              <Box>
+                <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#101B36" }}>
+                  Atorvastatin 10mg
+                </Typography>
+                <Typography sx={{ fontFamily: "var(--font-mono), monospace", fontSize: 11.5, color: "#4B5B7C" }}>
+                  20:00
+                </Typography>
+              </Box>
+              <Button
                 type="button"
+                size="small"
+                disableElevation
                 onClick={() => setTaken((prev) => !prev)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer ${
-                  taken
-                    ? "bg-[#E7F5EF] text-[#0E6243]"
-                    : "bg-[#2855FF] text-white hover:bg-[#1E44D9]"
-                }`}
+                startIcon={taken ? <Check size={14} strokeWidth={2} /> : undefined}
+                sx={{
+                  borderRadius: "999px",
+                  px: 2,
+                  py: 0.65,
+                  fontFamily: "var(--font-inter-tight), sans-serif",
+                  fontSize: 12.5,
+                  fontWeight: 500,
+                  textTransform: "none",
+                  bgcolor: taken ? "#E7F5EF" : "#0b1d3a",
+                  color: taken ? "#0E6243" : "#FFFFFF",
+                  transition: "background-color 200ms ease, color 200ms ease, transform 160ms ease",
+                  "&:hover": {
+                    bgcolor: taken ? "#D4EFE3" : "#142d56",
+                    transform: "translateY(-1px)",
+                  },
+                }}
               >
                 {taken ? "Taken" : "Mark taken"}
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+              </Button>
+            </Stack>
+          </Box>
+        </Paper>
+      </Box>
 
-      <div className="rounded-2xl bg-[#FFF0F0] border border-[#FFD1D1] p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div className="lg:col-span-7 space-y-4">
-          <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white border border-[#FFD1D1] text-xs font-medium text-[#B81D1D]">
-            <ShieldAlert size={14} strokeWidth={1.6} />
-            Emergency SOS and scanner
-          </span>
-          <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#101B36]">
+      {/* Emergency SOS & Medical ID */}
+      <Paper
+        elevation={0}
+        sx={{
+          p: { xs: 3, lg: 4.5 },
+          borderRadius: "20px",
+          border: "1px solid #F7CACA",
+          bgcolor: "#FFF5F5",
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", lg: "1.35fr 1fr" },
+          gap: 4,
+          alignItems: "center",
+        }}
+      >
+        <Box sx={{ spaceY: 2 }}>
+          <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mb: 1.5 }}>
+            <ShieldAlert size={15} strokeWidth={1.6} color="#B81D1D" />
+            <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#B81D1D", fontFamily: "var(--font-mono), monospace" }}>
+              Emergency SOS and scanner
+            </Typography>
+          </Stack>
+          <Typography
+            component="h3"
+            sx={{
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: "clamp(24px, 2.5vw, 32px)",
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              color: "#101B36",
+              mb: 1.25,
+            }}
+          >
             When every moment matters
-          </h3>
-          <p className="text-sm sm:text-base text-[#4B5B7C] leading-relaxed max-w-2xl">
+          </Typography>
+          <Typography sx={{ fontSize: 14.5, lineHeight: 1.6, color: "#4B5B7C", maxWidth: "56ch", mb: 3 }}>
             Trigger an immediate SOS alert to notify emergency contacts and surface critical medical ID details via the Emergency Scanner. MediAI supports coordination and does not replace local emergency services.
-          </p>
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <button
+          </Typography>
+
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ alignItems: { xs: "stretch", sm: "center" } }}>
+            <Button
               type="button"
               onClick={onOpenSos}
-              className="h-10 px-5 rounded-lg bg-[#D92D20] hover:bg-[#B42318] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors duration-150 cursor-pointer"
+              variant="contained"
+              disableElevation
+              startIcon={<ShieldAlert size={15} strokeWidth={1.7} />}
+              sx={{
+                borderRadius: "999px",
+                height: 42,
+                px: 2.75,
+                bgcolor: "#D92D20",
+                color: "#FFFFFF",
+                fontFamily: "var(--font-inter-tight), sans-serif",
+                fontSize: 13.5,
+                fontWeight: 500,
+                textTransform: "none",
+                transition: "background-color 180ms ease, transform 180ms ease",
+                "&:hover": {
+                  bgcolor: "#B42318",
+                  transform: "translateY(-1px)",
+                },
+              }}
             >
-              <ShieldAlert size={16} strokeWidth={1.6} />
               Test emergency SOS
-            </button>
-            <Link
+            </Button>
+
+            <Button
+              component={Link}
               href="/emergency-scan"
-              className="h-10 px-5 rounded-lg bg-white border border-[#DCE7F5] hover:border-[#2855FF] text-[#101B36] text-sm font-medium inline-flex items-center gap-2 transition-colors duration-150"
+              variant="outlined"
+              endIcon={<ArrowRight size={14} strokeWidth={1.7} />}
+              sx={{
+                borderRadius: "999px",
+                height: 42,
+                px: 2.5,
+                bgcolor: "#FFFFFF",
+                borderColor: "#EBC5C5",
+                color: "#101B36",
+                fontFamily: "var(--font-inter-tight), sans-serif",
+                fontSize: 13.5,
+                fontWeight: 500,
+                textTransform: "none",
+                transition: "border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease",
+                "&:hover": {
+                  borderColor: "#D92D20",
+                  bgcolor: "#FFFFFF",
+                  color: "#B81D1D",
+                  transform: "translateY(-1px)",
+                },
+              }}
             >
               Open emergency scan
-              <ArrowRight size={15} strokeWidth={1.6} />
-            </Link>
-          </div>
-        </div>
+            </Button>
+          </Stack>
+        </Box>
 
-        <div className="lg:col-span-5 rounded-xl bg-white border border-[#DCE7F5] p-5 space-y-3">
-          <div className="flex items-center justify-between pb-2.5 border-b border-[#DCE7F5]">
-            <span className="font-display text-base font-semibold text-[#101B36]">
+        <Paper
+          elevation={0}
+          sx={{
+            p: 2.5,
+            borderRadius: "14px",
+            border: "1px solid #DCE7F5",
+            bgcolor: "#FFFFFF",
+          }}
+        >
+          <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", pb: 1.5 }}>
+            <Typography sx={{ fontFamily: "var(--font-display), sans-serif", fontSize: 15, fontWeight: 600, color: "#101B36" }}>
               Emergency medical ID
-            </span>
-            <span className="px-2.5 py-0.5 rounded-md bg-[#FFF0F0] text-[#B81D1D] text-xs font-medium">
-              Scanner ready
-            </span>
-          </div>
-          <dl className="space-y-2 text-sm">
-            <div className="flex justify-between gap-2">
-              <dt className="text-[#4B5B7C]">Blood type</dt>
-              <dd className="font-medium text-[#101B36]">O positive (O+)</dd>
-            </div>
-            <div className="flex justify-between gap-2">
-              <dt className="text-[#4B5B7C]">Allergies</dt>
-              <dd className="font-medium text-[#B81D1D]">Penicillin</dd>
-            </div>
-            <div className="flex justify-between gap-2">
-              <dt className="text-[#4B5B7C]">Primary contact</dt>
-              <dd className="font-medium text-[#101B36]">Daniel Lin (spouse)</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </div>
+            </Typography>
+            <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+              <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#D92D20" }} />
+              <Typography sx={{ fontSize: 11.5, color: "#B81D1D", fontWeight: 500 }}>
+                Scanner ready
+              </Typography>
+            </Stack>
+          </Stack>
+          <Divider sx={{ borderColor: "#DCE7F5" }} />
+          {idRows.map((row, idx) => (
+            <Box key={row.label}>
+              <Stack direction="row" sx={{ py: 1.25, justifyContent: "space-between", alignItems: "center", gap: 2 }}>
+                <Typography sx={{ fontSize: 13, color: "#4B5B7C" }}>{row.label}</Typography>
+                <Typography
+                  sx={{
+                    fontSize: 13.5,
+                    fontWeight: 500,
+                    color: row.alert ? "#B81D1D" : "#101B36",
+                  }}
+                >
+                  {row.value}
+                </Typography>
+              </Stack>
+              {idx < idRows.length - 1 && <Divider sx={{ borderColor: "#F0F4FA" }} />}
+            </Box>
+          ))}
+        </Paper>
+      </Paper>
+    </Box>
   );
 }
 
@@ -1057,93 +1293,233 @@ export function WorkflowReportSection() {
       ? "Reviewed, ready for sign-off"
       : "Approved and shared";
 
-  const statusClass =
+  const statusDot =
     reportState === "approved"
-      ? "bg-[#E7F5EF] text-[#0E6243]"
+      ? "#16865D"
       : reportState === "reviewed"
-      ? "bg-[#EAF5FF] text-[#262A72]"
-      : "bg-[#F4F8FF] text-[#1A42DB] border border-[#DCE7F5]";
+      ? "#2855FF"
+      : "#4B5B7C";
+
+  const signOffSteps = [
+    { step: "01", title: "Consultation captured", desc: "Notes structured from session", done: true },
+    { step: "02", title: "Editable AI draft", desc: "Locked until clinician review", done: reportState !== "draft" },
+    { step: "03", title: "Physician approved", desc: "Synced to patient record", done: reportState === "approved" },
+  ];
+
+  const reportFields = [
+    {
+      label: "Chief complaint",
+      text: "Exertional palpitations lasting about 20 seconds when climbing stairs; no chest pressure or dizziness reported.",
+    },
+    {
+      label: "Clinical observations",
+      text: "Lipid panel within target (LDL 98 mg/dL); prior baseline ECG shows normal sinus rhythm.",
+    },
+    {
+      label: "Follow-up plan",
+      text: "48-hour ambulatory Holter monitor; continue Metoprolol 25mg daily; follow-up in 2 weeks.",
+    },
+  ];
 
   return (
-    <section id="workflow" className="py-16 sm:py-24 bg-white border-b border-[#DCE7F5]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div className="lg:col-span-5 space-y-5">
-          <p className="text-xs font-medium text-[#2855FF] font-mono tabular-nums">
+    <Box component="section" id="workflow" sx={{ py: { xs: 8, md: 11 }, bgcolor: "#FFFFFF", borderBottom: "1px solid #DCE7F5" }}>
+      <Box
+        className="max-w-7xl mx-auto px-4 sm:px-8"
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", lg: "42% 58%" },
+          gap: { xs: 5, lg: 7 },
+          alignItems: "center",
+        }}
+      >
+        {/* Left: editorial heading + calm 3-step sign-off rail (no glowing brain) */}
+        <Box>
+          <Typography
+            sx={{
+              fontFamily: "var(--font-mono), monospace",
+              fontSize: 12,
+              fontWeight: 500,
+              color: "#2855FF",
+              mb: 1.5,
+              fontVariantNumeric: "tabular-nums",
+            }}
+          >
             02 Clinical workflow
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#101B36]">
+          </Typography>
+          <Typography
+            component="h2"
+            sx={{
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: "clamp(28px, 3vw, 40px)",
+              fontWeight: 600,
+              lineHeight: 1.12,
+              letterSpacing: "-0.025em",
+              color: "#101B36",
+              mb: 2,
+            }}
+          >
             Conversations become meaningful records
-          </h2>
-          <p className="text-sm sm:text-base text-[#4B5B7C] leading-relaxed">
+          </Typography>
+          <Typography sx={{ fontSize: 15, lineHeight: 1.6, color: "#4B5B7C", mb: 3.5 }}>
             MediAI structures consultation conversations into editable clinical drafts. Every report stays clearly marked as a draft until the attending doctor approves it.
-          </p>
-          <div className="rounded-xl overflow-hidden border border-[#DCE7F5] bg-[#F4F8FF]">
-            <img
-              src="/landing/ai-clinical-processor.jpg"
-              alt="MediAI structured clinical documentation workflow"
-              className="w-full h-52 object-cover"
-            />
-          </div>
-        </div>
+          </Typography>
 
-        <div className="lg:col-span-7 rounded-2xl bg-white border border-[#DCE7F5] p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#DCE7F5]">
-            <div>
-              <h3 className="font-display text-lg font-semibold text-[#101B36]">
+          <Box>
+            <Divider sx={{ borderColor: "#DCE7F5" }} />
+            {signOffSteps.map((item) => (
+              <Box key={item.step}>
+                <Stack direction="row" spacing={2} sx={{ py: 1.75, alignItems: "center" }}>
+                  <Typography
+                    sx={{
+                      fontFamily: "var(--font-mono), monospace",
+                      fontSize: 11.5,
+                      color: item.done ? "#2855FF" : "#4B5B7C",
+                      fontVariantNumeric: "tabular-nums",
+                      width: 24,
+                    }}
+                  >
+                    {item.step}
+                  </Typography>
+                  <Box sx={{ flex: 1 }}>
+                    <Typography sx={{ fontSize: 14.5, fontWeight: 500, color: "#101B36" }}>
+                      {item.title}
+                    </Typography>
+                    <Typography sx={{ fontSize: 12.5, color: "#4B5B7C" }}>{item.desc}</Typography>
+                  </Box>
+                  <Box
+                    sx={{
+                      width: 8,
+                      height: 8,
+                      borderRadius: "9999px",
+                      bgcolor: item.done ? "#16865D" : "#DCE7F5",
+                      transition: "background-color 220ms ease",
+                    }}
+                  />
+                </Stack>
+                <Divider sx={{ borderColor: "#DCE7F5" }} />
+              </Box>
+            ))}
+          </Box>
+        </Box>
+
+        {/* Right: structured report draft card */}
+        <Paper
+          elevation={0}
+          sx={{
+            p: { xs: 2.5, sm: 3.5 },
+            borderRadius: "18px",
+            border: "1px solid #DCE7F5",
+            bgcolor: "#FFFFFF",
+          }}
+        >
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            sx={{ alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between", gap: 1.5, pb: 2.25 }}
+          >
+            <Box>
+              <Typography sx={{ fontFamily: "var(--font-display), sans-serif", fontSize: 17, fontWeight: 600, color: "#101B36" }}>
                 Consultation report for Elena Martinez
-              </h3>
-              <p className="text-xs text-[#4B5B7C] mt-0.5">
+              </Typography>
+              <Typography sx={{ fontSize: 12.5, color: "#4B5B7C", mt: 0.25 }}>
                 AI-generated draft requiring physician review and approval
-              </p>
-            </div>
-            <span className={`px-3 py-1 rounded-md text-xs font-medium ${statusClass}`}>
-              {statusText}
-            </span>
-          </div>
+              </Typography>
+            </Box>
+            <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", flexShrink: 0 }}>
+              <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: statusDot }} />
+              <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#101B36" }}>
+                {statusText}
+              </Typography>
+            </Stack>
+          </Stack>
 
-          <div className="space-y-3">
-            <div className="p-4 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5]">
-              <p className="text-xs font-medium text-[#2855FF]">Chief complaint</p>
-              <p className="text-sm text-[#101B36] mt-1">
-                Exertional palpitations lasting about 20 seconds when climbing stairs; no chest pressure or dizziness reported.
-              </p>
-            </div>
-            <div className="p-4 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5]">
-              <p className="text-xs font-medium text-[#2855FF]">Clinical observations</p>
-              <p className="text-sm text-[#101B36] mt-1">
-                Lipid panel within target (LDL 98 mg/dL); prior baseline ECG shows normal sinus rhythm.
-              </p>
-            </div>
-            <div className="p-4 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5]">
-              <p className="text-xs font-medium text-[#2855FF]">Follow-up plan</p>
-              <p className="text-sm text-[#101B36] mt-1">
-                48-hour ambulatory Holter monitor; continue Metoprolol 25mg daily; follow-up in 2 weeks.
-              </p>
-            </div>
-          </div>
+          <Divider sx={{ borderColor: "#DCE7F5", mb: 2 }} />
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#DCE7F5]">
-            <span className="text-xs text-[#4B5B7C]">Human-in-the-loop clinical sign-off</span>
-            <div className="flex items-center gap-2">
-              <button
+          <Stack spacing={1.5} sx={{ mb: 2.5 }}>
+            {reportFields.map((field) => (
+              <Box
+                key={field.label}
+                sx={{
+                  p: 2,
+                  borderRadius: "12px",
+                  bgcolor: "#F4F8FF",
+                  border: "1px solid #DCE7F5",
+                }}
+              >
+                <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#2855FF", mb: 0.5 }}>
+                  {field.label}
+                </Typography>
+                <Typography sx={{ fontSize: 13.5, lineHeight: 1.5, color: "#101B36" }}>
+                  {field.text}
+                </Typography>
+              </Box>
+            ))}
+          </Stack>
+
+          <Divider sx={{ borderColor: "#DCE7F5", mb: 2 }} />
+
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={1.5}
+            sx={{ alignItems: { xs: "stretch", sm: "center" }, justifyContent: "space-between" }}
+          >
+            <Typography sx={{ fontSize: 12.5, color: "#4B5B7C" }}>
+              Human-in-the-loop clinical sign-off
+            </Typography>
+            <Stack direction="row" spacing={1.25}>
+              <Button
                 type="button"
+                variant="outlined"
                 onClick={() => setReportState("reviewed")}
-                className="px-4 py-2 rounded-lg bg-[#EAF5FF] text-[#1A42DB] hover:bg-[#DCEBFF] text-xs font-medium transition-colors duration-150 cursor-pointer"
+                sx={{
+                  borderRadius: "999px",
+                  height: 38,
+                  px: 2.25,
+                  borderColor: "#DCE7F5",
+                  color: "#101B36",
+                  fontFamily: "var(--font-inter-tight), sans-serif",
+                  fontSize: 13,
+                  fontWeight: 500,
+                  textTransform: "none",
+                  transition: "border-color 180ms ease, background-color 180ms ease, transform 160ms ease",
+                  "&:hover": {
+                    borderColor: "#2855FF",
+                    bgcolor: "#F4F8FF",
+                    transform: "translateY(-1px)",
+                  },
+                }}
               >
                 Mark reviewed
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                variant="contained"
+                disableElevation
                 onClick={() => setReportState("approved")}
-                className="px-4 py-2 rounded-lg bg-[#2855FF] text-white hover:bg-[#1E44D9] text-xs font-medium transition-colors duration-150 cursor-pointer"
+                startIcon={reportState === "approved" ? <Check size={14} strokeWidth={2} /> : undefined}
+                sx={{
+                  borderRadius: "999px",
+                  height: 38,
+                  px: 2.5,
+                  bgcolor: reportState === "approved" ? "#16865D" : "#0b1d3a",
+                  color: "#FFFFFF",
+                  fontFamily: "var(--font-inter-tight), sans-serif",
+                  fontSize: 13,
+                  fontWeight: 500,
+                  textTransform: "none",
+                  transition: "background-color 200ms ease, transform 160ms ease",
+                  "&:hover": {
+                    bgcolor: reportState === "approved" ? "#126E4C" : "#142d56",
+                    transform: "translateY(-1px)",
+                  },
+                }}
               >
-                Approve and share
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+                {reportState === "approved" ? "Approved" : "Approve and share"}
+              </Button>
+            </Stack>
+          </Stack>
+        </Paper>
+      </Box>
+    </Box>
   );
 }
 
@@ -1163,151 +1539,358 @@ export function VerifiedDoctorsSection() {
   ];
 
   return (
-    <section id="verified-doctors" className="py-16 sm:py-24 bg-[#F4F8FF] border-b border-[#DCE7F5] medical-grid">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-medium text-[#2855FF] font-mono tabular-nums">
-              03 Verified doctors
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#101B36]">
-              The right care starts with the right connection
-            </h2>
-            <p className="text-sm sm:text-base text-[#4B5B7C]">
-              Describe what you are experiencing and connect with verified specialists without automated diagnosis.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter doctors by specialty">
-            {filters.map((spec) => (
-              <button
-                key={spec}
-                type="button"
-                onClick={() => setSelectedSpecialty(spec)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer ${
-                  selectedSpecialty === spec
-                    ? "bg-[#2855FF] text-white"
-                    : "bg-white border border-[#DCE7F5] text-[#101B36] hover:border-[#2855FF]"
-                }`}
-              >
-                {spec === "all" ? "All specialties" : spec}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {visibleDoctors.map((doc) => (
-            <article
-              key={doc.id}
-              className="rounded-2xl bg-white border border-[#DCE7F5] p-5 space-y-4"
+    <Box
+      component="section"
+      id="verified-doctors"
+      className="medical-grid"
+      sx={{ py: { xs: 8, md: 11 }, bgcolor: "#F4F8FF", borderBottom: "1px solid #DCE7F5" }}
+    >
+      <Box className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
+        <Stack
+          direction={{ xs: "column", lg: "row" }}
+          spacing={3}
+          sx={{ alignItems: { xs: "flex-start", lg: "flex-end" }, justifyContent: "space-between" }}
+        >
+          <Box sx={{ maxWidth: 620 }}>
+            <Typography
+              sx={{
+                fontFamily: "var(--font-mono), monospace",
+                fontSize: 12,
+                fontWeight: 500,
+                color: "#2855FF",
+                mb: 1.5,
+                fontVariantNumeric: "tabular-nums",
+              }}
             >
-              <img
+              03 Verified doctors
+            </Typography>
+            <Typography
+              component="h2"
+              sx={{
+                fontFamily: "var(--font-display), sans-serif",
+                fontSize: "clamp(28px, 3vw, 40px)",
+                fontWeight: 600,
+                lineHeight: 1.12,
+                letterSpacing: "-0.025em",
+                color: "#101B36",
+                mb: 1.5,
+              }}
+            >
+              The right care starts with the right connection
+            </Typography>
+            <Typography sx={{ fontSize: 15, color: "#4B5B7C" }}>
+              Describe what you are experiencing and connect with verified specialists without automated diagnosis.
+            </Typography>
+          </Box>
+
+          {/* Cohesive segmented specialty filter */}
+          <Stack
+            direction="row"
+            role="group"
+            aria-label="Filter doctors by specialty"
+            sx={{
+              flexWrap: "wrap",
+              p: 0.5,
+              borderRadius: "999px",
+              bgcolor: "#FFFFFF",
+              border: "1px solid #DCE7F5",
+              gap: 0.5,
+            }}
+          >
+            {filters.map((spec) => {
+              const isActive = selectedSpecialty === spec;
+              return (
+                <Button
+                  key={spec}
+                  type="button"
+                  onClick={() => setSelectedSpecialty(spec)}
+                  disableElevation
+                  sx={{
+                    borderRadius: "999px",
+                    py: 0.7,
+                    px: 1.75,
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    fontSize: 12.5,
+                    fontWeight: 500,
+                    textTransform: "none",
+                    whiteSpace: "nowrap",
+                    bgcolor: isActive ? "#0b1d3a" : "transparent",
+                    color: isActive ? "#FFFFFF" : "#4B5B7C",
+                    transition: "background-color 200ms ease, color 200ms ease",
+                    "&:hover": {
+                      bgcolor: isActive ? "#142d56" : "#F4F8FF",
+                      color: isActive ? "#FFFFFF" : "#0b1d3a",
+                    },
+                  }}
+                >
+                  {spec === "all" ? "All specialties" : spec}
+                </Button>
+              );
+            })}
+          </Stack>
+        </Stack>
+
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
+            gap: 3,
+          }}
+        >
+          {visibleDoctors.map((doc) => (
+            <Paper
+              key={doc.id}
+              elevation={0}
+              sx={{
+                p: 2.25,
+                borderRadius: "16px",
+                border: "1px solid #DCE7F5",
+                bgcolor: "#FFFFFF",
+                transition: "border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease",
+                "&:hover": {
+                  borderColor: "#2855FF",
+                  boxShadow: "0 14px 32px -18px rgba(40, 85, 255, 0.25)",
+                  transform: "translateY(-2px)",
+                },
+              }}
+            >
+              <Box
+                component="img"
                 src={doc.image}
                 alt={doc.name}
-                className="w-full h-64 object-cover rounded-xl border border-[#DCE7F5]"
+                sx={{
+                  width: "100%",
+                  height: 256,
+                  objectFit: "cover",
+                  borderRadius: "12px",
+                  border: "1px solid #DCE7F5",
+                  mb: 2,
+                  display: "block",
+                }}
               />
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="px-2.5 py-0.5 rounded-md bg-[#EAF5FF] text-[#1A42DB] font-medium">
-                    {doc.specialty}
-                  </span>
-                  <span className="text-[#0E6243] font-medium">{doc.availability}</span>
-                </div>
-                <h3 className="font-display text-lg font-semibold text-[#101B36]">
-                  {doc.name}
-                </h3>
-                <p className="text-sm text-[#4B5B7C] leading-relaxed">{doc.summary}</p>
-              </div>
-            </article>
+              <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 1 }}>
+                <Typography
+                  sx={{
+                    fontFamily: "var(--font-mono), monospace",
+                    fontSize: 11.5,
+                    color: "#2855FF",
+                  }}
+                >
+                  {doc.specialty}
+                </Typography>
+                <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                  <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#16865D" }} />
+                  <Typography sx={{ fontSize: 12, color: "#4B5B7C" }}>{doc.availability}</Typography>
+                </Stack>
+              </Stack>
+              <Typography
+                component="h3"
+                sx={{ fontFamily: "var(--font-display), sans-serif", fontSize: 18, fontWeight: 600, color: "#101B36", mb: 0.75 }}
+              >
+                {doc.name}
+              </Typography>
+              <Typography sx={{ fontSize: 13.5, lineHeight: 1.5, color: "#4B5B7C" }}>
+                {doc.summary}
+              </Typography>
+            </Paper>
           ))}
-        </div>
-      </div>
-    </section>
+        </Box>
+      </Box>
+    </Box>
   );
 }
 
 function BenchmarkIcon({ icon }: { icon: BenchmarkItem["icon"] }) {
-  if (icon === "verified") return <ShieldCheck size={18} strokeWidth={1.6} />;
-  if (icon === "route") return <Route size={18} strokeWidth={1.6} />;
-  if (icon === "scanner") return <ScanText size={18} strokeWidth={1.6} />;
-  return <ShieldAlert size={18} strokeWidth={1.6} />;
+  if (icon === "verified") return <ShieldCheck size={17} strokeWidth={1.5} />;
+  if (icon === "route") return <Route size={17} strokeWidth={1.5} />;
+  if (icon === "scanner") return <ScanText size={17} strokeWidth={1.5} />;
+  return <ShieldAlert size={17} strokeWidth={1.5} />;
 }
 
 export function BenchmarksSection() {
   return (
-    <section id="clinical-benchmarks" className="py-16 sm:py-24 bg-white border-b border-[#DCE7F5]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
-        <div className="max-w-2xl space-y-3">
-          <p className="text-xs font-medium text-[#2855FF] font-mono tabular-nums">
+    <Box component="section" id="clinical-benchmarks" sx={{ py: { xs: 8, md: 11 }, bgcolor: "#FFFFFF", borderBottom: "1px solid #DCE7F5" }}>
+      <Box className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
+        <Box sx={{ maxWidth: 620 }}>
+          <Typography
+            sx={{
+              fontFamily: "var(--font-mono), monospace",
+              fontSize: 12,
+              fontWeight: 500,
+              color: "#2855FF",
+              mb: 1.5,
+              fontVariantNumeric: "tabular-nums",
+            }}
+          >
             04 Clinical benchmarks
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#101B36]">
+          </Typography>
+          <Typography
+            component="h2"
+            sx={{
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: "clamp(28px, 3vw, 40px)",
+              fontWeight: 600,
+              lineHeight: 1.12,
+              letterSpacing: "-0.025em",
+              color: "#101B36",
+              mb: 1.5,
+            }}
+          >
             Built around clinical accountability
-          </h2>
-          <p className="text-sm sm:text-base text-[#4B5B7C]">
+          </Typography>
+          <Typography sx={{ fontSize: 15, color: "#4B5B7C" }}>
             Every capability keeps licensed physicians in control of clinical decisions while reducing friction between visits.
-          </p>
-        </div>
+          </Typography>
+        </Box>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {CLINICAL_BENCHMARKS.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-2xl bg-[#F4F8FF] border border-[#DCE7F5] p-6 space-y-3"
-            >
-              <span
-                className={`inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-[#DCE7F5] ${
-                  item.icon === "emergency" ? "text-[#B81D1D]" : "text-[#2855FF]"
-                }`}
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" },
+            gap: 2.5,
+          }}
+        >
+          {CLINICAL_BENCHMARKS.map((item) => {
+            const isEmergency = item.icon === "emergency";
+            const accent = isEmergency ? "#B81D1D" : "#2855FF";
+            return (
+              <Paper
+                key={item.id}
+                elevation={0}
+                sx={{
+                  p: 3,
+                  borderRadius: "16px",
+                  border: "1px solid #DCE7F5",
+                  bgcolor: "#F4F8FF",
+                  transition: "background-color 200ms ease, border-color 200ms ease, transform 200ms ease",
+                  "&:hover": {
+                    bgcolor: "#FFFFFF",
+                    borderColor: isEmergency ? "#F3B7B7" : "#2855FF",
+                    transform: "translateY(-2px)",
+                    "& .bench-icon": {
+                      bgcolor: accent,
+                      color: "#FFFFFF",
+                      borderColor: accent,
+                    },
+                  },
+                }}
               >
-                <BenchmarkIcon icon={item.icon} />
-              </span>
-              <h3 className="font-display text-base font-semibold text-[#101B36]">
-                {item.title}
-              </h3>
-              <p className="text-sm text-[#4B5B7C] leading-relaxed">{item.description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+                <Box
+                  className="bench-icon"
+                  sx={{
+                    width: 36,
+                    height: 36,
+                    borderRadius: "8px",
+                    bgcolor: "#FFFFFF",
+                    border: "1px solid #DCE7F5",
+                    color: accent,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    mb: 2,
+                    transition: "background-color 200ms ease, color 200ms ease, border-color 200ms ease",
+                  }}
+                >
+                  <BenchmarkIcon icon={item.icon} />
+                </Box>
+                <Typography
+                  component="h3"
+                  sx={{ fontFamily: "var(--font-display), sans-serif", fontSize: 16, fontWeight: 600, color: "#101B36", mb: 1 }}
+                >
+                  {item.title}
+                </Typography>
+                <Typography sx={{ fontSize: 13.5, lineHeight: 1.55, color: "#4B5B7C" }}>
+                  {item.description}
+                </Typography>
+              </Paper>
+            );
+          })}
+        </Box>
+      </Box>
+    </Box>
   );
 }
 
 export function FaqSection() {
-  return (
-    <section id="faq" className="py-16 sm:py-24 bg-[#F4F8FF]">
-      <div className="max-w-3xl mx-auto px-4 sm:px-8 space-y-10">
-        <div className="text-center space-y-3">
-          <p className="text-xs font-medium text-[#2855FF] font-mono tabular-nums">
-            05 FAQ
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#101B36]">
-            Clear answers on how MediAI works
-          </h2>
-        </div>
+  const [expanded, setExpanded] = useState<number | false>(0);
 
-        <div className="space-y-3">
+  return (
+    <Box component="section" id="faq" sx={{ py: { xs: 8, md: 11 }, bgcolor: "#F4F8FF" }}>
+      <Box className="max-w-3xl mx-auto px-4 sm:px-8 space-y-8">
+        <Box sx={{ textAlign: "center" }}>
+          <Typography
+            sx={{
+              fontFamily: "var(--font-mono), monospace",
+              fontSize: 12,
+              fontWeight: 500,
+              color: "#2855FF",
+              mb: 1.5,
+              fontVariantNumeric: "tabular-nums",
+            }}
+          >
+            05 FAQ
+          </Typography>
+          <Typography
+            component="h2"
+            sx={{
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: "clamp(28px, 3vw, 40px)",
+              fontWeight: 600,
+              lineHeight: 1.12,
+              letterSpacing: "-0.025em",
+              color: "#101B36",
+            }}
+          >
+            Clear answers on how MediAI works
+          </Typography>
+        </Box>
+
+        <Stack spacing={1.5}>
           {LANDING_FAQ_ITEMS.map((item, idx) => (
-            <details
+            <Accordion
               key={item.question}
-              open={idx === 0}
-              className="group rounded-xl bg-white border border-[#DCE7F5] p-5"
+              expanded={expanded === idx}
+              onChange={(_, isExp) => setExpanded(isExp ? idx : false)}
+              elevation={0}
+              disableGutters
+              sx={{
+                borderRadius: "14px !important",
+                border: "1px solid",
+                borderColor: expanded === idx ? "#2855FF" : "#DCE7F5",
+                bgcolor: "#FFFFFF",
+                overflow: "hidden",
+                transition: "border-color 200ms ease",
+                "&::before": { display: "none" },
+              }}
             >
-              <summary className="font-display text-base font-medium text-[#101B36] cursor-pointer list-none flex items-center justify-between gap-4">
-                <span>{item.question}</span>
-                <ChevronDown
-                  size={18}
-                  strokeWidth={1.6}
-                  className="text-[#4B5B7C] shrink-0 transition-transform duration-150 group-open:rotate-180"
-                />
-              </summary>
-              <p className="text-sm text-[#4B5B7C] leading-relaxed mt-3">{item.answer}</p>
-            </details>
+              <AccordionSummary
+                expandIcon={<ChevronDown size={18} strokeWidth={1.6} color="#4B5B7C" />}
+                sx={{
+                  px: 2.75,
+                  py: 1,
+                  "& .MuiAccordionSummary-content": { my: 1 },
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: "var(--font-display), sans-serif",
+                    fontSize: 15.5,
+                    fontWeight: 500,
+                    color: "#101B36",
+                  }}
+                >
+                  {item.question}
+                </Typography>
+              </AccordionSummary>
+              <AccordionDetails sx={{ px: 2.75, pt: 0, pb: 2.5 }}>
+                <Typography sx={{ fontSize: 14, lineHeight: 1.6, color: "#4B5B7C" }}>
+                  {item.answer}
+                </Typography>
+              </AccordionDetails>
+            </Accordion>
           ))}
-        </div>
-      </div>
-    </section>
+        </Stack>
+      </Box>
+    </Box>
   );
 }
