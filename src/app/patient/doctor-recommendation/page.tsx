@@ -54,12 +54,63 @@ export default function DoctorRecommendation() {
     setConsultationModalOpen(true);
   };
 
+  const loadRazorpayScript = () =>
+    new Promise((resolve) => {
+      if (typeof window !== 'undefined' && (window as any).Razorpay) {
+        resolve(true)
+        return
+      }
+      const script = document.createElement('script')
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js'
+      script.onload = () => resolve(true)
+      script.onerror = () => resolve(false)
+      document.body.appendChild(script)
+    })
+
+  const openRazorpayCheckout = (orderData: any) =>
+    new Promise<any>((resolve) => {
+      const options: any = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        amount: Math.round(Number(orderData.amount || 0) * 100),
+        currency: orderData.currency || 'INR',
+        name: 'MediAI',
+        description: 'Consultation Payment',
+        order_id: orderData.razorpayOrderId,
+        handler: (response: any) => resolve(response),
+        modal: { ondismiss: () => resolve(null) },
+        theme: { color: '#0d9488' }
+      }
+      const rzp = new (window as any).Razorpay(options)
+      rzp.open()
+    })
+
   const ensurePayment = async (featuresArray, doctorId, chatId) => {
     try {
       const { data } = await api.post("/payment/consultation", { features: featuresArray, doctorId, chatId });
-      if (data.success) {
-        console.log(`✅ Payment successful – ₹${data.amount}`);
+      if (data.success && !data.requiresPayment) {
+        console.log(`✅ Payment successful – ₹${data.data?.amount || data.amount}`);
         return true;
+      }
+      if (data.requiresPayment) {
+        const loaded = await loadRazorpayScript()
+        if (!loaded) {
+          alert('Failed to load Razorpay checkout')
+          return false
+        }
+        const response = await openRazorpayCheckout(data.data)
+        if (!response) return false
+        const verifyRes = await api.post("/payment/consultation", {
+          features: featuresArray,
+          doctorId,
+          chatId,
+          razorpay_order_id: response.razorpay_order_id,
+          razorpay_payment_id: response.razorpay_payment_id,
+          razorpay_signature: response.razorpay_signature
+        });
+        if (verifyRes.data.success) {
+          console.log(`✅ Payment successful – ₹${verifyRes.data.data?.amount}`);
+          return true;
+        }
       }
     } catch (err) {
       console.error("Payment error:", err);
