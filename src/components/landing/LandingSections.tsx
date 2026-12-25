@@ -156,6 +156,7 @@ const WORKSPACE_META = {
 export function EcosystemSection() {
   const [hoverId, setHoverId] = useState<"patient" | "doctor" | "hospital" | null>(null);
   const [scrollId, setScrollId] = useState<"patient" | "doctor" | "hospital">("patient");
+  const [targetScrollId, setTargetScrollId] = useState<"patient" | "doctor" | "hospital">("patient");
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
@@ -175,7 +176,7 @@ export function EcosystemSection() {
           const progress = Math.max(0, Math.min(1, (-rect.top + window.innerHeight * 0.14) / scrollable));
           const idx = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
           const nextId = ECOSYSTEM_WORKSPACES[idx].id;
-          setScrollId((prev) => (prev === nextId ? prev : nextId));
+          setTargetScrollId((prev) => (prev === nextId ? prev : nextId));
           return;
         }
 
@@ -193,7 +194,7 @@ export function EcosystemSection() {
             closestId = workspace.id;
           }
         }
-        setScrollId((prev) => (prev === closestId ? prev : closestId));
+        setTargetScrollId((prev) => (prev === closestId ? prev : closestId));
       });
     };
 
@@ -206,6 +207,19 @@ export function EcosystemSection() {
       window.removeEventListener("resize", updateActiveOnScroll);
     };
   }, []);
+
+  // Always step sequentially (01 -> 02 -> 03 or reverse) even during fast scrolling
+  useEffect(() => {
+    if (scrollId === targetScrollId) return;
+    const order: Array<"patient" | "doctor" | "hospital"> = ["patient", "doctor", "hospital"];
+    const curIdx = order.indexOf(scrollId);
+    const tgtIdx = order.indexOf(targetScrollId);
+    const nextIdx = tgtIdx > curIdx ? curIdx + 1 : curIdx - 1;
+    const timer = window.setTimeout(() => {
+      setScrollId(order[nextIdx]);
+    }, 220);
+    return () => window.clearTimeout(timer);
+  }, [scrollId, targetScrollId]);
 
   const activeId = hoverId ?? scrollId;
   const active = ECOSYSTEM_WORKSPACES.find((w) => w.id === activeId) ?? ECOSYSTEM_WORKSPACES[0];
