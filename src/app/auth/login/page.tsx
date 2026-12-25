@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, Suspense, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -27,7 +28,15 @@ function LoginContent() {
   const [needsOtp, setNeedsOtp] = useState(false);
   const [otp, setOtp] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
-  const { login } = useAuth();
+  const { login, token, role, authLoaded } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (authLoaded && token && role) {
+      const dashboard = role === "doctor" ? "/doctor/dashboard" : role === "admin" || role === "super_admin" ? "/admin/dashboard" : "/patient/dashboard";
+      router.replace(dashboard);
+    }
+  }, [authLoaded, token, role, router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
