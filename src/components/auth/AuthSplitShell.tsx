@@ -291,7 +291,7 @@ export default function AuthSplitShell({
                 gap: 0.75,
                 fontSize: 13,
                 fontWeight: 500,
-                color: "#FBAE05",
+                color: "#2fe0d0",
                 textDecoration: "none",
               }}
             >
@@ -431,7 +431,7 @@ export default function AuthSplitShell({
               fontFamily: "var(--font-inter-tight), sans-serif",
               fontSize: 14.5,
               fontWeight: 500,
-              color: "#FBAE05",
+              color: "#2fe0d0",
               textDecoration: "none",
               transition: "opacity 180ms ease, transform 180ms ease",
               "&:hover": { opacity: 0.85, transform: "translateX(-2px)" },
@@ -525,10 +525,10 @@ export default function AuthSplitShell({
                     border: 0,
                     p: 0,
                     cursor: "pointer",
-                    bgcolor: isActive ? "#FBAE05" : "rgba(255,255,255,0.55)",
+                    bgcolor: isActive ? "#2fe0d0" : "rgba(255,255,255,0.55)",
                     transition: "width 240ms cubic-bezier(0.22, 0.7, 0.2, 1), background-color 200ms ease",
                     "&:hover": {
-                      bgcolor: isActive ? "#FBAE05" : "rgba(255,255,255,0.85)",
+                      bgcolor: isActive ? "#2fe0d0" : "rgba(255,255,255,0.85)",
                     },
                   }}
                 />
