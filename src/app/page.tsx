@@ -76,31 +76,31 @@ export default function LandingPage() {
       const vh = Math.max(window.innerHeight, 1);
       const q = window.scrollY / vh;
 
-      const sRise = clamp((q - 0.69) / 0.74, 0, 1);
-      const yOff = 0.205 * Math.pow(1 - sRise, 2) * vh;
+      const sRise = clamp((q - 0.45) / 0.45, 0, 1);
+      const yOff = 0.16 * Math.pow(1 - sRise, 2) * vh;
       stmtEl.style.transform = `translateY(${yOff.toFixed(1)}px)`;
 
-      const pStmt = clamp((q - 0.56) / 2.03, 0, 1);
+      const pStmt = clamp((q - 0.45) / 0.95, 0, 1);
       paintRevealChars(
         stmtChars,
         pStmt,
-        0.16,
+        0.14,
         REVEAL_COLORS.ink,
         REVEAL_COLORS.accent,
         REVEAL_COLORS.white
       );
 
       const splitTop = splitEl.getBoundingClientRect().top;
-      const p2 = clamp((0.8 - splitTop / vh) / 0.65, 0, 1);
+      const p2 = clamp((0.92 - splitTop / vh) / 0.42, 0, 1);
       paintRevealChars(
         h2Chars,
         p2,
-        0.35,
+        0.28,
         REVEAL_COLORS.white,
         REVEAL_COLORS.darkAccent,
         REVEAL_COLORS.darkGhost
       );
-      setRowOn(p2 > 0.92);
+      setRowOn(p2 > 0.72);
 
       const shipP = clamp(1 - splitTop / vh, 0, 1);
       const scale = 1.08 - 0.08 * shipP;
@@ -326,7 +326,7 @@ export default function LandingPage() {
         </section>
 
         {/* Scene 2: Pinned Statement */}
-        <section id="statement" className="relative h-[306vh] -mt-[31vh] pointer-events-none">
+        <section id="statement" className="relative h-[190vh] -mt-[28vh] pointer-events-none">
           <div className="sticky top-0 h-screen">
             <p
               ref={stmtRef}
