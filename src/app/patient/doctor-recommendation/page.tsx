@@ -112,11 +112,8 @@ export default function DoctorRecommendation() {
           return true;
         }
       }
-    } catch (err: any) {
+    } catch (err) {
       console.error("Payment error:", err);
-      if (err?.response?.status === 401) {
-        window.location.href = "/auth/login";
-      }
     }
     return false;
   };
