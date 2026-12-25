@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import {
@@ -155,81 +155,17 @@ const WORKSPACE_META = {
 } as const;
 
 export function EcosystemSection() {
+  const [selectedId, setSelectedId] = useState<"patient" | "doctor" | "hospital">("patient");
   const [hoverId, setHoverId] = useState<"patient" | "doctor" | "hospital" | null>(null);
-  const [scrollId, setScrollId] = useState<"patient" | "doctor" | "hospital">("patient");
-  const [targetScrollId, setTargetScrollId] = useState<"patient" | "doctor" | "hospital">("patient");
-  const sectionRef = useRef<HTMLDivElement | null>(null);
-  const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  useEffect(() => {
-    let rafId = 0;
-    const updateActiveOnScroll = () => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = 0;
-        const container = sectionRef.current;
-        if (!container) return;
-
-        const rect = container.getBoundingClientRect();
-        const scrollable = rect.height - window.innerHeight * 0.72;
-
-        if (window.innerWidth >= 1024 && scrollable > 120) {
-          const progress = Math.max(0, Math.min(1, (-rect.top + window.innerHeight * 0.14) / scrollable));
-          const idx = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
-          const nextId = ECOSYSTEM_WORKSPACES[idx].id;
-          setTargetScrollId((prev) => (prev === nextId ? prev : nextId));
-          return;
-        }
-
-        const targetY = window.innerHeight * 0.5;
-        let closestId: "patient" | "doctor" | "hospital" = ECOSYSTEM_WORKSPACES[0].id;
-        let closestDist = Infinity;
-
-        for (const workspace of ECOSYSTEM_WORKSPACES) {
-          const el = rowRefs.current[workspace.id];
-          if (!el) continue;
-          const r = el.getBoundingClientRect();
-          const dist = Math.abs(r.top + r.height / 2 - targetY);
-          if (dist < closestDist) {
-            closestDist = dist;
-            closestId = workspace.id;
-          }
-        }
-        setTargetScrollId((prev) => (prev === closestId ? prev : closestId));
-      });
-    };
-
-    updateActiveOnScroll();
-    window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
-    window.addEventListener("resize", updateActiveOnScroll, { passive: true });
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", updateActiveOnScroll);
-      window.removeEventListener("resize", updateActiveOnScroll);
-    };
-  }, []);
-
-  // Always step sequentially (01 -> 02 -> 03 or reverse) even during fast scrolling
-  useEffect(() => {
-    if (scrollId === targetScrollId) return;
-    const order: Array<"patient" | "doctor" | "hospital"> = ["patient", "doctor", "hospital"];
-    const curIdx = order.indexOf(scrollId);
-    const tgtIdx = order.indexOf(targetScrollId);
-    const nextIdx = tgtIdx > curIdx ? curIdx + 1 : curIdx - 1;
-    const timer = window.setTimeout(() => {
-      setScrollId(order[nextIdx]);
-    }, 220);
-    return () => window.clearTimeout(timer);
-  }, [scrollId, targetScrollId]);
-
-  const activeId = hoverId ?? scrollId;
+  const activeId = hoverId ?? selectedId;
   const active = ECOSYSTEM_WORKSPACES.find((w) => w.id === activeId) ?? ECOSYSTEM_WORKSPACES[0];
   const meta = WORKSPACE_META[active.id];
   const ActiveIcon = meta.icon;
 
   return (
-    <Box ref={sectionRef} className="max-w-7xl mx-auto px-4 sm:px-8 lg:min-h-[195vh]">
-      <Box className="lg:sticky lg:top-[14vh]">
+    <Box className="max-w-7xl mx-auto px-4 sm:px-8">
+      <Box>
       <ScrollReveal direction="up">
       <Box sx={{ maxWidth: 640, mb: 5 }}>
         <Typography
@@ -281,10 +217,7 @@ export function EcosystemSection() {
                 <Box
                   component="button"
                   type="button"
-                  ref={(el: HTMLButtonElement | null) => {
-                    rowRefs.current[workspace.id] = el;
-                  }}
-                  onClick={() => setHoverId(workspace.id)}
+                  onClick={() => setSelectedId(workspace.id)}
                   onMouseEnter={() => setHoverId(workspace.id)}
                   onMouseLeave={() => setHoverId(null)}
                   sx={{
