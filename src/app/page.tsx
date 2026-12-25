@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUp } from "lucide-react";
 import { MotionConfig } from "framer-motion";
 import Logo from "@/components/shared/Logo";
+import Footer from "@/components/landing/Footer";
 import { GuestSosModal } from "@/components/emergency/GuestSosModal";
 import { FloatingEmergencyScanButton } from "@/components/emergency/FloatingEmergencyScanButton";
 import { BowlGlowCanvas } from "@/components/landing/BowlGlowCanvas";
@@ -231,58 +231,9 @@ export default function LandingPage() {
         </MotionConfig>
       </main>
 
-      <footer className="relative z-20 bg-[#101B36] text-white font-sans">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-14 space-y-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-5 space-y-4">
-              <Logo href="#hero" variant="light" />
-              <p className="text-sm text-[#C8D7EC] max-w-sm leading-relaxed">
-                One connected healthcare platform uniting patients, doctors, and hospitals through consultations, OCR records, and physician-approved documentation.
-              </p>
-            </div>
-
-            <div className="lg:col-span-3 space-y-2.5 text-sm">
-              <h3 className="font-medium text-[#55D8F2] text-xs mb-3">Sections</h3>
-              {LANDING_NAV_ITEMS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="block text-[#C8D7EC] hover:text-white transition-colors duration-150"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-
-            <div className="lg:col-span-4 space-y-2.5 text-sm">
-              <h3 className="font-medium text-[#55D8F2] text-xs mb-3">Access</h3>
-              <Link href="/login" className="block text-[#C8D7EC] hover:text-white transition-colors duration-150">
-                Sign in
-              </Link>
-              <Link href="/register" className="block text-[#C8D7EC] hover:text-white transition-colors duration-150">
-                Create account
-              </Link>
-              <Link href="/emergency-scan" className="block text-[#C8D7EC] hover:text-white transition-colors duration-150">
-                Emergency face scan
-              </Link>
-              <Link href="/testimonials" className="block text-[#C8D7EC] hover:text-white transition-colors duration-150">
-                Testimonials
-              </Link>
-            </div>
-          </div>
-
-          <div className="pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#C8D7EC]">
-            <span>© 2026 MediAI. All rights reserved.</span>
-            <a
-              href="#hero"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-white/20 hover:bg-white/10 text-white transition-colors duration-150"
-            >
-              <span>Back to top</span>
-              <ArrowUp size={14} strokeWidth={1.6} />
-            </a>
-          </div>
-        </div>
-      </footer>
+      <div className="relative z-20 bg-[#F0F1F3] pt-14 pb-2 px-4 overflow-hidden">
+        <Footer />
+      </div>
 
       <GuestSosModal />
       <FloatingEmergencyScanButton />

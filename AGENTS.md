@@ -198,6 +198,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/components/landing/BowlGlowCanvas.tsx`: Fixed `96×60` signed-distance-field canvas rendering the scroll-reactive sky-cyan bowl glow.
 - `src/components/landing/DarkSplitSection.tsx`: Compact light-theme 45/55 Clinical Workflow section using Material UI (`@mui/material`), three ruled rows, primary/secondary actions, and the realistic telemedicine consultation photograph.
 - `src/components/landing/EcosystemTrustShowcase.tsx`: 3D connected healthcare ecosystem installation with floating circular MediAI hub, hover-reactive glowing SVG pathways, and compact glass pins for Patient, Doctor, Records, and Hospital.
+- `src/components/landing/Footer.tsx`: Layered card landing footer with MediAI brand mark, social links, 3 directory columns, legal bar, and SVG-filtered `GlassText` (`#glass-effect`) MediAI wordmark.
 - `src/components/landing/LandingData.ts`: Typed data for landing navigation, ecosystem workspaces, verified specialists, benchmarks, and FAQ items.
 - `src/components/landing/LetterReveal.tsx`: Word-preserving character splitter and blur/color reveal painter for hero, statement, and dark-split headlines.
 - `src/components/landing/ScrollReveal.tsx`: Directional (`up`, `left`, `right`) `framer-motion` `whileInView` entrance wrapper with reduced-motion support.
