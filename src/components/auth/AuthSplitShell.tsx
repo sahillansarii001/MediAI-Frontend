@@ -289,13 +289,20 @@ export default function AuthSplitShell({
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 0.75,
-                fontSize: 13,
+                px: 1.5,
+                py: 0.65,
+                borderRadius: "999px",
+                bgcolor: "rgba(11, 29, 58, 0.72)",
+                backdropFilter: "blur(10px)",
+                border: "1px solid rgba(255, 255, 255, 0.18)",
+                fontSize: 12.5,
                 fontWeight: 500,
-                color: "#2fe0d0",
+                color: "#FFFFFF",
                 textDecoration: "none",
+                "& .back-arrow": { color: "#2fe0d0" },
               }}
             >
-              <ArrowLeft size={13} strokeWidth={1.8} />
+              <ArrowLeft className="back-arrow" size={13} strokeWidth={1.9} />
               Back to Website
             </Typography>
           </Stack>
@@ -427,17 +434,29 @@ export default function AuthSplitShell({
             sx={{
               display: "inline-flex",
               alignItems: "center",
-              gap: 0.75,
+              gap: 0.85,
+              px: 1.85,
+              py: 0.8,
+              borderRadius: "999px",
+              bgcolor: "rgba(11, 29, 58, 0.72)",
+              backdropFilter: "blur(10px)",
+              border: "1px solid rgba(255, 255, 255, 0.18)",
               fontFamily: "var(--font-inter-tight), sans-serif",
-              fontSize: 14.5,
+              fontSize: 13.5,
               fontWeight: 500,
-              color: "#2fe0d0",
+              color: "#FFFFFF",
               textDecoration: "none",
-              transition: "opacity 180ms ease, transform 180ms ease",
-              "&:hover": { opacity: 0.85, transform: "translateX(-2px)" },
+              transition: "background-color 180ms ease, border-color 180ms ease, transform 180ms ease",
+              "& .back-arrow": { color: "#2fe0d0", transition: "transform 180ms ease" },
+              "&:hover": {
+                bgcolor: "rgba(11, 29, 58, 0.9)",
+                borderColor: "rgba(47, 224, 208, 0.55)",
+                transform: "translateX(-2px)",
+                "& .back-arrow": { transform: "translateX(-2px)" },
+              },
             }}
           >
-            <ArrowLeft size={14} strokeWidth={1.8} />
+            <ArrowLeft className="back-arrow" size={14} strokeWidth={1.9} />
             Back to Website
           </Typography>
         </Stack>
