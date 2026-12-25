@@ -6,6 +6,11 @@ import {
   ChevronDown,
   FileCheck2,
   Hospital,
+  MessageSquare,
+  Mic,
+  MicOff,
+  Phone,
+  PhoneOff,
   Route,
   ScanText,
   ShieldAlert,
@@ -13,13 +18,17 @@ import {
   Stethoscope,
   User,
   Video,
+  VideoOff,
   ArrowRight,
 } from "lucide-react";
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
+import IconButton from "@mui/material/IconButton";
 import LinearProgress from "@mui/material/LinearProgress";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
+import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import {
   CLINICAL_BENCHMARKS,
@@ -484,103 +493,410 @@ export function EcosystemSection() {
 
 export function ConsultationPreviewSection() {
   const [mode, setMode] = useState<"HD video" | "HD voice" | "Live chat">("HD video");
+  const [micOn, setMicOn] = useState(true);
+  const [camOn, setCamOn] = useState(true);
+
+  const modes = [
+    { id: "HD video" as const, label: "Video", icon: Video },
+    { id: "HD voice" as const, label: "Voice", icon: Phone },
+    { id: "Live chat" as const, label: "Chat", icon: MessageSquare },
+  ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
-      <div className="max-w-2xl space-y-2">
-        <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#101B36]">
+    <Box className="max-w-7xl mx-auto px-4 sm:px-8">
+      <Box sx={{ maxWidth: 620, mb: 4 }}>
+        <Typography
+          component="h3"
+          sx={{
+            fontFamily: "var(--font-display), sans-serif",
+            fontSize: "clamp(26px, 2.6vw, 34px)",
+            fontWeight: 600,
+            letterSpacing: "-0.025em",
+            lineHeight: 1.15,
+            color: "#101B36",
+            mb: 1,
+          }}
+        >
           Every conversation brings care closer
-        </h3>
-        <p className="text-sm sm:text-base text-[#4B5B7C]">
+        </Typography>
+        <Typography sx={{ fontSize: 15, lineHeight: 1.55, color: "#4B5B7C" }}>
           Switch between HD video, voice, and live chat with patient records and notes in the same workspace.
-        </p>
-      </div>
+        </Typography>
+      </Box>
 
-      <div className="rounded-2xl bg-white border border-[#DCE7F5] p-4 sm:p-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-8 relative rounded-xl overflow-hidden border border-[#DCE7F5] bg-[#101B36]">
-            <img
+      <Paper
+        elevation={0}
+        sx={{
+          p: { xs: 2, sm: 3 },
+          borderRadius: "20px",
+          border: "1px solid #DCE7F5",
+          bgcolor: "#FFFFFF",
+        }}
+      >
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", lg: "1.65fr 1fr" },
+            gap: { xs: 2.5, lg: 3 },
+            alignItems: "stretch",
+          }}
+        >
+          {/* Video consultation stage */}
+          <Box
+            sx={{
+              position: "relative",
+              borderRadius: "14px",
+              overflow: "hidden",
+              border: "1px solid #DCE7F5",
+              bgcolor: "#0b1d3a",
+              minHeight: { xs: 300, lg: 396 },
+            }}
+          >
+            <Box
+              component="img"
               src="/landing/patient-consultation.jpg"
               alt="Patient in an HD video consultation"
-              className="w-full h-80 lg:h-[380px] object-cover"
+              sx={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                opacity: mode === "HD video" && camOn ? 1 : 0.22,
+                filter: mode === "HD video" && camOn ? "none" : "blur(6px)",
+                transition: "opacity 320ms ease, filter 320ms ease",
+              }}
             />
-            <div className="absolute top-4 right-4 w-28 sm:w-36 rounded-lg overflow-hidden border-2 border-white bg-white">
-              <img
+
+            {/* Voice / camera-off quiet overlay */}
+            {(mode !== "HD video" || !camOn) && (
+              <Stack
+                spacing={1}
+                sx={{
+                  position: "absolute",
+                  inset: 0,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "#FFFFFF",
+                  zIndex: 1,
+                }}
+              >
+                <Box
+                  sx={{
+                    width: 56,
+                    height: 56,
+                    borderRadius: "9999px",
+                    bgcolor: "rgba(255,255,255,0.12)",
+                    border: "1px solid rgba(255,255,255,0.22)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  {mode === "Live chat" ? (
+                    <MessageSquare size={22} strokeWidth={1.5} />
+                  ) : (
+                    <Phone size={22} strokeWidth={1.5} />
+                  )}
+                </Box>
+                <Typography sx={{ fontSize: 14, fontWeight: 500 }}>
+                  {mode === "Live chat"
+                    ? "Chat session active"
+                    : !camOn && mode === "HD video"
+                    ? "Camera paused"
+                    : "HD voice connected"}
+                </Typography>
+              </Stack>
+            )}
+
+            {/* Doctor picture-in-picture */}
+            <Paper
+              elevation={0}
+              sx={{
+                position: "absolute",
+                top: 14,
+                right: 14,
+                zIndex: 2,
+                width: { xs: 108, sm: 136 },
+                borderRadius: "10px",
+                overflow: "hidden",
+                border: "1px solid rgba(255,255,255,0.85)",
+                bgcolor: "#FFFFFF",
+              }}
+            >
+              <Box
+                component="img"
                 src="/landing/doctor-marcus-vance.jpg"
                 alt="Dr. Marcus Vance picture-in-picture"
-                className="w-full h-20 sm:h-24 object-cover"
+                sx={{ width: "100%", height: { xs: 72, sm: 88 }, objectFit: "cover", display: "block" }}
               />
-              <div className="px-2 py-1 text-xs font-medium text-[#101B36] truncate">
+              <Typography
+                sx={{
+                  px: 1.25,
+                  py: 0.6,
+                  fontSize: 11.5,
+                  fontWeight: 500,
+                  color: "#101B36",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
                 Dr. M. Vance
-              </div>
-            </div>
+              </Typography>
+            </Paper>
 
-            <div className="absolute bottom-4 inset-x-4 flex flex-wrap items-center justify-between gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-white/95 text-[#101B36] text-xs font-medium inline-flex items-center gap-2 font-mono tabular-nums">
-                <span className="h-2 w-2 rounded-full bg-[#16865D]" />
-                <span>{mode} · 12:44</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="px-3 py-1.5 rounded-lg bg-white/95 text-[#101B36] text-xs font-medium">
-                  Mic on
-                </span>
-                <span className="px-3 py-1.5 rounded-lg bg-white/95 text-[#101B36] text-xs font-medium">
-                  Camera on
-                </span>
-                <span className="px-3 py-1.5 rounded-lg bg-[#FF4545] text-white text-xs font-medium">
-                  End
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-4 rounded-xl bg-[#F4F8FF] border border-[#DCE7F5] p-5 flex flex-col justify-between gap-5">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#DCE7F5]">
-                <span className="font-display text-base font-semibold text-[#101B36]">
-                  Elena Martinez
-                </span>
-                <span className="px-2.5 py-0.5 rounded-md bg-[#EAF5FF] text-[#1A42DB] text-xs font-mono tabular-nums">
-                  BP 122/78
-                </span>
-              </div>
-
-              <div className="space-y-3 text-sm">
-                <div className="p-3 rounded-lg bg-white border border-[#DCE7F5] text-[#101B36]">
-                  <span className="text-xs font-medium text-[#1A42DB] block mb-1">
-                    Patient
-                  </span>
-                  My heart feels like it races for 20 seconds on stairs.
-                </div>
-                <div className="p-3 rounded-lg bg-[#EAF5FF] border border-[#DCE7F5] text-[#101B36]">
-                  <span className="text-xs font-medium text-[#262A72] block mb-1">
-                    Dr. Vance
-                  </span>
-                  Thanks for sharing. Let us review your November ECG and schedule a Holter check.
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 pt-3 border-t border-[#DCE7F5]" role="group" aria-label="Consultation mode">
-              {(["HD video", "HD voice", "Live chat"] as const).map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  onClick={() => setMode(item)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer ${
-                    mode === item
-                      ? "bg-[#2855FF] text-white"
-                      : "bg-white border border-[#DCE7F5] text-[#101B36] hover:border-[#2855FF]"
-                  }`}
+            {/* Bottom call control bar */}
+            <Box
+              sx={{
+                position: "absolute",
+                left: 14,
+                right: 14,
+                bottom: 14,
+                zIndex: 2,
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 1.25,
+              }}
+            >
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{
+                  alignItems: "center",
+                  px: 1.5,
+                  py: 0.85,
+                  borderRadius: "999px",
+                  bgcolor: "rgba(11, 29, 58, 0.78)",
+                  backdropFilter: "blur(12px)",
+                  border: "1px solid rgba(255, 255, 255, 0.14)",
+                  color: "#FFFFFF",
+                }}
+              >
+                <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#2fe0d0" }} />
+                <Typography
+                  sx={{
+                    fontFamily: "var(--font-mono), monospace",
+                    fontSize: 11.5,
+                    fontVariantNumeric: "tabular-nums",
+                  }}
                 >
-                  {item.replace("HD ", "").replace("Live ", "")}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+                  {mode} · 12:44
+                </Typography>
+              </Stack>
+
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{
+                  alignItems: "center",
+                  p: 0.6,
+                  borderRadius: "999px",
+                  bgcolor: "rgba(11, 29, 58, 0.78)",
+                  backdropFilter: "blur(12px)",
+                  border: "1px solid rgba(255, 255, 255, 0.14)",
+                }}
+              >
+                <Tooltip title={micOn ? "Mute microphone" : "Unmute microphone"}>
+                  <IconButton
+                    size="small"
+                    onClick={() => setMicOn((prev) => !prev)}
+                    aria-label={micOn ? "Mute microphone" : "Unmute microphone"}
+                    sx={{
+                      width: 34,
+                      height: 34,
+                      color: micOn ? "#FFFFFF" : "#0b1d3a",
+                      bgcolor: micOn ? "rgba(255,255,255,0.12)" : "#FFFFFF",
+                      transition: "background-color 180ms ease, transform 160ms ease",
+                      "&:hover": {
+                        bgcolor: micOn ? "rgba(255,255,255,0.22)" : "#EAF5FF",
+                        transform: "translateY(-1px)",
+                      },
+                    }}
+                  >
+                    {micOn ? <Mic size={16} strokeWidth={1.6} /> : <MicOff size={16} strokeWidth={1.6} />}
+                  </IconButton>
+                </Tooltip>
+
+                <Tooltip title={camOn ? "Turn off camera" : "Turn on camera"}>
+                  <IconButton
+                    size="small"
+                    onClick={() => setCamOn((prev) => !prev)}
+                    aria-label={camOn ? "Turn off camera" : "Turn on camera"}
+                    sx={{
+                      width: 34,
+                      height: 34,
+                      color: camOn ? "#FFFFFF" : "#0b1d3a",
+                      bgcolor: camOn ? "rgba(255,255,255,0.12)" : "#FFFFFF",
+                      transition: "background-color 180ms ease, transform 160ms ease",
+                      "&:hover": {
+                        bgcolor: camOn ? "rgba(255,255,255,0.22)" : "#EAF5FF",
+                        transform: "translateY(-1px)",
+                      },
+                    }}
+                  >
+                    {camOn ? <Video size={16} strokeWidth={1.6} /> : <VideoOff size={16} strokeWidth={1.6} />}
+                  </IconButton>
+                </Tooltip>
+
+                <Tooltip title="End consultation">
+                  <IconButton
+                    component={Link}
+                    href="/register"
+                    size="small"
+                    aria-label="End consultation"
+                    sx={{
+                      width: 40,
+                      height: 34,
+                      borderRadius: "999px",
+                      color: "#FFFFFF",
+                      bgcolor: "#D92D20",
+                      transition: "background-color 180ms ease, transform 160ms ease",
+                      "&:hover": {
+                        bgcolor: "#B42318",
+                        transform: "translateY(-1px)",
+                      },
+                    }}
+                  >
+                    <PhoneOff size={16} strokeWidth={1.6} />
+                  </IconButton>
+                </Tooltip>
+              </Stack>
+            </Box>
+          </Box>
+
+          {/* Right clinical notes & segmented mode switcher */}
+          <Box
+            sx={{
+              borderRadius: "14px",
+              bgcolor: "#F4F8FF",
+              border: "1px solid #DCE7F5",
+              p: 2.5,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              gap: 2.5,
+            }}
+          >
+            <Box>
+              <Stack
+                direction="row"
+                sx={{ alignItems: "baseline", justifyContent: "space-between", pb: 1.75 }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: "var(--font-display), sans-serif",
+                    fontSize: 16,
+                    fontWeight: 600,
+                    color: "#101B36",
+                  }}
+                >
+                  Elena Martinez
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: "var(--font-mono), monospace",
+                    fontSize: 11.5,
+                    color: "#4B5B7C",
+                    fontVariantNumeric: "tabular-nums",
+                  }}
+                >
+                  BP 122/78
+                </Typography>
+              </Stack>
+
+              <Divider sx={{ borderColor: "#DCE7F5", mb: 2 }} />
+
+              <Stack spacing={1.5}>
+                <Box
+                  sx={{
+                    p: 1.75,
+                    borderRadius: "10px",
+                    bgcolor: "#FFFFFF",
+                    border: "1px solid #DCE7F5",
+                  }}
+                >
+                  <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#4B5B7C", mb: 0.5 }}>
+                    Patient
+                  </Typography>
+                  <Typography sx={{ fontSize: 13.5, lineHeight: 1.5, color: "#101B36" }}>
+                    My heart feels like it races for 20 seconds on stairs.
+                  </Typography>
+                </Box>
+
+                <Box
+                  sx={{
+                    p: 1.75,
+                    borderRadius: "10px",
+                    bgcolor: "#EAF5FF",
+                    border: "1px solid #DCE7F5",
+                  }}
+                >
+                  <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#2855FF", mb: 0.5 }}>
+                    Dr. Vance
+                  </Typography>
+                  <Typography sx={{ fontSize: 13.5, lineHeight: 1.5, color: "#101B36" }}>
+                    Thanks for sharing. Let us review your November ECG and schedule a Holter check.
+                  </Typography>
+                </Box>
+              </Stack>
+            </Box>
+
+            {/* Segmented mode switcher matching portal pill aesthetic */}
+            <Box>
+              <Divider sx={{ borderColor: "#DCE7F5", mb: 2 }} />
+              <Stack
+                direction="row"
+                role="group"
+                aria-label="Consultation mode"
+                sx={{
+                  p: 0.5,
+                  borderRadius: "999px",
+                  bgcolor: "#FFFFFF",
+                  border: "1px solid #DCE7F5",
+                  gap: 0.5,
+                }}
+              >
+                {modes.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = mode === item.id;
+                  return (
+                    <Button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setMode(item.id)}
+                      startIcon={<Icon size={14} strokeWidth={1.6} />}
+                      disableElevation
+                      sx={{
+                        flex: 1,
+                        borderRadius: "999px",
+                        py: 0.8,
+                        px: 1.25,
+                        fontFamily: "var(--font-inter-tight), sans-serif",
+                        fontSize: 13,
+                        fontWeight: 500,
+                        textTransform: "none",
+                        bgcolor: isActive ? "#0b1d3a" : "transparent",
+                        color: isActive ? "#FFFFFF" : "#4B5B7C",
+                        transition: "background-color 220ms ease, color 220ms ease, transform 160ms ease",
+                        "&:hover": {
+                          bgcolor: isActive ? "#142d56" : "#F4F8FF",
+                          color: isActive ? "#FFFFFF" : "#0b1d3a",
+                        },
+                      }}
+                    >
+                      {item.label}
+                    </Button>
+                  );
+                })}
+              </Stack>
+            </Box>
+          </Box>
+        </Box>
+      </Paper>
+    </Box>
   );
 }
 
