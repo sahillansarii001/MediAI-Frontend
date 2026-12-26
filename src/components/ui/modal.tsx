@@ -1,4 +1,7 @@
+"use client"
+
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { cn } from "@/lib/utils"
 import { X } from "lucide-react"
 
@@ -11,32 +14,55 @@ export interface ModalProps {
 }
 
 function Modal({ isOpen, onClose, title, children, className }: ModalProps) {
-  if (!isOpen) return null;
+  const [mounted, setMounted] = React.useState(false)
 
-  return (
-    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  React.useEffect(() => {
+    if (!isOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose()
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [isOpen, onClose])
+
+  if (!isOpen || !mounted) return null
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] bg-[#0b1d3a]/45 backdrop-blur-xs flex items-center justify-center p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
+    >
       <div
+        role="dialog"
+        aria-modal="true"
         className={cn(
-          "bg-white rounded-xl shadow-lg w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]",
+          "bg-white rounded-2xl border border-[#DCE7F5] shadow-[0_24px_64px_-16px_rgba(11,29,58,0.32)] w-full max-w-lg overflow-hidden flex flex-col max-h-[90dvh]",
           className
         )}
       >
-        <div className="flex items-center justify-between p-4 border-b border-slate-200">
-          <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#EEF3FA] shrink-0">
+          <h2 className="text-lg font-semibold text-[#0b1d3a]">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1 rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+            className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="p-4 overflow-y-auto">
+        <div className="p-5 overflow-y-auto">
           {children}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
