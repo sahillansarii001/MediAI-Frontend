@@ -155,7 +155,7 @@ export default function AdminLayout({ children }) {
   }
 
   return (
-    <div className="flex h-screen bg-[#2855FF] overflow-hidden">
+    <div className="flex h-screen bg-[#1B3A8A] overflow-hidden">
       <Sidebar role={role === 'super_admin' ? 'super_admin' : 'admin'} />
       <div className="flex flex-col flex-1 overflow-hidden bg-[#F8FAFF] sm:rounded-l-[28px] shadow-[-12px_0_32px_-14px_rgba(8,20,40,0.4)]">
         <Topbar role={role === 'super_admin' ? 'super_admin' : 'admin'} />

@@ -106,7 +106,7 @@ export function Sidebar({ role }) {
   const toggleMobile = () => setMobileOpen(!mobileOpen)
 
   const sidebarClass = cn(
-    "fixed inset-y-0 left-0 z-50 flex flex-col bg-[#2855FF] text-white transition-all duration-300 ease-in-out sm:relative",
+    "fixed inset-y-0 left-0 z-50 flex flex-col bg-[#1B3A8A] text-white transition-all duration-300 ease-in-out sm:relative",
     collapsed ? "w-20" : "w-64",
     mobileOpen ? "translate-x-0" : "-translate-x-full sm:translate-x-0"
   )
