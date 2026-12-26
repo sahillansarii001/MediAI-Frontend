@@ -27,8 +27,8 @@
   --foreground: #101B36;
   --hal-ink: #0b1d3a;
   --hal-ink-2: #1d2f4f;
-  --hal-accent: #5b7cf0;
-  --hal-dot: #2fe0d0;
+  --hal-accent: #2855FF;
+  --hal-dot: #55D8F2;
   --hal-panel: #0e1f3d;
   --hal-panel-line: rgba(255, 255, 255, 0.12);
   --hal-gut: clamp(20px, 5.7vw, 82px);
@@ -105,7 +105,7 @@ body {
   height: 42px;
   padding: 0 46px 0 18px;
   border-radius: 999px;
-  background: var(--hal-ink);
+  background: var(--color-cobalt);
   color: #fff;
   font-size: 13.5px;
   font-weight: 500;
@@ -116,8 +116,9 @@ body {
 }
 
 .hal-btn:hover {
+  background: var(--color-cobalt-hover);
   transform: translateY(-1.5px);
-  box-shadow: 0 14px 28px -12px rgba(11, 29, 58, 0.45);
+  box-shadow: 0 14px 28px -12px rgba(40, 85, 255, 0.45);
 }
 
 .hal-btn:active {
@@ -134,7 +135,7 @@ body {
   height: 10px;
   border-radius: 999px;
   background: var(--hal-dot);
-  box-shadow: 0 0 10px rgba(47, 224, 208, 0.7);
+  box-shadow: 0 0 10px rgba(85, 216, 242, 0.75);
   display: flex;
   align-items: center;
   justify-content: center;
