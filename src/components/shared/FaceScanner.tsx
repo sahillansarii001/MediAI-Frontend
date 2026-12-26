@@ -216,16 +216,20 @@ export default function FaceScanner({
             >
               <Box
                 sx={{
+                  position: "relative",
+                  overflow: "hidden",
                   width: 176,
                   height: 208,
                   borderRadius: "9999px",
                   border: "2px solid",
                   borderColor: isScanning ? "#2855FF" : "rgba(40, 85, 255, 0.65)",
-                  bgcolor: isScanning ? "rgba(47, 224, 208, 0.08)" : "transparent",
+                  bgcolor: isScanning ? "rgba(40, 85, 255, 0.08)" : "transparent",
                   transform: isScanning ? "scale(1.04)" : "scale(1)",
                   transition: "all 250ms ease",
                 }}
-              />
+              >
+                <div className="scan-beam" />
+              </Box>
             </Box>
           </>
         )}
@@ -238,6 +242,7 @@ export default function FaceScanner({
               alt="Captured face"
               sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
             />
+            {isScanning && <div className="scan-beam" />}
             <Box
               sx={{
                 position: "absolute",
