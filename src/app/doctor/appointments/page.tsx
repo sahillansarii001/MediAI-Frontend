@@ -184,7 +184,7 @@ export default function DoctorAppointments() {
                         <Button 
                           onClick={() => handleStatusChange(apt._id, 'approved_pending_payment')} 
                           size="sm" 
-                          className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium shadow-sm"
+                          className="bg-[#2855FF] hover:bg-[#1E44D9] text-white font-medium shadow-sm"
                         >
                           Approve
                         </Button>

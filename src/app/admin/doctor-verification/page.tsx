@@ -176,7 +176,7 @@ export default function DoctorVerification() {
 
                   {canVerify && (
                     <div className="flex lg:flex-col justify-center gap-2 lg:border-l border-slate-100 lg:pl-6">
-                      <Button onClick={() => handleVerify(doc._id, 'approved')} className="flex-1 bg-emerald-600 hover:bg-emerald-700 gap-2">
+                      <Button onClick={() => handleVerify(doc._id, 'approved')} className="flex-1 bg-[#2855FF] hover:bg-[#1E44D9] gap-2">
                         <CheckCircle2 className="h-4 w-4" /> Approve
                       </Button>
                       <Button onClick={() => handleVerify(doc._id, 'rejected')} variant="danger" className="flex-1 bg-white text-red-600 border border-red-200 hover:bg-red-50 gap-2">

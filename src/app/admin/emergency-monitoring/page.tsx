@@ -369,7 +369,7 @@ export default function EmergencyMonitoring() {
                        {emergency.status !== 'resolved' && (
                          <Button
                            onClick={() => handleUpdateStatus(emergency._id, 'resolved')}
-                           className="w-full h-10 gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm font-semibold"
+                           className="w-full h-10 gap-2 bg-[#2855FF] hover:bg-[#1E44D9] text-white shadow-sm font-semibold"
                          >
                            <Check className="h-4 w-4" /> Mark Resolved
                          </Button>

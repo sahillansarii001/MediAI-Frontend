@@ -16,7 +16,7 @@ function SuccessContent() {
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <Card className="w-full max-w-md shadow-xl border-0 overflow-hidden">
-        <div className="bg-emerald-500 p-8 text-center text-white">
+        <div className="bg-[#2855FF] p-8 text-center text-white">
           <div className="flex justify-center mb-6">
             <div className="bg-white/20 p-4 rounded-full">
               <CheckCircle2 className="w-12 h-12 text-white" />

@@ -547,7 +547,7 @@ export default function DoctorChatSession() {
                       <div className="flex justify-between items-start">
                         <p className="text-xs font-bold text-slate-800 truncate pr-1">{c.patient?.fullName}</p>
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="bg-emerald-500 text-white text-[9px] px-2.5 py-0.5 rounded-full font-bold capitalize shadow-sm">
+                          <span className="bg-[#2855FF] text-white text-[9px] px-2.5 py-0.5 rounded-full font-bold capitalize shadow-sm">
                             {c.status}
                           </span>
                           <button
@@ -833,12 +833,12 @@ export default function DoctorChatSession() {
         ) : (
           <Card className="border-slate-200 bg-white shadow-lg flex-1 overflow-hidden flex flex-col min-h-0 relative">
             {/* Header */}
-            <div className="bg-slate-900 text-white px-4 py-3 shrink-0 flex justify-between items-center gap-2 overflow-hidden rounded-t-[inherit]">
+            <div className="bg-[#1B3A8A] text-white px-4 py-3 shrink-0 flex justify-between items-center gap-2 overflow-hidden rounded-t-[inherit]">
               <h4 className="font-bold text-base flex items-center gap-2 tracking-wide whitespace-nowrap truncate">
-                <FileText className="h-4 w-4 text-blue-400 shrink-0" /> <span className="truncate">Clinical Report</span>
+                <FileText className="h-4 w-4 text-blue-200 shrink-0" /> <span className="truncate">Clinical Report</span>
               </h4>
               {report && (
-                <Badge className={`whitespace-nowrap shrink-0 ${report.status === 'Sent to Patient' ? 'bg-emerald-500 hover:bg-emerald-600 text-[10px] px-2 py-0.5' : 'bg-amber-500 hover:bg-amber-600 text-[10px] px-2 py-0.5'}`}>
+                <Badge className={`whitespace-nowrap shrink-0 ${report.status === 'Sent to Patient' ? 'bg-[#2855FF] hover:bg-[#1E44D9] text-[10px] px-2 py-0.5' : 'bg-amber-500 hover:bg-amber-600 text-[10px] px-2 py-0.5'}`}>
                   {report.status}
                 </Badge>
               )}

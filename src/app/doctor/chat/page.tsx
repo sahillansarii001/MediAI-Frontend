@@ -77,7 +77,7 @@ export default function DoctorChatDashboard() {
                     <div className="flex justify-between items-start">
                       <p className="text-xs font-bold text-slate-800 truncate pr-1">{c.patient?.fullName}</p>
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="bg-emerald-500 text-white text-[9px] px-2.5 py-0.5 rounded-full font-bold capitalize shadow-sm">
+                        <span className="bg-[#2855FF] text-white text-[9px] px-2.5 py-0.5 rounded-full font-bold capitalize shadow-sm">
                           {c.status}
                         </span>
                         <button
