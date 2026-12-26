@@ -4,23 +4,27 @@ import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Modal } from "@/components/ui/modal"
 import {
-  HeartPulse,
   Activity,
   Calendar,
-  CalendarCheck,
   AlertTriangle,
   FileText,
-  Pill,
   Stethoscope,
   ArrowUpRight,
-  Bell,
   ChevronRight,
-  Droplet,
   Plus,
   ShieldAlert,
   UserCheck,
 } from "lucide-react"
 import Link from "next/link"
+import Box from "@mui/material/Box"
+import Divider from "@mui/material/Divider"
+import List from "@mui/material/List"
+import ListItemButton from "@mui/material/ListItemButton"
+import ListItemIcon from "@mui/material/ListItemIcon"
+import ListItemText from "@mui/material/ListItemText"
+import Paper from "@mui/material/Paper"
+import Stack from "@mui/material/Stack"
+import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import { useAuth } from "@/context/AuthContext"
@@ -176,285 +180,500 @@ export default function PatientDashboard() {
   const patientDisplayName = currentUser.fullName || currentUser.firstName || "Patient"
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300">
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
       {/* Clean Header Bar */}
       <DashboardReveal delay={0}>
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#2855FF] mb-1">
-            Patient Health Workspace
-          </p>
-          <h1 className="font-display text-2xl sm:text-[30px] font-bold tracking-tight text-[#0b1d3a]">
-            Welcome back, {String(patientDisplayName || "Patient")}
-          </h1>
-          <p className="text-sm text-[#4B5B7C] mt-0.5">
-            Track your vital signs, upcoming doctor consultations, medicine schedule, and clinical reports.
-          </p>
-        </div>
+        <Stack
+          direction={{ xs: "column", lg: "row" }}
+          spacing={2}
+          sx={{ alignItems: { lg: "center" }, justifyContent: "space-between" }}
+        >
+          <Box>
+            <Typography
+              component="h1"
+              sx={{
+                fontFamily: "var(--font-display), sans-serif",
+                fontSize: { xs: "24px", sm: "28px" },
+                fontWeight: 600,
+                letterSpacing: "-0.02em",
+                color: "#0b1d3a",
+                lineHeight: 1.2,
+              }}
+            >
+              Health overview
+            </Typography>
+            <Typography sx={{ fontSize: "13.5px", color: "#4B5B7C", mt: 0.5 }}>
+              {String(patientDisplayName || "Patient")} — vitals, consultations, medicine schedule, and clinical reports
+            </Typography>
+          </Box>
 
-        <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap sm:flex-nowrap shrink-0">
-          <button
-            type="button"
-            onClick={() => setIsManualModalOpen(true)}
-            className="dash-btn inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#0b1d3a] hover:border-[#2855FF] hover:text-[#2855FF] cursor-pointer shadow-2xs whitespace-nowrap"
-          >
-            <Plus className="w-3.5 h-3.5 text-[#2855FF]" />
-            Log Vitals
-          </button>
-          <Link
-            href="/patient/symptom-checker"
-            className="dash-btn inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#2855FF] hover:bg-[#1E44D9] text-white text-xs font-semibold shadow-xs whitespace-nowrap"
-          >
-            <Activity className="w-3.5 h-3.5 text-white" />
-            Start AI Checkup
-          </Link>
-          <Link
-            href="/patient/emergency"
-            className="dash-btn inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#FFF0F0] border border-[#F7CACA] text-xs font-semibold text-[#B81D1D] hover:bg-[#FFE3E3] whitespace-nowrap"
-          >
-            <AlertTriangle className="w-3.5 h-3.5" />
-            Emergency SOS
-          </Link>
-        </div>
-      </div>
+          <Stack direction="row" spacing={1} sx={{ flexWrap: { xs: "wrap", sm: "nowrap" }, alignItems: "center", flexShrink: 0 }}>
+            <button
+              type="button"
+              onClick={() => setIsManualModalOpen(true)}
+              className="dash-btn inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-white border border-[#DCE7F5] text-xs font-medium text-[#0b1d3a] hover:border-[#2855FF] hover:text-[#2855FF] cursor-pointer whitespace-nowrap"
+            >
+              <Plus className="w-3.5 h-3.5 text-[#2855FF]" />
+              Log vitals
+            </button>
+            <Link
+              href="/patient/symptom-checker"
+              className="dash-btn inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#2855FF] hover:bg-[#1E44D9] text-white text-xs font-medium whitespace-nowrap"
+            >
+              <Activity className="w-3.5 h-3.5 text-white" />
+              Symptom checker
+            </Link>
+            <Link
+              href="/patient/emergency"
+              className="dash-btn inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#FFF5F5] border border-[#F7CACA] text-xs font-medium text-[#B81D1D] hover:bg-[#FFE3E3] whitespace-nowrap"
+            >
+              <AlertTriangle className="w-3.5 h-3.5" />
+              Emergency SOS
+            </Link>
+          </Stack>
+        </Stack>
       </DashboardReveal>
 
-      {/* 4 Vital Metric KPI Cards */}
-      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-        <DashboardReveal delay={0.05}>
-        <div className="dash-card rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] h-full">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold text-[#4B5B7C]">Resting Heart Rate</span>
-            <div className="dash-icon w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center">
-              <HeartPulse className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-2xl sm:text-3xl font-bold text-[#0b1d3a] tabular-nums">
-            {latestVitals?.heartRate ? `${latestVitals.heartRate}` : "--"}
-            <span className="text-xs font-medium text-[#64748B] ml-1.5">bpm</span>
-          </div>
-          <p className="text-xs mt-1.5 font-medium text-[#4B5B7C]">
-            {latestVitals?.heartRate
-              ? latestVitals.heartRate >= 60 && latestVitals.heartRate <= 100
-                ? "Normal resting pulse"
-                : "Outside 60–100 bpm range"
-              : "No records submitted yet"}
-          </p>
-        </div>
-        </DashboardReveal>
+      {/* Unified 4-Column Vitals & Visits Strip */}
+      <DashboardReveal delay={0.05}>
+        <Paper
+          elevation={0}
+          sx={{
+            borderRadius: "16px",
+            border: "1px solid #DCE7F5",
+            bgcolor: "#FFFFFF",
+            overflow: "hidden",
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" },
+          }}
+        >
+          {/* Heart Rate */}
+          <Box
+            sx={{
+              p: 2.5,
+              borderBottom: { xs: "1px solid #EEF3FA", lg: "none" },
+              borderRight: { sm: "1px solid #EEF3FA" },
+            }}
+          >
+            <Typography sx={{ fontSize: "12px", fontWeight: 500, color: "#4B5B7C", mb: 1 }}>
+              Resting heart rate
+            </Typography>
+            <Typography
+              sx={{
+                fontSize: "28px",
+                fontWeight: 600,
+                color: "#0b1d3a",
+                lineHeight: 1.15,
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              {latestVitals?.heartRate ? `${latestVitals.heartRate}` : "--"}
+              <Box component="span" sx={{ fontSize: "12px", fontWeight: 500, color: "#64748B", ml: 0.75 }}>
+                bpm
+              </Box>
+            </Typography>
+            <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mt: 1 }}>
+              <Box
+                sx={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: "999px",
+                  bgcolor: latestVitals?.heartRate && (latestVitals.heartRate < 60 || latestVitals.heartRate > 100) ? "#D97706" : "#2855FF",
+                }}
+              />
+              <Typography sx={{ fontSize: "12px", color: "#64748B" }}>
+                {latestVitals?.heartRate
+                  ? latestVitals.heartRate >= 60 && latestVitals.heartRate <= 100
+                    ? "Normal resting pulse"
+                    : "Outside 60–100 bpm"
+                  : "No records yet"}
+              </Typography>
+            </Stack>
+          </Box>
 
-        <DashboardReveal delay={0.1}>
-        <div className="dash-card rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] h-full">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold text-[#4B5B7C]">Blood Pressure</span>
-            <div className="dash-icon w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center">
-              <Activity className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-2xl sm:text-3xl font-bold text-[#0b1d3a] tabular-nums">
-            {latestVitals?.systolicBP && latestVitals?.diastolicBP
-              ? `${latestVitals.systolicBP}/${latestVitals.diastolicBP}`
-              : "--"}
-            <span className="text-xs font-medium text-[#64748B] ml-1.5">mmHg</span>
-          </div>
-          <p className="text-xs mt-1.5 font-medium text-[#4B5B7C]">
-            {latestVitals?.systolicBP
-              ? latestVitals.systolicBP <= 125
-                ? "Optimal pressure"
-                : "Elevated systolic reading"
-              : "Regular checks recommended"}
-          </p>
-        </div>
-        </DashboardReveal>
+          {/* Blood Pressure */}
+          <Box
+            sx={{
+              p: 2.5,
+              borderBottom: { xs: "1px solid #EEF3FA", lg: "none" },
+              borderRight: { lg: "1px solid #EEF3FA" },
+            }}
+          >
+            <Typography sx={{ fontSize: "12px", fontWeight: 500, color: "#4B5B7C", mb: 1 }}>
+              Blood pressure
+            </Typography>
+            <Typography
+              sx={{
+                fontSize: "28px",
+                fontWeight: 600,
+                color: "#0b1d3a",
+                lineHeight: 1.15,
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              {latestVitals?.systolicBP && latestVitals?.diastolicBP
+                ? `${latestVitals.systolicBP}/${latestVitals.diastolicBP}`
+                : "--"}
+              <Box component="span" sx={{ fontSize: "12px", fontWeight: 500, color: "#64748B", ml: 0.75 }}>
+                mmHg
+              </Box>
+            </Typography>
+            <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mt: 1 }}>
+              <Box
+                sx={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: "999px",
+                  bgcolor: latestVitals?.systolicBP && latestVitals.systolicBP > 125 ? "#D97706" : "#2855FF",
+                }}
+              />
+              <Typography sx={{ fontSize: "12px", color: "#64748B" }}>
+                {latestVitals?.systolicBP
+                  ? latestVitals.systolicBP <= 125
+                    ? "Optimal pressure"
+                    : "Elevated systolic"
+                  : "Regular checks recommended"}
+              </Typography>
+            </Stack>
+          </Box>
 
-        <DashboardReveal delay={0.15}>
-        <div className="dash-card rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] h-full">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold text-[#4B5B7C]">Blood Oxygen (SpO2)</span>
-            <div className="dash-icon w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center">
-              <Droplet className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-2xl sm:text-3xl font-bold text-[#0b1d3a] tabular-nums">
-            {latestVitals?.oxygenLevel ? `${latestVitals.oxygenLevel}` : "--"}
-            <span className="text-xs font-medium text-[#64748B] ml-1.5">%</span>
-          </div>
-          <p className="text-xs mt-1.5 font-medium text-[#4B5B7C]">
-            {latestVitals?.oxygenLevel
-              ? latestVitals.oxygenLevel >= 95
-                ? "Healthy oxygenation"
-                : "Low oxygenation"
-              : "Pulse oximeter reading"}
-          </p>
-        </div>
-        </DashboardReveal>
+          {/* Blood Oxygen */}
+          <Box
+            sx={{
+              p: 2.5,
+              borderBottom: { xs: "1px solid #EEF3FA", sm: "none" },
+              borderRight: { sm: "1px solid #EEF3FA" },
+            }}
+          >
+            <Typography sx={{ fontSize: "12px", fontWeight: 500, color: "#4B5B7C", mb: 1 }}>
+              Blood oxygen (SpO2)
+            </Typography>
+            <Typography
+              sx={{
+                fontSize: "28px",
+                fontWeight: 600,
+                color: "#0b1d3a",
+                lineHeight: 1.15,
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              {latestVitals?.oxygenLevel ? `${latestVitals.oxygenLevel}` : "--"}
+              <Box component="span" sx={{ fontSize: "12px", fontWeight: 500, color: "#64748B", ml: 0.75 }}>
+                %
+              </Box>
+            </Typography>
+            <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mt: 1 }}>
+              <Box
+                sx={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: "999px",
+                  bgcolor: latestVitals?.oxygenLevel && latestVitals.oxygenLevel < 95 ? "#D97706" : "#2855FF",
+                }}
+              />
+              <Typography sx={{ fontSize: "12px", color: "#64748B" }}>
+                {latestVitals?.oxygenLevel
+                  ? latestVitals.oxygenLevel >= 95
+                    ? "Healthy oxygenation"
+                    : "Low oxygenation"
+                  : "Pulse oximeter"}
+              </Typography>
+            </Stack>
+          </Box>
 
-        <DashboardReveal delay={0.2}>
-        <Link href="/patient/appointments" className="block h-full">
-          <div className="dash-card rounded-2xl bg-white border border-[#DCE7F5] p-5 shadow-2xs hover:border-[#2855FF] h-full">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-[#4B5B7C]">Upcoming Visits</span>
-              <div className="dash-icon w-9 h-9 rounded-xl bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center">
-                <Calendar className="w-4 h-4" />
-              </div>
-            </div>
-            <div className="text-2xl sm:text-3xl font-bold text-[#0b1d3a] tabular-nums">
-              {upcomingAppointments.length}
-            </div>
-            <p className="text-xs mt-1.5 font-semibold text-[#2855FF]">
-              {upcomingAppointments.length > 0
-                ? `Next: ${new Date(upcomingAppointments[0].date).toLocaleDateString("en-US", {
-                    month: "short",
-                    day: "numeric",
-                  })}`
-                : "Schedule a consultation →"}
-            </p>
-          </div>
-        </Link>
-        </DashboardReveal>
-      </div>
+          {/* Upcoming Visits */}
+          <Link href="/patient/appointments" className="block group">
+            <Box
+              sx={{
+                p: 2.5,
+                height: "100%",
+                transition: "background-color 160ms ease",
+                "&:hover": { bgcolor: "#F8FAFF" },
+              }}
+            >
+              <Typography sx={{ fontSize: "12px", fontWeight: 500, color: "#4B5B7C", mb: 1 }}>
+                Upcoming visits
+              </Typography>
+              <Typography
+                sx={{
+                  fontSize: "28px",
+                  fontWeight: 600,
+                  color: "#0b1d3a",
+                  lineHeight: 1.15,
+                  fontVariantNumeric: "tabular-nums",
+                }}
+              >
+                {upcomingAppointments.length}
+              </Typography>
+              <Typography sx={{ fontSize: "12px", fontWeight: 500, color: "#2855FF", mt: 1 }}>
+                {upcomingAppointments.length > 0
+                  ? `Next: ${new Date(upcomingAppointments[0].date).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                    })}`
+                  : "Schedule a consultation →"}
+              </Typography>
+            </Box>
+          </Link>
+        </Paper>
+      </DashboardReveal>
 
-      {/* Main 2-Column Clinical Workspace */}
-      <div className="grid gap-6 grid-cols-1 lg:grid-cols-12">
-        {/* Left Column (7 cols): Upcoming Consultations + Clinical Reports */}
-        <div className="lg:col-span-7 space-y-6">
+      {/* Main Asymmetric Workspace (7 / 5) */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", lg: "7fr 5fr" },
+          gap: 2.5,
+          alignItems: "start",
+        }}
+      >
+        {/* Left Column: Upcoming Consultations + Clinical Reports */}
+        <Stack spacing={2.5}>
           {/* Upcoming Consultations */}
-          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 sm:p-6 shadow-2xs">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-base font-semibold text-[#0b1d3a] flex items-center gap-2">
-                <CalendarCheck className="w-4 h-4 text-[#2855FF]" />
-                Upcoming Consultations
-              </h2>
+          <Paper
+            elevation={0}
+            sx={{
+              borderRadius: "16px",
+              border: "1px solid #DCE7F5",
+              bgcolor: "#FFFFFF",
+              p: 2.5,
+            }}
+          >
+            <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 2 }}>
+              <Typography
+                component="h2"
+                sx={{
+                  fontFamily: "var(--font-display), sans-serif",
+                  fontSize: "15px",
+                  fontWeight: 600,
+                  color: "#0b1d3a",
+                }}
+              >
+                Upcoming consultations
+              </Typography>
               <Link
                 href="/patient/appointments"
-                className="text-xs font-semibold text-[#2855FF] hover:underline inline-flex items-center gap-0.5"
+                className="text-xs font-medium text-[#2855FF] hover:underline inline-flex items-center gap-0.5"
               >
                 View all <ChevronRight className="w-3.5 h-3.5" />
               </Link>
-            </div>
+            </Stack>
 
             {upcomingAppointments.length === 0 ? (
-              <div className="flex flex-col items-center justify-center text-center py-7 border border-dashed border-[#DCE7F5] rounded-xl bg-[#F8FAFF]">
-                <Calendar className="w-7 h-7 text-[#898D94] mb-2" />
-                <p className="text-xs text-[#4B5B7C] font-medium mb-3">
-                  No upcoming consultations scheduled
-                </p>
+              <Stack
+                direction={{ xs: "column", sm: "row" }}
+                spacing={2}
+                sx={{
+                  p: 2,
+                  borderRadius: "10px",
+                  bgcolor: "#F8FAFF",
+                  border: "1px solid #EEF3FA",
+                  alignItems: { sm: "center" },
+                  justifyContent: "space-between",
+                }}
+              >
+                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+                  <Calendar className="w-4 h-4 text-[#64748B] shrink-0" />
+                  <Typography sx={{ fontSize: "13px", color: "#4B5B7C" }}>
+                    No upcoming consultations scheduled
+                  </Typography>
+                </Stack>
                 <Link href="/patient/doctor-recommendation">
-                  <Button size="sm" variant="outline" className="text-xs h-8 rounded-full">
-                    Find a Doctor
+                  <Button size="sm" variant="outline" className="text-xs h-8 rounded-lg shrink-0">
+                    Find a doctor
                   </Button>
                 </Link>
-              </div>
+              </Stack>
             ) : (
-              <div className="space-y-3">
+              <Stack spacing={1}>
                 {upcomingAppointments.slice(0, 4).map((appt) => (
-                  <div
+                  <Box
                     key={appt._id}
-                    className="p-3.5 rounded-xl bg-[#F8FAFF] border border-[#DCE7F5] hover:border-[#2855FF] transition-colors flex items-center justify-between gap-3"
+                    sx={{
+                      p: 1.5,
+                      borderRadius: "10px",
+                      bgcolor: "#F8FAFF",
+                      border: "1px solid #EEF3FA",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 1.5,
+                    }}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-lg bg-[#EAF5FF] text-[#2855FF] flex items-center justify-center shrink-0">
+                    <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", minWidth: 0 }}>
+                      <Box
+                        sx={{
+                          width: 34,
+                          height: 34,
+                          borderRadius: "8px",
+                          bgcolor: "#EAF1FF",
+                          color: "#2855FF",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          flexShrink: 0,
+                        }}
+                      >
                         <Stethoscope className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#0b1d3a] truncate">
+                      </Box>
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography sx={{ fontSize: "13.5px", fontWeight: 500, color: "#0b1d3a" }} noWrap>
                           {appt.doctor?.fullName
                             ? formatDoctorName(appt.doctor.fullName)
                             : "Doctor Consultation"}
-                        </p>
-                        <p className="text-xs text-[#4B5B7C] truncate">
+                        </Typography>
+                        <Typography sx={{ fontSize: "12px", color: "#4B5B7C" }} noWrap>
                           {appt.doctor?.specialization || "Specialist"} • {appt.time}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#2855FF] shrink-0 tabular-nums">
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    <Typography
+                      sx={{
+                        fontSize: "12px",
+                        fontWeight: 500,
+                        color: "#2855FF",
+                        fontVariantNumeric: "tabular-nums",
+                        flexShrink: 0,
+                      }}
+                    >
                       {new Date(appt.date).toLocaleDateString("en-US", {
                         month: "short",
                         day: "numeric",
                       })}
-                    </span>
-                  </div>
+                    </Typography>
+                  </Box>
                 ))}
-              </div>
+              </Stack>
             )}
-          </div>
+          </Paper>
 
-          {/* Physician-Approved Clinical Reports */}
-          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 sm:p-6 shadow-2xs">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-base font-semibold text-[#0b1d3a] flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#2855FF]" />
-                Clinical Reports
-              </h2>
+          {/* Clinical Reports */}
+          <Paper
+            elevation={0}
+            sx={{
+              borderRadius: "16px",
+              border: "1px solid #DCE7F5",
+              bgcolor: "#FFFFFF",
+              p: 2.5,
+            }}
+          >
+            <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 2 }}>
+              <Typography
+                component="h2"
+                sx={{
+                  fontFamily: "var(--font-display), sans-serif",
+                  fontSize: "15px",
+                  fontWeight: 600,
+                  color: "#0b1d3a",
+                }}
+              >
+                Clinical reports
+              </Typography>
               <Link
                 href="/patient/reports"
-                className="text-xs font-semibold text-[#2855FF] hover:underline inline-flex items-center gap-0.5"
+                className="text-xs font-medium text-[#2855FF] hover:underline inline-flex items-center gap-0.5"
               >
                 View all <ChevronRight className="w-3.5 h-3.5" />
               </Link>
-            </div>
+            </Stack>
 
             {reports.length === 0 ? (
-              <div className="text-center py-7 border border-dashed border-[#DCE7F5] rounded-xl bg-[#F8FAFF]">
-                <p className="text-xs text-[#4B5B7C] font-medium">
+              <Box
+                sx={{
+                  p: 2,
+                  borderRadius: "10px",
+                  bgcolor: "#F8FAFF",
+                  border: "1px solid #EEF3FA",
+                  textAlign: "center",
+                }}
+              >
+                <Typography sx={{ fontSize: "13px", color: "#4B5B7C" }}>
                   No physician-approved reports issued yet
-                </p>
-              </div>
+                </Typography>
+              </Box>
             ) : (
-              <div className="space-y-3">
+              <Stack spacing={1}>
                 {reports.slice(0, 3).map((report) => (
                   <Link
                     key={report._id}
                     href="/patient/reports"
-                    className="block p-3.5 rounded-xl bg-[#F8FAFF] border border-[#DCE7F5] hover:border-[#2855FF] transition-colors"
+                    className="dash-row block p-3 rounded-[10px] bg-[#F8FAFF] border border-[#EEF3FA] hover:border-[#2855FF]"
                   >
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <p className="text-sm font-semibold text-[#0b1d3a] truncate">
+                    <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 1 }}>
+                      <Typography sx={{ fontSize: "13.5px", fontWeight: 500, color: "#0b1d3a" }} noWrap>
                         {report.diagnosis || "Consultation Report"}
-                      </p>
-                      <ArrowUpRight className="w-4 h-4 text-[#4B5B7C] shrink-0" />
-                    </div>
-                    <p className="text-xs text-[#4B5B7C]">
+                      </Typography>
+                      <ArrowUpRight className="w-4 h-4 text-[#64748B] shrink-0" />
+                    </Stack>
+                    <Typography sx={{ fontSize: "12px", color: "#4B5B7C", mt: 0.25 }}>
                       {report.doctor?.fullName
                         ? formatDoctorName(report.doctor.fullName)
                         : "Attending Physician"}{" "}
                       • {new Date(report.createdAt).toLocaleDateString()}
-                    </p>
+                    </Typography>
                   </Link>
                 ))}
-              </div>
+              </Stack>
             )}
-          </div>
-        </div>
+          </Paper>
+        </Stack>
 
-        {/* Right Column (5 cols): Medicine Schedule, Clinical Tools & Recent Alerts */}
-        <div className="lg:col-span-5 space-y-6">
+        {/* Right Column: Medicine Schedule, Quick Tools & Recent Notifications */}
+        <Stack spacing={2.5}>
           {/* Medicine Schedule */}
-          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 sm:p-6 shadow-2xs">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-base font-semibold text-[#0b1d3a] flex items-center gap-2">
-                <Pill className="w-4 h-4 text-[#2855FF]" />
-                Medicine Schedule
-              </h2>
+          <Paper
+            elevation={0}
+            sx={{
+              borderRadius: "16px",
+              border: "1px solid #DCE7F5",
+              bgcolor: "#FFFFFF",
+              p: 2.5,
+            }}
+          >
+            <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 2 }}>
+              <Typography
+                component="h2"
+                sx={{
+                  fontFamily: "var(--font-display), sans-serif",
+                  fontSize: "15px",
+                  fontWeight: 600,
+                  color: "#0b1d3a",
+                }}
+              >
+                Medicine schedule
+              </Typography>
               <Link
                 href="/patient/reminders"
-                className="text-xs font-semibold text-[#2855FF] hover:underline"
+                className="text-xs font-medium text-[#2855FF] hover:underline"
               >
                 Manage
               </Link>
-            </div>
+            </Stack>
 
             {reminders.length === 0 ? (
-              <div className="text-center py-6 border border-dashed border-[#DCE7F5] rounded-xl bg-[#F8FAFF]">
-                <p className="text-xs text-[#4B5B7C] mb-3">No active medicine reminders</p>
+              <Stack
+                direction="row"
+                sx={{
+                  p: 2,
+                  borderRadius: "10px",
+                  bgcolor: "#F8FAFF",
+                  border: "1px solid #EEF3FA",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 1.5,
+                }}
+              >
+                <Typography sx={{ fontSize: "13px", color: "#4B5B7C" }}>
+                  No active reminders
+                </Typography>
                 <Link href="/patient/reminders">
-                  <Button size="sm" variant="outline" className="text-xs h-8 rounded-full">
-                    Add Reminder
+                  <Button size="sm" variant="outline" className="text-xs h-8 rounded-lg">
+                    Add reminder
                   </Button>
                 </Link>
-              </div>
+              </Stack>
             ) : (
-              <div className="space-y-2.5">
+              <Stack spacing={1}>
                 {reminders.slice(0, 3).map((rem) => {
                   const rawName = String(rem.medicineName || rem.name || "").trim();
                   const formattedName = rawName
@@ -465,104 +684,184 @@ export default function PatientDashboard() {
                     .filter(Boolean)
                     .join(" • ");
                   return (
-                    <div
+                    <Box
                       key={rem._id}
-                      className="p-3.5 rounded-xl bg-[#F8FAFF] border border-[#DCE7F5] flex items-center justify-between gap-3"
+                      sx={{
+                        p: 1.5,
+                        borderRadius: "10px",
+                        bgcolor: "#F8FAFF",
+                        border: "1px solid #EEF3FA",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: 1.5,
+                      }}
                     >
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#0b1d3a] truncate">
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography sx={{ fontSize: "13.5px", fontWeight: 500, color: "#0b1d3a" }} noWrap>
                           {formattedName}
-                        </p>
+                        </Typography>
                         {scheduleDetails && (
-                          <p className="text-xs text-[#4B5B7C] truncate">
+                          <Typography sx={{ fontSize: "12px", color: "#4B5B7C" }} noWrap>
                             {scheduleDetails}
-                          </p>
+                          </Typography>
                         )}
-                      </div>
-                      <span className="px-2.5 py-1 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#2855FF] shrink-0 tabular-nums">
+                      </Box>
+                      <Typography
+                        sx={{
+                          fontSize: "12px",
+                          fontWeight: 600,
+                          color: "#2855FF",
+                          fontVariantNumeric: "tabular-nums",
+                          flexShrink: 0,
+                        }}
+                      >
                         {rem.time || "Daily"}
-                      </span>
-                    </div>
+                      </Typography>
+                    </Box>
                   );
                 })}
-              </div>
+              </Stack>
             )}
-          </div>
+          </Paper>
 
-          {/* Clinical Services Panel */}
-          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 sm:p-6 text-[#0b1d3a] shadow-2xs">
-            <h2 className="font-display text-base font-semibold mb-4">Clinical Services</h2>
-            <div className="grid grid-cols-2 gap-3">
-              <Link
-                href="/patient/symptom-checker"
-                className="p-3.5 rounded-xl bg-[#F4F8FF] hover:bg-[#EAF5FF] border border-[#DCE7F5] hover:border-[#2855FF] transition-colors flex flex-col gap-1.5"
+          {/* Clinical Tools List */}
+          <Paper
+            elevation={0}
+            sx={{
+              borderRadius: "16px",
+              border: "1px solid #DCE7F5",
+              bgcolor: "#FFFFFF",
+              overflow: "hidden",
+            }}
+          >
+            <Box sx={{ px: 2.5, pt: 2, pb: 1.25 }}>
+              <Typography
+                component="h2"
+                sx={{
+                  fontFamily: "var(--font-display), sans-serif",
+                  fontSize: "15px",
+                  fontWeight: 600,
+                  color: "#0b1d3a",
+                }}
               >
-                <Activity className="w-4 h-4 text-[#2855FF]" />
-                <span className="text-xs font-semibold text-[#0b1d3a]">Symptom Checker</span>
-              </Link>
-              <Link
-                href="/patient/prescription-ocr"
-                className="p-3.5 rounded-xl bg-[#F4F8FF] hover:bg-[#EAF5FF] border border-[#DCE7F5] hover:border-[#2855FF] transition-colors flex flex-col gap-1.5"
-              >
-                <FileText className="w-4 h-4 text-[#2855FF]" />
-                <span className="text-xs font-semibold text-[#0b1d3a]">Scan Prescription</span>
-              </Link>
-              <Link
-                href="/patient/doctor-recommendation"
-                className="p-3.5 rounded-xl bg-[#F4F8FF] hover:bg-[#EAF5FF] border border-[#DCE7F5] hover:border-[#2855FF] transition-colors flex flex-col gap-1.5"
-              >
-                <UserCheck className="w-4 h-4 text-[#2855FF]" />
-                <span className="text-xs font-semibold text-[#0b1d3a]">Find Specialists</span>
-              </Link>
-              <Link
-                href="/patient/emergency"
-                className="p-3.5 rounded-xl bg-[#FFF5F5] hover:bg-[#FFE3E3] border border-[#F7CACA] transition-colors flex flex-col gap-1.5"
-              >
-                <ShieldAlert className="w-4 h-4 text-[#B81D1D]" />
-                <span className="text-xs font-semibold text-[#B81D1D]">SOS Dispatch</span>
-              </Link>
-            </div>
-          </div>
+                Clinical tools
+              </Typography>
+            </Box>
+            <Divider sx={{ borderColor: "#EEF3FA" }} />
+            <List disablePadding sx={{ p: 1 }}>
+              {[
+                { label: "Symptom checker", href: "/patient/symptom-checker", icon: Activity, emergency: false },
+                { label: "Scan prescription", href: "/patient/prescription-ocr", icon: FileText, emergency: false },
+                { label: "Find specialists", href: "/patient/doctor-recommendation", icon: UserCheck, emergency: false },
+                { label: "Emergency SOS", href: "/patient/emergency", icon: ShieldAlert, emergency: true },
+              ].map((tool) => {
+                const Icon = tool.icon;
+                return (
+                  <ListItemButton
+                    key={tool.href}
+                    component={Link}
+                    href={tool.href}
+                    sx={{
+                      borderRadius: "10px",
+                      px: 1.5,
+                      py: 1,
+                      gap: 1.25,
+                      "&:hover": {
+                        bgcolor: tool.emergency ? "#FFF5F5" : "#F4F8FF",
+                      },
+                    }}
+                  >
+                    <ListItemIcon sx={{ minWidth: 24, color: tool.emergency ? "#B81D1D" : "#4B5B7C" }}>
+                      <Icon size={16} strokeWidth={1.6} />
+                    </ListItemIcon>
+                    <ListItemText
+                      primary={tool.label}
+                      slotProps={{
+                        primary: {
+                          sx: {
+                            fontSize: "13.5px",
+                            fontWeight: 500,
+                            color: tool.emergency ? "#B81D1D" : "#0b1d3a",
+                          },
+                        },
+                      }}
+                      sx={{ my: 0 }}
+                    />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#898D94]" />
+                  </ListItemButton>
+                );
+              })}
+            </List>
+          </Paper>
 
-          {/* Recent Alerts */}
-          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 sm:p-6 shadow-2xs">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-base font-semibold text-[#0b1d3a] flex items-center gap-2">
-                <Bell className="w-4 h-4 text-[#2855FF]" />
-                Recent Notifications
-              </h2>
+          {/* Recent Notifications */}
+          <Paper
+            elevation={0}
+            sx={{
+              borderRadius: "16px",
+              border: "1px solid #DCE7F5",
+              bgcolor: "#FFFFFF",
+              p: 2.5,
+            }}
+          >
+            <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 1.5 }}>
+              <Typography
+                component="h2"
+                sx={{
+                  fontFamily: "var(--font-display), sans-serif",
+                  fontSize: "15px",
+                  fontWeight: 600,
+                  color: "#0b1d3a",
+                }}
+              >
+                Recent notifications
+              </Typography>
               <Link
                 href="/patient/notifications"
-                className="text-xs font-semibold text-[#2855FF] hover:underline"
+                className="text-xs font-medium text-[#2855FF] hover:underline"
               >
                 View all
               </Link>
-            </div>
+            </Stack>
 
             {notifications && notifications.slice(0, 3).length > 0 ? (
-              <div className="space-y-2.5">
+              <Stack spacing={1}>
                 {notifications.slice(0, 3).map((notif) => (
-                  <div
+                  <Box
                     key={notif._id}
-                    className="p-3 rounded-xl bg-[#F8FAFF] border border-[#DCE7F5] text-xs"
+                    sx={{
+                      p: 1.5,
+                      borderRadius: "10px",
+                      bgcolor: "#F8FAFF",
+                      border: "1px solid #EEF3FA",
+                    }}
                   >
-                    <p className="font-semibold text-[#0b1d3a]">{notif.title}</p>
-                    <p className="text-[#4B5B7C] mt-0.5 line-clamp-1">{notif.message}</p>
-                    <p className="text-[10px] text-[#898D94] mt-1">
-                      {new Date(notif.createdAt).toLocaleTimeString([], {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </p>
-                  </div>
+                    <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 1 }}>
+                      <Typography sx={{ fontSize: "13px", fontWeight: 500, color: "#0b1d3a" }} noWrap>
+                        {notif.title}
+                      </Typography>
+                      <Typography sx={{ fontSize: "11px", color: "#64748B", fontVariantNumeric: "tabular-nums", flexShrink: 0 }}>
+                        {new Date(notif.createdAt).toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                      </Typography>
+                    </Stack>
+                    <Typography sx={{ fontSize: "12px", color: "#4B5B7C", mt: 0.25 }} noWrap>
+                      {notif.message}
+                    </Typography>
+                  </Box>
                 ))}
-              </div>
+              </Stack>
             ) : (
-              <p className="text-xs text-[#898D94] text-center py-4">No recent alerts</p>
+              <Typography sx={{ fontSize: "12.5px", color: "#64748B", textAlign: "center", py: 1.5 }}>
+                No recent alerts
+              </Typography>
             )}
-          </div>
-        </div>
-      </div>
+          </Paper>
+        </Stack>
+      </Box>
 
       {/* Manual Vitals Modal */}
       <Modal
@@ -694,6 +993,6 @@ export default function PatientDashboard() {
           </div>
         </form>
       </Modal>
-    </div>
+    </Box>
   )
 }
