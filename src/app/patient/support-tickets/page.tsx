@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Plus, MessageCircle, Clock, CheckCircle2, AlertCircle, Trash2, Send } from "lucide-react"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
+import { PageHeader } from "@/components/shared/PageHeader"
 
 export default function PatientSupportTickets() {
   const [tickets, setTickets] = useState([])
@@ -93,18 +94,20 @@ export default function PatientSupportTickets() {
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Support Tickets</h1>
-          <p className="text-slate-500">Need help? Submit a ticket and our team will assist you.</p>
-        </div>
-        <Button
-          onClick={() => setShowForm(!showForm)}
-          className={showForm ? "bg-slate-100 text-slate-600 hover:bg-slate-200" : "bg-blue-600 hover:bg-blue-700"}
-        >
-          {showForm ? "Cancel" : <><Plus className="h-4 w-4 mr-2" /> New Ticket</>}
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Help & Support"
+        title="Support Tickets"
+        description="Need help? Submit a ticket and our team will assist you."
+        actions={
+          <Button
+            variant={showForm ? "outline" : "cobalt"}
+            onClick={() => setShowForm(!showForm)}
+            className="rounded-full px-5"
+          >
+            {showForm ? "Cancel" : <><Plus className="h-4 w-4 mr-2" /> New Ticket</>}
+          </Button>
+        }
+      />
 
       {showForm && (
         <Card className="animate-in fade-in slide-in-from-top-4 duration-300">

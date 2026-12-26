@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Bell, XCircle, CalendarCheck, CheckCircle, AlertCircle, Trash2 } from "lucide-react"
 import Link from "next/link"
 import api from "@/lib/apiClient"
+import { PageHeader } from "@/components/shared/PageHeader"
 
 export default function NotificationsPage() {
   const [notifications, setNotifications] = useState([])
@@ -102,21 +103,22 @@ export default function NotificationsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Notifications</h1>
-          <p className="text-slate-500">Stay updated with your appointments and health updates.</p>
-        </div>
-        {notifications.some(n => !n.isRead) && (
-          <Button variant="outline" onClick={handleMarkAllAsRead}>
-            Mark All as Read
-          </Button>
-        )}
-      </div>
+    <div className="space-y-6 max-w-5xl mx-auto">
+      <PageHeader
+        eyebrow="Inbox & Alerts"
+        title="Notifications"
+        description="Stay updated with your appointments and health updates."
+        actions={
+          notifications.some(n => !n.isRead) ? (
+            <Button variant="outline" className="rounded-full" onClick={handleMarkAllAsRead}>
+              Mark All as Read
+            </Button>
+          ) : undefined
+        }
+      />
 
       {/* Filter Tabs */}
-      <div className="flex bg-slate-100 p-1 rounded-lg self-start">
+      <div className="flex bg-[#F4F8FF] border border-[#DCE7F5] p-1 rounded-xl w-fit">
         <button
           onClick={() => setFilter("all")}
           className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${filter === "all" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"}`}

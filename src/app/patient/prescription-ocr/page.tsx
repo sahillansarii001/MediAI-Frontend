@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Upload, ScanLine, FileText, CheckCircle2, Clock, AlertCircle, AlertTriangle, Edit2 } from "lucide-react"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
+import { PageHeader } from "@/components/shared/PageHeader"
 
 export default function PrescriptionOCR() {
   const [uploadState, setUploadState] = useState("idle") // idle, scanning, complete
@@ -103,10 +104,11 @@ export default function PrescriptionOCR() {
         accept="image/*,application/pdf"
       />
 
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Prescription Scanner</h1>
-        <p className="text-slate-500">Advanced OCR with AI Fallback. Extracts structured data even from messy handwriting.</p>
-      </div>
+      <PageHeader
+        eyebrow="Prescription Scanner"
+        title="Scan Prescription"
+        description="Upload handwritten or printed prescriptions to extract structured medication schedules."
+      />
 
       <div className="grid md:grid-cols-2 gap-6">
         {/* Upload Section */}

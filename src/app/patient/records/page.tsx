@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Heart, Activity, Droplet, AlertTriangle, FileText, Download, User, Calendar, Trash2 } from "lucide-react"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
+import { PageHeader } from "@/components/shared/PageHeader"
 
 export default function HealthRecords() {
   const [user, setUser] = useState(null)
@@ -107,16 +108,17 @@ export default function HealthRecords() {
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Health Records</h1>
-          <p className="text-slate-500">Your complete medical history and vitals.</p>
-        </div>
-        <Button variant="outline" className="gap-2 border-slate-200 text-slate-700">
-          <Download className="h-4 w-4" /> Export All
-        </Button>
-      </div>
+    <div className="space-y-6 max-w-6xl mx-auto">
+      <PageHeader
+        eyebrow="Medical Vault"
+        title="Health Records"
+        description="Your complete medical history, vitals, and uploaded documents."
+        actions={
+          <Button variant="outline" className="gap-2 rounded-full">
+            <Download className="h-4 w-4" /> Export All
+          </Button>
+        }
+      />
 
       <div className="grid md:grid-cols-3 gap-6">
         {/* Left Column: Vitals & Basic Info */}

@@ -9,6 +9,7 @@ import { FileText, Download, Activity, CheckCircle2, AlertCircle, Clock, Eye, Ca
 import api from "@/lib/apiClient"
 import { jsPDF } from "jspdf"
 import { formatDoctorName } from "@/lib/utils"
+import { PageHeader } from "@/components/shared/PageHeader"
 
 export default function HealthReports() {
   const [reports, setReports] = useState([])
@@ -135,12 +136,11 @@ export default function HealthReports() {
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto pb-10">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Health Reports</h1>
-          <p className="text-slate-500">View and download your medical records and AI-generated summaries.</p>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Clinical Records"
+        title="Health Reports"
+        description="View and download your medical records and physician-approved summaries."
+      />
 
       <div className="grid gap-4">
         {isLoading ? (

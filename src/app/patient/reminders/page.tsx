@@ -8,6 +8,7 @@ import { Modal } from "@/components/ui/modal"
 import { Bell, Plus, Check, X, Clock, Settings2, Moon, Sun, Sunrise, Trash2, Edit2 } from "lucide-react"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
+import { PageHeader } from "@/components/shared/PageHeader"
 
 export default function MedicineReminders() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
@@ -171,25 +172,30 @@ export default function MedicineReminders() {
   const nextReminder = pendingReminders.length > 0 ? pendingReminders[0] : null
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Medicine Reminders</h1>
-          <p className="text-slate-500">Manage your daily medication schedule.</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" size="icon">
-            <Settings2 className="h-5 w-5 text-slate-600" />
-          </Button>
-          <Button className="gap-2" onClick={() => {
-            setEditingId(null)
-            setFormData({ medicineName: "", time: "", period: "Morning", instructions: "" })
-            setIsAddModalOpen(true)
-          }}>
-            <Plus className="h-4 w-4" /> Add Reminder
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-6 max-w-5xl mx-auto">
+      <PageHeader
+        eyebrow="Medication Schedule"
+        title="Medicine Reminders"
+        description="Manage your daily medication schedule."
+        actions={
+          <>
+            <Button variant="outline" size="icon" className="rounded-full">
+              <Settings2 className="h-4 w-4 text-[#4B5B7C]" />
+            </Button>
+            <Button
+              variant="cobalt"
+              className="gap-2 rounded-full px-5"
+              onClick={() => {
+                setEditingId(null)
+                setFormData({ medicineName: "", time: "", period: "Morning", instructions: "" })
+                setIsAddModalOpen(true)
+              }}
+            >
+              <Plus className="h-4 w-4" /> Add Reminder
+            </Button>
+          </>
+        }
+      />
 
       {/* Reminder Notification Banner */}
       {nextReminder && (
@@ -249,7 +255,7 @@ export default function MedicineReminders() {
                             </span>
                           </div>
                           <div>
-                            <h4 className={`text-lg font-semibold ${reminder.status === 'taken' ? 'text-slate-500 line-through' : 'text-slate-900'}`}>
+                            <h4 className={`text-base font-semibold capitalize ${reminder.status === 'taken' ? 'text-slate-500 line-through' : 'text-[#0b1d3a]'}`}>
                               {reminder.medicineName}
                             </h4>
                             <p className="text-sm text-slate-500">{reminder.instructions}</p>

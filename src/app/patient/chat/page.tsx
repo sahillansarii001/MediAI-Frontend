@@ -12,6 +12,7 @@ import { toast } from "react-hot-toast"
 import { getSocket } from "@/lib/socketClient"
 import { IncomingCallModal } from "@/components/shared/IncomingCallModal"
 import { formatDoctorName } from "@/lib/utils"
+import { PageHeader } from "@/components/shared/PageHeader"
 
 export default function DoctorChat() {
   const searchParams = useSearchParams()
@@ -481,33 +482,31 @@ export default function DoctorChat() {
     });
 
     return (
-      <div className="space-y-6 max-w-5xl mx-auto p-4 sm:p-6 animate-in fade-in duration-300">
-        {/* Header Section */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-blue-600 text-white p-6 sm:p-8 rounded-2xl shadow-lg relative overflow-hidden">
-          <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="space-y-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Your Consultations</h1>
-            <p className="text-blue-50 text-sm max-w-xl">
-              View your past medical consultations history, check chat transcripts, or resume active conversations with your recommended doctors.
-            </p>
-          </div>
-          <Button
-            onClick={() => router.push('/patient/doctor-recommendation')}
-            className="shrink-0 bg-white text-blue-700 hover:bg-blue-50 font-bold px-6 py-3 rounded-xl shadow-md border border-white/20 transition-all flex items-center gap-2 self-start sm:self-center"
-          >
-            <Stethoscope className="h-5 w-5" /> Start New Chat
-          </Button>
-        </div>
+      <div className="space-y-6 max-w-6xl mx-auto">
+        <PageHeader
+          eyebrow="Doctor Consultations"
+          title="Your Consultations"
+          description="View your past medical consultations, check chat transcripts, or resume active conversations with your doctors."
+          actions={
+            <Button
+              variant="cobalt"
+              onClick={() => router.push('/patient/doctor-recommendation')}
+              className="gap-2 rounded-full px-5"
+            >
+              <Stethoscope className="h-4 w-4" /> Start New Chat
+            </Button>
+          }
+        />
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
+        <div className="flex flex-wrap gap-1.5 bg-[#F4F8FF] border border-[#DCE7F5] p-1 rounded-xl w-fit">
           {["all", "active", "requested", "ended"].map((tab) => (
             <button
               key={tab}
               onClick={() => setFilterStatus(tab)}
-              className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-all capitalize ${filterStatus === tab
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "text-slate-600 hover:bg-slate-100"
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${filterStatus === tab
+                  ? "bg-white text-[#0b1d3a] shadow-xs"
+                  : "text-[#4B5B7C] hover:text-[#0b1d3a]"
                 }`}
             >
               {tab === "all" ? "All Chats" : tab === "active" ? "Active Chats" : tab === "requested" ? "Pending Requests" : "Past Consultations"}
@@ -567,11 +566,9 @@ export default function DoctorChat() {
               return (
                 <Card
                   key={c._id}
-                  className="h-full bg-white transition-all duration-300 rounded-[18px] flex flex-col justify-between shadow-sm hover:shadow-md border-0"
-                  style={{
-                    border: c.status === 'active' ? '1px solid #99f6e4' : '1px solid #e5e7eb',
-                    boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05)'
-                  }}
+                  className={`dash-card h-full bg-white rounded-2xl flex flex-col justify-between ${
+                    c.status === 'active' ? 'border-[#2855FF] ring-1 ring-[#2855FF]/15' : 'border-[#DCE7F5]'
+                  }`}
                 >
                   <CardContent className="flex-1 flex flex-col justify-start" style={{ padding: '28px', gap: '24px' }}>
                     {/* Doctor Info Block */}
@@ -602,7 +599,7 @@ export default function DoctorChat() {
                                   ? '#ef4444'
                                   : c.doctor?.onlineStatus === 'break'
                                     ? '#f97316'
-                                    : '#10b981'
+                                    : '#2855FF'
                             }}
                             title={(() => {
                               const formatTime12 = (t) => {

@@ -13,6 +13,7 @@ import Link from "next/link";
 import { getSocket } from "@/lib/socketClient";
 import { useAuth } from "@/context/AuthContext";
 import { formatDoctorName } from "@/lib/utils";
+import { PageHeader } from "@/components/shared/PageHeader";
 
 const CONSULTATION_PRICES = { chat: 99, voice: 199, video: 299 };
 // Utility to calculate total price with discount
@@ -78,7 +79,7 @@ export default function DoctorRecommendation() {
         order_id: orderData.razorpayOrderId,
         handler: (response: any) => resolve(response),
         modal: { ondismiss: () => resolve(null) },
-        theme: { color: '#0d9488' }
+        theme: { color: '#2855FF' }
       }
       const rzp = new (window as any).Razorpay(options)
       rzp.open()
@@ -302,11 +303,12 @@ export default function DoctorRecommendation() {
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Recommended Doctors</h1>
-        <p className="text-slate-500">Based on your recent symptom check and medical history.</p>
-      </div>
+    <div className="space-y-6 max-w-6xl mx-auto">
+      <PageHeader
+        eyebrow="Specialist Directory"
+        title="Recommended Doctors"
+        description="Based on your recent symptom check and medical history."
+      />
 
       <div className="flex flex-col sm:flex-row gap-4">
         <div className="relative flex-1">
@@ -336,13 +338,13 @@ export default function DoctorRecommendation() {
       <div className="grid gap-6">
         {filteredDoctors.length > 0 ? (
           filteredDoctors.map((doctor) => (
-            <Card key={doctor._id} className="overflow-hidden hover:border-blue-200 transition-all hover:shadow-md group">
+            <Card key={doctor._id} className="dash-card overflow-hidden hover:border-[#2855FF]/40 group">
               <CardContent className="p-0 sm:flex">
-                <div className="bg-slate-50 w-full sm:w-48 flex flex-col items-center justify-center p-6 border-r border-slate-100">
-                  <div className="h-20 w-20 rounded-full bg-blue-100 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform border-4 border-white shadow-sm">
-                    <span className="text-2xl font-bold text-blue-700">{doctor.fullName?.charAt(0)}</span>
+                <div className="bg-[#F8FAFF] w-full sm:w-48 flex flex-col items-center justify-center p-6 sm:border-r border-b sm:border-b-0 border-[#EEF3FA]">
+                  <div className="h-20 w-20 rounded-full bg-[#EAF1FF] flex items-center justify-center mb-3 group-hover:scale-105 transition-transform border-4 border-white shadow-sm">
+                    <span className="text-2xl font-bold text-[#2855FF]">{doctor.fullName?.charAt(0)}</span>
                   </div>
-                  <div className="flex items-center gap-1 text-sm font-bold text-slate-700 bg-white px-3 py-1 rounded-full shadow-sm border border-slate-100">
+                  <div className="flex items-center gap-1 text-sm font-bold text-[#0b1d3a] bg-white px-3 py-1 rounded-full shadow-xs border border-[#DCE7F5]">
                     <Star className="h-3.5 w-3.5 text-amber-400 fill-amber-400" />
                     4.9
                   </div>
@@ -350,22 +352,28 @@ export default function DoctorRecommendation() {
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex justify-between items-start mb-2">
+                    <div className="flex justify-between items-start gap-4 mb-2">
                       <div>
-                        <h3 className="text-xl font-bold text-slate-900">{formatDoctorName(doctor.fullName)}</h3>
-                        <p className="text-blue-600 font-semibold flex items-center gap-1.5 mt-0.5">
+                        <h3 className="text-xl font-bold text-[#0b1d3a]">{formatDoctorName(doctor.fullName)}</h3>
+                        <p className="text-[#2855FF] font-semibold flex items-center gap-1.5 mt-0.5 text-sm">
                           <Stethoscope className="h-4 w-4" /> {doctor.specialization}
                         </p>
                       </div>
-                      <div className="flex flex-col items-end gap-1.5">
+                      <div className="flex flex-col items-end gap-1.5 shrink-0">
                         <Badge
-                          className="font-extrabold text-[9px] uppercase px-2 py-0.5 border shadow-sm"
+                          className="font-semibold text-[10px] uppercase px-2.5 py-0.5 border inline-flex items-center gap-1.5"
                           style={{
-                            color: doctor.onlineStatus === "available" || !doctor.onlineStatus ? "#10b981" : doctor.onlineStatus === "busy" ? "#ef4444" : "#f97316",
-                            borderColor: doctor.onlineStatus === "available" || !doctor.onlineStatus ? "#a7f3d0" : doctor.onlineStatus === "busy" ? "#fecaca" : "#fed7aa",
-                            backgroundColor: doctor.onlineStatus === "available" || !doctor.onlineStatus ? "#ecfdf5" : doctor.onlineStatus === "busy" ? "#fef2f2" : "#fff7ed",
+                            color: doctor.onlineStatus === "available" || !doctor.onlineStatus ? "#1B3A8A" : doctor.onlineStatus === "busy" ? "#b91c1c" : "#c2410c",
+                            borderColor: doctor.onlineStatus === "available" || !doctor.onlineStatus ? "#BFDBFE" : doctor.onlineStatus === "busy" ? "#fecaca" : "#fed7aa",
+                            backgroundColor: doctor.onlineStatus === "available" || !doctor.onlineStatus ? "#EFF6FF" : doctor.onlineStatus === "busy" ? "#fef2f2" : "#fff7ed",
                           }}
                         >
+                          <span
+                            className="h-1.5 w-1.5 rounded-full shrink-0"
+                            style={{
+                              backgroundColor: doctor.onlineStatus === "available" || !doctor.onlineStatus ? "#2855FF" : doctor.onlineStatus === "busy" ? "#ef4444" : "#f97316",
+                            }}
+                          />
                           {(() => {
                             const formatTime12 = (t) => {
                               if (!t) return "";
@@ -375,40 +383,40 @@ export default function DoctorRecommendation() {
                               return `${(hours % 12 || 12).toString().padStart(2, "0")}:${m} ${ampm}`;
                             };
                             return doctor.onlineStatus === "available" || !doctor.onlineStatus
-                              ? "🟢 Available"
+                              ? "Available"
                               : doctor.onlineStatus === "busy"
-                              ? "🔴 Busy (In Chat)"
+                              ? "Busy (In Chat)"
                               : doctor.breakExpiresAt
-                              ? `🟠 On Break (until ${new Date(doctor.breakExpiresAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})`
+                              ? `On Break (until ${new Date(doctor.breakExpiresAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})`
                               : doctor.dailyBreak?.enabled
-                              ? `🟠 Scheduled Break (${formatTime12(doctor.dailyBreak.startTime)} - ${formatTime12(doctor.dailyBreak.endTime)})`
-                              : "🟠 On Break";
+                              ? `Scheduled Break (${formatTime12(doctor.dailyBreak.startTime)} - ${formatTime12(doctor.dailyBreak.endTime)})`
+                              : "On Break";
                           })()}
                         </Badge>
-                        <Badge variant="success" className="bg-blue-100 text-blue-700 border-blue-200">
+                        <Badge variant="teal">
                           Verified
                         </Badge>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-y-2 gap-x-6 text-sm text-slate-600 mt-4">
+                    <div className="flex flex-wrap gap-y-2 gap-x-6 text-sm text-[#4B5B7C] mt-4">
                       <span className="flex items-center gap-1.5">
-                        <Clock className="h-4 w-4 text-slate-400" /> {doctor.yearsOfExperience || 5}+ yrs Exp.
+                        <Clock className="h-4 w-4 text-[#898D94]" /> {doctor.yearsOfExperience || 5}+ yrs Exp.
                       </span>
                       <span className="flex items-center gap-1.5">
-                        <MapPin className="h-4 w-4 text-slate-400" /> {doctor.hospitalName || "MediAI Clinic"}
+                        <MapPin className="h-4 w-4 text-[#898D94]" /> {doctor.hospitalName || "MediAI Clinic"}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 mt-8 pt-6 border-t border-slate-100">
+                  <div className="flex flex-wrap items-center gap-3 mt-6 pt-5 border-t border-[#EEF3FA]">
                     <Link href="/patient/appointments" className="flex-1 sm:flex-none">
-                      <Button className="w-full gap-2 bg-blue-600 hover:bg-blue-700 shadow-sm">
+                      <Button variant="cobalt" className="w-full sm:w-auto gap-2 rounded-full px-5">
                         <Calendar className="h-4 w-4" /> Book Appointment
                       </Button>
                     </Link>
                     <Button
-                      className="flex-1 sm:flex-none w-full gap-2 text-blue-600 border-blue-200 hover:bg-blue-50"
+                      className="flex-1 sm:flex-none gap-2 rounded-full px-5 text-[#2855FF] border-[#DCE7F5] hover:border-[#2855FF] hover:bg-[#F4F8FF]"
                       variant="outline"
                       onClick={() => handleStartChat(doctor._id)}
                     >

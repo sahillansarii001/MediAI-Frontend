@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { ShoppingBag, Plus, Trash2, Clock, CheckCircle, Truck, Package, XCircle, Search } from "lucide-react"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
+import { PageHeader } from "@/components/shared/PageHeader"
 
 const SearchableMedicineSelect = ({ availableMedicines, selectedId, onChange }) => {
   const [search, setSearch] = useState("");
@@ -232,11 +233,12 @@ export default function PatientPharmacy() {
   }
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Pharmacy Delivery</h1>
-        <p className="text-slate-500">Order medicines directly to your doorstep.</p>
-      </div>
+    <div className="space-y-6 max-w-6xl mx-auto">
+      <PageHeader
+        eyebrow="Pharmacy Delivery"
+        title="Pharmacy Delivery"
+        description="Order prescribed medicines directly to your doorstep."
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
