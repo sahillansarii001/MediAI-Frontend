@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef } from "react"
+import { motion, AnimatePresence } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -167,12 +168,18 @@ export default function PrescriptionOCR() {
 
         {/* Results Section */}
         <div className="space-y-4">
-          <Card className={`h-full ${uploadState !== 'complete' ? 'opacity-50 pointer-events-none' : ''}`}>
+          <Card className={`h-full transition-all duration-500 ${uploadState !== 'complete' ? 'opacity-50 pointer-events-none' : 'opacity-100 border-blue-200/80 shadow-sm'}`}>
             <CardHeader className="pb-3 border-b border-slate-100">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg whitespace-nowrap">Extracted Medications</CardTitle>
+                <AnimatePresence>
                 {uploadState === 'complete' && (
-                  <div className="flex flex-wrap justify-end items-center gap-2">
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.92, y: -4 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex flex-wrap justify-end items-center gap-2"
+                  >
                     <span className={`text-xs font-semibold px-2 py-1 rounded-full flex items-center gap-1 ${confidence >= 70 ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700'}`}>
                       {confidence >= 70 ? <CheckCircle2 className="h-3 w-3" /> : <AlertTriangle className="h-3 w-3" />}
                       {confidence}%
@@ -180,8 +187,9 @@ export default function PrescriptionOCR() {
                     <span className="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded-full">
                       {medicines.length} Found
                     </span>
-                  </div>
+                  </motion.div>
                 )}
+                </AnimatePresence>
               </div>
               {uploadState === 'complete' && extractedData?.doctor && (
                 <div className="text-sm text-slate-500 mt-2">
@@ -196,9 +204,19 @@ export default function PrescriptionOCR() {
                   <p className="text-slate-500">Upload a prescription to see extracted medications here.</p>
                 </div>
               ) : medicines.length > 0 ? (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-slate-100 overflow-x-hidden">
                   {medicines.map((med, i) => (
-                    <div key={i} className={`p-4 transition-colors relative ${med.uncertain ? 'bg-amber-50/40 border-x-2 border-x-amber-400' : (isEditing ? 'bg-blue-50/30' : 'hover:bg-slate-50')}`}>
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, x: 18, y: 10 }}
+                      animate={{ opacity: 1, x: 0, y: 0 }}
+                      transition={{
+                        duration: 0.42,
+                        delay: i * 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className={`p-4 transition-colors relative ${med.uncertain ? 'bg-amber-50/40 border-x-2 border-x-amber-400' : (isEditing ? 'bg-blue-50/30' : 'hover:bg-slate-50')}`}
+                    >
                       
                       {med.uncertain && (
                         <div className="absolute top-2 right-4 flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold text-amber-600 bg-amber-100 px-2 py-0.5 rounded">
@@ -253,7 +271,7 @@ export default function PrescriptionOCR() {
                             </div>
                         </>
                       )}
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               ) : (
@@ -265,11 +283,21 @@ export default function PrescriptionOCR() {
               )}
             </CardContent>
             {uploadState === 'complete' && medicines.length > 0 && (
-              <CardFooter className="p-4 border-t border-slate-100 bg-slate-50 rounded-b-xl flex gap-3">
-                <Button className="w-full gap-2 bg-blue-600 hover:bg-blue-700 text-white" onClick={() => toast.success("Saved to Reminders!")}>
-                  <CheckCircle2 className="h-4 w-4" /> Save Verified Prescription
-                </Button>
-              </CardFooter>
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.38,
+                  delay: Math.min(medicines.length * 0.08, 0.35),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                <CardFooter className="p-4 border-t border-slate-100 bg-slate-50 rounded-b-xl flex gap-3">
+                  <Button className="w-full gap-2 bg-blue-600 hover:bg-blue-700 text-white" onClick={() => toast.success("Saved to Reminders!")}>
+                    <CheckCircle2 className="h-4 w-4" /> Save Verified Prescription
+                  </Button>
+                </CardFooter>
+              </motion.div>
             )}
           </Card>
         </div>
