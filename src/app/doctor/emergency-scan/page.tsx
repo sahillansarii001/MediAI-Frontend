@@ -71,7 +71,7 @@ export default function DoctorEmergencyScanPage() {
                         />
                         {scanStatus === 'scanning' && (
                             <div className="mt-6 text-center animate-pulse">
-                                <p className="text-teal-600 font-medium text-lg">Analyzing facial data...</p>
+                                <p className="text-blue-600 font-medium text-lg">Analyzing facial data...</p>
                                 <p className="text-slate-500 text-sm mt-1">Cross-referencing with emergency database</p>
                             </div>
                         )}
@@ -210,7 +210,7 @@ export default function DoctorEmergencyScanPage() {
                         </p>
                         <Button 
                             onClick={() => setScanStatus('idle')}
-                            className="px-8 py-6 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold text-lg shadow-md transition-all"
+                            className="px-8 py-6 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-lg shadow-md transition-all"
                         >
                             Try Again
                         </Button>

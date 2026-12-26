@@ -483,17 +483,17 @@ export default function DoctorChat() {
     return (
       <div className="space-y-6 max-w-5xl mx-auto p-4 sm:p-6 animate-in fade-in duration-300">
         {/* Header Section */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-teal-600 text-white p-6 sm:p-8 rounded-2xl shadow-lg relative overflow-hidden">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-blue-600 text-white p-6 sm:p-8 rounded-2xl shadow-lg relative overflow-hidden">
           <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
           <div className="space-y-2">
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Your Consultations</h1>
-            <p className="text-teal-50 text-sm max-w-xl">
+            <p className="text-blue-50 text-sm max-w-xl">
               View your past medical consultations history, check chat transcripts, or resume active conversations with your recommended doctors.
             </p>
           </div>
           <Button
             onClick={() => router.push('/patient/doctor-recommendation')}
-            className="shrink-0 bg-white text-teal-700 hover:bg-teal-50 font-bold px-6 py-3 rounded-xl shadow-md border border-white/20 transition-all flex items-center gap-2 self-start sm:self-center"
+            className="shrink-0 bg-white text-blue-700 hover:bg-blue-50 font-bold px-6 py-3 rounded-xl shadow-md border border-white/20 transition-all flex items-center gap-2 self-start sm:self-center"
           >
             <Stethoscope className="h-5 w-5" /> Start New Chat
           </Button>
@@ -506,7 +506,7 @@ export default function DoctorChat() {
               key={tab}
               onClick={() => setFilterStatus(tab)}
               className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-all capitalize ${filterStatus === tab
-                  ? "bg-teal-600 text-white shadow-sm"
+                  ? "bg-blue-600 text-white shadow-sm"
                   : "text-slate-600 hover:bg-slate-100"
                 }`}
             >
@@ -533,7 +533,7 @@ export default function DoctorChat() {
               {filterStatus === "all" && (
                 <Button
                   onClick={() => router.push('/patient/doctor-recommendation')}
-                  className="bg-teal-600 hover:bg-teal-700 font-bold px-6 rounded-xl"
+                  className="bg-blue-600 hover:bg-blue-700 font-bold px-6 rounded-xl"
                 >
                   Find a Doctor
                 </Button>
@@ -579,11 +579,11 @@ export default function DoctorChat() {
                       <div className="flex items-center gap-4">
                         {/* 52px x 52px Circular Avatar */}
                         <div
-                          className="relative rounded-full bg-teal-50 border-2 border-white shadow-sm shrink-0"
+                          className="relative rounded-full bg-blue-50 border-2 border-white shadow-sm shrink-0"
                           style={{ width: '52px', height: '52px', minWidth: '52px', minHeight: '52px' }}
                         >
                           {/* Perfectly Centered Doctor Initial */}
-                          <div className="absolute inset-0 flex items-center justify-center text-teal-700 font-extrabold text-xl leading-none">
+                          <div className="absolute inset-0 flex items-center justify-center text-blue-700 font-extrabold text-xl leading-none">
                             {docName.charAt(0)}
                           </div>
 
@@ -655,7 +655,7 @@ export default function DoctorChat() {
                       {/* Row 1: Date & Time */}
                       <div className="flex items-center justify-between w-full">
                         <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider flex items-center gap-1.5 shrink-0">
-                          <Calendar className="h-4 w-4 text-teal-500" />
+                          <Calendar className="h-4 w-4 text-blue-500" />
                           {new Date(c.updatedAt).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })}
                         </span>
                       </div>
@@ -671,7 +671,7 @@ export default function DoctorChat() {
                                 setSelectedHistoryChat(c)
                                 setIsHistoryModalOpen(true)
                               }}
-                              className="text-xs border-teal-200 text-teal-700 bg-teal-50 hover:bg-teal-100 hover:text-teal-800 font-bold px-4 py-2 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center shrink-0"
+                              className="text-xs border-blue-200 text-blue-700 bg-blue-50 hover:bg-blue-100 hover:text-blue-800 font-bold px-4 py-2 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center shrink-0"
                             >
                               <History className="h-3.5 w-3.5 mr-1" /> History
                             </Button>
@@ -679,7 +679,7 @@ export default function DoctorChat() {
                             <Button
                               size="sm"
                               onClick={() => router.push(`/patient/chat?doctorId=${c.doctor?._id || c.doctor}`)}
-                              className="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center min-w-32.5 shrink-0"
+                              className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center min-w-32.5 shrink-0"
                             >
                               Consult Again
                             </Button>
@@ -697,7 +697,7 @@ export default function DoctorChat() {
                         ) : (
                           <Button
                             onClick={() => router.push(`/patient/chat?doctorId=${c.doctor?._id || c.doctor}&resume=true`)}
-                            className="bg-teal-600 hover:bg-teal-700 font-bold text-white text-xs shadow-md shadow-teal-100/50 px-5 py-2 rounded-xl transition-all duration-200 h-9 flex items-center justify-center min-w-37.5 shrink-0"
+                            className="bg-blue-600 hover:bg-blue-700 font-bold text-white text-xs shadow-md shadow-blue-100/50 px-5 py-2 rounded-xl transition-all duration-200 h-9 flex items-center justify-center min-w-37.5 shrink-0"
                           >
                             <MessageSquare className="h-3.5 w-3.5 mr-1" /> Resume Chat
                           </Button>
@@ -715,10 +715,10 @@ export default function DoctorChat() {
         {isHistoryModalOpen && selectedHistoryChat && (
           <div className="fixed inset-0 z-100 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col max-h-[80vh]">
-              <div className="bg-teal-600 p-5 text-white flex justify-between items-center shrink-0">
+              <div className="bg-blue-600 p-5 text-white flex justify-between items-center shrink-0">
                 <div>
                   <h3 className="text-lg font-bold">Past Consultation</h3>
-                  <p className="text-teal-100 text-xs mt-0.5">
+                  <p className="text-blue-100 text-xs mt-0.5">
                     {new Date(selectedHistoryChat.createdAt).toLocaleString()} with {formatDoctorName(selectedHistoryChat.doctor?.fullName || "Doctor")}
                   </p>
                 </div>
@@ -729,7 +729,7 @@ export default function DoctorChat() {
                     // Remove chatId from URL so it doesn't pop up again on refresh
                     router.replace('/patient/chat')
                   }}
-                  className="text-white hover:text-teal-100 text-sm font-bold bg-white/10 hover:bg-white/20 h-8 w-8 rounded-full flex items-center justify-center transition-all"
+                  className="text-white hover:text-blue-100 text-sm font-bold bg-white/10 hover:bg-white/20 h-8 w-8 rounded-full flex items-center justify-center transition-all"
                 >
                   ✕
                 </button>
@@ -753,12 +753,12 @@ export default function DoctorChat() {
                             <div
                               className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm relative ${isDoctor
                                   ? 'bg-white text-slate-800 border border-slate-100 rounded-tl-none'
-                                  : 'bg-teal-600 text-white rounded-tr-none'
+                                  : 'bg-blue-600 text-white rounded-tr-none'
                                 }`}
                             >
                               <div>{m.content}</div>
                               {m.timestamp && (
-                                <div className={`text-[9px] mt-1 text-right leading-none ${isDoctor ? 'text-slate-400' : 'text-teal-200'
+                                <div className={`text-[9px] mt-1 text-right leading-none ${isDoctor ? 'text-slate-400' : 'text-blue-200'
                                   }`}>
                                   {new Date(m.timestamp).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true })}
                                 </div>
@@ -798,11 +798,11 @@ export default function DoctorChat() {
   if (chat?.status === 'requested') {
     return (
       <div className="h-[calc(100vh-8rem)] flex items-center justify-center p-4">
-        <Card className="max-w-md w-full text-center p-8 space-y-6 shadow-xl border-teal-100">
+        <Card className="max-w-md w-full text-center p-8 space-y-6 shadow-xl border-blue-100">
           <div className="relative mx-auto w-24 h-24">
-            <div className="absolute inset-0 rounded-full border-4 border-teal-100 border-t-teal-600 animate-spin" />
+            <div className="absolute inset-0 rounded-full border-4 border-blue-100 border-t-blue-600 animate-spin" />
             <div className="absolute inset-2 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
-              <span className="text-3xl font-bold text-teal-700">{doctor.fullName.charAt(0)}</span>
+              <span className="text-3xl font-bold text-blue-700">{doctor.fullName.charAt(0)}</span>
             </div>
           </div>
           <div>
@@ -871,7 +871,7 @@ export default function DoctorChat() {
             </div>
           </div>
           <p className="text-sm text-slate-500">Please try again later or book a scheduled appointment.</p>
-          <Button className="w-full bg-teal-600 hover:bg-teal-700" onClick={() => router.push('/patient/appointments')}>View Appointments</Button>
+          <Button className="w-full bg-blue-600 hover:bg-blue-700" onClick={() => router.push('/patient/appointments')}>View Appointments</Button>
         </Card>
       </div>
     )
@@ -945,7 +945,7 @@ export default function DoctorChat() {
 
         {!consultationEnded && (
           <div className="mt-4 flex items-center justify-center gap-2 text-xs font-medium text-slate-500 bg-white border border-slate-200 py-2 px-4 rounded-full self-center shadow-sm">
-            <Activity className="h-4 w-4 text-teal-500 animate-pulse" />
+            <Activity className="h-4 w-4 text-blue-500 animate-pulse" />
             AI is silently taking clinical notes
           </div>
         )}
@@ -954,24 +954,24 @@ export default function DoctorChat() {
       {/* Sidebar Area */}
       <div className="w-full md:w-4/12 h-full overflow-y-auto space-y-4">
         {consultationEnded ? (
-          <Card className="border-teal-200 bg-teal-50">
+          <Card className="border-blue-200 bg-blue-50">
             <CardContent className="p-6 text-center">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-teal-100 mb-4">
-                <CheckCircle2 className="h-6 w-6 text-teal-600" />
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 mb-4">
+                <CheckCircle2 className="h-6 w-6 text-blue-600" />
               </div>
               <h3 className="text-lg font-semibold text-slate-900 mb-1">Consultation Ended</h3>
               <p className="text-sm text-slate-600 mb-4">Thank you for your time.</p>
 
               {!reportReady ? (
-                <div className="p-3 bg-white rounded-lg border border-teal-100 text-sm flex items-center justify-center gap-2 text-teal-700 font-medium">
+                <div className="p-3 bg-white rounded-lg border border-blue-100 text-sm flex items-center justify-center gap-2 text-blue-700 font-medium">
                   <Activity className="h-4 w-4 animate-spin" />
                   AI drafting report for doctor review...
                 </div>
               ) : (
                 <div className="space-y-3 animate-in fade-in">
-                  <div className="p-3 bg-white rounded-lg border border-teal-100 text-sm flex items-center justify-between">
+                  <div className="p-3 bg-white rounded-lg border border-blue-100 text-sm flex items-center justify-between">
                     <span className="font-medium text-slate-900 flex items-center gap-2">
-                      <FileText className="h-4 w-4 text-teal-600" /> Medical Report
+                      <FileText className="h-4 w-4 text-blue-600" /> Medical Report
                     </span>
                     <Badge variant="success">Verified</Badge>
                   </div>
@@ -983,8 +983,8 @@ export default function DoctorChat() {
         ) : (
           <Card>
             <CardContent className="p-6 text-center">
-              <div className="h-20 w-20 mx-auto rounded-full bg-teal-50 flex items-center justify-center overflow-hidden mb-4 border-2 border-white shadow-sm">
-                <span className="text-3xl font-bold text-teal-600">{doctor.fullName.charAt(0)}</span>
+              <div className="h-20 w-20 mx-auto rounded-full bg-blue-50 flex items-center justify-center overflow-hidden mb-4 border-2 border-white shadow-sm">
+                <span className="text-3xl font-bold text-blue-600">{doctor.fullName.charAt(0)}</span>
               </div>
               <h3 className="text-lg font-semibold text-slate-900">{formatDoctorName(doctor.fullName)}</h3>
               <p className="text-sm text-slate-500 mb-2">{doctor.specialization}</p>
@@ -1036,14 +1036,14 @@ export default function DoctorChat() {
           <Card>
             <CardContent className="p-5">
               <h4 className="font-semibold text-slate-900 mb-3 text-sm flex items-center gap-1.5">
-                <History className="h-4 w-4 text-teal-600" />
+                <History className="h-4 w-4 text-blue-600" />
                 Previous Consultations
               </h4>
               <div className="space-y-2 max-h-55 overflow-y-auto pr-1">
                 {chatHistory.map((pastChat) => (
                   <div
                     key={pastChat._id}
-                    className="p-3 bg-slate-50 hover:bg-teal-50/50 rounded-lg border border-slate-100 cursor-pointer transition-all flex justify-between items-center"
+                    className="p-3 bg-slate-50 hover:bg-blue-50/50 rounded-lg border border-slate-100 cursor-pointer transition-all flex justify-between items-center"
                     onClick={() => {
                       setSelectedHistoryChat(pastChat)
                       setIsHistoryModalOpen(true)
@@ -1057,7 +1057,7 @@ export default function DoctorChat() {
                         {pastChat.messages?.length || 0} messages
                       </p>
                     </div>
-                    <Button variant="ghost" size="sm" className="h-7 text-xs text-teal-600 hover:text-teal-700 font-medium px-2.5 hover:bg-teal-50 rounded-lg">
+                    <Button variant="ghost" size="sm" className="h-7 text-xs text-blue-600 hover:text-blue-700 font-medium px-2.5 hover:bg-blue-50 rounded-lg">
                       View
                     </Button>
                   </div>
@@ -1072,10 +1072,10 @@ export default function DoctorChat() {
       {isHistoryModalOpen && selectedHistoryChat && (
         <div className="fixed inset-0 z-100 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col max-h-[80vh]">
-            <div className="bg-teal-600 p-5 text-white flex justify-between items-center shrink-0">
+            <div className="bg-blue-600 p-5 text-white flex justify-between items-center shrink-0">
               <div>
                 <h3 className="text-lg font-bold">Past Consultation</h3>
-                <p className="text-teal-100 text-xs mt-0.5">
+                <p className="text-blue-100 text-xs mt-0.5">
                   {new Date(selectedHistoryChat.createdAt).toLocaleString()} with {formatDoctorName(doctor.fullName)}
                 </p>
               </div>
@@ -1084,7 +1084,7 @@ export default function DoctorChat() {
                   setIsHistoryModalOpen(false)
                   setSelectedHistoryChat(null)
                 }}
-                className="text-white hover:text-teal-100 text-sm font-bold bg-white/10 hover:bg-white/20 h-8 w-8 rounded-full flex items-center justify-center transition-all"
+                className="text-white hover:text-blue-100 text-sm font-bold bg-white/10 hover:bg-white/20 h-8 w-8 rounded-full flex items-center justify-center transition-all"
               >
                 ✕
               </button>
@@ -1108,12 +1108,12 @@ export default function DoctorChat() {
                           <div
                             className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm relative ${isDoctor
                                 ? 'bg-white text-slate-800 border border-slate-100 rounded-tl-none'
-                                : 'bg-teal-600 text-white rounded-tr-none'
+                                : 'bg-blue-600 text-white rounded-tr-none'
                               }`}
                           >
                             <div>{m.content}</div>
                             {m.timestamp && (
-                              <div className={`text-[9px] mt-1 text-right leading-none ${isDoctor ? 'text-slate-400' : 'text-teal-200'
+                              <div className={`text-[9px] mt-1 text-right leading-none ${isDoctor ? 'text-slate-400' : 'text-blue-200'
                                 }`}>
                                 {new Date(m.timestamp).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true })}
                               </div>

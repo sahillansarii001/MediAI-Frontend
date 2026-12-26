@@ -118,11 +118,11 @@ export function IncomingCallModal({ socket }) {
     return (
         <div className="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
             <div className="bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden animate-in zoom-in-95 duration-300">
-                <div className="p-8 text-center bg-gradient-to-b from-teal-50 to-white">
+                <div className="p-8 text-center bg-gradient-to-b from-blue-50 to-white">
                     <div className="relative mx-auto w-24 h-24 mb-6">
-                        <div className="absolute inset-0 rounded-full border-4 border-teal-200 animate-ping opacity-75"></div>
-                        <div className="absolute inset-0 rounded-full bg-teal-100 flex items-center justify-center border-4 border-white shadow-lg overflow-hidden">
-                            <span className="text-3xl font-extrabold text-teal-600">
+                        <div className="absolute inset-0 rounded-full border-4 border-blue-200 animate-ping opacity-75"></div>
+                        <div className="absolute inset-0 rounded-full bg-blue-100 flex items-center justify-center border-4 border-white shadow-lg overflow-hidden">
+                            <span className="text-3xl font-extrabold text-blue-600">
                                 {incomingCall.name ? incomingCall.name.charAt(0).toUpperCase() : 'U'}
                             </span>
                         </div>

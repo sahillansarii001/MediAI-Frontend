@@ -124,7 +124,7 @@ export default function SuperAdminDoctorVerification() {
                       <div className="flex justify-between items-start mb-3">
                         <div>
                           <h3 className="text-xl font-bold text-slate-900">{doc.fullName}</h3>
-                          <p className="text-teal-600 font-semibold">{doc.specialization}</p>
+                          <p className="text-blue-600 font-semibold">{doc.specialization}</p>
                         </div>
                         <Badge variant="warning" className="bg-amber-100 text-amber-800 border-amber-200">
                           Pending Admin Verification

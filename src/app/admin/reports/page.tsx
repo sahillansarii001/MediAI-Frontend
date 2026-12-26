@@ -43,7 +43,7 @@ export default function AdminReports() {
       const doc = new jsPDF()
 
       doc.setFontSize(22)
-      doc.setTextColor(13, 148, 136) // teal-600
+      doc.setTextColor(13, 148, 136) // blue-600
       doc.text("MediAI Consultation Report", 20, 20)
 
       doc.setFontSize(12)
@@ -132,7 +132,7 @@ export default function AdminReports() {
             placeholder="Search report, patient, or doctor..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="h-10 w-full sm:w-64 rounded-md border border-slate-200 bg-white pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600"
+            className="h-10 w-full sm:w-64 rounded-md border border-slate-200 bg-white pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
         </div>
       </div>
@@ -164,7 +164,7 @@ export default function AdminReports() {
                   <TableRow key={report._id}>
                     <TableCell>
                       <div className="flex items-center gap-3">
-                        <FileText className="h-4 w-4 text-teal-600" />
+                        <FileText className="h-4 w-4 text-blue-600" />
                         <span className="font-medium text-slate-900">{report.title || "Untitled Report"}</span>
                       </div>
                     </TableCell>
@@ -220,7 +220,7 @@ export default function AdminReports() {
                       variant={currentPage === page ? "default" : "outline"}
                       size="sm"
                       onClick={() => setCurrentPage(page)}
-                      className={`h-8 min-w-8 px-2 ${currentPage === page ? "bg-teal-600 text-white hover:bg-teal-700" : "text-slate-600"}`}
+                      className={`h-8 min-w-8 px-2 ${currentPage === page ? "bg-blue-600 text-white hover:bg-blue-700" : "text-slate-600"}`}
                     >
                       {page}
                     </Button>

@@ -190,7 +190,7 @@ export default function AdminMedicineStockPage() {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">Medicine Stock Management</h1>
           <p className="text-slate-500 mt-1">Manage inventory, pricing, and stock levels.</p>
         </div>
-        <Button onClick={openAdd} className="bg-teal-600 hover:bg-teal-700 flex items-center gap-2">
+        <Button onClick={openAdd} className="bg-blue-600 hover:bg-blue-700 flex items-center gap-2">
           <Plus className="w-4 h-4" /> Add Medicine
         </Button>
       </div>
@@ -249,7 +249,7 @@ export default function AdminMedicineStockPage() {
                   <TableRow>
                     <TableCell colSpan={6} className="text-center py-10 text-slate-400">
                       <div className="flex flex-col items-center gap-2">
-                        <div className="w-6 h-6 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
+                        <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
                         Loading inventory...
                       </div>
                     </TableCell>
@@ -303,7 +303,7 @@ export default function AdminMedicineStockPage() {
                           <Button variant="ghost" size="sm" className="h-8 text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50" onClick={() => openAdjust(med)}>
                             Adjust
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-500 hover:text-teal-600 hover:bg-teal-50" onClick={() => openEdit(med)}>
+                          <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-500 hover:text-blue-600 hover:bg-blue-50" onClick={() => openEdit(med)}>
                             <Pencil className="w-4 h-4" />
                           </Button>
                           <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400 hover:text-red-600 hover:bg-red-50" onClick={() => handleDelete(med._id)}>
@@ -351,13 +351,13 @@ export default function AdminMedicineStockPage() {
             </div>
             <div className="space-y-1.5">
               <label className="text-sm font-medium text-slate-700">Category</label>
-              <select value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-teal-600">
+              <select value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-blue-600">
                 {CATEGORIES.map(c => <option key={c} value={c} className="capitalize">{c}</option>)}
               </select>
             </div>
             <div className="space-y-1.5">
               <label className="text-sm font-medium text-slate-700">Unit</label>
-              <select value={form.unit} onChange={e => setForm(f => ({ ...f, unit: e.target.value }))} className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-teal-600">
+              <select value={form.unit} onChange={e => setForm(f => ({ ...f, unit: e.target.value }))} className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-blue-600">
                 {UNITS.map(c => <option key={c} value={c} className="capitalize">{c}</option>)}
               </select>
             </div>
@@ -384,7 +384,7 @@ export default function AdminMedicineStockPage() {
           </div>
           <div className="flex justify-end gap-2 pt-4">
             <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>Cancel</Button>
-            <Button type="submit" className="bg-teal-600 hover:bg-teal-700" disabled={submitting}>{submitting ? "Saving..." : editTarget ? "Update" : "Save Medicine"}</Button>
+            <Button type="submit" className="bg-blue-600 hover:bg-blue-700" disabled={submitting}>{submitting ? "Saving..." : editTarget ? "Update" : "Save Medicine"}</Button>
           </div>
         </form>
       </Modal>

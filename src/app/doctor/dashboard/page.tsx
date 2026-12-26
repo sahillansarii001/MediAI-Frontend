@@ -91,29 +91,29 @@ export default function DoctorDashboard() {
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Hero Welcome Banner */}
       <DashboardReveal delay={0}>
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-teal-900 via-slate-900 to-indigo-950 p-6 sm:p-8 text-white shadow-xl border border-teal-800/40">
-        <div className="absolute right-0 top-0 -mt-12 -mr-12 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#1B3A8A] via-[#1E40AF] to-[#2855FF] p-6 sm:p-8 text-white shadow-xl border border-blue-400/30">
+        <div className="absolute right-0 top-0 -mt-12 -mr-12 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-semibold uppercase tracking-wider">
-              <Stethoscope className="w-3.5 h-3.5 text-teal-300" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold uppercase tracking-wider">
+              <Stethoscope className="w-3.5 h-3.5 text-white" />
               Verified Physician Portal
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               Welcome back, {formatDoctorName(currentDoctor.fullName || currentDoctor.name || "Physician")}
             </h1>
-            <p className="text-slate-300 text-sm max-w-xl">
-              Specialization: <span className="text-teal-300 font-semibold">{currentDoctor.specialization || "General Medicine"}</span> • {currentDoctor.hospitalName || "MediAI Clinical Network"}
+            <p className="text-blue-100 text-sm max-w-xl">
+              Specialization: <span className="text-white font-semibold">{currentDoctor.specialization || "General Medicine"}</span> • {currentDoctor.hospitalName || "MediAI Clinical Network"}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/doctor/chat">
-              <Button className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-5 h-11 rounded-xl shadow-lg shadow-teal-500/25 transition-all">
+              <Button className="bg-white hover:bg-blue-50 text-[#1B3A8A] font-bold px-5 h-11 rounded-xl shadow-lg shadow-black/15 transition-all">
                 <Video className="w-4 h-4 mr-2" /> Start Consultation
               </Button>
             </Link>
             <Link href="/doctor/appointments">
-              <Button variant="outline" className="border-slate-700 bg-slate-800/60 hover:bg-slate-800 text-white font-medium px-4 h-11 rounded-xl transition-all">
+              <Button variant="outline" className="border-white/30 bg-white/10 hover:bg-white/20 text-white font-medium px-4 h-11 rounded-xl transition-all">
                 View Schedule
               </Button>
             </Link>
@@ -143,16 +143,16 @@ export default function DoctorDashboard() {
       <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <DashboardReveal delay={0.05}>
         <Link href="/doctor/patient-queue" className="block h-full">
-          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-teal-300 h-full">
+          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Total Patients</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                 <Users className="w-5 h-5" />
               </div>
             </div>
             <div className="text-3xl font-black text-slate-900 mb-1">{uniquePatientsCount}</div>
             <p className="text-xs text-slate-500 flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-teal-600" /> Active in care registry
+              <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Active in care registry
             </p>
           </div>
         </Link>
@@ -221,7 +221,7 @@ export default function DoctorDashboard() {
                 <CardDescription className="text-xs text-slate-500">Direct consultations and booked slots</CardDescription>
               </div>
               <Link href="/doctor/appointments">
-                <Button variant="ghost" size="sm" className="gap-1 text-teal-800 font-semibold text-xs">
+                <Button variant="ghost" size="sm" className="gap-1 text-blue-800 font-semibold text-xs">
                   View All <ChevronRight className="h-4 w-4" />
                 </Button>
               </Link>
@@ -235,7 +235,7 @@ export default function DoctorDashboard() {
                       className="flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-slate-100 rounded-xl bg-white hover:bg-slate-50/70 transition-colors gap-3"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-teal-100 text-teal-700 font-bold flex items-center justify-center text-sm shrink-0">
+                        <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm shrink-0">
                           {apt.patient?.fullName?.charAt(0) || "P"}
                         </div>
                         <div>
@@ -251,7 +251,7 @@ export default function DoctorDashboard() {
                       <div className="flex items-center gap-3 self-end sm:self-center">
                         <span className="text-xs font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">{apt.time || "09:00 AM"}</span>
                         <Link href="/doctor/chat">
-                          <Button size="sm" className="bg-teal-600 hover:bg-teal-700 text-white text-xs h-8 px-3 rounded-lg font-medium">
+                          <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white text-xs h-8 px-3 rounded-lg font-medium">
                             Consult
                           </Button>
                         </Link>
@@ -276,7 +276,7 @@ export default function DoctorDashboard() {
                 <CardTitle className="text-base font-bold text-slate-900">Consultation Volume</CardTitle>
                 <CardDescription className="text-xs text-slate-500">Weekly patient interaction activity</CardDescription>
               </div>
-              <Badge variant="outline" className="text-xs text-teal-800 border-teal-200 bg-teal-50 inline-flex items-center gap-1">
+              <Badge variant="outline" className="text-xs text-blue-800 border-blue-200 bg-blue-50 inline-flex items-center gap-1">
                 This Week
                 <ChevronDown className="w-3.5 h-3.5" />
               </Badge>
@@ -291,11 +291,11 @@ export default function DoctorDashboard() {
                         const pct = Math.max(Math.round((item.count / maxCount) * 100), item.count > 0 ? 15 : 4);
                         return (
                           <div key={i} className="flex-1 flex flex-col items-center justify-end gap-2 h-full group">
-                            <div className="text-[10px] font-mono text-teal-700 opacity-0 group-hover:opacity-100 transition-opacity font-bold">
+                            <div className="text-[10px] font-mono text-blue-700 opacity-0 group-hover:opacity-100 transition-opacity font-bold">
                               {item.count}
                             </div>
                             <div
-                              className="w-full bg-linear-to-t from-teal-600 to-teal-400 rounded-lg hover:from-teal-500 hover:to-teal-300 transition-all cursor-pointer shadow-xs"
+                              className="w-full bg-linear-to-t from-blue-600 to-blue-400 rounded-lg hover:from-blue-500 hover:to-blue-300 transition-all cursor-pointer shadow-xs"
                               style={{ 
                                 height: `${pct}%`,
                                 background: item.count > 0 ? 'linear-gradient(to top, #0d9488, #2dd4bf)' : '#f1f5f9'
@@ -328,7 +328,7 @@ export default function DoctorDashboard() {
             <CardHeader className="border-b border-slate-100 bg-slate-50/50 py-4 px-6">
               <CardTitle className="text-base font-bold text-slate-900 flex items-center justify-between">
                 <span>Today's Queue</span>
-                <span className="text-xs font-mono font-semibold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-mono font-semibold text-blue-800 bg-blue-50 px-2 py-0.5 rounded-full">
                   {todayAppointments.length} Booked
                 </span>
               </CardTitle>
@@ -342,11 +342,11 @@ export default function DoctorDashboard() {
                         <p className="text-xs font-bold text-slate-900">{apt.time?.split(' ')[0] || "09:00"}</p>
                         <p className="text-[10px] font-mono text-slate-400">{apt.time?.split(' ')[1] || "AM"}</p>
                       </div>
-                      <div className="flex-1 pl-2 border-l-2 border-teal-500">
+                      <div className="flex-1 pl-2 border-l-2 border-blue-500">
                         <p className="font-semibold text-slate-900 text-sm">{apt.patient?.fullName || "Patient"}</p>
                         <p className="text-xs text-slate-500 mb-2">{apt.consultationType || "Video Call"}</p>
                         <Link href="/doctor/chat">
-                          <Button size="sm" variant="outline" className="h-7 text-xs border-teal-300 text-teal-700 hover:bg-teal-50 w-full">
+                          <Button size="sm" variant="outline" className="h-7 text-xs border-blue-300 text-blue-700 hover:bg-blue-50 w-full">
                             Open Room
                           </Button>
                         </Link>
@@ -364,25 +364,25 @@ export default function DoctorDashboard() {
           </Card>
 
           {/* Quick Doctor Hub */}
-          <div className="rounded-2xl bg-linear-to-br from-slate-900 to-teal-950 p-6 text-white border border-teal-800/40 shadow-lg">
-            <h3 className="font-bold text-sm text-teal-300 uppercase tracking-wider mb-2">Physician Quick Actions</h3>
-            <p className="text-xs text-slate-300 mb-4">
+          <div className="rounded-2xl bg-linear-to-br from-[#1B3A8A] to-[#2855FF] p-6 text-white border border-blue-400/30 shadow-lg">
+            <h3 className="font-bold text-sm text-blue-100 uppercase tracking-wider mb-2">Physician Quick Actions</h3>
+            <p className="text-xs text-blue-100/90 mb-4">
               Access telemetry scanner, AI prescription verification, or adjust daily clinic availability.
             </p>
             <div className="space-y-2">
               <Link href="/doctor/emergency-scan" className="block">
-                <Button variant="outline" className="w-full justify-start text-xs font-medium border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-slate-200 h-9 rounded-xl">
-                  <Activity className="w-3.5 h-3.5 mr-2 text-teal-400" /> Emergency Scanner
+                <Button variant="outline" className="w-full justify-start text-xs font-medium border-white/25 bg-white/10 hover:bg-white/20 text-white h-9 rounded-xl">
+                  <Activity className="w-3.5 h-3.5 mr-2 text-blue-100" /> Emergency Scanner
                 </Button>
               </Link>
               <Link href="/doctor/reports" className="block">
-                <Button variant="outline" className="w-full justify-start text-xs font-medium border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-slate-200 h-9 rounded-xl">
-                  <FileText className="w-3.5 h-3.5 mr-2 text-blue-400" /> Review Prescription Drafts
+                <Button variant="outline" className="w-full justify-start text-xs font-medium border-white/25 bg-white/10 hover:bg-white/20 text-white h-9 rounded-xl">
+                  <FileText className="w-3.5 h-3.5 mr-2 text-blue-100" /> Review Prescription Drafts
                 </Button>
               </Link>
               <Link href="/doctor/schedule" className="block">
-                <Button variant="outline" className="w-full justify-start text-xs font-medium border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-slate-200 h-9 rounded-xl">
-                  <Calendar className="w-3.5 h-3.5 mr-2 text-purple-400" /> Manage Clinic Hours
+                <Button variant="outline" className="w-full justify-start text-xs font-medium border-white/25 bg-white/10 hover:bg-white/20 text-white h-9 rounded-xl">
+                  <Calendar className="w-3.5 h-3.5 mr-2 text-blue-100" /> Manage Clinic Hours
                 </Button>
               </Link>
             </div>

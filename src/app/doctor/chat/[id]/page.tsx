@@ -448,11 +448,11 @@ export default function DoctorChatSession() {
   if (chat?.status === 'doctor-requested') {
     return (
       <div className="h-[calc(100vh-8rem)] flex items-center justify-center p-4">
-        <Card className="max-w-md w-full text-center p-8 space-y-6 shadow-xl border-teal-100">
+        <Card className="max-w-md w-full text-center p-8 space-y-6 shadow-xl border-blue-100">
           <div className="relative mx-auto w-24 h-24">
-            <div className="absolute inset-0 rounded-full border-4 border-teal-100 border-t-teal-600 animate-spin" />
+            <div className="absolute inset-0 rounded-full border-4 border-blue-100 border-t-blue-600 animate-spin" />
             <div className="absolute inset-2 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
-              <span className="text-3xl font-bold text-teal-700">{chat.patient?.fullName?.charAt(0) || 'P'}</span>
+              <span className="text-3xl font-bold text-blue-700">{chat.patient?.fullName?.charAt(0) || 'P'}</span>
             </div>
           </div>
           <div>
@@ -467,11 +467,11 @@ export default function DoctorChatSession() {
   if (chat?.status === 'accepted') {
     return (
       <div className="h-[calc(100vh-8rem)] flex items-center justify-center p-4">
-        <Card className="max-w-md w-full text-center p-8 space-y-6 shadow-xl border-teal-100">
+        <Card className="max-w-md w-full text-center p-8 space-y-6 shadow-xl border-blue-100">
           <div className="relative mx-auto w-24 h-24">
-            <div className="absolute inset-0 rounded-full border-4 border-teal-100 border-t-teal-600 animate-spin" />
+            <div className="absolute inset-0 rounded-full border-4 border-blue-100 border-t-blue-600 animate-spin" />
             <div className="absolute inset-2 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
-              <span className="text-3xl font-bold text-teal-700">{chat.patient?.fullName?.charAt(0) || 'P'}</span>
+              <span className="text-3xl font-bold text-blue-700">{chat.patient?.fullName?.charAt(0) || 'P'}</span>
             </div>
           </div>
           <div>
@@ -511,7 +511,7 @@ export default function DoctorChatSession() {
         <Card className="bg-slate-900 text-white border-transparent shrink-0">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-teal-600 flex items-center justify-center font-bold text-base">
+              <div className="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-base">
                 {chat.patient?.fullName?.charAt(0) || 'P'}
               </div>
               <div className="overflow-hidden">
@@ -525,7 +525,7 @@ export default function DoctorChatSession() {
         {/* Queue/History list */}
         <Card className="flex-1 overflow-hidden flex flex-col min-h-0 bg-white border border-slate-200">
           <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2 shrink-0 px-4 pt-4 pb-1">
-            <History className="h-4 w-4 text-teal-600" /> Spontaneous Consults
+            <History className="h-4 w-4 text-blue-600" /> Spontaneous Consults
           </h4>
 
           <div className="flex-1 min-h-0 overflow-y-auto space-y-4 px-4 py-3">
@@ -540,7 +540,7 @@ export default function DoctorChatSession() {
                       key={c._id}
                       onClick={() => router.push(`/doctor/chat/${c._id}`)}
                       className={`p-3 rounded-xl border cursor-pointer transition-all group relative ${isActive
-                          ? 'bg-teal-50 border-teal-200 shadow-sm'
+                          ? 'bg-blue-50 border-blue-200 shadow-sm'
                           : 'bg-slate-50 hover:bg-slate-100 border-slate-100'
                         }`}
                     >
@@ -591,7 +591,7 @@ export default function DoctorChatSession() {
                       key={c._id}
                       onClick={() => router.push(`/doctor/chat/${c._id}`)}
                       className={`p-3 rounded-xl border cursor-pointer transition-all group relative ${isActive
-                          ? 'bg-teal-50/15 border-teal-500 shadow-sm'
+                          ? 'bg-blue-50/15 border-blue-500 shadow-sm'
                           : 'bg-slate-50/30 hover:bg-slate-50 border-slate-100/70'
                         }`}
                     >
@@ -621,7 +621,7 @@ export default function DoctorChatSession() {
 
           <div className="px-4 pb-4 pt-1 shrink-0 bg-white">
             <Button variant="outline" className="w-full text-xs py-2.5 border-slate-200 rounded-xl flex items-center justify-center gap-2 font-semibold text-slate-700 hover:bg-slate-50 shadow-sm" onClick={() => router.push(`/doctor/patients`)}>
-              <Folder className="h-4 w-4 text-teal-600" /> View Patient Records
+              <Folder className="h-4 w-4 text-blue-600" /> View Patient Records
             </Button>
           </div>
         </Card>
@@ -661,16 +661,16 @@ export default function DoctorChatSession() {
         />
 
         {chat.status !== 'ended' && (
-          <div className="mt-4 flex items-center justify-center gap-2 text-xs font-medium text-teal-700 bg-teal-50 border border-teal-100 py-2 px-4 rounded-full self-center shadow-sm">
-            <Activity className="h-4 w-4 text-teal-600 animate-pulse" />
+          <div className="mt-4 flex items-center justify-center gap-2 text-xs font-medium text-blue-700 bg-blue-50 border border-blue-100 py-2 px-4 rounded-full self-center shadow-sm">
+            <Activity className="h-4 w-4 text-blue-600 animate-pulse" />
             AI Diagnosis Assistant is listening and drafting clinical notes
           </div>
         )}
 
         {/* Follow-up composer for ended chats */}
         {chat.status === 'ended' && (
-          <div className="mt-3 shrink-0 rounded-2xl border border-teal-200 bg-linear-to-br from-teal-50 to-slate-50 p-4 shadow-sm">
-            <p className="text-[11px] font-bold text-teal-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+          <div className="mt-3 shrink-0 rounded-2xl border border-blue-200 bg-linear-to-br from-blue-50 to-slate-50 p-4 shadow-sm">
+            <p className="text-[11px] font-bold text-blue-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <MessageSquare className="h-3.5 w-3.5" />
               Send Follow-up Message to Patient
             </p>
@@ -686,12 +686,12 @@ export default function DoctorChatSession() {
                 }}
                 placeholder="Type a follow-up message... (Enter to send)"
                 rows={2}
-                className="flex-1 resize-none text-sm rounded-xl border border-teal-200 bg-white px-3 py-2 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-400 shadow-sm"
+                className="flex-1 resize-none text-sm rounded-xl border border-blue-200 bg-white px-3 py-2 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-sm"
               />
               <button
                 onClick={handleSendFollowUp}
                 disabled={isSendingFollowUp || !followUpText.trim()}
-                className="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl bg-teal-600 hover:bg-teal-500 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-md transition-all"
+                className="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-md transition-all"
                 title="Send follow-up"
               >
                 {isSendingFollowUp
@@ -708,11 +708,11 @@ export default function DoctorChatSession() {
         {chat.status !== 'ended' ? (
           <>
             {/* Patient Vitals Card */}
-            <Card className="border-teal-200 bg-teal-50/40 shadow-sm shrink-0">
+            <Card className="border-blue-200 bg-blue-50/40 shadow-sm shrink-0">
               <CardContent className="p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                    <Activity className="h-4 w-4 text-teal-600 animate-pulse" /> Patient Vitals
+                    <Activity className="h-4 w-4 text-blue-600 animate-pulse" /> Patient Vitals
                   </h4>
                   {latestVitals && (
                     <Badge variant="teal" className="text-[10px] capitalize">
@@ -723,17 +723,17 @@ export default function DoctorChatSession() {
 
                 {vitalsLoading ? (
                   <div className="flex flex-col items-center justify-center py-6">
-                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-teal-600 border-t-transparent"></div>
+                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-blue-600 border-t-transparent"></div>
                   </div>
                 ) : !latestVitals ? (
-                  <div className="text-center py-6 px-3 bg-white rounded-xl border border-teal-100/50">
+                  <div className="text-center py-6 px-3 bg-white rounded-xl border border-blue-100/50">
                     <p className="text-xs text-slate-500 font-medium">No vitals recorded yet</p>
                   </div>
                 ) : (
                   <div className="space-y-3">
                     <div className="grid grid-cols-2 gap-3">
                       {/* Heart Rate */}
-                      <div className="p-2 rounded-lg bg-white border border-teal-100/30 flex items-center gap-2">
+                      <div className="p-2 rounded-lg bg-white border border-blue-100/30 flex items-center gap-2">
                         <Heart className="h-4 w-4 text-rose-500 shrink-0 fill-rose-100" />
                         <div>
                           <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Heart Rate</p>
@@ -744,8 +744,8 @@ export default function DoctorChatSession() {
                       </div>
 
                       {/* Blood Pressure */}
-                      <div className="p-2 rounded-lg bg-white border border-teal-100/30 flex items-center gap-2">
-                        <Activity className="h-4 w-4 text-teal-600 shrink-0" />
+                      <div className="p-2 rounded-lg bg-white border border-blue-100/30 flex items-center gap-2">
+                        <Activity className="h-4 w-4 text-blue-600 shrink-0" />
                         <div>
                           <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Blood Pres.</p>
                           <p className="text-xs font-extrabold text-slate-800 font-sans">
@@ -757,7 +757,7 @@ export default function DoctorChatSession() {
                       </div>
 
                       {/* Oxygen Level */}
-                      <div className="p-2 rounded-lg bg-white border border-teal-100/30 flex items-center gap-2">
+                      <div className="p-2 rounded-lg bg-white border border-blue-100/30 flex items-center gap-2">
                         <Activity className="h-4 w-4 text-blue-500 shrink-0" />
                         <div>
                           <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">SpO2</p>
@@ -768,7 +768,7 @@ export default function DoctorChatSession() {
                       </div>
 
                       {/* Temperature */}
-                      <div className="p-2 rounded-lg bg-white border border-teal-100/30 flex items-center gap-2">
+                      <div className="p-2 rounded-lg bg-white border border-blue-100/30 flex items-center gap-2">
                         <Thermometer className="h-4 w-4 text-amber-500 shrink-0" />
                         <div>
                           <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Temp</p>
@@ -779,7 +779,7 @@ export default function DoctorChatSession() {
                       </div>
 
                       {/* Weight */}
-                      <div className="p-2 rounded-lg bg-white border border-teal-100/30 flex items-center gap-2">
+                      <div className="p-2 rounded-lg bg-white border border-blue-100/30 flex items-center gap-2">
                         <Weight className="h-4 w-4 text-indigo-500 shrink-0" />
                         <div>
                           <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Weight</p>
@@ -790,7 +790,7 @@ export default function DoctorChatSession() {
                       </div>
 
                       {/* Blood Sugar */}
-                      <div className="p-2 rounded-lg bg-white border border-teal-100/30 flex items-center gap-2">
+                      <div className="p-2 rounded-lg bg-white border border-blue-100/30 flex items-center gap-2">
                         <Activity className="h-4 w-4 text-emerald-500 shrink-0" />
                         <div>
                           <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Blood Sugar</p>
@@ -810,15 +810,15 @@ export default function DoctorChatSession() {
             </Card>
 
             {/* AI Insights Card */}
-            <Card className="border-teal-200 bg-teal-50/50 shadow-sm shrink-0">
+            <Card className="border-blue-200 bg-blue-50/50 shadow-sm shrink-0">
               <CardContent className="p-4 pt-4 space-y-4">
-                <h4 className="font-semibold text-teal-900 text-sm flex items-center gap-2">
-                  <Activity className="h-4 w-4 text-teal-600" /> AI Insights (Live)
+                <h4 className="font-semibold text-blue-900 text-sm flex items-center gap-2">
+                  <Activity className="h-4 w-4 text-blue-600" /> AI Insights (Live)
                 </h4>
                 <p className="text-xs text-slate-600 italic">AI will analyze the conversation as it progresses.</p>
 
-                <div className="p-3 bg-white rounded-lg border border-teal-100 shadow-sm">
-                  <p className="text-xs font-semibold text-teal-700 uppercase mb-1 flex items-center gap-1">
+                <div className="p-3 bg-white rounded-lg border border-blue-100 shadow-sm">
+                  <p className="text-xs font-semibold text-blue-700 uppercase mb-1 flex items-center gap-1">
                     <FileClock className="h-3 w-3" /> Draft Note Preview
                   </p>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -835,7 +835,7 @@ export default function DoctorChatSession() {
             {/* Header */}
             <div className="bg-slate-900 text-white px-4 py-3 shrink-0 flex justify-between items-center gap-2 overflow-hidden rounded-t-[inherit]">
               <h4 className="font-bold text-base flex items-center gap-2 tracking-wide whitespace-nowrap truncate">
-                <FileText className="h-4 w-4 text-teal-400 shrink-0" /> <span className="truncate">Clinical Report</span>
+                <FileText className="h-4 w-4 text-blue-400 shrink-0" /> <span className="truncate">Clinical Report</span>
               </h4>
               {report && (
                 <Badge className={`whitespace-nowrap shrink-0 ${report.status === 'Sent to Patient' ? 'bg-emerald-500 hover:bg-emerald-600 text-[10px] px-2 py-0.5' : 'bg-amber-500 hover:bg-amber-600 text-[10px] px-2 py-0.5'}`}>
@@ -847,7 +847,7 @@ export default function DoctorChatSession() {
             <div className="flex-1 min-h-0 overflow-y-auto px-6 sm:px-8 py-8">
               {!report ? (
                 <div className="flex flex-col items-center justify-center h-48 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 p-4">
-                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-teal-600 border-t-transparent mb-2"></div>
+                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-blue-600 border-t-transparent mb-2"></div>
                   <p className="text-xs text-slate-500 font-medium">Generating Report Document...</p>
                 </div>
               ) : (
@@ -880,14 +880,14 @@ export default function DoctorChatSession() {
                     {/* Prescription Section */}
                     <div className="pt-2">
                       <h3 className="text-sm font-bold text-slate-900 uppercase mb-4 flex items-center gap-2">
-                        <span className="text-teal-600 font-serif text-3xl font-bold leading-none">Rx</span>
+                        <span className="text-blue-600 font-serif text-3xl font-bold leading-none">Rx</span>
                         <span className="translate-y-0.5">Medicines & Directions</span>
                       </h3>
                       {isEditingReport ? (
                         <textarea
                           value={editedPrescription}
                           onChange={(e) => setEditedPrescription(e.target.value)}
-                          className="w-full text-sm p-4 sm:p-5 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-teal-500 focus:border-transparent min-h-40 resize-none leading-relaxed text-slate-700 shadow-sm"
+                          className="w-full text-sm p-4 sm:p-5 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent min-h-40 resize-none leading-relaxed text-slate-700 shadow-sm"
                           placeholder="List medicines and dosages here..."
                         />
                       ) : (
@@ -906,7 +906,7 @@ export default function DoctorChatSession() {
                         <textarea
                           value={editedDoctorNote}
                           onChange={(e) => setEditedDoctorNote(e.target.value)}
-                          className="w-full text-sm p-4 sm:p-5 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-teal-500 focus:border-transparent min-h-30 resize-none leading-relaxed text-slate-700 shadow-sm"
+                          className="w-full text-sm p-4 sm:p-5 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent min-h-30 resize-none leading-relaxed text-slate-700 shadow-sm"
                           placeholder="Clinical summary and advice..."
                         />
                       ) : (
@@ -940,7 +940,7 @@ export default function DoctorChatSession() {
                       </Button>
                     )}
                     <Button
-                      className="w-full text-xs py-1 h-8 bg-teal-600 hover:bg-teal-700 text-white gap-1 font-bold shadow-sm"
+                      className="w-full text-xs py-1 h-8 bg-blue-600 hover:bg-blue-700 text-white gap-1 font-bold shadow-sm"
                       onClick={handleSendToPatient}
                       disabled={isEditingReport}
                     >
@@ -948,7 +948,7 @@ export default function DoctorChatSession() {
                     </Button>
                   </>
                 ) : (
-                  <div className="flex items-center justify-center gap-2 text-sm font-semibold text-teal-600 py-4 w-full">
+                  <div className="flex items-center justify-center gap-2 text-sm font-semibold text-blue-600 py-4 w-full">
                     <CheckCircle className="h-5 w-5" /> Finalized & Sent
                   </div>
                 )}

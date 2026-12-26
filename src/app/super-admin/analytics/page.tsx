@@ -39,7 +39,7 @@ export default function SuperAdminAnalytics() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-teal-600 border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Loading platform overview...</p>
       </div>
     )

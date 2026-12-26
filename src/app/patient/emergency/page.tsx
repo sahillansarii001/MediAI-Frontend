@@ -190,8 +190,8 @@ export default function EmergencySOS() {
         {/* Nearest Hospital / SOS Alert */}
         <Card className="border-slate-200 shadow-sm overflow-hidden">
           <CardContent className="p-8 text-center flex flex-col items-center justify-center min-h-[250px]">
-            <div className="h-16 w-16 bg-teal-100 rounded-full flex items-center justify-center mb-4">
-              <MapPin className="h-8 w-8 text-teal-600" />
+            <div className="h-16 w-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+              <MapPin className="h-8 w-8 text-blue-600" />
             </div>
             <h2 className="text-2xl font-bold text-slate-900 mb-2">Medical Alert</h2>
             <p className="text-slate-600 mb-4">Notify nearby doctors and locate hospitals.</p>
@@ -201,7 +201,7 @@ export default function EmergencySOS() {
               <button
                 onClick={() => handleToggleLocation(!locationEnabled)}
                 disabled={isToggling}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${locationEnabled ? 'bg-teal-600' : 'bg-slate-300'}`}
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${locationEnabled ? 'bg-blue-600' : 'bg-slate-300'}`}
               >
                 <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${locationEnabled ? 'translate-x-6' : 'translate-x-1'}`} />
               </button>
@@ -221,7 +221,7 @@ export default function EmergencySOS() {
       </div>
 
       {hospitals.length > 0 && (
-        <Card className="border-teal-200 shadow-sm">
+        <Card className="border-blue-200 shadow-sm">
           <CardHeader>
             <CardTitle>Nearby Hospitals</CardTitle>
           </CardHeader>

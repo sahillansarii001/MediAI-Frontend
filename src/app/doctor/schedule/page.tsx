@@ -131,7 +131,7 @@ export default function DoctorSchedule() {
       <Card className="border-slate-200 shadow-sm">
         <CardHeader className="border-b border-slate-50">
           <CardTitle className="flex items-center gap-2 text-slate-900">
-            <CalendarDays className="h-5 w-5 text-teal-600" /> Weekly Availability
+            <CalendarDays className="h-5 w-5 text-blue-600" /> Weekly Availability
           </CardTitle>
           <CardDescription className="text-slate-500">Set your standard working hours and active days.</CardDescription>
         </CardHeader>
@@ -142,7 +142,7 @@ export default function DoctorSchedule() {
                 <input
                   type="checkbox"
                   id={`day-${i}`}
-                  className="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-600 cursor-pointer"
+                  className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600 cursor-pointer"
                   checked={item.available}
                   onChange={(e) => handleCheckboxChange(i, e.target.checked)}
                 />
@@ -169,7 +169,7 @@ export default function DoctorSchedule() {
                 <select
                   value={item.type || "Both"}
                   onChange={(e) => handleTypeChange(i, e.target.value)}
-                  className="h-10 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 font-medium"
+                  className="h-10 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 font-medium"
                 >
                   <option value="Both">Both</option>
                   <option value="Online Only">Online Only</option>
@@ -182,7 +182,7 @@ export default function DoctorSchedule() {
             <Button
               onClick={handleSave}
               disabled={isLoading}
-              className="bg-teal-600 hover:bg-teal-700 text-white font-medium shadow-sm px-8"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-sm px-8"
             >
               {isLoading ? "Saving..." : <><Check className="mr-2 h-4 w-4" /> Save Schedule</>}
             </Button>
@@ -268,14 +268,14 @@ export default function DoctorSchedule() {
       <Card className="border-slate-200 shadow-sm">
         <CardHeader className="border-b border-slate-50">
           <CardTitle className="flex items-center gap-2 text-slate-900">
-            <Clock className="h-5 w-5 text-teal-600" /> Slot Settings
+            <Clock className="h-5 w-5 text-blue-600" /> Slot Settings
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6 pt-6">
           <div className="grid sm:grid-cols-2 gap-6">
             <div className="space-y-2">
               <Label className="text-slate-700 font-medium text-sm">Consultation Duration</Label>
-              <select className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 font-medium">
+              <select className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 font-medium">
                 <option>15 Minutes</option>
                 <option defaultValue="30 Minutes">30 Minutes</option>
                 <option>45 Minutes</option>
@@ -284,7 +284,7 @@ export default function DoctorSchedule() {
             </div>
             <div className="space-y-2">
               <Label className="text-slate-700 font-medium text-sm">Buffer Time Between Slots</Label>
-              <select className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 font-medium">
+              <select className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 font-medium">
                 <option>None</option>
                 <option>5 Minutes</option>
                 <option defaultValue="10 Minutes">10 Minutes</option>

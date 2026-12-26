@@ -124,7 +124,7 @@ export default function ReportVerification() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-teal-600 border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Loading pending verifications...</p>
       </div>
     )
@@ -138,7 +138,7 @@ export default function ReportVerification() {
           <p className="text-slate-500">Review and digitally sign AI-generated clinical notes before sending to patients.</p>
         </div>
         <div className="flex gap-2">
-          <Badge variant="outline" className="bg-white py-1.5 px-3 border-teal-200 text-teal-700">
+          <Badge variant="outline" className="bg-white py-1.5 px-3 border-blue-200 text-blue-700">
             <Clock className="h-4 w-4 mr-2" /> {reports.length} Pending
           </Badge>
         </div>
@@ -153,11 +153,11 @@ export default function ReportVerification() {
                 key={report._id}
                 onClick={() => handleSelectReport(report)}
                 className={`group p-4 rounded-xl cursor-pointer transition-all border-2 relative overflow-hidden ${selectedReport?._id === report._id
-                    ? 'bg-white border-teal-600 shadow-md'
+                    ? 'bg-white border-blue-600 shadow-md'
                     : 'bg-slate-50 border-slate-200 hover:border-slate-300'
                   }`}
               >
-                {selectedReport?._id === report._id && <div className="absolute top-0 left-0 w-1 h-full bg-teal-600"></div>}
+                {selectedReport?._id === report._id && <div className="absolute top-0 left-0 w-1 h-full bg-blue-600"></div>}
 
                 <button
                   onClick={(e) => handleDeleteReport(report._id, e)}
@@ -171,7 +171,7 @@ export default function ReportVerification() {
                 <p className="text-xs font-medium text-slate-500 mb-3">Created: {new Date(report.createdAt).toLocaleDateString()}</p>
                 <div className="flex items-center justify-between">
                   <Badge variant="outline" className="text-[10px]">{report.reportType || "Clinical Note"}</Badge>
-                  <span className="text-[10px] text-teal-600 font-bold flex items-center gap-1 uppercase">
+                  <span className="text-[10px] text-blue-600 font-bold flex items-center gap-1 uppercase">
                     <FileText className="h-3 w-3" /> Draft Ready
                   </span>
                 </div>
@@ -185,7 +185,7 @@ export default function ReportVerification() {
               <CardHeader className="border-b border-slate-100 bg-slate-50/50 pb-4">
                 <div className="flex items-center justify-between mb-2">
                   <CardTitle className="text-lg flex items-center gap-2 text-slate-900">
-                    <PenTool className="h-5 w-5 text-teal-600" />
+                    <PenTool className="h-5 w-5 text-blue-600" />
                     Reviewing: {formData.title || "Clinical Note"}
                   </CardTitle>
                   <Badge className="bg-indigo-50 text-indigo-700 border-indigo-200">AI Assisted</Badge>
@@ -196,7 +196,7 @@ export default function ReportVerification() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex-1 p-6 space-y-6 bg-white">
-                <div className="bg-teal-50 p-4 rounded-lg border border-teal-100 text-sm text-teal-800 flex gap-3">
+                <div className="bg-blue-50 p-4 rounded-lg border border-blue-100 text-sm text-blue-800 flex gap-3">
                   <AlertCircle className="h-5 w-5 shrink-0" />
                   <p>Please verify all clinical facts and medication dosages before signing. AI drafts may require adjustments.</p>
                 </div>
@@ -204,7 +204,7 @@ export default function ReportVerification() {
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Report Title</label>
                   <input
-                    className="w-full p-3 rounded-md border border-slate-200 text-sm focus:ring-2 focus:ring-teal-600 outline-none text-slate-900"
+                    className="w-full p-3 rounded-md border border-slate-200 text-sm focus:ring-2 focus:ring-blue-600 outline-none text-slate-900"
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   />
@@ -213,7 +213,7 @@ export default function ReportVerification() {
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Observations / Findings</label>
                   <textarea
-                    className="w-full p-3 rounded-md border border-slate-200 text-sm focus:ring-2 focus:ring-teal-600 outline-none h-32 text-slate-800"
+                    className="w-full p-3 rounded-md border border-slate-200 text-sm focus:ring-2 focus:ring-blue-600 outline-none h-32 text-slate-800"
                     value={formData.content}
                     onChange={(e) => setFormData({ ...formData, content: e.target.value })}
                   />
@@ -223,7 +223,7 @@ export default function ReportVerification() {
                   <div className="space-y-2">
                     <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Assessment</label>
                     <textarea
-                      className="w-full p-3 rounded-md border border-slate-200 text-sm focus:ring-2 focus:ring-teal-600 outline-none h-24 text-slate-800"
+                      className="w-full p-3 rounded-md border border-slate-200 text-sm focus:ring-2 focus:ring-blue-600 outline-none h-24 text-slate-800"
                       value={formData.assessment}
                       onChange={(e) => setFormData({ ...formData, assessment: e.target.value })}
                     />
@@ -231,7 +231,7 @@ export default function ReportVerification() {
                   <div className="space-y-2">
                     <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Plan / Treatment</label>
                     <textarea
-                      className="w-full p-3 rounded-md border border-slate-200 text-sm focus:ring-2 focus:ring-teal-600 outline-none h-24 text-slate-800"
+                      className="w-full p-3 rounded-md border border-slate-200 text-sm focus:ring-2 focus:ring-blue-600 outline-none h-24 text-slate-800"
                       value={formData.plan}
                       onChange={(e) => setFormData({ ...formData, plan: e.target.value })}
                     />
@@ -241,7 +241,7 @@ export default function ReportVerification() {
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Prescribed Medicines & Nearby Medical Shops</label>
                   <textarea
-                    className="w-full p-3 rounded-md border border-slate-200 text-sm focus:ring-2 focus:ring-teal-600 outline-none h-28 text-slate-800 font-medium"
+                    className="w-full p-3 rounded-md border border-slate-200 text-sm focus:ring-2 focus:ring-blue-600 outline-none h-28 text-slate-800 font-medium"
                     placeholder="List required medicines, dosages, and nearby shops where they can buy them..."
                     value={formData.prescription}
                     onChange={(e) => setFormData({ ...formData, prescription: e.target.value })}
@@ -250,7 +250,7 @@ export default function ReportVerification() {
 
                 <div className="pt-4 border-t border-slate-100">
                   <div className="flex items-center gap-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
-                    <input type="checkbox" id="sign" className="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-600 cursor-pointer" />
+                    <input type="checkbox" id="sign" className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600 cursor-pointer" />
                     <label htmlFor="sign" className="text-sm font-medium text-slate-700 cursor-pointer">
                       I verify that I have reviewed this document and apply my digital signature.
                     </label>
@@ -269,7 +269,7 @@ export default function ReportVerification() {
                 <Button
                   disabled={isSubmitting}
                   onClick={() => handleAction('approve')}
-                  className="bg-teal-600 hover:bg-teal-700 gap-2 px-8 flex-1 sm:flex-none text-white"
+                  className="bg-blue-600 hover:bg-blue-700 gap-2 px-8 flex-1 sm:flex-none text-white"
                 >
                   <CheckCircle2 className="h-4 w-4" /> {isSubmitting ? "Processing..." : "Approve & Send"}
                 </Button>

@@ -147,7 +147,7 @@ export default function DoctorAppointments() {
                 <CardContent className="p-6">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="flex items-start gap-4">
-                      <div className="h-12 w-12 rounded-full bg-teal-100 flex items-center justify-center font-bold text-teal-600 shrink-0">
+                      <div className="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center font-bold text-blue-600 shrink-0">
                         {apt.patient?.fullName?.charAt(0) || "P"}
                       </div>
                       <div>
@@ -171,7 +171,7 @@ export default function DoctorAppointments() {
                               <Video className="h-3.5 w-3.5" /> Video
                             </span>
                           ) : (
-                            <span className="flex items-center gap-1 text-teal-700 bg-teal-50 px-2 py-0.5 rounded">
+                            <span className="flex items-center gap-1 text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
                               <MapPin className="h-3.5 w-3.5" /> Clinic
                             </span>
                           )}
@@ -236,7 +236,7 @@ export default function DoctorAppointments() {
         <div className="space-y-6">
           <Card>
             <CardContent className="p-6 text-center">
-              <Calendar className="h-12 w-12 mx-auto text-teal-600 mb-4 opacity-50" />
+              <Calendar className="h-12 w-12 mx-auto text-blue-600 mb-4 opacity-50" />
               <h3 className="font-semibold mb-2">Schedule Management</h3>
               <p className="text-sm text-slate-500 mb-4">View your full monthly schedule and block out unavailable times.</p>
               <Button variant="outline" className="w-full">Open Calendar</Button>
@@ -246,7 +246,7 @@ export default function DoctorAppointments() {
           <Card className="bg-slate-900 text-white">
             <CardContent className="p-6">
               <div className="flex items-center gap-3 mb-4">
-                <AlertCircle className="h-5 w-5 text-teal-400" />
+                <AlertCircle className="h-5 w-5 text-blue-400" />
                 <h3 className="font-semibold">Doctor Guidelines</h3>
               </div>
               <ul className="text-sm space-y-2 text-slate-300">
@@ -290,7 +290,7 @@ export default function DoctorAppointments() {
           </div>
           <div className="flex justify-end gap-2 pt-4 border-t">
             <Button type="button" variant="outline" onClick={() => setIsRescheduleModalOpen(false)}>Cancel</Button>
-            <Button type="submit" className="bg-teal-600 hover:bg-teal-700 text-white">Update & Notify Patient</Button>
+            <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white">Update & Notify Patient</Button>
           </div>
         </form>
       </Modal>

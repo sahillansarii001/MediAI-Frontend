@@ -59,7 +59,7 @@ const SearchableMedicineSelect = ({ availableMedicines, selectedId, onChange }) 
                     <div>
                       <span className="font-medium text-slate-800">{med.name}</span> {med.mg && <span className="text-slate-500 text-xs">({med.mg}mg)</span>}
                     </div>
-                    <span className="text-teal-600 font-semibold">₹{discountedPrice}</span>
+                    <span className="text-blue-600 font-semibold">₹{discountedPrice}</span>
                   </div>
                 </div>
               )
@@ -245,7 +245,7 @@ export default function PatientPharmacy() {
           <Card className="sticky top-6">
             <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-4">
               <CardTitle className="flex items-center gap-2 text-lg">
-                <ShoppingBag className="w-5 h-5 text-teal-600" /> Place New Order
+                <ShoppingBag className="w-5 h-5 text-blue-600" /> Place New Order
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-6">
@@ -295,7 +295,7 @@ export default function PatientPharmacy() {
                     type="button" 
                     variant="outline" 
                     size="sm" 
-                    className="w-full text-teal-600 border-teal-200 hover:bg-teal-50"
+                    className="w-full text-blue-600 border-blue-200 hover:bg-blue-50"
                     onClick={handleAddToCart}
                   >
                     <Plus className="w-4 h-4 mr-1" /> Add Another Medicine
@@ -304,7 +304,7 @@ export default function PatientPharmacy() {
 
                 <div className="flex items-center justify-between py-4 border-t border-slate-100">
                   <span className="text-slate-700 font-medium">Total Amount:</span>
-                  <span className="text-xl font-bold text-teal-600">₹{cartTotal}</span>
+                  <span className="text-xl font-bold text-blue-600">₹{cartTotal}</span>
                 </div>
 
                 <div className="space-y-2">
@@ -312,7 +312,7 @@ export default function PatientPharmacy() {
                   <textarea 
                     id="address"
                     rows={3}
-                    className="flex w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
                     placeholder="Enter your full home address..."
                     value={deliveryAddress}
                     onChange={(e) => setDeliveryAddress(e.target.value)}
@@ -321,7 +321,7 @@ export default function PatientPharmacy() {
 
                 <Button 
                   type="submit" 
-                  className="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium h-12"
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium h-12"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? "Placing Order..." : "Confirm Order"}

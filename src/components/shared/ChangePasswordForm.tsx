@@ -76,7 +76,7 @@ export default function ChangePasswordForm() {
     <Card className="w-full max-w-2xl mx-auto shadow-sm">
       <CardHeader>
         <div className="flex items-center gap-3 mb-2">
-          <div className="p-2 bg-teal-100 rounded-lg text-teal-600">
+          <div className="p-2 bg-blue-100 rounded-lg text-blue-600">
             <Lock className="h-5 w-5" />
           </div>
           <CardTitle>Change Password</CardTitle>
@@ -127,7 +127,7 @@ export default function ChangePasswordForm() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-teal-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-blue-600"
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
@@ -147,7 +147,7 @@ export default function ChangePasswordForm() {
           </div>
 
           <div className="pt-4 flex justify-end">
-            <Button type="submit" className="bg-teal-600 hover:bg-teal-700 min-w-[150px]" disabled={loading}>
+            <Button type="submit" className="bg-blue-600 hover:bg-blue-700 min-w-[150px]" disabled={loading}>
               {loading ? "Updating..." : <><CheckCircle2 className="mr-2 h-4 w-4" /> Update Password</>}
             </Button>
           </div>

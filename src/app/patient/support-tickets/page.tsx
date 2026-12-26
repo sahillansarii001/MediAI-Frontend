@@ -86,7 +86,7 @@ export default function PatientSupportTickets() {
     switch (priority) {
       case 'high': return "text-red-600 bg-red-50 border-red-100"
       case 'medium': return "text-amber-600 bg-amber-50 border-amber-100"
-      case 'low': return "text-teal-600 bg-teal-50 border-teal-100"
+      case 'low': return "text-blue-600 bg-blue-50 border-blue-100"
       default: return "text-slate-600 bg-slate-50 border-slate-100"
     }
   }
@@ -100,7 +100,7 @@ export default function PatientSupportTickets() {
         </div>
         <Button
           onClick={() => setShowForm(!showForm)}
-          className={showForm ? "bg-slate-100 text-slate-600 hover:bg-slate-200" : "bg-teal-600 hover:bg-teal-700"}
+          className={showForm ? "bg-slate-100 text-slate-600 hover:bg-slate-200" : "bg-blue-600 hover:bg-blue-700"}
         >
           {showForm ? "Cancel" : <><Plus className="h-4 w-4 mr-2" /> New Ticket</>}
         </Button>
@@ -129,7 +129,7 @@ export default function PatientSupportTickets() {
                   <Label htmlFor="category">Category</Label>
                   <select
                     id="category"
-                    className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"
+                    className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
                     value={formData.category}
                     onChange={e => setFormData({ ...formData, category: e.target.value })}
                   >
@@ -151,7 +151,7 @@ export default function PatientSupportTickets() {
                         value={p}
                         checked={formData.priority === p}
                         onChange={e => setFormData({ ...formData, priority: e.target.value })}
-                        className="text-teal-600 focus:ring-teal-600"
+                        className="text-blue-600 focus:ring-blue-600"
                       />
                       <span className="text-sm capitalize text-slate-700">{p}</span>
                     </label>
@@ -162,7 +162,7 @@ export default function PatientSupportTickets() {
                 <Label htmlFor="message">Detailed Message</Label>
                 <textarea
                   id="message"
-                  className="w-full min-h-[120px] p-3 rounded-md border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 resize-none"
+                  className="w-full min-h-[120px] p-3 rounded-md border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none"
                   placeholder="Describe your issue in detail..."
                   value={formData.message}
                   onChange={e => setFormData({ ...formData, message: e.target.value })}
@@ -170,7 +170,7 @@ export default function PatientSupportTickets() {
                 />
               </div>
               <div className="pt-2 flex justify-end">
-                <Button type="submit" disabled={isSubmitting} className="bg-teal-600 hover:bg-teal-700 min-w-[120px]">
+                <Button type="submit" disabled={isSubmitting} className="bg-blue-600 hover:bg-blue-700 min-w-[120px]">
                   {isSubmitting ? "Submitting..." : <><Send className="h-4 w-4 mr-2" /> Submit Ticket</>}
                 </Button>
               </div>
@@ -182,7 +182,7 @@ export default function PatientSupportTickets() {
       <div className="space-y-4">
         {isLoading ? (
           <div className="flex justify-center py-12">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-teal-600 border-t-transparent"></div>
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
           </div>
         ) : tickets.length === 0 ? (
           <div className="text-center py-16 bg-white border border-slate-200 border-dashed rounded-xl">
@@ -230,9 +230,9 @@ export default function PatientSupportTickets() {
                   </div>
 
                   {ticket.adminReply && (
-                    <div className="mt-4 pl-4 border-l-4 border-teal-500 py-1">
-                      <p className="text-xs font-bold text-teal-600 uppercase tracking-wider mb-1">Admin Response</p>
-                      <p className="text-sm text-slate-800 bg-teal-50/30 p-3 rounded-r-lg border border-teal-100/50">{ticket.adminReply}</p>
+                    <div className="mt-4 pl-4 border-l-4 border-blue-500 py-1">
+                      <p className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">Admin Response</p>
+                      <p className="text-sm text-slate-800 bg-blue-50/30 p-3 rounded-r-lg border border-blue-100/50">{ticket.adminReply}</p>
                     </div>
                   )}
                 </div>

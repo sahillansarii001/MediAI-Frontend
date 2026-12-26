@@ -127,7 +127,7 @@ export default function DoctorVerification() {
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <h3 className="text-xl font-bold text-slate-900">{doc.fullName}</h3>
-                        <p className="text-teal-600 font-medium">{doc.specialization}</p>
+                        <p className="text-blue-600 font-medium">{doc.specialization}</p>
                       </div>
                       <Badge variant="warning">Pending Review</Badge>
                     </div>

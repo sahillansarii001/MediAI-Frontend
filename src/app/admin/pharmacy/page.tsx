@@ -129,7 +129,7 @@ export default function AdminPharmacy() {
             </div>
             <div className="flex items-center gap-2 w-full sm:w-auto">
               <select
-                className="flex h-10 w-full sm:w-48 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                className="flex h-10 w-full sm:w-48 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
               >
@@ -199,7 +199,7 @@ export default function AdminPharmacy() {
                     <TableCell className="text-right">
                       <div className="flex items-center justify-end gap-2">
                         <select
-                          className="text-xs border border-slate-200 rounded p-1.5 bg-slate-50 text-slate-700 font-medium cursor-pointer hover:border-teal-400 focus:outline-none"
+                          className="text-xs border border-slate-200 rounded p-1.5 bg-slate-50 text-slate-700 font-medium cursor-pointer hover:border-blue-400 focus:outline-none"
                           value={order.status}
                           onChange={(e) => handleUpdateStatus(order._id, e.target.value)}
                           disabled={order.status === 'delivered' || order.status === 'cancelled'}

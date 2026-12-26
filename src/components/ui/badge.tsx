@@ -16,13 +16,13 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
 
 function Badge({ className, variant = "default", ...props }: BadgeProps) {
   const variants: Record<string, string> = {
-    default: "border-transparent bg-slate-900 text-slate-50",
+    default: "border-transparent bg-[#2855FF] text-white",
     secondary: "border-transparent bg-slate-100 text-slate-900",
     destructive: "border-transparent bg-red-500 text-slate-50",
     outline: "text-slate-950",
     success: "border-transparent bg-emerald-500 text-white",
     warning: "border-transparent bg-amber-500 text-white",
-    teal: "border-transparent bg-teal-100 text-teal-800",
+    teal: "border-transparent bg-[#EAF1FF] text-[#1B3A8A]",
   }
 
   return (

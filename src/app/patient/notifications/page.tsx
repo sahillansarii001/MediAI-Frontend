@@ -97,7 +97,7 @@ export default function NotificationsPage() {
       case 'appointment_confirm':
         return 'bg-emerald-100 text-emerald-600'
       default:
-        return 'bg-teal-100 text-teal-600'
+        return 'bg-blue-100 text-blue-600'
     }
   }
 
@@ -145,7 +145,7 @@ export default function NotificationsPage() {
           filteredNotifications.map((notif) => (
             <Card
               key={notif._id}
-              className={`transition-all hover:shadow-md ${!notif.isRead ? 'border-teal-200 bg-teal-50/30' : ''}`}
+              className={`transition-all hover:shadow-md ${!notif.isRead ? 'border-blue-200 bg-blue-50/30' : ''}`}
             >
               <CardContent className="p-5">
                 <div className="flex items-start gap-4">
@@ -164,7 +164,7 @@ export default function NotificationsPage() {
                     <div className="flex items-center gap-4 text-xs text-slate-400">
                       <span>{new Date(notif.createdAt).toLocaleString()}</span>
                       {notif.type?.includes('appointment') && (
-                        <Link href="/patient/appointments" className="text-teal-600 hover:underline font-medium">
+                        <Link href="/patient/appointments" className="text-blue-600 hover:underline font-medium">
                           View Appointments →
                         </Link>
                       )}

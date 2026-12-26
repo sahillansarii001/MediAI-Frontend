@@ -295,7 +295,7 @@ export default function DoctorRecommendation() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-teal-600 border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Finding the best doctors for you...</p>
       </div>
     );
@@ -320,7 +320,7 @@ export default function DoctorRecommendation() {
         </div>
         <div className="flex gap-2">
           <select
-            className="h-10 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+            className="h-10 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             value={specialization}
             onChange={(e) => setSpecialization(e.target.value)}
           >
@@ -336,11 +336,11 @@ export default function DoctorRecommendation() {
       <div className="grid gap-6">
         {filteredDoctors.length > 0 ? (
           filteredDoctors.map((doctor) => (
-            <Card key={doctor._id} className="overflow-hidden hover:border-teal-200 transition-all hover:shadow-md group">
+            <Card key={doctor._id} className="overflow-hidden hover:border-blue-200 transition-all hover:shadow-md group">
               <CardContent className="p-0 sm:flex">
                 <div className="bg-slate-50 w-full sm:w-48 flex flex-col items-center justify-center p-6 border-r border-slate-100">
-                  <div className="h-20 w-20 rounded-full bg-teal-100 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform border-4 border-white shadow-sm">
-                    <span className="text-2xl font-bold text-teal-700">{doctor.fullName?.charAt(0)}</span>
+                  <div className="h-20 w-20 rounded-full bg-blue-100 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform border-4 border-white shadow-sm">
+                    <span className="text-2xl font-bold text-blue-700">{doctor.fullName?.charAt(0)}</span>
                   </div>
                   <div className="flex items-center gap-1 text-sm font-bold text-slate-700 bg-white px-3 py-1 rounded-full shadow-sm border border-slate-100">
                     <Star className="h-3.5 w-3.5 text-amber-400 fill-amber-400" />
@@ -353,7 +353,7 @@ export default function DoctorRecommendation() {
                     <div className="flex justify-between items-start mb-2">
                       <div>
                         <h3 className="text-xl font-bold text-slate-900">{formatDoctorName(doctor.fullName)}</h3>
-                        <p className="text-teal-600 font-semibold flex items-center gap-1.5 mt-0.5">
+                        <p className="text-blue-600 font-semibold flex items-center gap-1.5 mt-0.5">
                           <Stethoscope className="h-4 w-4" /> {doctor.specialization}
                         </p>
                       </div>
@@ -403,12 +403,12 @@ export default function DoctorRecommendation() {
 
                   <div className="flex flex-wrap items-center gap-3 mt-8 pt-6 border-t border-slate-100">
                     <Link href="/patient/appointments" className="flex-1 sm:flex-none">
-                      <Button className="w-full gap-2 bg-teal-600 hover:bg-teal-700 shadow-sm">
+                      <Button className="w-full gap-2 bg-blue-600 hover:bg-blue-700 shadow-sm">
                         <Calendar className="h-4 w-4" /> Book Appointment
                       </Button>
                     </Link>
                     <Button
-                      className="flex-1 sm:flex-none w-full gap-2 text-teal-600 border-teal-200 hover:bg-teal-50"
+                      className="flex-1 sm:flex-none w-full gap-2 text-blue-600 border-blue-200 hover:bg-blue-50"
                       variant="outline"
                       onClick={() => handleStartChat(doctor._id)}
                     >
@@ -438,7 +438,7 @@ export default function DoctorRecommendation() {
         }} title="Consultation">
           {isWaitingForDoctor ? (
             <div className="flex flex-col items-center justify-center p-8 space-y-4">
-              <div className="h-10 w-10 animate-spin rounded-full border-4 border-teal-600 border-t-transparent"></div>
+              <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
               <p className="text-slate-700 font-medium text-center">Waiting for the doctor to accept your request...</p>
               <p className="text-sm text-slate-500 text-center">You will be prompted to pay once accepted.</p>
             </div>
@@ -449,49 +449,49 @@ export default function DoctorRecommendation() {
                   className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 cursor-pointer hover:bg-slate-50 transition-colors"
                   onClick={() => setSelectedFeaturesModal1(prev => prev.includes('chat') ? prev.filter(f => f !== 'chat') : [...prev, 'chat'])}
                 >
-                  <input type="checkbox" checked={selectedFeaturesModal1.includes('chat')} readOnly className="h-5 w-5 text-teal-600 rounded pointer-events-none" />
+                  <input type="checkbox" checked={selectedFeaturesModal1.includes('chat')} readOnly className="h-5 w-5 text-blue-600 rounded pointer-events-none" />
                       <div className="flex-1">
                         <span className="font-bold text-slate-800 block">Chat</span>
                         <span className="text-[11px] text-slate-500 uppercase tracking-wider font-bold">Add Chat Consultation</span>
                       </div>
-                      <span className="font-extrabold text-teal-700">₹{CONSULTATION_PRICES.chat}</span>
+                      <span className="font-extrabold text-blue-700">₹{CONSULTATION_PRICES.chat}</span>
                 </div>
 
                 <div 
                   className="flex items-center gap-3 p-4 rounded-xl border border-slate-100 cursor-pointer hover:bg-slate-50 transition-colors shadow-sm"
                   onClick={() => setSelectedFeaturesModal1(prev => prev.includes('voice') ? prev.filter(f => f !== 'voice') : [...prev, 'voice'])}
                 >
-                  <input type="checkbox" checked={selectedFeaturesModal1.includes('voice')} readOnly className="h-5 w-5 text-teal-600 rounded pointer-events-none" />
+                  <input type="checkbox" checked={selectedFeaturesModal1.includes('voice')} readOnly className="h-5 w-5 text-blue-600 rounded pointer-events-none" />
                   <div className="flex-1">
                     <span className="font-bold text-slate-800 block">Voice Call</span>
                     <span className="text-[11px] text-slate-500 uppercase tracking-wider font-bold">Add Voice Consultation</span>
                   </div>
-                  <span className="font-extrabold text-teal-700">+₹{CONSULTATION_PRICES.voice}</span>
+                  <span className="font-extrabold text-blue-700">+₹{CONSULTATION_PRICES.voice}</span>
                 </div>
 
                 <div 
                   className="flex items-center gap-3 p-4 rounded-xl border border-slate-100 cursor-pointer hover:bg-slate-50 transition-colors shadow-sm"
                   onClick={() => setSelectedFeaturesModal1(prev => prev.includes('video') ? prev.filter(f => f !== 'video') : [...prev, 'video'])}
                 >
-                  <input type="checkbox" checked={selectedFeaturesModal1.includes('video')} readOnly className="h-5 w-5 text-teal-600 rounded pointer-events-none" />
+                  <input type="checkbox" checked={selectedFeaturesModal1.includes('video')} readOnly className="h-5 w-5 text-blue-600 rounded pointer-events-none" />
                   <div className="flex-1">
                     <span className="font-bold text-slate-800 block">Video Call</span>
                     <span className="text-[11px] text-slate-500 uppercase tracking-wider font-bold">Add Video Consultation</span>
                   </div>
-                  <span className="font-extrabold text-teal-700">+₹{CONSULTATION_PRICES.video}</span>
+                  <span className="font-extrabold text-blue-700">+₹{CONSULTATION_PRICES.video}</span>
                 </div>
 
                 {/* Timing Options when Video Call is selected */}
                 {selectedFeaturesModal1.includes('video') && (
-                  <div className="bg-teal-50/60 p-4 rounded-xl border border-teal-200/60 space-y-3 animate-in fade-in duration-200">
-                    <p className="text-xs font-bold text-teal-900 uppercase tracking-wider">When would you like the Video Call?</p>
+                  <div className="bg-blue-50/60 p-4 rounded-xl border border-blue-200/60 space-y-3 animate-in fade-in duration-200">
+                    <p className="text-xs font-bold text-blue-900 uppercase tracking-wider">When would you like the Video Call?</p>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => setCallScheduleType('now')}
                         className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all ${
                           callScheduleType === 'now'
-                            ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
+                            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
                             : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                         }`}
                       >
@@ -502,7 +502,7 @@ export default function DoctorRecommendation() {
                         onClick={() => setCallScheduleType('scheduled')}
                         className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all ${
                           callScheduleType === 'scheduled'
-                            ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
+                            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
                             : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                         }`}
                       >
@@ -517,10 +517,10 @@ export default function DoctorRecommendation() {
                           type="datetime-local"
                           value={scheduledCallTime}
                           onChange={(e) => setScheduledCallTime(e.target.value)}
-                          className="w-full h-10 px-3 rounded-lg border border-teal-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                          className="w-full h-10 px-3 rounded-lg border border-blue-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
                           min={new Date().toISOString().slice(0, 16)}
                         />
-                        <p className="text-[10px] text-teal-700 font-medium italic">Both you and the doctor will receive a reminder when the time arrives.</p>
+                        <p className="text-[10px] text-blue-700 font-medium italic">Both you and the doctor will receive a reminder when the time arrives.</p>
                       </div>
                     )}
                   </div>
@@ -535,11 +535,11 @@ export default function DoctorRecommendation() {
                   <span className="text-2xl font-black text-slate-900">₹{calculateTotal(selectedFeaturesModal1)}</span>
                 </div>
                 {selectedFeaturesModal1.length===3 && (
-                  <p className="text-sm text-teal-600">🎉 You get a 10% discount!</p>
+                  <p className="text-sm text-blue-600">🎉 You get a 10% discount!</p>
                 )}
               </div>
 
-              <Button className="w-full bg-teal-600 hover:bg-teal-700 text-base py-6 font-bold rounded-xl shadow-md" onClick={handleRequestConsultation}>
+              <Button className="w-full bg-blue-600 hover:bg-blue-700 text-base py-6 font-bold rounded-xl shadow-md" onClick={handleRequestConsultation}>
                 Request Consultation
               </Button>
             </div>
@@ -553,8 +553,8 @@ export default function DoctorRecommendation() {
           <div className="w-full max-w-sm mx-4 rounded-2xl overflow-hidden shadow-2xl">
             {/* Dark header */}
             <div className="bg-[#0f172a] px-8 pt-8 pb-6 flex flex-col items-center text-center">
-              <div className="h-14 w-14 rounded-full bg-teal-500/20 border border-teal-400/30 flex items-center justify-center mb-4">
-                <svg className="h-7 w-7 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <div className="h-14 w-14 rounded-full bg-blue-500/20 border border-blue-400/30 flex items-center justify-center mb-4">
+                <svg className="h-7 w-7 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
               </div>

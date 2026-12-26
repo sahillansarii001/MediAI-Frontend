@@ -239,7 +239,7 @@ export default function SuperAdminAmbulancesPage() {
 
             return (
               <Card key={amb._id} className="border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
-                <div className="h-1.5 bg-linear-to-r from-teal-500 to-indigo-500" />
+                <div className="h-1.5 bg-linear-to-r from-blue-500 to-indigo-500" />
 
                 <CardContent className="p-5 space-y-4">
                   {/* Number plate + badges */}

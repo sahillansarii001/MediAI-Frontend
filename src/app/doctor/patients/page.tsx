@@ -88,7 +88,7 @@ export default function DoctorPatients() {
         <div className="flex-1 overflow-y-auto space-y-1.5 pr-1 scrollbar-thin">
           {loadingList ? (
             <div className="flex flex-col items-center justify-center py-12 text-slate-400">
-              <div className="h-6 w-6 border-2 border-teal-500 border-t-transparent rounded-full animate-spin mb-2"></div>
+              <div className="h-6 w-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mb-2"></div>
               <p className="text-xs">Loading patients…</p>
             </div>
           ) : filteredPatients.length > 0 ? (
@@ -101,13 +101,13 @@ export default function DoctorPatients() {
                   onClick={() => setSelected(p)}
                   className={`flex items-center gap-3 w-full p-3 rounded-xl text-left transition-all border ${
                     isSelected
-                      ? 'bg-teal-50/60 border-teal-100 shadow-sm text-teal-900'
+                      ? 'bg-blue-50/60 border-blue-100 shadow-sm text-blue-900'
                       : 'bg-transparent border-transparent hover:bg-slate-50 hover:border-slate-100 text-slate-700'
                   }`}
                 >
                   <div className={`flex items-center justify-center w-10 h-10 rounded-full font-bold text-xs shrink-0 ${
                     isSelected
-                      ? 'bg-teal-500 text-white'
+                      ? 'bg-blue-500 text-white'
                       : 'bg-slate-100 text-slate-600'
                   }`}>
                     {initials}
@@ -133,7 +133,7 @@ export default function DoctorPatients() {
         {selected ? (
           loadingDetail ? (
             <div className="flex flex-col items-center justify-center py-24 bg-white border border-slate-200/80 rounded-2xl shadow-sm h-full">
-              <div className="h-8 w-8 border-3 border-teal-500 border-t-transparent rounded-full animate-spin mb-3"></div>
+              <div className="h-8 w-8 border-3 border-blue-500 border-t-transparent rounded-full animate-spin mb-3"></div>
               <p className="text-sm font-medium text-slate-500">Loading patient dossier...</p>
             </div>
           ) : detail ? (
@@ -141,7 +141,7 @@ export default function DoctorPatients() {
               {/* Header Card */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between p-6 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl shadow-md gap-4">
                 <div className="flex items-center gap-4">
-                  <div className="flex items-center justify-center w-14 h-14 rounded-full bg-teal-500 text-white font-bold text-lg shadow-inner">
+                  <div className="flex items-center justify-center w-14 h-14 rounded-full bg-blue-500 text-white font-bold text-lg shadow-inner">
                     {(detail.patient?.fullName || 'P').split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
                   </div>
                   <div>
@@ -152,7 +152,7 @@ export default function DoctorPatients() {
                 <div className="flex flex-col sm:flex-row items-center gap-3 self-start sm:self-auto">
                   {detail.patient?.age && (
                     <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 backdrop-blur-md rounded-xl text-xs font-semibold border border-white/10">
-                      <Activity className="h-4 w-4 text-teal-400 animate-pulse" />
+                      <Activity className="h-4 w-4 text-blue-400 animate-pulse" />
                       <span>{detail.patient?.age} yrs</span>
                     </div>
                   )}
@@ -168,7 +168,7 @@ export default function DoctorPatients() {
                         toast.error("Failed to start chat with patient");
                       }
                     }}
-                    className="bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold shadow-lg shadow-teal-500/20 rounded-xl px-4 py-2 flex items-center gap-2 transition-all"
+                    className="bg-blue-500 hover:bg-blue-400 text-slate-900 font-bold shadow-lg shadow-blue-500/20 rounded-xl px-4 py-2 flex items-center gap-2 transition-all"
                   >
                     <MessageSquare className="h-4 w-4" />
                     Start Chat
@@ -190,7 +190,7 @@ export default function DoctorPatients() {
                   <Card className="border-slate-200/80 shadow-sm">
                     <CardHeader className="border-b border-slate-50 pb-4">
                       <CardTitle className="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <User className="h-5 w-5 text-teal-500" />
+                        <User className="h-5 w-5 text-blue-500" />
                         Basic Information
                       </CardTitle>
                     </CardHeader>

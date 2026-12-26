@@ -32,7 +32,7 @@ export default function DoctorEarnings() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-teal-600 border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Loading your earnings...</p>
       </div>
     )
@@ -51,7 +51,7 @@ export default function DoctorEarnings() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <StatCard title="Total Earnings" value={`$${transactions.filter(tx => tx.status === 'completed').reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0).toFixed(2)}`} icon={DollarSign} trend="stable" trendValue="All completed transactions" className="bg-teal-50 border-teal-100" />
+        <StatCard title="Total Earnings" value={`$${transactions.filter(tx => tx.status === 'completed').reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0).toFixed(2)}`} icon={DollarSign} trend="stable" trendValue="All completed transactions" className="bg-blue-50 border-blue-100" />
         <StatCard title="Available Balance" value={`$${transactions.filter(tx => tx.status === 'completed').reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0).toFixed(2)}`} icon={Wallet} description="Ready for withdrawal" />
         <StatCard title="Consultations" value={String(transactions.filter(tx => tx.status === 'completed').length)} icon={TrendingUp} description="Completed sessions" />
       </div>
@@ -67,7 +67,7 @@ export default function DoctorEarnings() {
                 <div key={tx.id || tx._id} className="flex items-center justify-between p-4 border border-slate-100 rounded-lg bg-white">
                   <div className="flex items-center gap-4">
                     <div className="p-2 bg-slate-50 rounded-lg">
-                      <CreditCard className="h-5 w-5 text-teal-600" />
+                      <CreditCard className="h-5 w-5 text-blue-600" />
                     </div>
                     <div>
                       <p className="font-semibold text-slate-900">{tx.patient?.fullName || "Patient"}</p>

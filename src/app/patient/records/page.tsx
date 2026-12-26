@@ -91,7 +91,7 @@ export default function HealthRecords() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-teal-600 border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Loading your health profile...</p>
       </div>
     )
@@ -124,7 +124,7 @@ export default function HealthRecords() {
           <Card className="border-slate-200 shadow-sm overflow-hidden">
             <CardHeader className="pb-3 bg-slate-50/50 border-b border-slate-100">
               <CardTitle className="text-lg flex items-center gap-2">
-                <User className="h-4 w-4 text-teal-600" />
+                <User className="h-4 w-4 text-blue-600" />
                 Physical Details
               </CardTitle>
             </CardHeader>
@@ -180,21 +180,21 @@ export default function HealthRecords() {
           <Card className="border-slate-200 shadow-sm overflow-hidden">
             <CardHeader className="bg-slate-50/50 border-b border-slate-100">
               <CardTitle className="flex items-center gap-2">
-                <Calendar className="h-5 w-5 text-teal-600" />
+                <Calendar className="h-5 w-5 text-blue-600" />
                 Medical History
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-8 pt-6">
               <div>
                 <h4 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2 uppercase tracking-wider">
-                  <span className="h-1 w-4 bg-teal-500 rounded-full"></span>
+                  <span className="h-1 w-4 bg-blue-500 rounded-full"></span>
                   Previous Conditions
                 </h4>
                 <div className="space-y-4">
                   {user.previousDiseaseHistory && user.previousDiseaseHistory.length > 0 ? (
                     user.previousDiseaseHistory.map((disease, i) => (
                       <div key={i} className="flex gap-4 p-4 bg-slate-50/50 rounded-xl border border-slate-100">
-                        <div className="w-1.5 h-1.5 rounded-full bg-teal-500 mt-2 shrink-0" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 shrink-0" />
                         <p className="font-medium text-slate-900">{disease}</p>
                       </div>
                     ))
@@ -236,7 +236,7 @@ export default function HealthRecords() {
                 Medical Documents
               </CardTitle>
               <input type="file" className="hidden" ref={fileInputRef} onChange={handleFileUpload} accept="image/*,.pdf,.doc,.docx" />
-              <Button variant="ghost" size="sm" className="text-teal-600 hover:bg-teal-50 font-semibold" onClick={() => fileInputRef.current?.click()} disabled={isUploading}>
+              <Button variant="ghost" size="sm" className="text-blue-600 hover:bg-blue-50 font-semibold" onClick={() => fileInputRef.current?.click()} disabled={isUploading}>
                 {isUploading ? "Uploading..." : "Upload New"}
               </Button>
             </CardHeader>
@@ -244,13 +244,13 @@ export default function HealthRecords() {
               {user.documents && user.documents.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {user.documents.map((doc, i) => (
-                    <div key={doc._id || i} className="flex items-center justify-between p-4 bg-slate-50/50 rounded-xl border border-slate-200 hover:border-teal-200 transition-colors">
+                    <div key={doc._id || i} className="flex items-center justify-between p-4 bg-slate-50/50 rounded-xl border border-slate-200 hover:border-blue-200 transition-colors">
                       <div className="flex items-center gap-3 overflow-hidden">
                         <div className="p-2 bg-white rounded-lg shadow-sm">
-                          <FileText className="h-5 w-5 text-teal-600" />
+                          <FileText className="h-5 w-5 text-blue-600" />
                         </div>
                         <div className="flex flex-col min-w-0">
-                          <a href={doc.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-slate-800 hover:text-teal-600 truncate">{doc.title}</a>
+                          <a href={doc.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-slate-800 hover:text-blue-600 truncate">{doc.title}</a>
                           <span className="text-xs text-slate-500">{new Date(doc.uploadedAt).toLocaleDateString()}</span>
                         </div>
                       </div>

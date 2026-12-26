@@ -12,7 +12,7 @@ export default function DoctorRedirect() {
 
   return (
     <div className="h-screen flex flex-col items-center justify-center bg-slate-50">
-      <div className="h-10 w-10 border-4 border-teal-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+      <div className="h-10 w-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></div>
       <p className="text-slate-600 font-medium">Redirecting to Doctor Dashboard...</p>
     </div>
   );

@@ -179,7 +179,7 @@ export default function AdminAmbulancesPage() {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">Ambulance Management</h1>
           <p className="text-slate-500 mt-1">Register and manage ambulance fleet — updates in real time.</p>
         </div>
-        <Button onClick={openAdd} className="bg-teal-600 hover:bg-teal-700 flex items-center gap-2">
+        <Button onClick={openAdd} className="bg-blue-600 hover:bg-blue-700 flex items-center gap-2">
           <Plus className="w-4 h-4" /> Add Ambulance
         </Button>
       </div>
@@ -248,7 +248,7 @@ export default function AdminAmbulancesPage() {
                   <TableRow>
                     <TableCell colSpan={8} className="text-center py-10 text-slate-400">
                       <div className="flex flex-col items-center gap-2">
-                        <div className="w-6 h-6 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
+                        <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
                         Loading ambulances...
                       </div>
                     </TableCell>
@@ -271,7 +271,7 @@ export default function AdminAmbulancesPage() {
                       <TableRow key={amb._id} className="hover:bg-slate-50/50">
                         <TableCell>
                           <div className="flex items-center gap-2 font-mono font-bold text-slate-800 text-sm">
-                            <Car className="w-4 h-4 text-teal-500" />
+                            <Car className="w-4 h-4 text-blue-500" />
                             {amb.numberPlate}
                           </div>
                         </TableCell>
@@ -307,7 +307,7 @@ export default function AdminAmbulancesPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-slate-500 hover:text-teal-600 hover:bg-teal-50"
+                              className="h-8 w-8 text-slate-500 hover:text-blue-600 hover:bg-blue-50"
                               onClick={() => openEdit(amb)}
                               title="Edit"
                             >
@@ -406,7 +406,7 @@ export default function AdminAmbulancesPage() {
                     onClick={() => setForm(f => ({ ...f, shift: key }))}
                     className={`flex flex-col items-center gap-1.5 p-3 rounded-lg border-2 text-xs font-semibold transition-all ${
                       isSelected
-                        ? "border-teal-500 bg-teal-50 text-teal-700"
+                        ? "border-blue-500 bg-blue-50 text-blue-700"
                         : "border-slate-200 bg-white text-slate-500 hover:border-slate-300"
                     }`}
                   >
@@ -426,7 +426,7 @@ export default function AdminAmbulancesPage() {
               id="status"
               value={form.status}
               onChange={e => setForm(f => ({ ...f, status: e.target.value }))}
-              className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600"
+              className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
             >
               <option value="available">Available</option>
               <option value="on_duty">On Duty</option>
@@ -438,7 +438,7 @@ export default function AdminAmbulancesPage() {
             <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>
               Cancel
             </Button>
-            <Button type="submit" className="bg-teal-600 hover:bg-teal-700" disabled={submitting}>
+            <Button type="submit" className="bg-blue-600 hover:bg-blue-700" disabled={submitting}>
               {submitting ? "Saving..." : editTarget ? "Update" : "Add Ambulance"}
             </Button>
           </div>

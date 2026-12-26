@@ -339,7 +339,7 @@ export default function AppointmentsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
           <div className="relative bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden animate-in zoom-in-95 fade-in">
             {/* Teal top bar */}
-            <div className="h-2 bg-linear-to-r from-teal-400 to-teal-600" />
+            <div className="h-2 bg-linear-to-r from-blue-400 to-blue-600" />
 
             {/* Close */}
             <button
@@ -351,8 +351,8 @@ export default function AppointmentsPage() {
 
             <div className="p-6">
               {/* Icon */}
-              <div className="mx-auto mb-4 h-14 w-14 flex items-center justify-center rounded-full bg-teal-50 ring-4 ring-teal-100">
-                <BellRing className="h-7 w-7 text-teal-600 animate-bounce" />
+              <div className="mx-auto mb-4 h-14 w-14 flex items-center justify-center rounded-full bg-blue-50 ring-4 ring-blue-100">
+                <BellRing className="h-7 w-7 text-blue-600 animate-bounce" />
               </div>
 
               <h2 className="text-xl font-bold text-slate-900 text-center">It's appointment time!</h2>
@@ -366,7 +366,7 @@ export default function AppointmentsPage() {
                   href={`/patient/chat?doctorId=${chatNowAlert.doctorId}`}
                   onClick={() => setChatNowAlert(null)}
                 >
-                  <Button className="w-full bg-teal-600 hover:bg-teal-700 text-white gap-2 h-11 text-base shadow-sm">
+                  <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white gap-2 h-11 text-base shadow-sm">
                     <MessageCircle className="h-5 w-5" /> Chat Now!
                   </Button>
                 </Link>
@@ -398,7 +398,7 @@ export default function AppointmentsPage() {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">Appointments</h1>
           <p className="text-slate-500">Manage your upcoming and past consultations.</p>
         </div>
-        <Button onClick={() => setIsBookingModalOpen(true)} className="gap-2 bg-teal-600 hover:bg-teal-700 text-white">
+        <Button onClick={() => setIsBookingModalOpen(true)} className="gap-2 bg-blue-600 hover:bg-blue-700 text-white">
           <Plus className="h-4 w-4" /> Book Appointment
         </Button>
       </div>
@@ -438,7 +438,7 @@ export default function AppointmentsPage() {
               placeholder="Search doctor..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-10 w-full sm:w-64 rounded-md border border-slate-200 bg-white pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent"
+              className="h-10 w-full sm:w-64 rounded-md border border-slate-200 bg-white pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent"
             />
           </div>
         </div>
@@ -455,7 +455,7 @@ export default function AppointmentsPage() {
                 {/* Date/Time Block */}
                 <div className="bg-slate-50 sm:w-48 p-6 flex flex-col items-center justify-center border-b sm:border-b-0 sm:border-r border-slate-100">
                   <div className="text-center">
-                    <p className="text-sm font-medium text-teal-600 uppercase tracking-wider">{new Date(apt.date).toLocaleString('default', { month: 'short' })}</p>
+                    <p className="text-sm font-medium text-blue-600 uppercase tracking-wider">{new Date(apt.date).toLocaleString('default', { month: 'short' })}</p>
                     <p className="text-3xl font-bold text-slate-900 leading-none my-1">{new Date(apt.date).getDate()}</p>
                     <p className="text-sm text-slate-500">{apt.time}</p>
                   </div>
@@ -513,7 +513,7 @@ export default function AppointmentsPage() {
                     {apt.status === "approved_pending_payment" && (
                       <div className="flex flex-col gap-2 w-full">
                         <Button 
-                          className="w-full bg-linear-to-r from-teal-500 to-emerald-600 text-white font-bold animate-pulse hover:from-teal-600 hover:to-emerald-700 text-sm shadow-md"
+                          className="w-full bg-linear-to-r from-blue-500 to-emerald-600 text-white font-bold animate-pulse hover:from-blue-600 hover:to-emerald-700 text-sm shadow-md"
                           onClick={() => handlePayment(apt._id)}
                         >
                           Pay Now to Book
@@ -525,7 +525,7 @@ export default function AppointmentsPage() {
                     {(apt.status === "confirmed" || apt.status === "scheduled") && (
                       <div className="flex flex-col gap-2 w-full">
                         <Button
-                          className="w-full bg-teal-600 hover:bg-teal-700"
+                          className="w-full bg-blue-600 hover:bg-blue-700"
                           onClick={() => window.location.href = `/patient/chat?doctorId=${apt.doctor?._id}`}
                         >
                           Chat
@@ -587,7 +587,7 @@ export default function AppointmentsPage() {
               id="doctor"
               value={formData.doctor}
               onChange={(e) => setFormData({ ...formData, doctor: e.target.value })}
-              className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+              className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               required
             >
               <option value="" disabled>Select a doctor...</option>
@@ -598,10 +598,10 @@ export default function AppointmentsPage() {
               ))}
             </select>
             {selectedDoc && (
-              <div className="p-3 bg-teal-50 border border-teal-100 rounded-xl flex items-start gap-2.5 mt-1.5 animate-in slide-in-from-top-1 fade-in duration-200">
-                <CalendarIcon className="h-4 w-4 text-teal-600 shrink-0 mt-0.5" />
+              <div className="p-3 bg-blue-50 border border-blue-100 rounded-xl flex items-start gap-2.5 mt-1.5 animate-in slide-in-from-top-1 fade-in duration-200">
+                <CalendarIcon className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
                 <div className="text-xs">
-                  <span className="font-bold text-teal-800">Doctor Availability: </span>
+                  <span className="font-bold text-blue-800">Doctor Availability: </span>
                   <span className="text-slate-600 font-medium capitalize">
                     {getAvailabilityText(selectedDoc)}
                   </span>
@@ -637,7 +637,7 @@ export default function AppointmentsPage() {
               id="consultationType"
               value={formData.consultationType}
               onChange={(e) => setFormData({ ...formData, consultationType: e.target.value })}
-              className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+              className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <option value="video">Video Consultation</option>
               <option value="chat">Chat Consultation</option>
@@ -656,7 +656,7 @@ export default function AppointmentsPage() {
           </div>
           <div className="pt-4 flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={() => setIsBookingModalOpen(false)}>Cancel</Button>
-            <Button type="submit" className="bg-teal-600 hover:bg-teal-700 text-white font-medium">Book Appointment</Button>
+            <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-medium">Book Appointment</Button>
           </div>
         </form>
       </Modal>
@@ -684,15 +684,15 @@ export default function AppointmentsPage() {
               required
             />
           </div>
-          <div className="bg-teal-50 p-3 rounded-lg border border-teal-100 flex items-start gap-2 animate-pulse">
-            <CalendarIcon className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
-            <p className="text-xs text-teal-800">
+          <div className="bg-blue-50 p-3 rounded-lg border border-blue-100 flex items-start gap-2 animate-pulse">
+            <CalendarIcon className="h-4 w-4 text-blue-600 mt-0.5 shrink-0" />
+            <p className="text-xs text-blue-800">
               Note: The doctor will see this timing proposal and can approve it to prompt your checkout payment.
             </p>
           </div>
           <div className="flex justify-end gap-2 pt-4 border-t">
             <Button type="button" variant="outline" onClick={() => setIsRescheduleModalOpen(false)}>Cancel</Button>
-            <Button type="submit" className="bg-teal-600 hover:bg-teal-700 text-white">Suggest to Doctor</Button>
+            <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white">Suggest to Doctor</Button>
           </div>
         </form>
       </Modal>

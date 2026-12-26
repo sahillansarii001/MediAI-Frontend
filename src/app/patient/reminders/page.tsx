@@ -193,20 +193,20 @@ export default function MedicineReminders() {
 
       {/* Reminder Notification Banner */}
       {nextReminder && (
-        <Card className="border-teal-200 bg-teal-50 shadow-sm overflow-hidden animate-in fade-in slide-in-from-top-4">
+        <Card className="border-blue-200 bg-blue-50 shadow-sm overflow-hidden animate-in fade-in slide-in-from-top-4">
           <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="h-10 w-10 bg-teal-100 rounded-full flex items-center justify-center animate-pulse shrink-0">
-                <Bell className="h-5 w-5 text-teal-600" />
+              <div className="h-10 w-10 bg-blue-100 rounded-full flex items-center justify-center animate-pulse shrink-0">
+                <Bell className="h-5 w-5 text-blue-600" />
               </div>
               <div>
-                <p className="font-semibold text-teal-900">Next medication</p>
-                <p className="text-sm text-teal-700 font-medium">{nextReminder.medicineName} • {nextReminder.time}</p>
+                <p className="font-semibold text-blue-900">Next medication</p>
+                <p className="text-sm text-blue-700 font-medium">{nextReminder.medicineName} • {nextReminder.time}</p>
               </div>
             </div>
             <div className="flex gap-2 w-full sm:w-auto">
-              <Button variant="outline" size="sm" className="bg-white text-slate-600 border-teal-200 flex-1 sm:flex-none" onClick={() => toggleStatus(nextReminder._id, 'skipped')}>Skip</Button>
-              <Button size="sm" className="bg-teal-600 hover:bg-teal-700 text-white flex-1 sm:flex-none" onClick={() => toggleStatus(nextReminder._id, 'taken')}>Take Now</Button>
+              <Button variant="outline" size="sm" className="bg-white text-slate-600 border-blue-200 flex-1 sm:flex-none" onClick={() => toggleStatus(nextReminder._id, 'skipped')}>Skip</Button>
+              <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white flex-1 sm:flex-none" onClick={() => toggleStatus(nextReminder._id, 'taken')}>Take Now</Button>
             </div>
           </CardContent>
         </Card>
@@ -268,7 +268,7 @@ export default function MedicineReminders() {
                           ) : (
                             <>
                               <Button variant="outline" size="sm" onClick={() => toggleStatus(reminder._id, 'skipped')}>Skip</Button>
-                              <Button size="sm" onClick={() => toggleStatus(reminder._id, 'taken')} className="gap-1 bg-teal-600 hover:bg-teal-700">
+                              <Button size="sm" onClick={() => toggleStatus(reminder._id, 'taken')} className="gap-1 bg-blue-600 hover:bg-blue-700">
                                 <Check className="h-4 w-4" /> Mark Taken
                               </Button>
                             </>
@@ -317,7 +317,7 @@ export default function MedicineReminders() {
               <Label htmlFor="period">Period</Label>
               <select
                 id="period"
-                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 value={formData.period}
                 onChange={(e) => setFormData({ ...formData, period: e.target.value })}
               >

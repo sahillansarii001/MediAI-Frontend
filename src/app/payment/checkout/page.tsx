@@ -102,8 +102,8 @@ function CheckoutContent() {
       <Card className="w-full max-w-md shadow-2xl border-0 overflow-hidden">
         <div className="bg-slate-900 p-6 text-center text-white">
           <div className="flex justify-center mb-4">
-            <div className="bg-teal-500/20 p-3 rounded-full">
-              <ShieldCheck className="w-8 h-8 text-teal-400" />
+            <div className="bg-blue-500/20 p-3 rounded-full">
+              <ShieldCheck className="w-8 h-8 text-blue-400" />
             </div>
           </div>
           <h2 className="text-2xl font-bold tracking-tight mb-1">Secure Checkout</h2>

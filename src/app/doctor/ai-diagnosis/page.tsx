@@ -45,7 +45,7 @@ export default function AIDiagnosisAssistant() {
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-900">Reported Symptoms</label>
                 <textarea
-                  className="w-full h-32 p-3 rounded-md border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 resize-none"
+                  className="w-full h-32 p-3 rounded-md border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none"
                   defaultValue="Patient complains of chest tightness that started 2 days ago. Pain has somewhat subsided. No shortness of breath currently reported. Pain is localized and does not radiate."
                 ></textarea>
               </div>
@@ -67,7 +67,7 @@ export default function AIDiagnosisAssistant() {
           <Card>
             <CardHeader className="pb-3 border-b border-slate-100">
               <CardTitle className="flex items-center gap-2">
-                <Activity className="h-5 w-5 text-teal-600" /> Differential Diagnosis
+                <Activity className="h-5 w-5 text-blue-600" /> Differential Diagnosis
               </CardTitle>
             </CardHeader>
             <CardContent className="p-0">
@@ -91,7 +91,7 @@ export default function AIDiagnosisAssistant() {
                       </ul>
                     </div>
                     <div className="bg-white p-3 rounded border border-slate-200 text-sm">
-                      <p className="font-semibold text-slate-700 mb-1 flex items-center gap-1"><FileText className="h-3 w-3 text-teal-600" /> Recommended Tests</p>
+                      <p className="font-semibold text-slate-700 mb-1 flex items-center gap-1"><FileText className="h-3 w-3 text-blue-600" /> Recommended Tests</p>
                       <ul className="list-disc pl-4 text-slate-600 space-y-1">
                         <li>Physical palpation of chest wall</li>
                         <li>Chest X-Ray (to rule out other causes)</li>
@@ -121,7 +121,7 @@ export default function AIDiagnosisAssistant() {
                       </ul>
                     </div>
                     <div className="bg-white p-3 rounded border border-slate-200 text-sm">
-                      <p className="font-semibold text-slate-700 mb-1 flex items-center gap-1"><FileText className="h-3 w-3 text-teal-600" /> Recommended Tests</p>
+                      <p className="font-semibold text-slate-700 mb-1 flex items-center gap-1"><FileText className="h-3 w-3 text-blue-600" /> Recommended Tests</p>
                       <ul className="list-disc pl-4 text-slate-600 space-y-1">
                         <li>12-Lead ECG</li>
                         <li>Troponin levels</li>
@@ -136,12 +136,12 @@ export default function AIDiagnosisAssistant() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Stethoscope className="h-5 w-5 text-teal-600" /> Suggested Treatment Plan
+                <Stethoscope className="h-5 w-5 text-blue-600" /> Suggested Treatment Plan
               </CardTitle>
             </CardHeader>
             <CardContent>
               <textarea
-                className="w-full h-32 p-4 rounded-md border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 resize-none text-slate-900"
+                className="w-full h-32 p-4 rounded-md border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none text-slate-900"
                 defaultValue="- Prescribe NSAIDs (e.g., Ibuprofen 400mg) for inflammation and pain relief.
 - Advise patient to rest and avoid strenuous chest movements.
 - Apply a warm compress to the affected area.

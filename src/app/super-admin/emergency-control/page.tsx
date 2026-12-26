@@ -264,13 +264,13 @@ export default function EmergencyControlCenter() {
 
                   {/* User Info */}
                   <div className="flex items-center gap-4">
-                    <div className={`flex items-center justify-center w-12 h-12 rounded-full ${isGuest ? 'bg-purple-100' : 'bg-teal-100'}`}>
-                      <User className={`w-6 h-6 ${isGuest ? 'text-purple-600' : 'text-teal-600'}`} />
+                    <div className={`flex items-center justify-center w-12 h-12 rounded-full ${isGuest ? 'bg-purple-100' : 'bg-blue-100'}`}>
+                      <User className={`w-6 h-6 ${isGuest ? 'text-purple-600' : 'text-blue-600'}`} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md ${
-                          isGuest ? 'bg-purple-100 text-purple-700' : 'bg-teal-100 text-teal-700'
+                          isGuest ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'
                         }`}>
                           {isGuest ? 'Guest SOS' : 'Patient'}
                         </span>

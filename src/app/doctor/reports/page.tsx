@@ -182,7 +182,7 @@ export default function DoctorReports() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-teal-600 border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Loading reports archive...</p>
       </div>
     )
@@ -202,7 +202,7 @@ export default function DoctorReports() {
             placeholder="Search patient or report..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="h-10 w-full sm:w-64 rounded-md border border-slate-200 bg-white pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent"
+            className="h-10 w-full sm:w-64 rounded-md border border-slate-200 bg-white pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent"
           />
         </div>
       </div>
@@ -213,8 +213,8 @@ export default function DoctorReports() {
             <Card key={report._id} className="overflow-hidden hover:shadow-md transition-shadow">
               <CardContent className="p-0 flex flex-col sm:flex-row">
                 <div className="p-6 flex-1 flex items-start gap-4">
-                  <div className="h-12 w-12 rounded-lg bg-teal-50 flex items-center justify-center shrink-0 border border-teal-100">
-                    <FileText className="h-6 w-6 text-teal-600" />
+                  <div className="h-12 w-12 rounded-lg bg-blue-50 flex items-center justify-center shrink-0 border border-blue-100">
+                    <FileText className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
                     <div className="flex items-center gap-3 mb-1">
@@ -272,7 +272,7 @@ export default function DoctorReports() {
             <div className="space-y-2">
               <label className="text-sm font-bold text-slate-700">Clinical Summary & Diagnosis</label>
               <textarea
-                className="w-full min-h-[100px] p-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-teal-500 text-slate-900"
+                className="w-full min-h-[100px] p-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 text-slate-900"
                 value={editForm.summary}
                 onChange={(e) => setEditForm({ ...editForm, summary: e.target.value })}
                 disabled={selectedReport.status === 'Approved' || selectedReport.status === 'Sent to Patient'}
@@ -282,7 +282,7 @@ export default function DoctorReports() {
             <div className="space-y-2">
               <label className="text-sm font-bold text-slate-700">Recommended Prescription / Actions</label>
               <textarea
-                className="w-full min-h-[80px] p-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-teal-500 text-slate-900"
+                className="w-full min-h-[80px] p-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 text-slate-900"
                 value={editForm.prescription}
                 onChange={(e) => setEditForm({ ...editForm, prescription: e.target.value })}
                 disabled={selectedReport.status === 'Approved' || selectedReport.status === 'Sent to Patient'}
@@ -292,7 +292,7 @@ export default function DoctorReports() {
             {(selectedReport.status !== 'Approved' && selectedReport.status !== 'Sent to Patient') ? (
               <div className="pt-4 flex justify-end gap-3 border-t border-slate-100">
                 <Button variant="outline" onClick={() => handleSaveEdits()}>Save Draft</Button>
-                <Button className="bg-teal-600 hover:bg-teal-700" onClick={() => handleApproveReport()}>
+                <Button className="bg-blue-600 hover:bg-blue-700" onClick={() => handleApproveReport()}>
                   <CheckCircle2 className="h-4 w-4 mr-2" /> Approve & Send to Patient
                 </Button>
               </div>

@@ -183,7 +183,7 @@ export default function AdminDoctors() {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">Hospital Doctors</h1>
           <p className="text-slate-500">Register and manage doctors affiliated with your hospital.</p>
         </div>
-        <Button onClick={handleOpenAdd} className="bg-teal-600 hover:bg-teal-700 text-white shadow-xs">
+        <Button onClick={handleOpenAdd} className="bg-blue-600 hover:bg-blue-700 text-white shadow-xs">
           <Plus className="w-4 h-4 mr-2" /> Add Doctor
         </Button>
       </div>
@@ -204,7 +204,7 @@ export default function AdminDoctors() {
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 <Filter className="w-4 h-4 text-slate-500" />
                 <select
-                  className="flex h-10 w-full sm:w-40 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                  className="flex h-10 w-full sm:w-40 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                   value={specFilter}
                   onChange={(e) => setSpecFilter(e.target.value)}
                 >
@@ -215,7 +215,7 @@ export default function AdminDoctors() {
               </div>
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 <select
-                  className="flex h-10 w-full sm:w-40 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                  className="flex h-10 w-full sm:w-40 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                   value={verifFilter}
                   onChange={(e) => setVerifFilter(e.target.value)}
                 >
@@ -355,7 +355,7 @@ export default function AdminDoctors() {
               <Label htmlFor="accountStatus" className="text-slate-700">Account Status</Label>
               <select
                 id="accountStatus"
-                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 value={formData.accountStatus}
                 onChange={e => setFormData({ ...formData, accountStatus: e.target.value })}
               >

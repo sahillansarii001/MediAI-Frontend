@@ -72,8 +72,8 @@ export default function MediaUploadButton({ onUpload, onClear }) {
       <label
         className={`cursor-pointer flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium shadow-sm transition-all ${
           isUploading
-            ? "bg-teal-400 cursor-not-allowed text-white"
-            : "bg-teal-600 hover:bg-teal-700 text-white"
+            ? "bg-blue-400 cursor-not-allowed text-white"
+            : "bg-blue-600 hover:bg-blue-700 text-white"
         }`}
       >
         {isUploading ? (

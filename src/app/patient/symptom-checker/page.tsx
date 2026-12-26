@@ -294,13 +294,13 @@ export default function SymptomChecker() {
         {showChoiceButtons && (
           <div className="flex gap-2 mt-3 px-4 animate-in slide-in-from-bottom-2 duration-300 flex-wrap">
             <Button
-              className="flex-1 h-12 bg-teal-600 hover:bg-teal-700 text-white font-semibold gap-2 shadow-lg shadow-teal-100 min-w-35"
+              className="flex-1 h-12 bg-blue-600 hover:bg-blue-700 text-white font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
               onClick={() => handleConsultDoctor("Find Doctors")}
             >
               <Stethoscope className="h-5 w-5" /> Find Doctors
             </Button>
             <Button
-              className="flex-1 h-12 bg-teal-600 hover:bg-teal-700 text-white font-semibold gap-2 shadow-lg shadow-teal-100 min-w-35"
+              className="flex-1 h-12 bg-blue-600 hover:bg-blue-700 text-white font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
               onClick={() => handleConsultDoctor("Book Appointment")}
             >
               <Calendar className="h-5 w-5" /> Book Appointment
@@ -336,7 +336,7 @@ export default function SymptomChecker() {
                 <CardContent className="p-4 space-y-4">
                   <div>
                     <h4 className="text-sm font-semibold text-slate-800 flex items-center gap-2 mb-1.5">
-                      <Activity className="h-4 w-4 text-teal-600" />
+                      <Activity className="h-4 w-4 text-blue-600" />
                       Possible Condition
                     </h4>
                     <p className="text-sm text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-100 leading-relaxed">
@@ -346,17 +346,17 @@ export default function SymptomChecker() {
 
                   <div>
                     <h4 className="text-sm font-semibold text-slate-800 flex items-center gap-2 mb-1.5">
-                      <Stethoscope className="h-4 w-4 text-teal-600" />
+                      <Stethoscope className="h-4 w-4 text-blue-600" />
                       Recommended Specialist
                     </h4>
-                    <Badge variant="outline" className="bg-teal-50 text-teal-700 border-teal-200 font-medium px-2.5 py-0.5">
+                    <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200 font-medium px-2.5 py-0.5">
                       {analysisData.recommendedSpecialization || "General Physician"}
                     </Badge>
                   </div>
 
                   <div>
                     <h4 className="text-sm font-semibold text-slate-800 flex items-center gap-2 mb-1.5">
-                      <MessageSquare className="h-4 w-4 text-teal-600" />
+                      <MessageSquare className="h-4 w-4 text-blue-600" />
                       Prevention & Advice
                     </h4>
                     <p className="text-sm text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-100 whitespace-pre-wrap leading-relaxed">
@@ -367,7 +367,7 @@ export default function SymptomChecker() {
                   {analysisData.suggestedPrescriptions && analysisData.suggestedPrescriptions.length > 0 && (
                     <div>
                       <h4 className="text-sm font-semibold text-slate-800 flex items-center gap-2 mb-2">
-                        <Activity className="h-4 w-4 text-teal-600" />
+                        <Activity className="h-4 w-4 text-blue-600" />
                         Over-the-Counter (OTC) Suggestions
                       </h4>
                       <ul className="space-y-2">
@@ -394,7 +394,7 @@ export default function SymptomChecker() {
             <div className="space-y-3 pb-2">
               <div className="sticky top-0 bg-[#FAFAFA] z-10 py-2 border-b border-slate-200 mb-4 flex items-center justify-between">
                 <h3 className="font-bold text-slate-800 text-base flex items-center gap-2">
-                  <Stethoscope className="h-5 w-5 text-teal-600" /> Recommended Doctors
+                  <Stethoscope className="h-5 w-5 text-blue-600" /> Recommended Doctors
                 </h3>
               </div>
 
@@ -405,7 +405,7 @@ export default function SymptomChecker() {
               )}
 
               {fetchedDoctors.map(doctor => (
-                <Card key={doctor._id} className="overflow-hidden hover:border-teal-300 transition-colors shadow-sm">
+                <Card key={doctor._id} className="overflow-hidden hover:border-blue-300 transition-colors shadow-sm">
                   <CardContent className="p-4">
                     <div className="flex gap-3">
                       <img
@@ -420,17 +420,17 @@ export default function SymptomChecker() {
                           <span className="text-xs font-medium text-amber-600 flex items-center bg-amber-50 px-1.5 py-0.5 rounded">
                             ★ {doctor.rating || '4.5'}
                           </span>
-                          <span className="text-xs font-medium text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded">
+                          <span className="text-xs font-medium text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">
                             ₹{doctor.consultationFee}
                           </span>
                         </div>
                       </div>
                     </div>
                     <div className="flex gap-2 mt-4 pt-3 border-t border-slate-100">
-                      <Button asChild variant="outline" className="flex-1 h-9 text-xs border-teal-200 text-teal-700 hover:bg-teal-50 hover:text-teal-800">
+                      <Button asChild variant="outline" className="flex-1 h-9 text-xs border-blue-200 text-blue-700 hover:bg-blue-50 hover:text-blue-800">
                         <Link href={`/patient/doctor-recommendation?doctorId=${doctor._id}`}>View Profile</Link>
                       </Button>
-                      <Button asChild className="flex-1 h-9 text-xs bg-teal-600 hover:bg-teal-700 text-white shadow-sm">
+                      <Button asChild className="flex-1 h-9 text-xs bg-blue-600 hover:bg-blue-700 text-white shadow-sm">
                         <Link href={`/patient/chat?doctorId=${doctor._id}`}>Message</Link>
                       </Button>
                     </div>
@@ -440,7 +440,7 @@ export default function SymptomChecker() {
 
               <Button
                 variant="ghost"
-                className="w-full mt-4 text-slate-500 hover:text-teal-600 text-sm"
+                className="w-full mt-4 text-slate-500 hover:text-blue-600 text-sm"
                 onClick={() => { setShowDoctorCards(false); setShowAnalysis(true); }}
               >
                 Back to Analysis Report
@@ -460,7 +460,7 @@ export default function SymptomChecker() {
               <div
                 key={session.id}
                 onClick={() => loadSession(session)}
-                className={`p-3 rounded-lg border cursor-pointer hover:bg-slate-50 transition-colors flex justify-between items-start gap-4 ${session.id === sessionId ? 'border-teal-500 bg-teal-50/50' : 'border-slate-200'}`}
+                className={`p-3 rounded-lg border cursor-pointer hover:bg-slate-50 transition-colors flex justify-between items-start gap-4 ${session.id === sessionId ? 'border-blue-500 bg-blue-50/50' : 'border-slate-200'}`}
               >
                 <div className="flex-1 overflow-hidden">
                   <h4 className="text-sm font-semibold text-slate-800 truncate">{session.title}</h4>

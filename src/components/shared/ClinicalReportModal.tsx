@@ -31,7 +31,7 @@ export default function ClinicalReportModal({ isOpen = true, onClose, patient })
         {/* 1. Top Header */}
         <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-white/90 backdrop-blur-md border-b border-slate-100 rounded-t-3xl">
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-10 h-10 rounded-full bg-teal-50 text-teal-600 shadow-sm shadow-teal-100/50">
+            <div className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-50 text-blue-600 shadow-sm shadow-blue-100/50">
               <FileText size={20} strokeWidth={2.5} />
             </div>
             <h2 className="text-xl font-semibold text-slate-800 tracking-tight">Clinical Medical Report</h2>
@@ -68,7 +68,7 @@ export default function ClinicalReportModal({ isOpen = true, onClose, patient })
                   <div>
                     <div className="flex items-center gap-2">
                       <p className="font-semibold text-slate-900">Dr. Sarah Jenkins</p>
-                      <ShieldCheck size={16} className="text-teal-500" />
+                      <ShieldCheck size={16} className="text-blue-500" />
                     </div>
                     <p className="text-sm text-slate-500">General Physician</p>
                   </div>
@@ -98,21 +98,21 @@ export default function ClinicalReportModal({ isOpen = true, onClose, patient })
             </div>
 
             {/* Premium Status Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 bg-gradient-to-r from-teal-50/80 to-cyan-50/80 border border-teal-100/50 rounded-full shadow-sm shrink-0">
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 bg-gradient-to-r from-blue-50/80 to-cyan-50/80 border border-blue-100/50 rounded-full shadow-sm shrink-0">
               <span className="relative flex w-2.5 h-2.5">
-                <span className="absolute inline-flex w-full h-full rounded-full opacity-75 animate-ping bg-teal-400"></span>
-                <span className="relative inline-flex w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+                <span className="absolute inline-flex w-full h-full rounded-full opacity-75 animate-ping bg-blue-400"></span>
+                <span className="relative inline-flex w-2.5 h-2.5 rounded-full bg-blue-500"></span>
               </span>
-              <span className="text-sm font-bold tracking-wide text-teal-800 uppercase">AI Generated • Doctor Verified ✓</span>
+              <span className="text-sm font-bold tracking-wide text-blue-800 uppercase">AI Generated • Doctor Verified ✓</span>
             </div>
           </div>
 
-          <div className="w-full h-px bg-gradient-to-r from-transparent via-teal-100 to-transparent"></div>
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-blue-100 to-transparent"></div>
 
           {/* 3. AI Conversation Summary */}
           <div className="relative overflow-hidden border border-blue-100/60 bg-gradient-to-br from-blue-50/90 via-white to-indigo-50/40 rounded-3xl p-6 shadow-sm group hover:shadow-md transition-shadow duration-300">
             <div className="absolute top-0 right-0 w-48 h-48 -mr-20 -mt-20 rounded-full bg-blue-300/20 blur-3xl group-hover:bg-blue-400/30 transition-colors duration-700"></div>
-            <div className="absolute bottom-0 left-0 w-32 h-32 -ml-16 -mb-16 rounded-full bg-teal-200/20 blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 w-32 h-32 -ml-16 -mb-16 rounded-full bg-blue-200/20 blur-3xl"></div>
             
             <div className="relative flex items-start gap-4">
               <div className="flex-shrink-0 mt-1 relative">
@@ -159,7 +159,7 @@ export default function ClinicalReportModal({ isOpen = true, onClose, patient })
                   
                   <div className="pt-2">
                     <div className="p-4 bg-slate-50/80 rounded-2xl border border-slate-100 flex items-start gap-3">
-                      <AlertCircle size={18} className="text-teal-600 mt-0.5 flex-shrink-0" />
+                      <AlertCircle size={18} className="text-blue-600 mt-0.5 flex-shrink-0" />
                       <div>
                         <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Severity Assessment</p>
                         <p className="text-sm text-slate-700 font-medium leading-relaxed">
@@ -185,7 +185,7 @@ export default function ClinicalReportModal({ isOpen = true, onClose, patient })
               {/* 5. Clinical Assessment */}
               <div className="p-6 transition-all duration-300 bg-white border border-slate-100 shadow-sm hover:shadow-md rounded-3xl">
                 <h3 className="mb-4 text-lg font-bold text-slate-800">What this may mean</h3>
-                <p className="text-slate-700 font-medium leading-relaxed bg-teal-50/50 p-4 rounded-2xl border border-teal-100/50 text-sm shadow-inner shadow-teal-100/20">
+                <p className="text-slate-700 font-medium leading-relaxed bg-blue-50/50 p-4 rounded-2xl border border-blue-100/50 text-sm shadow-inner shadow-blue-100/20">
                   This looks like a mild fever or flu-like illness. No serious warning signs were found during consultation.
                 </p>
               </div>
@@ -200,7 +200,7 @@ export default function ClinicalReportModal({ isOpen = true, onClose, patient })
                     "No severe emergency symptoms observed"
                   ].map((item, idx) => (
                     <li key={idx} className="flex items-start gap-3 text-sm font-medium text-slate-600">
-                      <div className="mt-0.5 p-1 bg-teal-50/80 border border-teal-100 rounded-full text-teal-600 shadow-sm">
+                      <div className="mt-0.5 p-1 bg-blue-50/80 border border-blue-100 rounded-full text-blue-600 shadow-sm">
                         <CheckCircle2 size={14} strokeWidth={2.5} />
                       </div>
                       <span className="leading-snug pt-0.5">{item}</span>
@@ -233,7 +233,7 @@ export default function ClinicalReportModal({ isOpen = true, onClose, patient })
                 <p className="text-xs text-slate-500 font-medium">Drink at least 2.5 liters of water daily.</p>
               </div>
               <div className="p-4 bg-white border border-slate-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-8 h-8 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center mb-3">
+                <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
                   <CalendarCheck size={16} />
                 </div>
                 <h4 className="font-semibold text-slate-800 text-sm mb-1">Follow-up</h4>
@@ -278,12 +278,12 @@ export default function ClinicalReportModal({ isOpen = true, onClose, patient })
             {/* 10. Nearby Pharmacies */}
             <div className="p-6 bg-gradient-to-b from-slate-50 to-white border border-slate-100 rounded-3xl shadow-sm hover:shadow-md transition-shadow">
               <h3 className="mb-5 text-lg font-bold text-slate-800 flex items-center gap-2">
-                <MapPin size={20} className="text-teal-500" />
+                <MapPin size={20} className="text-blue-500" />
                 Nearby Pharmacies
               </h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <div className="mt-1 p-2 bg-teal-50 rounded-xl text-teal-600">
+                  <div className="mt-1 p-2 bg-blue-50 rounded-xl text-blue-600">
                     <MapPin size={16} />
                   </div>
                   <div>
@@ -293,7 +293,7 @@ export default function ClinicalReportModal({ isOpen = true, onClose, patient })
                 </div>
                 <div className="w-full h-px bg-slate-100"></div>
                 <div className="flex items-start gap-3">
-                  <div className="mt-1 p-2 bg-teal-50 rounded-xl text-teal-600">
+                  <div className="mt-1 p-2 bg-blue-50 rounded-xl text-blue-600">
                     <MapPin size={16} />
                   </div>
                   <div>
@@ -315,7 +315,7 @@ export default function ClinicalReportModal({ isOpen = true, onClose, patient })
               {/* Line */}
               <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-slate-100 rounded-full z-0"></div>
               {/* Progress Line */}
-              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[100%] h-1 bg-teal-400 rounded-full z-0"></div>
+              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[100%] h-1 bg-blue-400 rounded-full z-0"></div>
               
               {/* Steps */}
               {[
@@ -325,7 +325,7 @@ export default function ClinicalReportModal({ isOpen = true, onClose, patient })
                 { title: "Verified", time: "10:30 AM" }
               ].map((step, idx) => (
                 <div key={idx} className="relative z-10 flex flex-col items-center gap-2 group">
-                  <div className="w-6 h-6 rounded-full bg-teal-500 border-4 border-white shadow-sm flex items-center justify-center transition-transform group-hover:scale-110">
+                  <div className="w-6 h-6 rounded-full bg-blue-500 border-4 border-white shadow-sm flex items-center justify-center transition-transform group-hover:scale-110">
                     <Check size={10} className="text-white" strokeWidth={3} />
                   </div>
                   <div className="text-center absolute top-8 w-24 -ml-9">

@@ -29,7 +29,7 @@ export default function DoctorNotifications() {
     switch (type) {
       case 'payment': return <CreditCard className="h-5 w-5 text-green-600" />;
       case 'emergency': return <AlertTriangle className="h-5 w-5 text-red-600" />;
-      case 'appointment': return <Calendar className="h-5 w-5 text-teal-600" />;
+      case 'appointment': return <Calendar className="h-5 w-5 text-blue-600" />;
       case 'verification': return <CheckCircle2 className="h-5 w-5 text-emerald-600" />;
       case 'message': return <MessageSquare className="h-5 w-5 text-indigo-600" />;
       default: return <Bell className="h-5 w-5 text-slate-600" />;
@@ -39,7 +39,7 @@ export default function DoctorNotifications() {
   const getBgColor = (type) => {
     switch (type) {
       case 'emergency': return 'bg-red-50 border-red-100';
-      case 'appointment': return 'bg-teal-50 border-teal-100';
+      case 'appointment': return 'bg-blue-50 border-blue-100';
       case 'payment': return 'bg-green-50 border-green-100';
       default: return 'bg-white border-slate-200';
     }
@@ -48,7 +48,7 @@ export default function DoctorNotifications() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-teal-600 border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Loading notifications...</p>
       </div>
     )
@@ -71,7 +71,7 @@ export default function DoctorNotifications() {
                 <p className={`text-sm mt-1 ${note.type === 'emergency' ? 'text-red-700' : note.type === 'payment' ? 'text-green-700' : 'text-slate-600'}`}>{note.message}</p>
                 <p className="text-[10px] text-slate-500 mt-2 font-medium uppercase tracking-wider">{new Date(note.createdAt).toLocaleString()}</p>
               </div>
-              {!note.read && <div className="h-2 w-2 rounded-full bg-teal-500 mt-2"></div>}
+              {!note.read && <div className="h-2 w-2 rounded-full bg-blue-500 mt-2"></div>}
             </div>
           ))
         ) : (

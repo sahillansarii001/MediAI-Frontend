@@ -206,7 +206,7 @@ export function ChatWindow({
                 className={cn(
                   "rounded-2xl px-4 py-2.5 text-sm shadow-sm flex flex-col gap-1 max-w-[70%]",
                   isOwn
-                    ? "bg-teal-600 text-white rounded-tr-none"
+                    ? "bg-blue-600 text-white rounded-tr-none"
                     : "bg-white border border-slate-200 text-slate-800 rounded-tl-none"
                 )}
               >
@@ -221,7 +221,7 @@ export function ChatWindow({
                     <span
                       className={cn(
                         "text-[9px] leading-none font-medium tracking-wide",
-                        isOwn ? "text-teal-100/90" : "text-slate-400"
+                        isOwn ? "text-blue-100/90" : "text-slate-400"
                       )}
                     >
                       {formatTime(msg.timestamp)}
@@ -233,7 +233,7 @@ export function ChatWindow({
                         "h-3.5 w-3.5 shrink-0 stroke-[2.5]",
                         msg.status === "seen"
                           ? "text-sky-300 fill-sky-300/20"
-                          : "text-teal-200/80"
+                          : "text-blue-200/80"
                       )}
                       aria-label={msg.status === "seen" ? "Seen" : "Delivered"}
                     />
@@ -246,7 +246,7 @@ export function ChatWindow({
                         key={i}
                         onClick={() => onSendMessage(opt)}
                         disabled={disabled}
-                        className="px-3 py-1.5 text-xs font-medium rounded-full bg-teal-50 text-teal-700 border border-teal-100 hover:bg-teal-100 transition-colors disabled:opacity-50"
+                        className="px-3 py-1.5 text-xs font-medium rounded-full bg-blue-50 text-blue-700 border border-blue-100 hover:bg-blue-100 transition-colors disabled:opacity-50"
                       >
                         {opt}
                       </button>
@@ -270,11 +270,11 @@ export function ChatWindow({
         {isTyping && (
           <div className="flex max-w-[85%] mr-auto justify-start animate-in fade-in duration-200">
             <div className="rounded-2xl px-4 py-2.5 bg-white border border-slate-200 rounded-tl-none shadow-sm flex items-center gap-2">
-              <span className="text-xs font-semibold text-teal-700">{typingText}</span>
+              <span className="text-xs font-semibold text-blue-700">{typingText}</span>
               <div className="flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-teal-600 animate-bounce" style={{ animationDelay: '0ms' }} />
-                <span className="w-1.5 h-1.5 rounded-full bg-teal-600 animate-bounce" style={{ animationDelay: '150ms' }} />
-                <span className="w-1.5 h-1.5 rounded-full bg-teal-600 animate-bounce" style={{ animationDelay: '300ms' }} />
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-bounce" style={{ animationDelay: '0ms' }} />
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-bounce" style={{ animationDelay: '150ms' }} />
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-bounce" style={{ animationDelay: '300ms' }} />
               </div>
             </div>
           </div>
@@ -321,7 +321,7 @@ export function ChatWindow({
               reader.readAsDataURL(file);
             }}
           />
-          <Button type="button" variant="ghost" size="icon" className="bg-slate-100 text-slate-500 shrink-0 hover:text-teal-600 hover:bg-teal-50 rounded-full" disabled={disabled} onClick={() => fileInputRef.current?.click()} title="Add image">
+          <Button type="button" variant="ghost" size="icon" className="bg-slate-100 text-slate-500 shrink-0 hover:text-blue-600 hover:bg-blue-50 rounded-full" disabled={disabled} onClick={() => fileInputRef.current?.click()} title="Add image">
             <Image className="h-5 w-5" />
           </Button>
 
@@ -334,7 +334,7 @@ export function ChatWindow({
             }}
             placeholder={disabled ? "Consultation is inactive or doctor is away" : placeholder}
             disabled={disabled}
-            className="flex-1 bg-slate-50 border-transparent focus-visible:ring-teal-600 focus-visible:bg-white rounded-full px-4 text-sm py-2 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex-1 bg-slate-50 border-transparent focus-visible:ring-blue-600 focus-visible:bg-white rounded-full px-4 text-sm py-2 disabled:opacity-60 disabled:cursor-not-allowed"
           />
           {input.trim() || isListening || selectedImage ? (
             <div className="flex items-center gap-2">
@@ -351,7 +351,7 @@ export function ChatWindow({
                   </span>
                 </button>
               )}
-              <Button type="submit" size="icon" className="shrink-0 rounded-full h-10 w-10 bg-teal-600 hover:bg-teal-700 animate-in fade-in zoom-in duration-200" disabled={disabled}>
+              <Button type="submit" size="icon" className="shrink-0 rounded-full h-10 w-10 bg-blue-600 hover:bg-blue-700 animate-in fade-in zoom-in duration-200" disabled={disabled}>
                 <Send className="h-4 w-4" />
               </Button>
             </div>
@@ -360,7 +360,7 @@ export function ChatWindow({
               type="button"
               variant="ghost"
               size="icon"
-              className="bg-slate-100 text-slate-500 shrink-0 hover:text-teal-600 hover:bg-teal-50 rounded-full"
+              className="bg-slate-100 text-slate-500 shrink-0 hover:text-blue-600 hover:bg-blue-50 rounded-full"
               disabled={disabled}
               onClick={toggleListening}
               title="Voice typing"

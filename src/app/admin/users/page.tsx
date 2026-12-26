@@ -293,7 +293,7 @@ export default function AdminUsers() {
         </Card>
         <Card>
           <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-teal-100 text-teal-600 rounded-lg">
+            <div className="p-3 bg-blue-100 text-blue-600 rounded-lg">
               <UserPlus className="w-6 h-6" />
             </div>
             <div>
@@ -319,7 +319,7 @@ export default function AdminUsers() {
             <div className="flex items-center gap-2 w-full sm:w-auto">
               <Filter className="w-4 h-4 text-slate-500" />
               <select
-                className="flex h-10 w-full sm:w-40 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                className="flex h-10 w-full sm:w-40 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
               >
@@ -444,7 +444,7 @@ export default function AdminUsers() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-teal-600 transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-blue-600 transition-colors"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -478,7 +478,7 @@ export default function AdminUsers() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-teal-600 transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-blue-600 transition-colors"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -504,7 +504,7 @@ export default function AdminUsers() {
                 id="mustChangePassword"
                 checked={formData.mustChangePassword}
                 onChange={e => setFormData({ ...formData, mustChangePassword: e.target.checked })}
-                className="rounded border-slate-300 text-teal-600"
+                className="rounded border-slate-300 text-blue-600"
               />
               <Label htmlFor="mustChangePassword" className="text-slate-700 cursor-pointer">Require password change on first login</Label>
             </div>
@@ -520,7 +520,7 @@ export default function AdminUsers() {
               <Label htmlFor="sex" className="text-slate-700">Sex</Label>
               <select
                 id="sex"
-                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 value={formData.sex}
                 onChange={e => setFormData({ ...formData, sex: e.target.value })}
               >
@@ -557,7 +557,7 @@ export default function AdminUsers() {
               <Label htmlFor="accountStatus" className="text-slate-700">Status</Label>
               <select
                 id="accountStatus"
-                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 value={formData.accountStatus}
                 onChange={e => setFormData({ ...formData, accountStatus: e.target.value })}
               >

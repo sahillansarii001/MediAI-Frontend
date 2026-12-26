@@ -365,7 +365,7 @@ export default function AdminAuditLogs() {
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <select className="h-9 text-sm rounded-md border border-slate-200 bg-white px-3 text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500 shadow-sm"
+            <select className="h-9 text-sm rounded-md border border-slate-200 bg-white px-3 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
               value={roleFilter} onChange={(e) => { setRoleFilter(e.target.value); setCurrentPage(1); }}
             >
               <option value="All">All Roles</option>
@@ -376,7 +376,7 @@ export default function AdminAuditLogs() {
               <option value="System">System</option>
             </select>
             
-            <select className="h-9 text-sm rounded-md border border-slate-200 bg-white px-3 text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500 shadow-sm"
+            <select className="h-9 text-sm rounded-md border border-slate-200 bg-white px-3 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
               value={categoryFilter} onChange={(e) => { setCategoryFilter(e.target.value); setCurrentPage(1); }}
             >
               <option value="All">All Categories</option>
@@ -389,7 +389,7 @@ export default function AdminAuditLogs() {
               <option value="System">System</option>
             </select>
             
-            <select className="h-9 text-sm rounded-md border border-slate-200 bg-white px-3 text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500 shadow-sm"
+            <select className="h-9 text-sm rounded-md border border-slate-200 bg-white px-3 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
               value={severityFilter} onChange={(e) => { setSeverityFilter(e.target.value); setCurrentPage(1); }}
             >
               <option value="All">All Severities</option>
@@ -400,7 +400,7 @@ export default function AdminAuditLogs() {
               <option value="Critical">Critical</option>
             </select>
 
-            <select className="h-9 text-sm rounded-md border border-slate-200 bg-white px-3 text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500 shadow-sm"
+            <select className="h-9 text-sm rounded-md border border-slate-200 bg-white px-3 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
               value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1); }}
             >
               <option value="All">All Statuses</option>
@@ -482,7 +482,7 @@ export default function AdminAuditLogs() {
                       {getSeverityBadge(log.severity)}
                     </TableCell>
                     <TableCell className="align-top py-4 text-right">
-                      <Button variant="ghost" size="sm" onClick={() => openDetails(log)} className="h-8 text-teal-600 hover:text-teal-700 hover:bg-teal-50 font-semibold px-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Button variant="ghost" size="sm" onClick={() => openDetails(log)} className="h-8 text-blue-600 hover:text-blue-700 hover:bg-blue-50 font-semibold px-3 opacity-0 group-hover:opacity-100 transition-opacity">
                         View <ArrowRight className="h-3.5 w-3.5 ml-1" />
                       </Button>
                     </TableCell>
@@ -569,7 +569,7 @@ export default function AdminAuditLogs() {
 
                 {/* User Info */}
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2"><User className="w-4 h-4 text-teal-600"/> Identity</h4>
+                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2"><User className="w-4 h-4 text-blue-600"/> Identity</h4>
                   <div className="bg-slate-50 border border-slate-100 rounded-xl p-4 space-y-3">
                     <div className="flex justify-between">
                       <span className="text-xs text-slate-500 font-medium">User</span>
@@ -672,7 +672,7 @@ export default function AdminAuditLogs() {
                 <button
                   key={format}
                   onClick={() => setExportFormat(format)}
-                  className={`py-3 px-4 rounded-lg border text-sm font-bold transition-all ${exportFormat === format ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-sm ring-1 ring-teal-500' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'}`}
+                  className={`py-3 px-4 rounded-lg border text-sm font-bold transition-all ${exportFormat === format ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-sm ring-1 ring-blue-500' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'}`}
                 >
                   {format}
                 </button>
@@ -682,7 +682,7 @@ export default function AdminAuditLogs() {
 
           <div className="pt-4 flex justify-end gap-3 border-t border-slate-100">
             <Button variant="outline" onClick={() => setIsExportOpen(false)} className="border-slate-200">Cancel</Button>
-            <Button onClick={handleExport} className="bg-teal-600 hover:bg-teal-700 text-white gap-2 shadow-sm">
+            <Button onClick={handleExport} className="bg-blue-600 hover:bg-blue-700 text-white gap-2 shadow-sm">
               <Download className="h-4 w-4" /> Export {exportFormat}
             </Button>
           </div>

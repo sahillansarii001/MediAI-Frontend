@@ -776,10 +776,10 @@ return (
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <h3 className="font-bold text-slate-900 flex items-center gap-2 text-sm">
                 Notifications
-                {unreadCount > 0 && <span className="bg-teal-100 text-teal-700 text-[10px] px-2 py-0.5 rounded-full">{unreadCount} new</span>}
+                {unreadCount > 0 && <span className="bg-blue-100 text-blue-700 text-[10px] px-2 py-0.5 rounded-full">{unreadCount} new</span>}
               </h3>
               {unreadCount > 0 && (
-                <button onClick={markAllRead} className="text-[11px] font-medium text-teal-600 hover:text-teal-700 flex items-center gap-1">
+                <button onClick={markAllRead} className="text-[11px] font-medium text-blue-600 hover:text-blue-700 flex items-center gap-1">
                   <CheckCheck className="h-3 w-3" /> Mark all read
                 </button>
               )}
@@ -797,9 +797,9 @@ return (
                     <div
                       key={notif._id}
                       onClick={() => markAsRead(notif._id, notif.route)}
-                      className={`p-4 hover:bg-slate-50 cursor-pointer transition-colors flex gap-3 ${!notif.isRead ? 'bg-teal-50/30' : ''}`}
+                      className={`p-4 hover:bg-slate-50 cursor-pointer transition-colors flex gap-3 ${!notif.isRead ? 'bg-blue-50/30' : ''}`}
                     >
-                      <div className={`h-8 w-8 rounded-full shrink-0 flex items-center justify-center ${!notif.isRead ? 'bg-teal-100 text-teal-600' : 'bg-slate-100 text-slate-400'}`}>
+                      <div className={`h-8 w-8 rounded-full shrink-0 flex items-center justify-center ${!notif.isRead ? 'bg-blue-100 text-blue-600' : 'bg-slate-100 text-slate-400'}`}>
                         <Bell className="h-4 w-4" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -807,7 +807,7 @@ return (
                           <p className={`text-sm font-semibold truncate ${!notif.isRead ? 'text-slate-900' : 'text-slate-600'}`}>
                             {notif.title}
                           </p>
-                          {!notif.isRead && <div className="h-2 w-2 rounded-full bg-teal-500 mt-1.5 shrink-0" />}
+                          {!notif.isRead && <div className="h-2 w-2 rounded-full bg-blue-500 mt-1.5 shrink-0" />}
                         </div>
                         <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-1.5">
                           {notif.message}
@@ -880,7 +880,7 @@ return (
           <p className="text-sm font-medium text-slate-900 leading-none">{user?.fullName || user?.name || "User"}</p>
           <p className="text-xs text-slate-500 mt-1">{role ? role.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : ''}</p>
         </div>
-        <div className="h-9 w-9 rounded-full bg-teal-100 flex items-center justify-center overflow-hidden border border-slate-200 shadow-sm">
+        <div className="h-9 w-9 rounded-full bg-blue-100 flex items-center justify-center overflow-hidden border border-slate-200 shadow-sm">
           {user?.avatar ? (
             <img
               src={user.avatar.startsWith("http") ? user.avatar : `${process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "http://localhost:5000"}/uploads/${user.avatar}`}
@@ -888,7 +888,7 @@ return (
               className="h-full w-full object-cover"
             />
           ) : (
-            <User className="h-5 w-5 text-teal-600" />
+            <User className="h-5 w-5 text-blue-600" />
           )}
         </div>
         <button

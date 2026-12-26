@@ -117,11 +117,11 @@ export default function PrescriptionOCR() {
           <CardContent>
             {uploadState === "idle" && (
               <div
-                className="border-2 border-dashed border-teal-200 rounded-xl p-12 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-teal-50/50 transition-colors bg-slate-50 min-h-[300px]"
+                className="border-2 border-dashed border-blue-200 rounded-xl p-12 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-blue-50/50 transition-colors bg-slate-50 min-h-[300px]"
                 onClick={handleUploadClick}
               >
                 <div className="h-16 w-16 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm">
-                  <Upload className="h-8 w-8 text-teal-600" />
+                  <Upload className="h-8 w-8 text-blue-600" />
                 </div>
                 <h3 className="text-lg font-semibold text-slate-900 mb-1">Click to upload</h3>
                 <p className="text-sm text-slate-500">or drag and drop your file here</p>
@@ -130,11 +130,11 @@ export default function PrescriptionOCR() {
 
             {uploadState === "scanning" && (
               <div className="border border-slate-200 rounded-xl p-12 flex flex-col items-center justify-center text-center bg-slate-50 min-h-[300px]">
-                <ScanLine className="h-12 w-12 text-teal-500 mb-4 animate-pulse" />
+                <ScanLine className="h-12 w-12 text-blue-500 mb-4 animate-pulse" />
                 <h3 className="text-lg font-semibold text-slate-900 mb-2">Preprocessing & Analyzing</h3>
                 <p className="text-sm text-slate-500 max-w-xs">Enhancing contrast, correcting orientation, and extracting text...</p>
                 <div className="w-full max-w-xs h-2 bg-slate-200 rounded-full mt-6 overflow-hidden">
-                  <div className="h-full bg-teal-500 w-1/2 animate-[progress_2s_ease-in-out_infinite]" />
+                  <div className="h-full bg-blue-500 w-1/2 animate-[progress_2s_ease-in-out_infinite]" />
                 </div>
               </div>
             )}
@@ -146,8 +146,8 @@ export default function PrescriptionOCR() {
                   alt="Prescription Scan"
                   className="w-full h-auto max-h-[400px] object-contain rounded-lg opacity-80"
                 />
-                <div className="absolute inset-0 bg-teal-900/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Button variant="default" className="bg-white text-teal-900 hover:bg-slate-100" onClick={handleScanAnother}>
+                <div className="absolute inset-0 bg-blue-900/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Button variant="default" className="bg-white text-blue-900 hover:bg-slate-100" onClick={handleScanAnother}>
                     Scan Another Image
                   </Button>
                 </div>
@@ -168,7 +168,7 @@ export default function PrescriptionOCR() {
                       {confidence >= 70 ? <CheckCircle2 className="h-3 w-3" /> : <AlertTriangle className="h-3 w-3" />}
                       {confidence}%
                     </span>
-                    <span className="text-xs font-semibold bg-teal-100 text-teal-700 px-2 py-1 rounded-full">
+                    <span className="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded-full">
                       {medicines.length} Found
                     </span>
                   </div>
@@ -189,7 +189,7 @@ export default function PrescriptionOCR() {
               ) : medicines.length > 0 ? (
                 <div className="divide-y divide-slate-100">
                   {medicines.map((med, i) => (
-                    <div key={i} className={`p-4 transition-colors relative ${med.uncertain ? 'bg-amber-50/40 border-x-2 border-x-amber-400' : (isEditing ? 'bg-teal-50/30' : 'hover:bg-slate-50')}`}>
+                    <div key={i} className={`p-4 transition-colors relative ${med.uncertain ? 'bg-amber-50/40 border-x-2 border-x-amber-400' : (isEditing ? 'bg-blue-50/30' : 'hover:bg-slate-50')}`}>
                       
                       {med.uncertain && (
                         <div className="absolute top-2 right-4 flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold text-amber-600 bg-amber-100 px-2 py-0.5 rounded">
@@ -228,14 +228,14 @@ export default function PrescriptionOCR() {
                             </div>
                             <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-sm mt-3">
                                 <div className="flex items-start gap-2">
-                                <AlertCircle className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
+                                <AlertCircle className="h-4 w-4 text-blue-600 mt-0.5 shrink-0" />
                                 <div>
                                     <span className="text-slate-500 text-xs block">Dosage</span>
                                     <span className="text-slate-700 font-medium">{med.dosage || 'N/A'}</span>
                                 </div>
                                 </div>
                                 <div className="flex items-start gap-2">
-                                <Clock className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
+                                <Clock className="h-4 w-4 text-blue-600 mt-0.5 shrink-0" />
                                 <div>
                                     <span className="text-slate-500 text-xs block">Frequency</span>
                                     <span className="text-slate-700 font-medium">{med.frequency || 'N/A'}</span>
@@ -257,7 +257,7 @@ export default function PrescriptionOCR() {
             </CardContent>
             {uploadState === 'complete' && medicines.length > 0 && (
               <CardFooter className="p-4 border-t border-slate-100 bg-slate-50 rounded-b-xl flex gap-3">
-                <Button className="w-full gap-2 bg-teal-600 hover:bg-teal-700 text-white" onClick={() => toast.success("Saved to Reminders!")}>
+                <Button className="w-full gap-2 bg-blue-600 hover:bg-blue-700 text-white" onClick={() => toast.success("Saved to Reminders!")}>
                   <CheckCircle2 className="h-4 w-4" /> Save Verified Prescription
                 </Button>
               </CardFooter>

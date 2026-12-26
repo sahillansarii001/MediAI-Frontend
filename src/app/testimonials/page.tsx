@@ -13,7 +13,7 @@ const testimonials = [
     content: "MediAI changed the way I manage my chronic condition. The AI symptom checker is incredibly accurate, and the medicine reminders ensure I never miss a dose. It feels like having a doctor in my pocket.",
     rating: 5,
     initials: "SJ",
-    color: "bg-teal-100 text-teal-700"
+    color: "bg-blue-100 text-blue-700"
   },
   {
     name: "Dr. Michael Chen",
@@ -29,7 +29,7 @@ const testimonials = [
     content: "The interface is so clean and easy to use. I was able to get my prescription verified in minutes. The peace of mind that comes with knowing I'm getting verified care from top-tier doctors is priceless.",
     rating: 5,
     initials: "EW",
-    color: "bg-teal-100 text-teal-700"
+    color: "bg-blue-100 text-blue-700"
   },
   {
     name: "Robert Taylor",
@@ -51,7 +51,7 @@ export default function TestimonialsPage() {
           <nav className="hidden md:flex gap-6">
             <Link href="/#features" className="text-sm font-medium text-slate-600 hover:text-slate-900">Features</Link>
             <Link href="/#how-it-works" className="text-sm font-medium text-slate-600 hover:text-slate-900">How it Works</Link>
-            <Link href="/testimonials" className="text-sm font-medium text-teal-600">Testimonials</Link>
+            <Link href="/testimonials" className="text-sm font-medium text-blue-600">Testimonials</Link>
           </nav>
           <div className="flex items-center gap-4">
             <Link href="/auth/login">
@@ -70,7 +70,7 @@ export default function TestimonialsPage() {
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] -z-10" />
           <div className="container mx-auto px-4 sm:px-8 text-center">
             <h1 className="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-6xl">
-              Trusted by <span className="text-teal-600">Thousands</span> <br />
+              Trusted by <span className="text-blue-600">Thousands</span> <br />
               Around the Globe.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">
@@ -117,18 +117,18 @@ export default function TestimonialsPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-24 bg-teal-600 text-white text-center">
+        <section className="py-24 bg-blue-600 text-white text-center">
           <div className="container mx-auto px-4 sm:px-8">
             <h2 className="text-3xl font-bold mb-6">Ready to experience the future of healthcare?</h2>
-            <p className="text-teal-50 mb-10 max-w-xl mx-auto">Join the MediAI community today and take the first step towards a smarter, healthier you.</p>
+            <p className="text-blue-50 mb-10 max-w-xl mx-auto">Join the MediAI community today and take the first step towards a smarter, healthier you.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/auth/role-selection">
-                <Button size="lg" className="bg-white text-teal-600 hover:bg-teal-50 w-full sm:w-auto">
+                <Button size="lg" className="bg-white text-blue-600 hover:bg-blue-50 w-full sm:w-auto">
                   Get Started Now
                 </Button>
               </Link>
               <Link href="/auth/login">
-                <Button size="lg" variant="outline" className="border-white text-white bg-transparent hover:bg-white hover:text-teal-600 w-full sm:w-auto">
+                <Button size="lg" variant="outline" className="border-white text-white bg-transparent hover:bg-white hover:text-blue-600 w-full sm:w-auto">
                   Existing User? Log In
                 </Button>
               </Link>

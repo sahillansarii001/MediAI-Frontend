@@ -42,24 +42,24 @@ export default function AdminDashboard() {
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Header Banner */}
       <DashboardReveal delay={0}>
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white shadow-xl border border-indigo-900/40">
-        <div className="absolute right-0 top-0 -mt-8 -mr-8 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#1B3A8A] via-[#1E40AF] to-[#2855FF] p-6 sm:p-8 text-white shadow-xl border border-blue-400/30">
+        <div className="absolute right-0 top-0 -mt-8 -mr-8 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold uppercase tracking-wider">
               <Hospital className="w-3.5 h-3.5" />
               Hospital Operations Console
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               Hospital Operations & Clinical Overview
             </h1>
-            <p className="text-slate-300 text-sm max-w-xl">
-              Welcome back, <span className="text-indigo-300 font-semibold">{user?.fullName || "Hospital Administrator"}</span>. Real-time physician verification and clinical triage overview.
+            <p className="text-blue-100 text-sm max-w-xl">
+              Welcome back, <span className="text-white font-semibold">{user?.fullName || "Hospital Administrator"}</span>. Real-time physician verification and clinical triage overview.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/admin/doctor-verification">
-              <Button className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-5 h-11 rounded-xl shadow-lg shadow-indigo-600/25 transition-all">
+              <Button className="bg-white hover:bg-blue-50 text-[#1B3A8A] font-bold px-5 h-11 rounded-xl shadow-lg shadow-black/15 transition-all">
                 <ShieldCheck className="w-4 h-4 mr-2" /> Verify Physicians
               </Button>
             </Link>
@@ -145,15 +145,15 @@ export default function AdminDashboard() {
 
         <DashboardReveal delay={0.25}>
         <Link href="/admin/reports" className="block h-full">
-          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-teal-300 h-full">
+          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Clinical Reports</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                 <FileText className="w-5 h-5" />
               </div>
             </div>
             <div className="text-3xl font-black text-slate-900 mb-1">{stats?.reports ?? "--"}</div>
-            <p className="text-xs text-teal-600 font-medium flex items-center gap-1">
+            <p className="text-xs text-blue-600 font-medium flex items-center gap-1">
               AI Prescriptions &amp; Lab OCR records
             </p>
           </div>

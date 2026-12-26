@@ -13,12 +13,12 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "default", size = "default", asChild: _asChild, ...props }, ref) => {
     const variants: Record<ButtonVariant, string> = {
-      default: "bg-slate-900 text-white hover:bg-slate-800 shadow-sm active:translate-y-px",
-      teal: "bg-teal-600 text-white hover:bg-teal-700 shadow-sm shadow-teal-600/20 active:translate-y-px",
+      default: "bg-[#2855FF] text-white hover:bg-[#1E44D9] shadow-sm active:translate-y-px",
+      teal: "bg-[#2855FF] text-white hover:bg-[#1E44D9] shadow-sm shadow-[#2855FF]/20 active:translate-y-px",
       cobalt: "bg-[#2855FF] text-white hover:bg-[#1E44D9] shadow-sm active:translate-y-px",
       outline: "border border-[#DCE7F5] bg-white hover:bg-[#F4F8FF] text-[#101B36] shadow-2xs",
       ghost: "hover:bg-slate-100 hover:text-slate-900 text-slate-600",
-      link: "text-teal-700 underline-offset-4 hover:underline",
+      link: "text-[#2855FF] underline-offset-4 hover:underline",
       danger: "bg-rose-600 text-white hover:bg-rose-700 shadow-sm shadow-rose-600/20 active:translate-y-px",
     }
 

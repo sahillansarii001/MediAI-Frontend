@@ -135,7 +135,7 @@ export default function DoctorLayout({ children }) {
             <span className="text-xs">You have a video consultation with {data.patientName || 'Patient'} scheduled around {data.timeStr}.</span>
             <Button
               size="sm"
-              className="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs mt-1"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs mt-1"
               onClick={() => {
                 toast.dismiss(t.id);
                 router.push(`/doctor/video-call?chatId=${data.chatId}&isVideo=true`);
@@ -289,7 +289,7 @@ export default function DoctorLayout({ children }) {
   if (!authLoaded || !isReady) {
     return (
       <div className="h-screen flex flex-col items-center justify-center bg-slate-50">
-        <div className="h-10 w-10 border-4 border-teal-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+        <div className="h-10 w-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></div>
         <p className="text-slate-600 font-medium">Verifying doctor access...</p>
       </div>
     )
@@ -311,7 +311,7 @@ export default function DoctorLayout({ children }) {
       {incomingRequest && !pathname.includes(incomingRequest._id) && (
         <div className="fixed inset-0 z-100 bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 fade-in duration-300 border border-slate-100">
-            <div className="bg-linear-to-br from-teal-50 to-emerald-50 p-8 text-center relative border-b border-slate-100">
+            <div className="bg-linear-to-br from-blue-50 to-emerald-50 p-8 text-center relative border-b border-slate-100">
               <button
                 onClick={handleBusy}
                 className="absolute top-4 right-4 h-8 w-8 rounded-full bg-white hover:bg-slate-50 flex items-center justify-center text-slate-400 hover:text-slate-600 font-bold transition-all shadow-sm border border-slate-200"
@@ -319,8 +319,8 @@ export default function DoctorLayout({ children }) {
               >✕</button>
               
               <div className="relative mx-auto w-20 h-20 mb-6">
-                <div className="absolute inset-0 rounded-full border-2 border-teal-200 animate-ping"></div>
-                <div className="relative h-20 w-20 bg-linear-to-b from-teal-500 to-emerald-500 rounded-full flex items-center justify-center shadow-lg shadow-teal-500/30 border-4 border-white">
+                <div className="absolute inset-0 rounded-full border-2 border-blue-200 animate-ping"></div>
+                <div className="relative h-20 w-20 bg-linear-to-b from-blue-500 to-emerald-500 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30 border-4 border-white">
                   <MessageSquare className="h-8 w-8 text-white" />
                 </div>
                 <div className="absolute -bottom-1 -right-1 h-5 w-5 bg-emerald-500 rounded-full border-4 border-white flex items-center justify-center">
@@ -329,12 +329,12 @@ export default function DoctorLayout({ children }) {
               </div>
               
               <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">Consultation Request</h3>
-              <p className="text-teal-700 text-sm mt-2 font-medium">{incomingRequest.patient?.fullName} wants to connect with you</p>
+              <p className="text-blue-700 text-sm mt-2 font-medium">{incomingRequest.patient?.fullName} wants to connect with you</p>
             </div>
 
             <div className="p-8 space-y-6 bg-white">
               <div className="flex items-center gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-100">
-                <div className="h-14 w-14 rounded-full bg-teal-100 flex items-center justify-center text-teal-700 font-bold text-xl border border-teal-200 shadow-sm">
+                <div className="h-14 w-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-xl border border-blue-200 shadow-sm">
                   {incomingRequest.patient?.fullName?.charAt(0)}
                 </div>
                 <div className="flex-1 overflow-hidden">
@@ -345,22 +345,22 @@ export default function DoctorLayout({ children }) {
 
               {/* Details of request (Video Call badge / Schedule Time) */}
               {isVideoConsultation && (
-                <div className="p-4 bg-teal-50 rounded-2xl border border-teal-200/70 space-y-3">
+                <div className="p-4 bg-blue-50 rounded-2xl border border-blue-200/70 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-teal-800 uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-blue-800 uppercase tracking-wider flex items-center gap-1.5">
                       📹 Video Consultation Request
                     </span>
                     {incomingRequest.callScheduleType === 'scheduled' && (
-                      <span className="text-[10px] bg-teal-200/70 text-teal-900 font-extrabold px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] bg-blue-200/70 text-blue-900 font-extrabold px-2 py-0.5 rounded-full">
                         Scheduled
                       </span>
                     )}
                   </div>
 
                   {incomingRequest.patientScheduledTime && (
-                    <div className="text-xs text-teal-950 font-medium">
-                      <p className="text-[10px] text-teal-700 font-bold uppercase">Patient Preferred Time:</p>
-                      <p className="font-bold text-sm text-teal-900 mt-0.5">
+                    <div className="text-xs text-blue-950 font-medium">
+                      <p className="text-[10px] text-blue-700 font-bold uppercase">Patient Preferred Time:</p>
+                      <p className="font-bold text-sm text-blue-900 mt-0.5">
                         {new Date(incomingRequest.patientScheduledTime).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
                       </p>
                     </div>
@@ -375,7 +375,7 @@ export default function DoctorLayout({ children }) {
                       value={doctorCallTime}
                       onChange={(e) => setDoctorCallTime(e.target.value)}
                       placeholder="Leave blank to call immediately"
-                      className="w-full h-10 px-3 rounded-xl border border-teal-200 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className="w-full h-10 px-3 rounded-xl border border-blue-200 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                       min={new Date().toISOString().slice(0, 16)}
                     />
                     <p className="text-[10px] text-slate-500 italic">
@@ -391,14 +391,14 @@ export default function DoctorLayout({ children }) {
                     <label className="text-sm font-bold text-slate-700">Suggest New Time</label>
                     <input
                       type="datetime-local"
-                      className="w-full h-12 px-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 text-slate-900 bg-white"
+                      className="w-full h-12 px-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 text-slate-900 bg-white"
                       value={rescheduleTime}
                       onChange={(e) => setRescheduleTime(e.target.value)}
                     />
                   </div>
                   <div className="flex gap-3">
                     <Button variant="outline" className="flex-1 h-12 rounded-xl border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900" onClick={() => setIsRescheduling(false)}>Back</Button>
-                    <Button className="flex-1 h-12 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold" onClick={handleReschedule}>Confirm</Button>
+                    <Button className="flex-1 h-12 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold" onClick={handleReschedule}>Confirm</Button>
                   </div>
                 </div>
               ) : (
@@ -406,7 +406,7 @@ export default function DoctorLayout({ children }) {
                   <Button variant="outline" className="h-14 rounded-xl border-slate-200 bg-white text-slate-600 font-bold hover:bg-slate-50 hover:text-slate-900 transition-all shadow-sm" onClick={handleBusy}>
                     Decline
                   </Button>
-                  <Button className="h-14 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold shadow-lg shadow-teal-600/20 hover:shadow-xl hover:shadow-teal-600/30 transition-all flex items-center justify-center gap-2" onClick={handleAccept}>
+                  <Button className="h-14 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2" onClick={handleAccept}>
                     {isVideoConsultation && !doctorCallTime && incomingRequest.callScheduleType !== 'scheduled' ? 'Start Call Now' : 'Accept & Confirm'}
                   </Button>
                 </div>

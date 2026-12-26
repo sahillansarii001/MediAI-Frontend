@@ -162,8 +162,8 @@ export default function HealthReports() {
                 <CardContent className="p-0 flex flex-col sm:flex-row">
                   {/* Left Side: Info */}
                   <div className="p-6 flex-1 border-b sm:border-b-0 sm:border-r border-slate-100 flex items-start gap-4">
-                    <div className="h-12 w-12 rounded-lg bg-teal-50 flex items-center justify-center shrink-0 border border-teal-100">
-                      <FileText className="h-6 w-6 text-teal-600" />
+                    <div className="h-12 w-12 rounded-lg bg-blue-50 flex items-center justify-center shrink-0 border border-blue-100">
+                      <FileText className="h-6 w-6 text-blue-600" />
                     </div>
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -183,7 +183,7 @@ export default function HealthReports() {
                           <Calendar className="h-3.5 w-3.5 text-slate-400" /> {new Date(report.createdAt).toLocaleDateString()}
                         </span>
                         <span>•</span>
-                        <span className="flex items-center gap-1 font-medium text-teal-600">
+                        <span className="flex items-center gap-1 font-medium text-blue-600">
                           <Stethoscope className="h-3.5 w-3.5" /> {report.reportType || 'Clinical Note'}
                         </span>
                       </div>
@@ -201,7 +201,7 @@ export default function HealthReports() {
                         variant="ghost"
                         size="icon"
                         onClick={() => setSelectedReport(report)}
-                        className="text-slate-500 hover:text-teal-600 bg-white border border-slate-200 hover:bg-slate-50 h-9 w-9 rounded-lg"
+                        className="text-slate-500 hover:text-blue-600 bg-white border border-slate-200 hover:bg-slate-50 h-9 w-9 rounded-lg"
                         title="View Report"
                       >
                         <Eye className="h-4.5 w-4.5" />
@@ -233,8 +233,8 @@ export default function HealthReports() {
         >
           <div className="space-y-6">
             <div className="flex items-start gap-4 border-b border-slate-100 pb-4">
-              <div className="h-12 w-12 rounded-xl bg-teal-50 flex items-center justify-center shrink-0 border border-teal-100">
-                <FileText className="h-6 w-6 text-teal-600" />
+              <div className="h-12 w-12 rounded-xl bg-blue-50 flex items-center justify-center shrink-0 border border-blue-100">
+                <FileText className="h-6 w-6 text-blue-600" />
               </div>
               <div className="flex-1">
                 <h3 className="text-lg font-bold text-slate-800">{selectedReport.title}</h3>
@@ -283,7 +283,7 @@ export default function HealthReports() {
                         "No severe emergency symptoms observed"
                       ]).map((item, idx) => (
                         <li key={idx} className="flex items-start gap-3 text-sm">
-                          <div className="mt-0.5 p-1 bg-teal-50 rounded-full text-teal-600 border border-teal-100 shrink-0">
+                          <div className="mt-0.5 p-1 bg-blue-50 rounded-full text-blue-600 border border-blue-100 shrink-0">
                             <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2.5} />
                           </div>
                           <span className="leading-snug font-medium text-slate-700">{item}</span>
@@ -304,8 +304,8 @@ export default function HealthReports() {
 
             {selectedReport.prescription && (
               <div className="space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-teal-600">Prescribed Medicine & Instructions</h4>
-                <div className="p-4 bg-teal-50/30 border border-teal-100 rounded-xl text-sm text-slate-700 leading-relaxed whitespace-pre-wrap font-medium">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-blue-600">Prescribed Medicine & Instructions</h4>
+                <div className="p-4 bg-blue-50/30 border border-blue-100 rounded-xl text-sm text-slate-700 leading-relaxed whitespace-pre-wrap font-medium">
                   {selectedReport.prescription}
                 </div>
               </div>
@@ -321,7 +321,7 @@ export default function HealthReports() {
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2.5 rounded-xl border border-slate-200 hover:border-teal-200 bg-white text-xs font-semibold text-slate-700 hover:text-teal-600 flex items-center gap-2 shadow-sm transition-all"
+                      className="p-2.5 rounded-xl border border-slate-200 hover:border-blue-200 bg-white text-xs font-semibold text-slate-700 hover:text-blue-600 flex items-center gap-2 shadow-sm transition-all"
                     >
                       <FileText className="h-4 w-4 text-slate-400 shrink-0" />
                       <span className="truncate flex-1">View Attachment {index + 1}</span>

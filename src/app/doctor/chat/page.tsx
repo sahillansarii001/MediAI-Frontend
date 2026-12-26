@@ -44,7 +44,7 @@ export default function DoctorChatDashboard() {
   if (isLoading) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center space-y-4">
-        <div className="h-10 w-10 border-4 border-teal-500 border-t-transparent rounded-full animate-spin"></div>
+        <div className="h-10 w-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
         <p className="text-slate-600 font-medium">Loading consultations...</p>
       </div>
     )
@@ -60,7 +60,7 @@ export default function DoctorChatDashboard() {
         {/* Queue/History list */}
         <Card className="flex-1 overflow-hidden flex flex-col min-h-0 bg-white border border-slate-200 rounded-2xl">
           <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2 shrink-0 px-4 pt-4 pb-1">
-            <History className="h-4 w-4 text-teal-600" /> Spontaneous Consults
+            <History className="h-4 w-4 text-blue-600" /> Spontaneous Consults
           </h4>
 
           <div className="flex-1 min-h-0 overflow-y-auto space-y-4 px-4 py-3">
@@ -144,7 +144,7 @@ export default function DoctorChatDashboard() {
 
           <div className="px-4 pb-4 pt-1 shrink-0 bg-white">
             <Button variant="outline" className="w-full text-xs py-2.5 border-slate-200 rounded-xl flex items-center justify-center gap-2 font-semibold text-slate-700 hover:bg-slate-50 shadow-sm" onClick={() => router.push(`/doctor/patients`)}>
-              <Folder className="h-4 w-4 text-teal-600" /> View Patient Records
+              <Folder className="h-4 w-4 text-blue-600" /> View Patient Records
             </Button>
           </div>
         </Card>
@@ -152,8 +152,8 @@ export default function DoctorChatDashboard() {
 
       {/* Main Chat Area Placeholder */}
       <div className="flex-1 flex flex-col items-center justify-center bg-slate-50/50 rounded-3xl border border-dashed border-slate-200 p-8 text-center h-full">
-        <div className="h-24 w-24 bg-teal-50/80 rounded-4xl flex items-center justify-center mb-6 shadow-sm border border-teal-100 rotate-3 transition-transform hover:rotate-6">
-          <MessageSquare className="h-10 w-10 text-teal-600" />
+        <div className="h-24 w-24 bg-blue-50/80 rounded-4xl flex items-center justify-center mb-6 shadow-sm border border-blue-100 rotate-3 transition-transform hover:rotate-6">
+          <MessageSquare className="h-10 w-10 text-blue-600" />
         </div>
         <h2 className="text-2xl font-black tracking-tight text-slate-800 mb-3">Patient Consultations</h2>
         <p className="text-slate-500 font-medium max-w-md leading-relaxed mb-8">

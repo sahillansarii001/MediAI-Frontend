@@ -185,16 +185,16 @@ export default function DoctorSettings() {
 
         <div className="w-full lg:w-80 flex-shrink-0">
           <Card className="overflow-hidden border-slate-200 shadow-sm h-full">
-            <div className="h-28 bg-teal-50 border-b border-teal-100"></div>
+            <div className="h-28 bg-blue-50 border-b border-blue-100"></div>
 
             {/* Avatar with camera overlay */}
             <div className="relative -mt-14 flex justify-center">
               <div className="relative group">
-                <div className="h-28 w-28 rounded-full border-4 border-white bg-teal-100 flex items-center justify-center shadow-sm overflow-hidden">
+                <div className="h-28 w-28 rounded-full border-4 border-white bg-blue-100 flex items-center justify-center shadow-sm overflow-hidden">
                   {avatarPreview ? (
                     <img src={avatarPreview} alt="Profile" className="h-full w-full object-cover" />
                   ) : (
-                    <User className="h-12 w-12 text-teal-600" />
+                    <User className="h-12 w-12 text-blue-600" />
                   )}
                 </div>
                 {/* Camera overlay on hover */}
@@ -215,7 +215,7 @@ export default function DoctorSettings() {
             <CardContent className="pt-4 text-center pb-6 px-6">
               <div className="flex items-center justify-center gap-2 mb-1">
                 <h2 className="text-xl font-bold text-slate-900 truncate max-w-[160px]">{form.fullName || "Doctor"}</h2>
-                <span className="inline-flex items-center rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-semibold text-teal-800 uppercase tracking-wide">
+                <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold text-blue-800 uppercase tracking-wide">
                   Doctor
                 </span>
               </div>
@@ -260,11 +260,11 @@ export default function DoctorSettings() {
                       variant="outline"
                       onClick={handlePhotoClick}
                       disabled={isUploading}
-                      className="text-teal-700 border-teal-200 bg-teal-50 hover:bg-teal-100 shadow-sm transition-colors"
+                      className="text-blue-700 border-blue-200 bg-blue-50 hover:bg-blue-100 shadow-sm transition-colors"
                     >
                       {isUploading ? (
                         <span className="flex items-center gap-2">
-                          <span className="h-3.5 w-3.5 rounded-full border-2 border-teal-600 border-t-transparent animate-spin" />
+                          <span className="h-3.5 w-3.5 rounded-full border-2 border-blue-600 border-t-transparent animate-spin" />
                           Uploading...
                         </span>
                       ) : (
@@ -273,7 +273,7 @@ export default function DoctorSettings() {
                     </Button>
                     <Button
                       onClick={() => setIsEditing(true)}
-                      className="bg-teal-600 hover:bg-teal-700 text-white font-medium shadow-sm"
+                      className="bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-sm"
                     >
                       <Edit3 className="mr-2 h-4 w-4" /> Edit Profile
                     </Button>
@@ -290,7 +290,7 @@ export default function DoctorSettings() {
                     <Button
                       onClick={handleSave}
                       disabled={isLoading}
-                      className="bg-teal-600 hover:bg-teal-700 text-white shadow-sm font-medium"
+                      className="bg-blue-600 hover:bg-blue-700 text-white shadow-sm font-medium"
                     >
                       {isLoading ? "Saving..." : "Save Changes"}
                     </Button>
@@ -303,35 +303,35 @@ export default function DoctorSettings() {
               <div className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="fullName" className="text-slate-700 font-medium text-sm">Full Name</Label>
-                  <Input id="fullName" value={form.fullName} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-teal-500 focus:ring-teal-500 disabled:text-slate-600 disabled:cursor-default" />
+                  <Input id="fullName" value={form.fullName} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email" className="text-slate-700 font-medium text-sm">Email Address</Label>
-                  <Input id="email" type="email" value={form.email} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-teal-500 focus:ring-teal-500 disabled:text-slate-600 disabled:cursor-default" />
+                  <Input id="email" type="email" value={form.email} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="phone" className="text-slate-700 font-medium text-sm">Phone Number</Label>
-                  <Input id="phone" type="tel" value={form.phone} onChange={handleChange} disabled={!isEditing} placeholder="+92 312 3456789" className="bg-slate-50/50 border-slate-200 focus:border-teal-500 focus:ring-teal-500 disabled:text-slate-600 disabled:cursor-default" />
+                  <Input id="phone" type="tel" value={form.phone} onChange={handleChange} disabled={!isEditing} placeholder="+92 312 3456789" className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="specialization" className="text-slate-700 font-medium text-sm">Specialization</Label>
-                  <Input id="specialization" value={form.specialization} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-teal-500 focus:ring-teal-500 disabled:text-slate-600 disabled:cursor-default" />
+                  <Input id="specialization" value={form.specialization} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="licenseNumber" className="text-slate-700 font-medium text-sm">License Number</Label>
-                  <Input id="licenseNumber" value={form.licenseNumber} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-teal-500 focus:ring-teal-500 disabled:text-slate-600 disabled:cursor-default" />
+                  <Input id="licenseNumber" value={form.licenseNumber} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="yearsOfExperience" className="text-slate-700 font-medium text-sm">Years of Experience</Label>
-                  <Input id="yearsOfExperience" type="number" value={form.yearsOfExperience} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-teal-500 focus:ring-teal-500 disabled:text-slate-600 disabled:cursor-default" />
+                  <Input id="yearsOfExperience" type="number" value={form.yearsOfExperience} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="hospitalName" className="text-slate-700 font-medium text-sm">Hospital Affiliation</Label>
-                  <Input id="hospitalName" value={form.hospitalName} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-teal-500 focus:ring-teal-500 disabled:text-slate-600 disabled:cursor-default" />
+                  <Input id="hospitalName" value={form.hospitalName} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="clinicAddress" className="text-slate-700 font-medium text-sm">Clinic Address</Label>
-                  <Input id="clinicAddress" value={form.clinicAddress} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-teal-500 focus:ring-teal-500 disabled:text-slate-600 disabled:cursor-default" />
+                  <Input id="clinicAddress" value={form.clinicAddress} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
                 </div>
               </div>
 
@@ -344,7 +344,7 @@ export default function DoctorSettings() {
                   onChange={handleChange}
                   disabled={!isEditing}
                   placeholder="Write a brief professional description about your credentials and specialty..."
-                  className="w-full p-3 rounded-md border border-slate-200 text-sm text-slate-900 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 disabled:text-slate-600 disabled:cursor-default resize-none h-28"
+                  className="w-full p-3 rounded-md border border-slate-200 text-sm text-slate-900 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 disabled:text-slate-600 disabled:cursor-default resize-none h-28"
                 />
               </div>
 
@@ -357,7 +357,7 @@ export default function DoctorSettings() {
                   <Button
                     onClick={handleSave}
                     disabled={isLoading}
-                    className="bg-teal-600 hover:bg-teal-700 px-8 text-white shadow-sm transition-all h-10 font-medium"
+                    className="bg-blue-600 hover:bg-blue-700 px-8 text-white shadow-sm transition-all h-10 font-medium"
                   >
                     {isLoading ? (
                       <span className="flex items-center gap-2">
