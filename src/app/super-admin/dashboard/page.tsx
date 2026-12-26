@@ -54,31 +54,31 @@ export default function SuperAdminDashboard() {
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Executive Command Banner */}
       <DashboardReveal delay={0}>
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-slate-950 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white shadow-xl border border-indigo-900/50">
-        <div className="absolute right-0 top-0 -mt-10 -mr-10 w-96 h-96 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#1B3A8A] via-[#1E40AF] to-[#2855FF] p-6 sm:p-8 text-white shadow-xl border border-blue-400/30">
+        <div className="absolute right-0 top-0 -mt-10 -mr-10 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider">
-              <Radio className="w-3.5 h-3.5 text-indigo-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold uppercase tracking-wider">
+              <Radio className="w-3.5 h-3.5 text-white animate-pulse" />
               Global Telemetry & Infrastructure Command
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               Super Admin Executive Hub
             </h1>
-            <p className="text-slate-300 text-sm max-w-xl">
+            <p className="text-blue-100 text-sm max-w-xl">
               Platform-wide governance, hospital tenant registry, specialist credentialing oversight, and live emergency telemetry.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={handleManualRefresh}
-              className="dash-btn inline-flex items-center gap-2 px-4 h-11 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-xs cursor-pointer"
+              className="dash-btn inline-flex items-center gap-2 px-4 h-11 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold text-xs cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} /> Sync Metrics
             </button>
             <Link href="/super-admin/emergency-control">
-              <button className="dash-btn inline-flex items-center gap-2 px-5 h-11 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg shadow-red-600/30 cursor-pointer">
-                <AlertTriangle className="w-4 h-4" /> Live SOS Dispatch
+              <button className="dash-btn inline-flex items-center gap-2 px-5 h-11 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white border border-red-400/40 font-bold text-xs shadow-md shadow-black/15 cursor-pointer">
+                <AlertTriangle className="w-4 h-4 text-red-200" /> Live SOS Dispatch
               </button>
             </Link>
           </div>
