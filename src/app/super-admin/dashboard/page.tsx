@@ -9,6 +9,7 @@ import {
 } from "lucide-react"
 import { toast } from "react-hot-toast"
 import Link from "next/link"
+import api from "@/lib/apiClient"
 import { DashboardReveal } from "@/components/shared/DashboardMotion"
 
 export default function SuperAdminDashboard() {
@@ -17,22 +18,20 @@ export default function SuperAdminDashboard() {
   const [loading, setLoading] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
 
-  const fetchStats = async () => {
+  const fetchStats = async (isManual = false) => {
     try {
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'
       const authToken = token || (typeof window !== 'undefined' ? (localStorage.getItem('token') || sessionStorage.getItem('token')) : null)
-      
-      const res = await fetch(`${apiBase}/super-admin/dashboard/stats`, {
-        headers: {
-          'Authorization': `Bearer ${authToken}`
-        }
-      })
-      const data = await res.json()
-      if (data.success) {
-        setStats(data.data)
+      if (!authToken) return
+
+      const res = await api.get('/super-admin/dashboard/stats')
+      if (res.data?.success) {
+        setStats(res.data.data)
       }
     } catch (error) {
-      console.error('Error fetching super admin stats:', error)
+      console.warn('Unable to fetch super admin stats:', error)
+      if (isManual) {
+        toast.error('Unable to reach backend server')
+      }
     } finally {
       setLoading(false)
       setIsRefreshing(false)
@@ -41,13 +40,13 @@ export default function SuperAdminDashboard() {
 
   useEffect(() => {
     fetchStats()
-    const interval = setInterval(fetchStats, 15000)
+    const interval = setInterval(() => fetchStats(), 15000)
     return () => clearInterval(interval)
   }, [token])
 
   const handleManualRefresh = () => {
     setIsRefreshing(true)
-    fetchStats()
+    fetchStats(true)
   }
 
   return (
