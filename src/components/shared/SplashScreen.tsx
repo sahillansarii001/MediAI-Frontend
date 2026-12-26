@@ -59,18 +59,7 @@ export function SplashScreen() {
           }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#081428] text-white select-none"
         >
-          {/* Subtle architectural grid */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundSize: "52px 52px",
-              backgroundImage:
-                "linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)",
-            }}
-          />
-
-          {/* Atmospheric cobalt & cyan radial glow */}
+          {/* Atmospheric cobalt radial glow */}
           <motion.div
             aria-hidden="true"
             initial={{ opacity: 0.3, scale: 0.85 }}
@@ -79,7 +68,7 @@ export function SplashScreen() {
             className="pointer-events-none absolute h-[520px] w-[520px] rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(47,224,208,0.18) 0%, rgba(40,85,255,0.22) 38%, rgba(8,20,40,0) 72%)",
+                "radial-gradient(circle, rgba(85,216,242,0.14) 0%, rgba(40,85,255,0.24) 38%, rgba(8,20,40,0) 72%)",
             }}
           />
 
