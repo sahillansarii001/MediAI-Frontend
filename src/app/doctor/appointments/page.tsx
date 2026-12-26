@@ -205,7 +205,7 @@ export default function DoctorAppointments() {
                         <Button
                           onClick={() => handleStatusChange(apt._id, 'completed')}
                           size="sm"
-                          className="bg-slate-900 hover:bg-slate-800 text-white"
+                          className="bg-[#2855FF] hover:bg-[#1E44D9] text-white"
                         >
                           Complete
                         </Button>
@@ -243,13 +243,13 @@ export default function DoctorAppointments() {
             </CardContent>
           </Card>
 
-          <Card className="bg-slate-900 text-white">
+          <Card className="bg-linear-to-br from-[#1B3A8A] to-[#2855FF] text-white border-transparent shadow-md">
             <CardContent className="p-6">
               <div className="flex items-center gap-3 mb-4">
-                <AlertCircle className="h-5 w-5 text-blue-400" />
+                <AlertCircle className="h-5 w-5 text-blue-200" />
                 <h3 className="font-semibold">Doctor Guidelines</h3>
               </div>
-              <ul className="text-sm space-y-2 text-slate-300">
+              <ul className="text-sm space-y-2 text-blue-100">
                 <li>• Approve pending requests when you are available.</li>
                 <li>• Suggest a reschedule if you are busy.</li>
                 <li>• Mark appointments as completed after consultation.</li>

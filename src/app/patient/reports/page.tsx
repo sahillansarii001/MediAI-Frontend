@@ -209,7 +209,7 @@ export default function HealthReports() {
                       <Button
                         size="icon"
                         onClick={() => handleDownloadPDF(report)}
-                        className="bg-slate-900 hover:bg-slate-800 text-white h-9 w-9 rounded-lg flex items-center justify-center shadow-sm"
+                        className="bg-[#2855FF] hover:bg-[#1E44D9] text-white h-9 w-9 rounded-lg flex items-center justify-center shadow-sm"
                         title="Download PDF"
                       >
                         <Download className="h-4.5 w-4.5" />
@@ -341,7 +341,7 @@ export default function HealthReports() {
               </Button>
               <Button
                 onClick={() => handleDownloadPDF(selectedReport)}
-                className="bg-slate-900 hover:bg-slate-800 text-white gap-2"
+                className="bg-[#2855FF] hover:bg-[#1E44D9] text-white gap-2"
               >
                 <Download className="h-4 w-4" /> Download PDF / Print
               </Button>

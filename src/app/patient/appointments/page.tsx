@@ -553,7 +553,7 @@ export default function AppointmentsPage() {
 
                     {(apt.status === 'completed' || apt.status === 'cancelled') && (
                       <Button 
-                        className="w-full bg-slate-900 text-white hover:bg-slate-800" 
+                        className="w-full bg-[#2855FF] text-white hover:bg-[#1E44D9]" 
                         onClick={() => setIsBookingModalOpen(true)}
                       >
                         Book Follow-up

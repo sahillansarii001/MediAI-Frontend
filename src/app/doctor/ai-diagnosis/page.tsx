@@ -99,7 +99,7 @@ export default function AIDiagnosisAssistant() {
                     </div>
                   </div>
                   <div className="mt-4 flex gap-2">
-                    <Button size="sm" className="bg-slate-900 hover:bg-slate-800">Select as Primary Diagnosis</Button>
+                    <Button size="sm" className="bg-[#2855FF] hover:bg-[#1E44D9]">Select as Primary Diagnosis</Button>
                   </div>
                 </div>
 

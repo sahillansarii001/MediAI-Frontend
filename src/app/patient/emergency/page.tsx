@@ -211,7 +211,7 @@ export default function EmergencySOS() {
               size="lg"
               onClick={handleEmergencyAlert}
               disabled={isAlerting || isToggling}
-              className="w-full bg-slate-900 hover:bg-slate-800 text-white text-lg h-14 shadow-md gap-2"
+              className="w-full bg-[#2855FF] hover:bg-[#1E44D9] text-white text-lg h-14 shadow-md gap-2"
             >
               {isAlerting ? <Loader2 className="h-5 w-5 animate-spin" /> : <Navigation className="h-5 w-5" />}
               {isAlerting ? "Alerting..." : "Send SOS & Locate"}
@@ -290,29 +290,29 @@ export default function EmergencySOS() {
       </Card>
 
       {/* Basic Medical Info */}
-      <Card className="bg-slate-900 text-white border-transparent">
+      <Card className="bg-linear-to-br from-[#1B3A8A] to-[#2855FF] text-white border-transparent">
         <CardContent className="p-6">
           <div className="flex items-start justify-between mb-6">
             <div>
               <h3 className="text-lg font-bold">Medical ID</h3>
-              <p className="text-slate-400 text-sm">Vital information for first responders.</p>
+              <p className="text-blue-100 text-sm">Vital information for first responders.</p>
             </div>
-            <div className="px-3 py-1 bg-red-500/20 text-red-400 border border-red-500/30 rounded text-sm font-semibold">
+            <div className="px-3 py-1 bg-red-500/20 text-red-100 border border-red-400/40 rounded text-sm font-semibold">
               {user?.bloodGroup || "Unknown Blood Type"}
             </div>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-6">
             <div>
-              <p className="text-slate-400 text-sm mb-1">Severe Allergies</p>
-              <p className="font-medium text-red-400">{user?.allergies || "None reported"}</p>
+              <p className="text-blue-100 text-sm mb-1">Severe Allergies</p>
+              <p className="font-medium text-red-200">{user?.allergies || "None reported"}</p>
             </div>
             <div>
-              <p className="text-slate-400 text-sm mb-1">Current Medications</p>
+              <p className="text-blue-100 text-sm mb-1">Current Medications</p>
               <p className="font-medium">{user?.currentMedications || "None"}</p>
             </div>
             <div>
-              <p className="text-slate-400 text-sm mb-1">Medical Conditions</p>
+              <p className="text-blue-100 text-sm mb-1">Medical Conditions</p>
               <p className="font-medium">{user?.previousDiseaseHistory || "None"}</p>
             </div>
             <div>

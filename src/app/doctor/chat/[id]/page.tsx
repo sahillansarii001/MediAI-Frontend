@@ -494,7 +494,7 @@ export default function DoctorChatSession() {
             <h2 className="text-2xl font-bold text-slate-900">Request Declined</h2>
             <p className="text-slate-500 mt-2">The patient declined your chat request.</p>
           </div>
-          <Button className="w-full bg-slate-900" onClick={() => router.push('/doctor/patients')}>Go Back</Button>
+          <Button className="w-full bg-[#2855FF] hover:bg-[#1E44D9]" onClick={() => router.push('/doctor/patients')}>Go Back</Button>
         </Card>
       </div>
     )
@@ -508,15 +508,15 @@ export default function DoctorChatSession() {
       {/* Sidebar Area: Consultations List */}
       <div className="hidden lg:flex w-full lg:w-3/12 h-full flex-col gap-4 overflow-hidden">
         {/* Active Patient Card */}
-        <Card className="bg-slate-900 text-white border-transparent shrink-0">
+        <Card className="bg-[#1B3A8A] text-white border-transparent shrink-0">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-base">
+              <div className="h-10 w-10 rounded-full bg-[#2855FF] flex items-center justify-center font-bold text-base">
                 {chat.patient?.fullName?.charAt(0) || 'P'}
               </div>
               <div className="overflow-hidden">
                 <h3 className="font-semibold text-sm truncate">{chat.patient?.fullName || 'Patient'}</h3>
-                <p className="text-slate-400 text-xs capitalize">{chat.status} Consultation</p>
+                <p className="text-blue-200 text-xs capitalize">{chat.status} Consultation</p>
               </div>
             </div>
           </CardContent>
@@ -930,7 +930,7 @@ export default function DoctorChatSession() {
                         <Button variant="outline" className="flex-1 text-xs py-1 h-8" onClick={() => setIsEditingReport(false)}>
                           Cancel
                         </Button>
-                        <Button className="flex-1 text-xs py-1 h-8 bg-slate-900 hover:bg-slate-800 text-white gap-1" onClick={handleSaveReport}>
+                        <Button className="flex-1 text-xs py-1 h-8 bg-[#2855FF] hover:bg-[#1E44D9] text-white gap-1" onClick={handleSaveReport}>
                           <CheckCircle className="h-3.5 w-3.5" /> Save Changes
                         </Button>
                       </div>

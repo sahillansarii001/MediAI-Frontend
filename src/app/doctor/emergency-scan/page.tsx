@@ -193,7 +193,7 @@ export default function DoctorEmergencyScanPage() {
                         <div className="mt-8 flex justify-end">
                             <Button 
                                 onClick={() => setScanStatus('idle')}
-                                className="px-8 py-6 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-lg shadow-md transition-all"
+                                className="px-8 py-6 bg-[#2855FF] hover:bg-[#1E44D9] text-white rounded-xl font-bold text-lg shadow-md transition-all"
                             >
                                 Perform Another Scan
                             </Button>

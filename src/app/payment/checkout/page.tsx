@@ -100,7 +100,7 @@ function CheckoutContent() {
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <Card className="w-full max-w-md shadow-2xl border-0 overflow-hidden">
-        <div className="bg-slate-900 p-6 text-center text-white">
+        <div className="bg-[#1B3A8A] p-6 text-center text-white">
           <div className="flex justify-center mb-4">
             <div className="bg-blue-500/20 p-3 rounded-full">
               <ShieldCheck className="w-8 h-8 text-blue-400" />

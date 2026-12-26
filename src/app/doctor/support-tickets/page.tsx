@@ -327,7 +327,7 @@ export default function DoctorSupportTickets() {
             )}
 
             <div className="pt-4 border-t border-slate-100 flex justify-end">
-              <Button onClick={() => setIsModalOpen(false)} className="bg-slate-900 hover:bg-slate-800">Close Details</Button>
+              <Button onClick={() => setIsModalOpen(false)} className="bg-[#2855FF] hover:bg-[#1E44D9]">Close Details</Button>
             </div>
           </div>
         )}

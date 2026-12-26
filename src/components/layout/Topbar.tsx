@@ -847,11 +847,11 @@ return (
         {role === 'doctor' && (
           <div className="mr-2">
             <div
-              className="text-xs font-bold rounded-full px-3 py-1.5 border select-none transition-all duration-300"
+              className="text-xs font-bold rounded-full px-3 py-1.5 border select-none transition-all duration-300 inline-flex items-center gap-1.5"
               style={{
-                color: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#047857' : user?.onlineStatus === 'busy' ? '#b91c1c' : '#c2410c',
-                borderColor: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#a7f3d0' : user?.onlineStatus === 'busy' ? '#fecaca' : '#fed7aa',
-                backgroundColor: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#ecfdf5' : user?.onlineStatus === 'busy' ? '#fef2f2' : '#fff7ed'
+                color: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#1B3A8A' : user?.onlineStatus === 'busy' ? '#b91c1c' : '#c2410c',
+                borderColor: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#BFDBFE' : user?.onlineStatus === 'busy' ? '#fecaca' : '#fed7aa',
+                backgroundColor: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#EFF6FF' : user?.onlineStatus === 'busy' ? '#fef2f2' : '#fff7ed'
               }}
             >
               {(() => {
@@ -871,7 +871,12 @@ return (
                       : user?.dailyBreak?.enabled
                         ? `🟠 Scheduled Break (${formatTime12(user.dailyBreak.startTime)} - ${formatTime12(user.dailyBreak.endTime)})`
                         : '🟠 On Break'
-                    : '🟢 Active';
+                    : (
+                      <>
+                        <span className="h-2 w-2 rounded-full bg-[#2855FF] shrink-0" />
+                        <span>Active</span>
+                      </>
+                    );
               })()}
             </div>
           </div>

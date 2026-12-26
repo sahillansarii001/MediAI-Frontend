@@ -34,7 +34,7 @@ function SuccessContent() {
           </p>
 
           <Button 
-            className="w-full h-12 bg-slate-900 hover:bg-slate-800 text-white font-bold"
+            className="w-full h-12 bg-[#2855FF] hover:bg-[#1E44D9] text-white font-bold"
             onClick={() => router.push(returnUrl)}
           >
             Return to Dashboard <ArrowRight className="w-4 h-4 ml-2" />
