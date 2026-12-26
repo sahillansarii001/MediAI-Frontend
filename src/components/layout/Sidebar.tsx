@@ -106,7 +106,7 @@ export function Sidebar({ role }) {
   const toggleMobile = () => setMobileOpen(!mobileOpen)
 
   const sidebarClass = cn(
-    "fixed inset-y-0 left-0 z-50 flex flex-col bg-[#0b1d3a] text-white transition-all duration-300 ease-in-out sm:relative",
+    "fixed inset-y-0 left-0 z-50 flex flex-col bg-[#2855FF] text-white transition-all duration-300 ease-in-out sm:relative",
     collapsed ? "w-20" : "w-64",
     mobileOpen ? "translate-x-0" : "-translate-x-full sm:translate-x-0"
   )
@@ -139,7 +139,7 @@ export function Sidebar({ role }) {
             "flex items-center gap-3",
             collapsed ? "justify-center mx-auto" : "overflow-hidden"
           )}>
-            <div className="h-10 w-10 rounded-full bg-white ring-2 ring-[#2855FF] flex items-center justify-center shrink-0 shadow-sm">
+            <div className="h-10 w-10 rounded-full bg-white ring-2 ring-white/30 flex items-center justify-center shrink-0 shadow-sm">
               <Logo
                 href={null}
                 variant="light"
@@ -152,7 +152,7 @@ export function Sidebar({ role }) {
                 <p className="font-display text-[17px] font-bold tracking-tight text-white leading-tight">
                   MediAI
                 </p>
-                <p className="text-[11.5px] font-medium text-[#9BB0CE] leading-tight truncate">
+                <p className="text-[11.5px] font-medium text-white/80 leading-tight truncate">
                   {role === "admin"
                     ? "Hospital Portal"
                     : role === "super_admin"
@@ -171,7 +171,7 @@ export function Sidebar({ role }) {
             onClick={toggleCollapse}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             className={cn(
-              "hidden sm:flex p-1.5 rounded-lg text-white/45 hover:bg-white/10 hover:text-[#55D8F2] transition-colors",
+              "hidden sm:flex p-1.5 rounded-lg text-white/70 hover:bg-white/15 hover:text-white transition-colors",
               collapsed ? "absolute right-1 top-1/2 -translate-y-1/2 scale-75" : ""
             )}
           >
@@ -198,8 +198,8 @@ export function Sidebar({ role }) {
                         ? "z-10 text-[#B81D1D] font-semibold"
                         : "z-10 text-[#0b1d3a] font-semibold"
                       : isDestructive
-                        ? "text-red-300/90 hover:bg-red-500/15 hover:text-red-200 rounded-full mr-3"
-                        : "text-[#C8D7EC] hover:bg-white/10 hover:text-white rounded-full mr-3"
+                        ? "text-rose-100 hover:bg-rose-500/25 hover:text-white rounded-full mr-3"
+                        : "text-white/85 hover:bg-white/15 hover:text-white rounded-full mr-3"
                   )}
                   title={collapsed ? item.name : undefined}
                 >
@@ -247,8 +247,8 @@ export function Sidebar({ role }) {
                     "relative z-10 h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-105",
                     isActive && isDestructive ? "text-[#D92D20]" :
                       isActive ? "text-[#2855FF]" :
-                        isDestructive ? "text-red-300" :
-                          "text-[#9BB0CE] group-hover:text-[#55D8F2]"
+                        isDestructive ? "text-rose-100" :
+                          "text-white/80 group-hover:text-white"
                   )} />
                   {!collapsed && <span className="relative z-10 truncate">{item.name}</span>}
                 </Link>
@@ -257,7 +257,7 @@ export function Sidebar({ role }) {
           </nav>
         </div>
 
-        <div className="px-4 py-3.5 border-t border-white/10 shrink-0">
+        <div className="px-4 py-3.5 border-t border-white/15 shrink-0">
           {!collapsed ? (
             <Link
               href={
@@ -269,14 +269,14 @@ export function Sidebar({ role }) {
                       ? "/admin/settings/security"
                       : "/super-admin/settings"
               }
-              className="flex items-center gap-2.5 px-2 py-1.5 text-xs font-medium text-[#9BB0CE] hover:text-white transition-colors"
+              className="flex items-center gap-2.5 px-2 py-1.5 text-xs font-medium text-white/85 hover:text-white transition-colors"
             >
-              <ShieldCheck className="h-4 w-4 text-[#55D8F2] shrink-0" />
+              <ShieldCheck className="h-4 w-4 text-white shrink-0" />
               <span className="truncate">Security &amp; Privacy</span>
             </Link>
           ) : (
             <div className="flex justify-center">
-              <ShieldCheck className="h-4 w-4 text-[#55D8F2]" />
+              <ShieldCheck className="h-4 w-4 text-white" />
             </div>
           )}
         </div>
