@@ -271,7 +271,7 @@ export default function AdminUsers() {
         </Card>
         <Card>
           <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-emerald-100 text-emerald-600 rounded-lg">
+            <div className="p-3 bg-blue-100 text-blue-600 rounded-lg">
               <UserCheck className="w-6 h-6" />
             </div>
             <div>
@@ -380,7 +380,7 @@ export default function AdminUsers() {
                           <Eye className="w-4 h-4 text-slate-500" />
                         </Button>
                         <Button variant="ghost" size="icon" onClick={() => handleToggleStatus(user)} title={user.accountStatus === "active" ? "Suspend User" : "Activate User"}>
-                          {user.accountStatus === "active" ? <UserX className="w-4 h-4 text-amber-500" /> : <UserCheck className="w-4 h-4 text-emerald-500" />}
+                          {user.accountStatus === "active" ? <UserX className="w-4 h-4 text-amber-500" /> : <UserCheck className="w-4 h-4 text-blue-500" />}
                         </Button>
                         <Button variant="ghost" size="icon" onClick={() => handleOpenDelete(user)} title="Delete">
                           <Trash2 className="w-4 h-4 text-red-500" />
@@ -659,9 +659,9 @@ export default function AdminUsers() {
                       <p className="text-xs text-slate-500 mb-1">Total SOS Raised</p>
                       <p className="text-lg font-bold text-slate-900">{userEmergencies.length}</p>
                     </div>
-                    <div className="bg-emerald-50 p-3 rounded-lg border border-emerald-100">
-                      <p className="text-xs text-emerald-600 mb-1">Resolved</p>
-                      <p className="text-lg font-bold text-emerald-700">{userEmergencies.filter(e => e.status === 'resolved').length}</p>
+                    <div className="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                      <p className="text-xs text-blue-600 mb-1">Resolved</p>
+                      <p className="text-lg font-bold text-blue-700">{userEmergencies.filter(e => e.status === 'resolved').length}</p>
                     </div>
                     <div className="bg-amber-50 p-3 rounded-lg border border-amber-100">
                       <p className="text-xs text-amber-600 mb-1">Pending/Active</p>

@@ -475,13 +475,13 @@ export function VideoCallRoom({ role }) {
       <div className="h-[calc(100vh-8rem)] flex flex-col items-center justify-center bg-slate-950 w-full p-4 relative overflow-hidden rounded-3xl shadow-2xl">
         
         {/* Background glow effects */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         {/* Top Status Bar */}
         <div className="absolute top-6 left-6 z-10 flex items-center gap-3">
           <div className="bg-white/10 backdrop-blur-md border border-white/10 px-6 py-3 rounded-full text-white font-medium flex items-center gap-3 shadow-lg">
-            <span className={`h-3 w-3 rounded-full ${callStatus === 'Connected' ? 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.8)] animate-pulse' : 'bg-amber-500'}`}></span>
+            <span className={`h-3 w-3 rounded-full ${callStatus === 'Connected' ? 'bg-blue-500 shadow-[0_0_10px_rgba(16,185,129,0.8)] animate-pulse' : 'bg-amber-500'}`}></span>
             {callStatus}
           </div>
         </div>
@@ -492,9 +492,9 @@ export function VideoCallRoom({ role }) {
           <div className="relative mb-10">
              {callStatus === 'Connected' && (
                 <>
-                  <div className="absolute inset-0 rounded-full bg-emerald-500/20 animate-ping" style={{ animationDuration: '3s' }}></div>
-                  <div className="absolute -inset-5 rounded-full border border-emerald-500/30 animate-pulse"></div>
-                  <div className="absolute -inset-10 rounded-full border border-emerald-500/10 animate-pulse" style={{ animationDelay: '500ms' }}></div>
+                  <div className="absolute inset-0 rounded-full bg-blue-500/20 animate-ping" style={{ animationDuration: '3s' }}></div>
+                  <div className="absolute -inset-5 rounded-full border border-blue-500/30 animate-pulse"></div>
+                  <div className="absolute -inset-10 rounded-full border border-blue-500/10 animate-pulse" style={{ animationDelay: '500ms' }}></div>
                 </>
              )}
              <div className="h-36 w-36 md:h-48 md:w-48 rounded-full bg-linear-to-br from-slate-700 to-slate-800 flex items-center justify-center text-6xl md:text-7xl text-white font-bold shadow-2xl border-4 border-slate-700 relative z-10">
@@ -542,7 +542,7 @@ export function VideoCallRoom({ role }) {
         {/* Top Status Bar */}
         <div className="absolute top-6 left-6 z-10 flex items-center gap-3">
           <div className="bg-black/40 backdrop-blur-md px-4 py-2 rounded-full text-white font-medium flex items-center gap-2">
-            <span className={`h-2.5 w-2.5 rounded-full ${callStatus === 'Connected' ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`}></span>
+            <span className={`h-2.5 w-2.5 rounded-full ${callStatus === 'Connected' ? 'bg-blue-500 animate-pulse' : 'bg-amber-500'}`}></span>
             {callStatus}
           </div>
         </div>

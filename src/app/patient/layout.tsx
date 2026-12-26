@@ -340,7 +340,7 @@ export default function PatientLayout({ children }) {
         !pathname.includes(incomingDoctorRequest._id) && (
           <div className="fixed inset-0 z-100 bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
             <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 fade-in duration-300 border border-slate-100">
-              <div className="bg-linear-to-br from-blue-50 to-emerald-50 p-8 text-center relative border-b border-slate-100">
+              <div className="bg-linear-to-br from-blue-50 to-blue-50 p-8 text-center relative border-b border-slate-100">
                 <button
                   onClick={handleDeclineDoctorRequest}
                   className="absolute top-4 right-4 h-8 w-8 rounded-full bg-white hover:bg-slate-50 flex items-center justify-center text-slate-400 hover:text-slate-600 font-bold transition-all shadow-sm border border-slate-200"
@@ -351,10 +351,10 @@ export default function PatientLayout({ children }) {
 
                 <div className="relative mx-auto w-20 h-20 mb-6">
                   <div className="absolute inset-0 rounded-full border-2 border-blue-200 animate-ping"></div>
-                  <div className="relative h-20 w-20 bg-linear-to-b from-blue-500 to-emerald-500 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30 border-4 border-white">
+                  <div className="relative h-20 w-20 bg-linear-to-b from-blue-500 to-blue-500 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30 border-4 border-white">
                     <MessageSquare className="h-8 w-8 text-white" />
                   </div>
-                  <div className="absolute -bottom-1 -right-1 h-5 w-5 bg-emerald-500 rounded-full border-4 border-white flex items-center justify-center">
+                  <div className="absolute -bottom-1 -right-1 h-5 w-5 bg-blue-500 rounded-full border-4 border-white flex items-center justify-center">
                     <div className="h-2 w-2 bg-white rounded-full animate-pulse"></div>
                   </div>
                 </div>
@@ -406,7 +406,7 @@ export default function PatientLayout({ children }) {
       {followUpNotification && (
         <div className="fixed inset-0 z-100 bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 fade-in duration-300 border border-slate-100">
-            <div className="bg-linear-to-br from-blue-50 to-emerald-50 p-8 text-center relative border-b border-slate-100">
+            <div className="bg-linear-to-br from-blue-50 to-blue-50 p-8 text-center relative border-b border-slate-100">
               <button
                 onClick={() => {
                   notifTimers.current.forEach((t) => clearTimeout(t));
@@ -421,10 +421,10 @@ export default function PatientLayout({ children }) {
 
               <div className="relative mx-auto w-20 h-20 mb-6">
                 <div className="absolute inset-0 rounded-full border-2 border-blue-200 animate-ping"></div>
-                <div className="relative h-20 w-20 bg-linear-to-b from-blue-500 to-emerald-500 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30 border-4 border-white">
+                <div className="relative h-20 w-20 bg-linear-to-b from-blue-500 to-blue-500 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30 border-4 border-white">
                   <Bell className="h-8 w-8 text-white" />
                 </div>
-                <div className="absolute -bottom-1 -right-1 h-5 w-5 bg-emerald-500 rounded-full border-4 border-white flex items-center justify-center">
+                <div className="absolute -bottom-1 -right-1 h-5 w-5 bg-blue-500 rounded-full border-4 border-white flex items-center justify-center">
                   <div className="h-2 w-2 bg-white rounded-full animate-pulse"></div>
                 </div>
               </div>

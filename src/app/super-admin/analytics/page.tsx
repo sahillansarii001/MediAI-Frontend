@@ -98,11 +98,11 @@ export default function SuperAdminAnalytics() {
             <div className="space-y-4">
                <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
                   <span className="font-medium text-slate-700">API Status</span>
-                  <span className="text-emerald-600 font-bold">Operational</span>
+                  <span className="text-blue-600 font-bold">Operational</span>
                </div>
                <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
                   <span className="font-medium text-slate-700">Database Load</span>
-                  <span className="text-emerald-600 font-bold">Normal</span>
+                  <span className="text-blue-600 font-bold">Normal</span>
                </div>
                <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
                   <span className="font-medium text-slate-700">Active Sessions</span>

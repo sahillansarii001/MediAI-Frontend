@@ -190,7 +190,7 @@ export default function AdminPharmacy() {
                       <div className="flex flex-col gap-2 items-start">
                         {getStatusBadge(order.status)}
                         {order.paymentStatus === 'paid' ? (
-                          <Badge variant="outline" className="bg-emerald-50 text-emerald-600 border-emerald-200">Paid ₹{order.totalAmount || 0}</Badge>
+                          <Badge variant="outline" className="bg-blue-50 text-blue-600 border-blue-200">Paid ₹{order.totalAmount || 0}</Badge>
                         ) : (
                           <Badge variant="outline" className="bg-amber-50 text-amber-600 border-amber-200">Payment Pending</Badge>
                         )}

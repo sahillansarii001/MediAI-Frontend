@@ -79,11 +79,11 @@ export default function AIDiagnosisAssistant() {
                       <h3 className="text-lg font-semibold text-slate-900">Costochondritis</h3>
                       <p className="text-sm text-slate-500">Inflammation of the cartilage that connects a rib to the breastbone.</p>
                     </div>
-                    <Badge variant="success" className="bg-emerald-100 text-emerald-800 border-emerald-200 text-sm py-1">85% Match</Badge>
+                    <Badge variant="success" className="bg-blue-100 text-blue-800 border-blue-200 text-sm py-1">85% Match</Badge>
                   </div>
                   <div className="mt-4 grid sm:grid-cols-2 gap-4">
                     <div className="bg-white p-3 rounded border border-slate-200 text-sm">
-                      <p className="font-semibold text-slate-700 mb-1 flex items-center gap-1"><Check className="h-3 w-3 text-emerald-500" /> Supporting Factors</p>
+                      <p className="font-semibold text-slate-700 mb-1 flex items-center gap-1"><Check className="h-3 w-3 text-blue-500" /> Supporting Factors</p>
                       <ul className="list-disc pl-4 text-slate-600 space-y-1">
                         <li>Localized chest tightness</li>
                         <li>Pain subsiding without cardiac intervention</li>

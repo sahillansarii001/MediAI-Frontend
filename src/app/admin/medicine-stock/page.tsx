@@ -200,7 +200,7 @@ export default function AdminMedicineStockPage() {
           { label: "Total Medicines", value: stats.total, color: "bg-indigo-100 text-indigo-700", icon: BriefcaseMedical },
           { label: "Low Stock", value: stats.lowStock, color: "bg-amber-100 text-amber-700", icon: AlertTriangle },
           { label: "Out of Stock", value: stats.outOfStock, color: "bg-red-100 text-red-700", icon: Activity },
-          { label: "Total Value", value: `₹${stats.totalValue.toLocaleString()}`, color: "bg-emerald-100 text-emerald-700", icon: IndianRupee },
+          { label: "Total Value", value: `₹${stats.totalValue.toLocaleString()}`, color: "bg-blue-100 text-blue-700", icon: IndianRupee },
         ].map(stat => (
           <Card key={stat.label} className="border-slate-200">
             <CardContent className="p-5 flex items-center gap-3">
@@ -275,7 +275,7 @@ export default function AdminMedicineStockPage() {
                       </TableCell>
                       <TableCell>
                         <div className="font-medium text-slate-900">
-                          ₹{med.price} {med.discount > 0 && <span className="text-xs text-emerald-600 font-bold bg-emerald-100 px-1 rounded ml-1">-{med.discount}%</span>}
+                          ₹{med.price} {med.discount > 0 && <span className="text-xs text-blue-600 font-bold bg-blue-100 px-1 rounded ml-1">-{med.discount}%</span>}
                         </div>
                         <div className="text-xs text-slate-500">per {med.unit}</div>
                       </TableCell>
@@ -293,7 +293,7 @@ export default function AdminMedicineStockPage() {
                             Low Stock
                           </span>
                         ) : (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-700">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-blue-100 text-blue-700">
                             In Stock
                           </span>
                         )}

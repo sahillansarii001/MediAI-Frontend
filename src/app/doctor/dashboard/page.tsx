@@ -194,15 +194,15 @@ export default function DoctorDashboard() {
 
         <DashboardReveal delay={0.2}>
         <Link href="/doctor/earnings" className="block h-full">
-          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-emerald-300 h-full">
+          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Consultation Wallet</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                 <DollarSign className="w-5 h-5" />
               </div>
             </div>
             <div className="text-3xl font-black text-slate-900 mb-1">₹{Number(doctorStats.totalEarnings || 0).toLocaleString()}</div>
-            <p className="text-xs text-emerald-800 font-medium flex items-center gap-1">
+            <p className="text-xs text-blue-800 font-medium flex items-center gap-1">
               Direct consultation revenue
             </p>
           </div>

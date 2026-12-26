@@ -161,7 +161,7 @@ export default function DoctorChatDashboard() {
         </p>
         <div className="flex gap-4 opacity-70">
            <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-wider">
-             <div className="h-2 w-2 rounded-full bg-emerald-500"></div> Active
+             <div className="h-2 w-2 rounded-full bg-blue-500"></div> Active
            </div>
            <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-wider">
              <div className="h-2 w-2 rounded-full bg-amber-500"></div> Pending

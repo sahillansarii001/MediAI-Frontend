@@ -164,7 +164,7 @@ export default function PrescriptionOCR() {
                 <CardTitle className="text-lg whitespace-nowrap">Extracted Medications</CardTitle>
                 {uploadState === 'complete' && (
                   <div className="flex flex-wrap justify-end items-center gap-2">
-                    <span className={`text-xs font-semibold px-2 py-1 rounded-full flex items-center gap-1 ${confidence >= 70 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
+                    <span className={`text-xs font-semibold px-2 py-1 rounded-full flex items-center gap-1 ${confidence >= 70 ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700'}`}>
                       {confidence >= 70 ? <CheckCircle2 className="h-3 w-3" /> : <AlertTriangle className="h-3 w-3" />}
                       {confidence}%
                     </span>

@@ -23,7 +23,7 @@ function SuccessContent() {
             </div>
           </div>
           <h2 className="text-3xl font-bold tracking-tight mb-2">Payment Successful!</h2>
-          <p className="text-emerald-100 font-medium text-sm">
+          <p className="text-blue-100 font-medium text-sm">
             Thank you. Your transaction was completed securely.
           </p>
         </div>

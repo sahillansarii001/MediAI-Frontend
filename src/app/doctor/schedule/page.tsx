@@ -209,7 +209,7 @@ export default function DoctorSchedule() {
                 </>
               ) : (
                 <>
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  <span className="h-2 w-2 rounded-full bg-blue-500" />
                   <span className="text-slate-500">Auto-saved</span>
                 </>
               )}

@@ -301,7 +301,7 @@ export default function AppointmentsPage() {
     switch (status) {
       case 'scheduled':
       case 'confirmed':
-        return <Badge className="bg-emerald-100 text-emerald-800 border-emerald-200 font-medium">Confirmed & Scheduled</Badge>;
+        return <Badge className="bg-blue-100 text-blue-800 border-blue-200 font-medium">Confirmed & Scheduled</Badge>;
       case 'pending':
         return <Badge className="bg-amber-100 text-amber-800 border-amber-200 font-medium">Awaiting Doctor Approval</Badge>;
       case 'pending_reschedule_by_doctor':
@@ -469,7 +469,7 @@ export default function AppointmentsPage() {
                       {getStatusBadge(apt.status)}
                       
                       {apt.paymentStatus === 'paid' ? (
-                        <Badge variant="outline" className="bg-emerald-50 text-emerald-600 border-emerald-200">Paid ₹{apt.amount || 500}</Badge>
+                        <Badge variant="outline" className="bg-blue-50 text-blue-600 border-blue-200">Paid ₹{apt.amount || 500}</Badge>
                       ) : (
                         <Badge variant="outline" className="bg-amber-50 text-amber-600 border-amber-200">Payment Pending</Badge>
                       )}
@@ -495,7 +495,7 @@ export default function AppointmentsPage() {
                     {apt.status === "pending_reschedule_by_doctor" && (
                       <div className="flex flex-col gap-2 w-full">
                         <Button 
-                          className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs"
+                          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs"
                           onClick={() => handleAcceptReschedule(apt._id)}
                         >
                           Accept Suggested Time
@@ -513,7 +513,7 @@ export default function AppointmentsPage() {
                     {apt.status === "approved_pending_payment" && (
                       <div className="flex flex-col gap-2 w-full">
                         <Button 
-                          className="w-full bg-linear-to-r from-blue-500 to-emerald-600 text-white font-bold animate-pulse hover:from-blue-600 hover:to-emerald-700 text-sm shadow-md"
+                          className="w-full bg-linear-to-r from-blue-500 to-blue-600 text-white font-bold animate-pulse hover:from-blue-600 hover:to-blue-700 text-sm shadow-md"
                           onClick={() => handlePayment(apt._id)}
                         >
                           Pay Now to Book

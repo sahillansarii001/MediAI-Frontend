@@ -170,9 +170,9 @@ export default function EmergencyControlCenter() {
             <p className="text-sm text-slate-500 font-medium">Assigned / Dispatched</p>
           </div>
         </div>
-        <div className="flex items-center gap-4 bg-white border border-emerald-100 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-50">
-            <CheckCircle className="w-6 h-6 text-emerald-500" />
+        <div className="flex items-center gap-4 bg-white border border-blue-100 rounded-2xl p-5 shadow-sm">
+          <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50">
+            <CheckCircle className="w-6 h-6 text-blue-500" />
           </div>
           <div>
             <p className="text-2xl font-bold text-slate-900">{resolvedCount}</p>
@@ -187,7 +187,7 @@ export default function EmergencyControlCenter() {
           { key: 'all', label: 'All', activeClass: 'bg-slate-800 text-white' },
           { key: 'pending', label: 'Pending', activeClass: 'bg-red-600 text-white' },
           { key: 'assigned', label: 'Assigned', activeClass: 'bg-blue-600 text-white' },
-          { key: 'resolved', label: 'Resolved', activeClass: 'bg-emerald-600 text-white' },
+          { key: 'resolved', label: 'Resolved', activeClass: 'bg-blue-600 text-white' },
         ].map(tab => (
           <button
             key={tab.key}
@@ -206,7 +206,7 @@ export default function EmergencyControlCenter() {
 
       {filteredEmergencies.length === 0 ? (
         <div className="py-20 bg-white rounded-2xl border border-slate-200 text-center shadow-sm">
-          <CheckCircle className="w-16 h-16 text-emerald-300 mx-auto mb-4" />
+          <CheckCircle className="w-16 h-16 text-blue-300 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-slate-900 mb-2">All Clear</h3>
           <p className="text-slate-500 text-base">
             No {filter !== 'all' ? filter : ''} emergencies found at the moment.
@@ -236,9 +236,9 @@ export default function EmergencyControlCenter() {
                 badge: 'bg-indigo-100 text-indigo-800',
               },
               resolved: {
-                border: 'border-emerald-200',
-                headerBg: 'bg-gradient-to-r from-emerald-500 to-emerald-600',
-                badge: 'bg-emerald-100 text-emerald-800',
+                border: 'border-blue-200',
+                headerBg: 'bg-gradient-to-r from-blue-500 to-blue-600',
+                badge: 'bg-blue-100 text-blue-800',
               },
             }
             const config = statusConfig[emergency.status] || statusConfig.pending
@@ -364,7 +364,7 @@ export default function EmergencyControlCenter() {
                     <div className="flex gap-2 pt-3 border-t border-slate-100">
                       <button
                         onClick={() => handleStatusUpdate(emergency._id, 'resolved')}
-                        className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
+                        className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
                       >
                         <CheckCircle className="w-4 h-4" />
                         Mark Resolved

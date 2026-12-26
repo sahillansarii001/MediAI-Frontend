@@ -27,7 +27,7 @@ export function StatCard({ title, value, icon: Icon, description, trend, trendVa
           {trendValue && (
             <span className={cn(
               "text-xs font-medium",
-              trend === "up" ? "text-emerald-600" : trend === "down" ? "text-red-600" : "text-slate-600"
+              trend === "up" ? "text-blue-600" : trend === "down" ? "text-red-600" : "text-slate-600"
             )}>
               {trend === "up" ? "↑" : trend === "down" ? "↓" : ""}{trendValue}
             </span>

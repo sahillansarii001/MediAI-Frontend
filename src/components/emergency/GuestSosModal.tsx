@@ -168,8 +168,8 @@ export function GuestSosModal() {
 
               {status === "success" ? (
                 <div className="p-8 text-center">
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
-                    <Activity className="h-8 w-8 text-emerald-600" />
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100">
+                    <Activity className="h-8 w-8 text-blue-600" />
                   </div>
                   <h4 className="mb-2 text-xl font-bold text-slate-900">SOS Sent Successfully</h4>
                   <p className="text-slate-600 mb-6">

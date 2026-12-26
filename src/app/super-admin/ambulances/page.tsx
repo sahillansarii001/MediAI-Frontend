@@ -11,7 +11,7 @@ import { toast } from "react-hot-toast"
 import { getSocket } from "@/lib/socketClient"
 
 const STATUS_CONFIG = {
-  available:   { label: "Available",   color: "bg-emerald-100 text-emerald-700 border-emerald-200" },
+  available:   { label: "Available",   color: "bg-blue-100 text-blue-700 border-blue-200" },
   on_duty:     { label: "On Duty",     color: "bg-amber-100 text-amber-700 border-amber-200" },
   maintenance: { label: "Maintenance", color: "bg-red-100 text-red-700 border-red-200" },
 }
@@ -177,8 +177,8 @@ export default function SuperAdminAmbulancesPage() {
           <p className="text-slate-500 mt-1 text-sm">Full administrative dispatch and fleet management across all emergency zones.</p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
-            <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-full">
+            <span className="w-2 h-2 bg-blue-500 rounded-full animate-pulse" />
             Live Updates
           </span>
           <Button onClick={openAdd} className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs">
@@ -191,7 +191,7 @@ export default function SuperAdminAmbulancesPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: "Total Fleet",  value: stats.total,       color: "bg-indigo-50 text-indigo-600",  ring: "border-indigo-100"  },
-          { label: "Available",    value: stats.available,   color: "bg-emerald-50 text-emerald-600", ring: "border-emerald-100" },
+          { label: "Available",    value: stats.available,   color: "bg-blue-50 text-blue-600", ring: "border-blue-100" },
           { label: "On Duty",      value: stats.on_duty,     color: "bg-amber-50 text-amber-600",    ring: "border-amber-100"   },
           { label: "Maintenance",  value: stats.maintenance, color: "bg-red-50 text-red-600",        ring: "border-red-100"     },
         ].map(stat => (

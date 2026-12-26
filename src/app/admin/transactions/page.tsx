@@ -115,7 +115,7 @@ export default function AdminTransactions() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="bg-white border-slate-200">
           <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-emerald-100 text-emerald-600 rounded-xl">
+            <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
               <DollarSign className="w-6 h-6" />
             </div>
             <div>
@@ -238,7 +238,7 @@ export default function AdminTransactions() {
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-1 font-bold text-slate-900">
-                          {t.status === 'completed' ? <ArrowDownRight className="w-3 h-3 text-emerald-500" /> : <ArrowUpRight className="w-3 h-3 text-slate-400" />}
+                          {t.status === 'completed' ? <ArrowDownRight className="w-3 h-3 text-blue-500" /> : <ArrowUpRight className="w-3 h-3 text-slate-400" />}
                           ${t.amount.toFixed(2)}
                         </div>
                       </TableCell>

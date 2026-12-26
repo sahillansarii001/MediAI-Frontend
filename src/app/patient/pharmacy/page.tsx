@@ -214,7 +214,7 @@ export default function PatientPharmacy() {
       case 'pending': return <Clock className="w-5 h-5 text-amber-500" />
       case 'confirmed': return <CheckCircle className="w-5 h-5 text-blue-500" />
       case 'out_for_delivery': return <Truck className="w-5 h-5 text-indigo-500" />
-      case 'delivered': return <Package className="w-5 h-5 text-emerald-500" />
+      case 'delivered': return <Package className="w-5 h-5 text-blue-500" />
       case 'cancelled': return <XCircle className="w-5 h-5 text-red-500" />
       default: return <Clock className="w-5 h-5 text-slate-500" />
     }
@@ -363,7 +363,7 @@ export default function PatientPharmacy() {
                       <div className="flex flex-col gap-1 items-end mr-2">
                         {getStatusBadge(order.status)}
                         {order.paymentStatus === 'paid' ? (
-                          <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Paid ₹{order.totalAmount || 0}</span>
+                          <span className="text-[10px] font-bold text-blue-600 uppercase tracking-wider">Paid ₹{order.totalAmount || 0}</span>
                         ) : (
                           <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wider">Pending Payment</span>
                         )}

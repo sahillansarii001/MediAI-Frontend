@@ -214,8 +214,8 @@ export default function SuperAdminPatients() {
           <p className="text-2xl font-extrabold text-slate-900 mt-1">{stats.total}</p>
         </Card>
         <Card className="p-4 border-slate-200">
-          <p className="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Active</p>
-          <p className="text-2xl font-extrabold text-emerald-700 mt-1">{stats.active}</p>
+          <p className="text-xs font-semibold text-blue-600 uppercase tracking-wider">Active</p>
+          <p className="text-2xl font-extrabold text-blue-700 mt-1">{stats.active}</p>
         </Card>
         <Card className="p-4 border-slate-200">
           <p className="text-xs font-semibold text-red-600 uppercase tracking-wider">Suspended</p>
@@ -322,7 +322,7 @@ export default function SuperAdminPatients() {
                           size="icon"
                           onClick={() => handleToggleStatus(user)}
                           title={user.accountStatus === 'suspended' ? 'Activate' : 'Suspend'}
-                          className={user.accountStatus === 'suspended' ? 'text-emerald-600' : 'text-amber-600'}
+                          className={user.accountStatus === 'suspended' ? 'text-blue-600' : 'text-amber-600'}
                         >
                           {user.accountStatus === 'suspended' ? <UserCheck className="w-4 h-4" /> : <UserX className="w-4 h-4" />}
                         </Button>

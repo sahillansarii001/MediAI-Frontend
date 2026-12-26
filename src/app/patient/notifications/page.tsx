@@ -95,7 +95,7 @@ export default function NotificationsPage() {
       case 'appointment_update':
         return 'bg-amber-100 text-amber-600'
       case 'appointment_confirm':
-        return 'bg-emerald-100 text-emerald-600'
+        return 'bg-blue-100 text-blue-600'
       default:
         return 'bg-blue-100 text-blue-600'
     }

@@ -12,7 +12,7 @@ import { toast } from "react-hot-toast"
 import { getSocket } from "@/lib/socketClient"
 
 const STATUS_COLORS = {
-  available: "bg-emerald-100 text-emerald-700 border-emerald-200",
+  available: "bg-blue-100 text-blue-700 border-blue-200",
   on_duty: "bg-amber-100 text-amber-700 border-amber-200",
   maintenance: "bg-red-100 text-red-700 border-red-200",
 }
@@ -188,7 +188,7 @@ export default function AdminAmbulancesPage() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
           { label: "Total", value: stats.total, color: "bg-slate-100 text-slate-700" },
-          { label: "Available", value: stats.available, color: "bg-emerald-100 text-emerald-700" },
+          { label: "Available", value: stats.available, color: "bg-blue-100 text-blue-700" },
           { label: "On Duty", value: stats.on_duty, color: "bg-amber-100 text-amber-700" },
           { label: "Maintenance", value: stats.maintenance, color: "bg-red-100 text-red-700" },
         ].map(stat => (
@@ -212,8 +212,8 @@ export default function AdminAmbulancesPage() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <CardTitle className="text-base font-semibold text-slate-900 flex items-center gap-2">
               Registered Ambulances
-              <span className="inline-flex items-center gap-1 text-xs font-normal text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
+              <span className="inline-flex items-center gap-1 text-xs font-normal text-blue-600 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
+                <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse" />
                 Live
               </span>
             </CardTitle>

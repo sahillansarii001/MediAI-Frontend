@@ -198,14 +198,14 @@ export default function EmergencyMonitoring() {
             </div>
           </CardContent>
         </Card>
-        <Card className="border-emerald-100 bg-emerald-50">
+        <Card className="border-blue-100 bg-blue-50">
           <CardContent className="p-4 flex items-center gap-4">
-            <div className="p-3 bg-emerald-100 rounded-xl">
-              <Shield className="h-5 w-5 text-emerald-600" />
+            <div className="p-3 bg-blue-100 rounded-xl">
+              <Shield className="h-5 w-5 text-blue-600" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-emerald-700 uppercase tracking-wide">Resolved</p>
-              <p className="text-3xl font-bold text-emerald-600">{emergencies.filter(e => e.status === 'resolved' && !e.isArchived).length}</p>
+              <p className="text-xs font-semibold text-blue-700 uppercase tracking-wide">Resolved</p>
+              <p className="text-3xl font-bold text-blue-600">{emergencies.filter(e => e.status === 'resolved' && !e.isArchived).length}</p>
             </div>
           </CardContent>
         </Card>
@@ -346,7 +346,7 @@ export default function EmergencyMonitoring() {
                           <div className="flex flex-wrap gap-2">
                             {emergency.nearestDoctors.map((doc, idx) => (
                               <div key={idx} className="flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-full shadow-sm">
-                                <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
+                                <div className="w-2 h-2 rounded-full bg-blue-500"></div>
                                 <span className="text-sm font-medium text-slate-700">{doc.doctor?.fullName || "Doctor"}</span>
                                 <span className="text-xs text-slate-500">({doc.distance?.toFixed(1)} km)</span>
                               </div>
@@ -408,8 +408,8 @@ export default function EmergencyMonitoring() {
             ))
           ) : (
             <div className="text-center py-20 bg-white border border-slate-200 rounded-2xl border-dashed">
-              <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 mb-4">
-                <Shield className="h-8 w-8 text-emerald-500" />
+              <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 mb-4">
+                <Shield className="h-8 w-8 text-blue-500" />
               </div>
               <h3 className="text-xl font-semibold text-slate-900 mb-2">No emergency cases found</h3>
               <p className="text-slate-500">Try adjusting your filters or search query.</p>

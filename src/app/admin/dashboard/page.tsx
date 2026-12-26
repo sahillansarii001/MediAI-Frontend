@@ -94,15 +94,15 @@ export default function AdminDashboard() {
 
         <DashboardReveal delay={0.1}>
         <Link href="/admin/doctors" className="block h-full">
-          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-emerald-300 h-full">
+          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Active Doctors</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                 <Stethoscope className="w-5 h-5" />
               </div>
             </div>
             <div className="text-3xl font-black text-slate-900 mb-1">{stats?.doctors ?? "--"}</div>
-            <p className="text-xs text-emerald-600 font-medium flex items-center gap-1">
+            <p className="text-xs text-blue-600 font-medium flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" /> Approved specialists on-duty
             </p>
           </div>
@@ -164,12 +164,12 @@ export default function AdminDashboard() {
         <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs h-full">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Platform Uptime</span>
-            <div className="dash-icon w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div className="dash-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
               <Server className="w-5 h-5" />
             </div>
           </div>
           <div className="text-3xl font-black text-slate-900 mb-1">{stats?.uptime || "99.9%"}</div>
-          <p className="text-xs text-emerald-600 font-medium flex items-center gap-1">
+          <p className="text-xs text-blue-600 font-medium flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" /> High-availability WebSocket cluster
           </p>
         </div>
@@ -229,19 +229,19 @@ export default function AdminDashboard() {
             <div className="space-y-3">
               <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-xs font-semibold text-slate-700">REST API Gateway</span>
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">Operational</span>
+                <span className="text-xs font-bold text-blue-700 bg-blue-100/80 px-2.5 py-0.5 rounded-full">Operational</span>
               </div>
               <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-xs font-semibold text-slate-700">Socket.IO Signaling (WebRTC)</span>
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">Connected</span>
+                <span className="text-xs font-bold text-blue-700 bg-blue-100/80 px-2.5 py-0.5 rounded-full">Connected</span>
               </div>
               <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-xs font-semibold text-slate-700">AI Diagnostic Routing (Gemini & Groq)</span>
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">Online</span>
+                <span className="text-xs font-bold text-blue-700 bg-blue-100/80 px-2.5 py-0.5 rounded-full">Online</span>
               </div>
               <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-xs font-semibold text-slate-700">MongoDB Geospatial Clusters</span>
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">Synced</span>
+                <span className="text-xs font-bold text-blue-700 bg-blue-100/80 px-2.5 py-0.5 rounded-full">Synced</span>
               </div>
             </div>
           </CardContent>

@@ -79,7 +79,7 @@ export default function DoctorEmergencyScanPage() {
                 ) : scanStatus === 'success' && result ? (
                     <div className="w-full max-w-3xl animate-in fade-in zoom-in duration-500">
                         <div className="flex items-center gap-4 mb-8 border-b border-slate-200 pb-6">
-                            <div className="w-16 h-16 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600">
+                            <div className="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600">
                                 <CheckCircle2 className="w-8 h-8" />
                             </div>
                             <div>
@@ -166,24 +166,24 @@ export default function DoctorEmergencyScanPage() {
                                 );
                             })()}
 
-                            <div className="col-span-2 bg-emerald-50 rounded-2xl p-5 border border-emerald-100 shadow-sm mt-4">
-                                <div className="flex items-center gap-2 text-emerald-600 mb-4">
+                            <div className="col-span-2 bg-blue-50 rounded-2xl p-5 border border-blue-100 shadow-sm mt-4">
+                                <div className="flex items-center gap-2 text-blue-600 mb-4">
                                     <Phone className="w-5 h-5" />
                                     <span className="text-sm font-bold uppercase tracking-wider">Emergency Contacts</span>
                                 </div>
                                 <div className="space-y-3">
                                     {result.emergency_contact ? (
-                                        <div className="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-emerald-100/50">
-                                            <span className="text-emerald-800 font-medium">Primary Contact</span>
-                                            <a href={`tel:${result.emergency_contact}`} className="text-emerald-600 font-bold hover:text-emerald-700 text-lg">{result.emergency_contact}</a>
+                                        <div className="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-blue-100/50">
+                                            <span className="text-blue-800 font-medium">Primary Contact</span>
+                                            <a href={`tel:${result.emergency_contact}`} className="text-blue-600 font-bold hover:text-blue-700 text-lg">{result.emergency_contact}</a>
                                         </div>
                                     ) : (
-                                        <p className="text-emerald-700/60 italic font-medium">No primary contact provided.</p>
+                                        <p className="text-blue-700/60 italic font-medium">No primary contact provided.</p>
                                     )}
                                     {result.family_contact && (
-                                        <div className="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-emerald-100/50">
-                                            <span className="text-emerald-800 font-medium">Family Contact</span>
-                                            <a href={`tel:${result.family_contact}`} className="text-emerald-600 font-bold hover:text-emerald-700 text-lg">{result.family_contact}</a>
+                                        <div className="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-blue-100/50">
+                                            <span className="text-blue-800 font-medium">Family Contact</span>
+                                            <a href={`tel:${result.family_contact}`} className="text-blue-600 font-bold hover:text-blue-700 text-lg">{result.family_contact}</a>
                                         </div>
                                     )}
                                 </div>

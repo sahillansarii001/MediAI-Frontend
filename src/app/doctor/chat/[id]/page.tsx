@@ -791,7 +791,7 @@ export default function DoctorChatSession() {
 
                       {/* Blood Sugar */}
                       <div className="p-2 rounded-lg bg-white border border-blue-100/30 flex items-center gap-2">
-                        <Activity className="h-4 w-4 text-emerald-500 shrink-0" />
+                        <Activity className="h-4 w-4 text-blue-500 shrink-0" />
                         <div>
                           <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Blood Sugar</p>
                           <p className="text-xs font-extrabold text-slate-800 font-sans">

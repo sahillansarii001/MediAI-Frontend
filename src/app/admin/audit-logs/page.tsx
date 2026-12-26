@@ -270,7 +270,7 @@ export default function AdminAuditLogs() {
   const getStatusBadge = (status) => {
     switch(status) {
       case 'Successful':
-      case 'Success': return <span className="flex items-center text-emerald-600 text-xs font-semibold"><CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Success</span>
+      case 'Success': return <span className="flex items-center text-blue-600 text-xs font-semibold"><CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Success</span>
       case 'Failed': return <span className="flex items-center text-red-600 text-xs font-semibold"><XCircle className="w-3.5 h-3.5 mr-1" /> Failed</span>
       case 'Blocked': return <span className="flex items-center text-amber-600 text-xs font-semibold"><AlertTriangle className="w-3.5 h-3.5 mr-1" /> Blocked</span>
       default: return <span className="text-slate-600 text-xs font-semibold">{status}</span>
@@ -608,7 +608,7 @@ export default function AdminAuditLogs() {
                             <TableRow key={idx}>
                               <TableCell className="text-xs font-medium text-slate-900 py-2">{change.field}</TableCell>
                               <TableCell className="text-xs text-slate-500 py-2 line-through">{change.previous}</TableCell>
-                              <TableCell className="text-xs text-emerald-600 font-semibold py-2">{change.new}</TableCell>
+                              <TableCell className="text-xs text-blue-600 font-semibold py-2">{change.new}</TableCell>
                             </TableRow>
                           ))}
                         </TableBody>

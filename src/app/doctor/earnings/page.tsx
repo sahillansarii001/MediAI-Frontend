@@ -76,7 +76,7 @@ export default function DoctorEarnings() {
                   </div>
                   <div className="text-right">
                     <p className="font-bold text-slate-900">${Number(tx.amount || 0).toFixed(2)}</p>
-                    <p className={`text-xs font-medium ${tx.status === 'Success' || tx.status === 'completed' ? 'text-emerald-600' : 'text-amber-600'}`}>
+                    <p className={`text-xs font-medium ${tx.status === 'Success' || tx.status === 'completed' ? 'text-blue-600' : 'text-amber-600'}`}>
                       {tx.status}
                     </p>
                   </div>

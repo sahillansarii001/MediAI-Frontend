@@ -258,7 +258,7 @@ export default function MedicineReminders() {
 
                         <div className="flex items-center gap-2 ml-16 sm:ml-0">
                           {reminder.status === 'taken' ? (
-                            <div className="flex items-center gap-2 text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-full text-sm font-medium border border-emerald-100">
+                            <div className="flex items-center gap-2 text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full text-sm font-medium border border-blue-100">
                               <Check className="h-4 w-4" /> Taken
                             </div>
                           ) : reminder.status === 'skipped' ? (

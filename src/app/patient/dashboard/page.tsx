@@ -433,7 +433,7 @@ export default function PatientDashboard() {
           <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 sm:p-6 shadow-2xs">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-display text-base font-semibold text-[#0b1d3a] flex items-center gap-2">
-                <Pill className="w-4 h-4 text-[#16865D]" />
+                <Pill className="w-4 h-4 text-[#2855FF]" />
                 Medicine Schedule
               </h2>
               <Link
@@ -479,7 +479,7 @@ export default function PatientDashboard() {
                           </p>
                         )}
                       </div>
-                      <span className="px-2.5 py-1 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#16865D] shrink-0 tabular-nums">
+                      <span className="px-2.5 py-1 rounded-full bg-white border border-[#DCE7F5] text-xs font-semibold text-[#2855FF] shrink-0 tabular-nums">
                         {rem.time || "Daily"}
                       </span>
                     </div>

@@ -77,8 +77,8 @@ export default function ClinicalReportModal({ isOpen = true, onClose, patient })
                 {/* Patient Profile Section */}
                 {patient ? (
                   <div className="flex items-center gap-4 p-3 border border-slate-100 rounded-2xl bg-gradient-to-r from-slate-50 to-white shadow-sm flex-1 min-w-[240px]">
-                    <div className="flex items-center justify-center w-12 h-12 bg-green-50 rounded-full shrink-0">
-                      <User size={22} className="text-green-600" />
+                    <div className="flex items-center justify-center w-12 h-12 bg-blue-50 rounded-full shrink-0">
+                      <User size={22} className="text-blue-600" />
                     </div>
                     <div>
                       <p className="font-semibold text-slate-900">

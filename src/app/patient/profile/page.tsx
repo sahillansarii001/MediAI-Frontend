@@ -254,7 +254,7 @@ export default function ProfileSettings() {
               </div>
 
               <div className="flex items-center justify-center gap-1.5 mt-2 text-sm text-slate-500">
-                <div className="h-2 w-2 rounded-full bg-emerald-500"></div>
+                <div className="h-2 w-2 rounded-full bg-blue-500"></div>
                 Online
               </div>
 
@@ -450,9 +450,9 @@ export default function ProfileSettings() {
                       <p className="text-xs text-slate-500 mb-1 font-medium">Total SOS Raised</p>
                       <p className="text-2xl font-bold text-slate-900">{userEmergencies.length}</p>
                     </div>
-                    <div className="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
-                      <p className="text-xs text-emerald-600 mb-1 font-medium">Resolved</p>
-                      <p className="text-2xl font-bold text-emerald-700">{userEmergencies.filter(e => e.status === 'resolved').length}</p>
+                    <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                      <p className="text-xs text-blue-600 mb-1 font-medium">Resolved</p>
+                      <p className="text-2xl font-bold text-blue-700">{userEmergencies.filter(e => e.status === 'resolved').length}</p>
                     </div>
                     <div className="bg-amber-50 p-4 rounded-xl border border-amber-100">
                       <p className="text-xs text-amber-600 mb-1 font-medium">Pending/Active</p>

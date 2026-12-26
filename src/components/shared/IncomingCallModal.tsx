@@ -146,7 +146,7 @@ export function IncomingCallModal({ socket }) {
                         
                         <button 
                             onClick={handleAccept}
-                            className="h-16 w-16 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 animate-pulse"
+                            className="h-16 w-16 rounded-full bg-blue-500 hover:bg-blue-600 text-white flex items-center justify-center shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 animate-pulse"
                         >
                             {incomingCall.isVideo ? <Video className="h-7 w-7" /> : <Phone className="h-7 w-7" />}
                         </button>

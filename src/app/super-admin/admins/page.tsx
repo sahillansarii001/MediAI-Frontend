@@ -226,7 +226,7 @@ export default function ManageAdmins() {
                     <td className="px-6 py-4">
                       <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                         admin.verificationStatus === 'approved'
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-blue-100 text-blue-800'
                           : admin.verificationStatus === 'rejected'
                           ? 'bg-rose-100 text-rose-800'
                           : 'bg-amber-100 text-amber-800'
@@ -236,7 +236,7 @@ export default function ManageAdmins() {
                     </td>
                     <td className="px-6 py-4">
                       <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                        admin.isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                        admin.isActive ? 'bg-blue-100 text-blue-800' : 'bg-red-100 text-red-800'
                       }`}>
                         {admin.isActive ? 'Active' : 'Suspended'}
                       </span>
@@ -245,7 +245,7 @@ export default function ManageAdmins() {
                       {admin.verificationStatus !== 'approved' && (
                         <button
                           onClick={() => handleVerifyHospital(admin._id, 'approved')}
-                          className="text-xs font-semibold text-emerald-600 hover:text-emerald-900 mr-3 px-2 py-1 bg-emerald-50 rounded-md border border-emerald-200"
+                          className="text-xs font-semibold text-blue-600 hover:text-blue-900 mr-3 px-2 py-1 bg-blue-50 rounded-md border border-blue-200"
                         >
                           Approve
                         </button>
@@ -260,7 +260,7 @@ export default function ManageAdmins() {
                       )}
                       <button 
                         onClick={() => handleSuspend(admin._id, admin.isActive)}
-                        className={`text-sm mr-3 ${admin.isActive ? 'text-amber-600 hover:text-amber-900' : 'text-green-600 hover:text-green-900'}`}
+                        className={`text-sm mr-3 ${admin.isActive ? 'text-amber-600 hover:text-amber-900' : 'text-blue-600 hover:text-blue-900'}`}
                       >
                         {admin.isActive ? 'Suspend' : 'Activate'}
                       </button>
