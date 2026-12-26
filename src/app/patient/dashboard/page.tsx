@@ -203,9 +203,9 @@ export default function PatientDashboard() {
           </button>
           <Link
             href="/patient/symptom-checker"
-            className="dash-btn inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#0b1d3a] hover:bg-[#142d56] text-white text-xs font-semibold shadow-xs whitespace-nowrap"
+            className="dash-btn inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#2855FF] hover:bg-[#1E44D9] text-white text-xs font-semibold shadow-xs whitespace-nowrap"
           >
-            <Activity className="w-3.5 h-3.5 text-[#55D8F2]" />
+            <Activity className="w-3.5 h-3.5 text-white" />
             Start AI Checkup
           </Link>
           <Link
@@ -490,36 +490,36 @@ export default function PatientDashboard() {
           </div>
 
           {/* Clinical Services Panel */}
-          <div className="rounded-2xl bg-[#0b1d3a] p-5 sm:p-6 text-white shadow-[0_18px_40px_-20px_rgba(11,29,58,0.5)]">
+          <div className="rounded-2xl bg-white border border-[#DCE7F5] p-5 sm:p-6 text-[#0b1d3a] shadow-2xs">
             <h2 className="font-display text-base font-semibold mb-4">Clinical Services</h2>
             <div className="grid grid-cols-2 gap-3">
               <Link
                 href="/patient/symptom-checker"
-                className="p-3.5 rounded-xl bg-white/8 hover:bg-white/14 border border-white/10 transition-colors flex flex-col gap-1.5"
+                className="p-3.5 rounded-xl bg-[#F4F8FF] hover:bg-[#EAF5FF] border border-[#DCE7F5] hover:border-[#2855FF] transition-colors flex flex-col gap-1.5"
               >
-                <Activity className="w-4 h-4 text-[#55D8F2]" />
-                <span className="text-xs font-semibold">Symptom Checker</span>
+                <Activity className="w-4 h-4 text-[#2855FF]" />
+                <span className="text-xs font-semibold text-[#0b1d3a]">Symptom Checker</span>
               </Link>
               <Link
                 href="/patient/prescription-ocr"
-                className="p-3.5 rounded-xl bg-white/8 hover:bg-white/14 border border-white/10 transition-colors flex flex-col gap-1.5"
+                className="p-3.5 rounded-xl bg-[#F4F8FF] hover:bg-[#EAF5FF] border border-[#DCE7F5] hover:border-[#2855FF] transition-colors flex flex-col gap-1.5"
               >
-                <FileText className="w-4 h-4 text-[#55D8F2]" />
-                <span className="text-xs font-semibold">Scan Prescription</span>
+                <FileText className="w-4 h-4 text-[#2855FF]" />
+                <span className="text-xs font-semibold text-[#0b1d3a]">Scan Prescription</span>
               </Link>
               <Link
                 href="/patient/doctor-recommendation"
-                className="p-3.5 rounded-xl bg-white/8 hover:bg-white/14 border border-white/10 transition-colors flex flex-col gap-1.5"
+                className="p-3.5 rounded-xl bg-[#F4F8FF] hover:bg-[#EAF5FF] border border-[#DCE7F5] hover:border-[#2855FF] transition-colors flex flex-col gap-1.5"
               >
-                <UserCheck className="w-4 h-4 text-[#55D8F2]" />
-                <span className="text-xs font-semibold">Find Specialists</span>
+                <UserCheck className="w-4 h-4 text-[#2855FF]" />
+                <span className="text-xs font-semibold text-[#0b1d3a]">Find Specialists</span>
               </Link>
               <Link
                 href="/patient/emergency"
-                className="p-3.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 transition-colors flex flex-col gap-1.5"
+                className="p-3.5 rounded-xl bg-[#FFF5F5] hover:bg-[#FFE3E3] border border-[#F7CACA] transition-colors flex flex-col gap-1.5"
               >
-                <ShieldAlert className="w-4 h-4 text-rose-300" />
-                <span className="text-xs font-semibold text-rose-100">SOS Dispatch</span>
+                <ShieldAlert className="w-4 h-4 text-[#B81D1D]" />
+                <span className="text-xs font-semibold text-[#B81D1D]">SOS Dispatch</span>
               </Link>
             </div>
           </div>

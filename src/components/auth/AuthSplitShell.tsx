@@ -85,23 +85,23 @@ export function AuthPrimaryButton({
         position: "relative",
         height: 54,
         borderRadius: "999px",
-        bgcolor: "#0b1d3a",
+        bgcolor: "#2855FF",
         color: "#FFFFFF",
         fontFamily: "var(--font-inter-tight), sans-serif",
         fontSize: 15.5,
         fontWeight: 500,
         letterSpacing: "-0.01em",
         textTransform: "none",
-        boxShadow: "0 12px 26px -12px rgba(11, 29, 58, 0.5)",
+        boxShadow: "0 12px 26px -12px rgba(40, 85, 255, 0.5)",
         transition:
           "background-color 220ms ease, box-shadow 240ms ease, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)",
         "&:hover": {
-          bgcolor: "#08152b",
-          boxShadow: "0 16px 32px -12px rgba(11, 29, 58, 0.65)",
+          bgcolor: "#1E44D9",
+          boxShadow: "0 16px 32px -12px rgba(40, 85, 255, 0.65)",
           transform: "translateY(-1.5px)",
           "& .auth-btn-badge": {
             transform: "scale(1.1)",
-            boxShadow: "0 0 14px rgba(47, 224, 208, 0.65)",
+            boxShadow: "0 0 14px rgba(255, 255, 255, 0.55)",
           },
           "& .auth-btn-arrow": {
             transform: "translateX(2.5px)",
@@ -130,8 +130,8 @@ export function AuthPrimaryButton({
               width: 24,
               height: 24,
               borderRadius: "9999px",
-              bgcolor: "#55D8F2",
-              color: "#0b1d3a",
+              bgcolor: "#FFFFFF",
+              color: "#2855FF",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
@@ -258,10 +258,10 @@ export default function AuthSplitShell({
                 sx={{
                   width: 34,
                   height: 34,
-                  bgcolor: "#0b1d3a",
+                  bgcolor: "#2855FF",
                   color: "#FFFFFF",
-                  border: "1px solid rgba(255,255,255,0.2)",
-                  "&:hover": { bgcolor: "#142d56" },
+                  border: "1px solid rgba(255,255,255,0.25)",
+                  "&:hover": { bgcolor: "#1E44D9" },
                 }}
               >
                 <ArrowLeft size={16} strokeWidth={1.7} />
@@ -309,7 +309,7 @@ export default function AuthSplitShell({
                 fontWeight: 500,
                 color: "#FFFFFF",
                 textDecoration: "none",
-                "& .back-arrow": { color: "#55D8F2" },
+                "& .back-arrow": { color: "#FFFFFF" },
               }}
             >
               <ArrowLeft className="back-arrow" size={13} strokeWidth={1.9} />
@@ -394,11 +394,11 @@ export default function AuthSplitShell({
               sx={{
                 width: 38,
                 height: 38,
-                bgcolor: "#0b1d3a",
+                bgcolor: "#2855FF",
                 color: "#FFFFFF",
-                border: "1px solid rgba(255,255,255,0.18)",
+                border: "1px solid rgba(255,255,255,0.25)",
                 transition: "background-color 180ms ease, transform 180ms ease",
-                "&:hover": { bgcolor: "#142d56", transform: "translateX(-2px)" },
+                "&:hover": { bgcolor: "#1E44D9", transform: "translateX(-2px)" },
               }}
             >
               <ArrowLeft size={17} strokeWidth={1.7} />
@@ -448,19 +448,19 @@ export default function AuthSplitShell({
               px: 1.85,
               py: 0.8,
               borderRadius: "999px",
-              bgcolor: "rgba(11, 29, 58, 0.72)",
+              bgcolor: "rgba(40, 85, 255, 0.85)",
               backdropFilter: "blur(10px)",
-              border: "1px solid rgba(255, 255, 255, 0.18)",
+              border: "1px solid rgba(255, 255, 255, 0.25)",
               fontFamily: "var(--font-inter-tight), sans-serif",
               fontSize: 13.5,
               fontWeight: 500,
               color: "#FFFFFF",
               textDecoration: "none",
               transition: "background-color 180ms ease, border-color 180ms ease, transform 180ms ease",
-              "& .back-arrow": { color: "#55D8F2", transition: "transform 180ms ease" },
+              "& .back-arrow": { color: "#FFFFFF", transition: "transform 180ms ease" },
               "&:hover": {
-                bgcolor: "rgba(11, 29, 58, 0.9)",
-                borderColor: "rgba(47, 224, 208, 0.55)",
+                bgcolor: "#1E44D9",
+                borderColor: "rgba(255, 255, 255, 0.5)",
                 transform: "translateX(-2px)",
                 "& .back-arrow": { transform: "translateX(-2px)" },
               },
@@ -554,10 +554,10 @@ export default function AuthSplitShell({
                     border: 0,
                     p: 0,
                     cursor: "pointer",
-                    bgcolor: isActive ? "#55D8F2" : "rgba(255,255,255,0.55)",
+                    bgcolor: isActive ? "#FFFFFF" : "rgba(255,255,255,0.45)",
                     transition: "width 240ms cubic-bezier(0.22, 0.7, 0.2, 1), background-color 200ms ease",
                     "&:hover": {
-                      bgcolor: isActive ? "#55D8F2" : "rgba(255,255,255,0.85)",
+                      bgcolor: isActive ? "#FFFFFF" : "rgba(255,255,255,0.8)",
                     },
                   }}
                 />

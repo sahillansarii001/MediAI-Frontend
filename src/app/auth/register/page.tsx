@@ -1182,7 +1182,7 @@ function RegisterContent() {
                               onClick={capturePhoto}
                               variant="contained"
                               disableElevation
-                              sx={{ bgcolor: "#0b1d3a", textTransform: "none", borderRadius: "999px" }}
+                              sx={{ bgcolor: "#2855FF", "&:hover": { bgcolor: "#1E44D9" }, textTransform: "none", borderRadius: "999px" }}
                             >
                               Capture
                             </Button>

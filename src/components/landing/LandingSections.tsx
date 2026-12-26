@@ -63,7 +63,7 @@ export function HeroEcosystemStage() {
         </div>
 
         <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#262A72]/95 border border-white/20 text-white text-xs font-medium absolute top-5 left-1/2 -translate-x-1/2">
-          <span className="h-2 w-2 rounded-full bg-[#55D8F2]" />
+          <span className="h-2 w-2 rounded-full bg-[#2855FF]" />
           <span>Doctor telemedicine studio</span>
         </div>
 
@@ -739,7 +739,7 @@ export function ConsultationPreviewSection() {
                       borderRadius: "9999px",
                       objectFit: "cover",
                       objectPosition: "center 18%",
-                      border: "2px solid #55D8F2",
+                      border: "2px solid #2855FF",
                     }}
                   />
                 </Box>
@@ -767,7 +767,7 @@ export function ConsultationPreviewSection() {
                         width: 4,
                         height: micOn ? barH : 6,
                         borderRadius: "999px",
-                        bgcolor: idx % 2 === 0 ? "#55D8F2" : "#5b7cf0",
+                        bgcolor: idx % 2 === 0 ? "#2855FF" : "#5b7cf0",
                         transition: "height 240ms ease",
                         animation: micOn ? `waveBar ${0.9 + (idx % 3) * 0.22}s ease-in-out infinite alternate` : "none",
                         "@keyframes waveBar": {
@@ -860,7 +860,7 @@ export function ConsultationPreviewSection() {
                       px: 1.75,
                       py: 1.25,
                       borderRadius: "14px 14px 4px 14px",
-                      bgcolor: "#0b1d3a",
+                      bgcolor: "#2855FF",
                       color: "#FFFFFF",
                       fontSize: 13,
                       lineHeight: 1.45,
@@ -974,7 +974,7 @@ export function ConsultationPreviewSection() {
                     color: "#FFFFFF",
                   }}
                 >
-                  <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#55D8F2" }} />
+                  <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#2855FF" }} />
                   <Typography
                     sx={{
                       fontFamily: "var(--font-mono), monospace",
@@ -1170,7 +1170,7 @@ export function ConsultationPreviewSection() {
                     left: "4px",
                     width: "calc((100% - 8px) / 3)",
                     borderRadius: "999px",
-                    bgcolor: "#0b1d3a",
+                    bgcolor: "#2855FF",
                     boxShadow: "0 6px 16px -6px rgba(11, 29, 58, 0.45)",
                     transform: `translateX(${modes.findIndex((m) => m.id === mode) * 100}%)`,
                     transition: prefersReducedMotion
@@ -2066,7 +2066,7 @@ export function VerifiedDoctorsSection() {
                       width: 7,
                       height: 7,
                       borderRadius: "9999px",
-                      bgcolor: "#55D8F2",
+                      bgcolor: "#2855FF",
                       flexShrink: 0,
                     }}
                   />
@@ -2105,7 +2105,7 @@ export function VerifiedDoctorsSection() {
                 width: "100%",
                 height: "100%",
                 transformOrigin: "left",
-                background: "linear-gradient(90deg, #2855FF 0%, #55D8F2 100%)",
+                background: "linear-gradient(90deg, #2855FF 0%, #5b7cf0 100%)",
               }}
             />
           </Box>
@@ -2395,10 +2395,9 @@ export function FaqSection() {
                 sx={{
                   p: 2.75,
                   borderRadius: "16px",
-                  bgcolor: "#0b1d3a",
-                  color: "#FFFFFF",
-                  border: "1px solid rgba(47, 224, 208, 0.2)",
-                  boxShadow: "0 20px 44px -22px rgba(11, 29, 58, 0.5)",
+                  bgcolor: "#F4F8FF",
+                  color: "#0b1d3a",
+                  border: "1px solid #DCE7F5",
                 }}
               >
                 <Typography
@@ -2406,13 +2405,13 @@ export function FaqSection() {
                     fontFamily: "var(--font-display), sans-serif",
                     fontSize: 16.5,
                     fontWeight: 600,
-                    color: "#FFFFFF",
+                    color: "#0b1d3a",
                     mb: 0.75,
                   }}
                 >
                   Ready to explore MediAI?
                 </Typography>
-                <Typography sx={{ fontSize: 13.5, lineHeight: 1.5, color: "rgba(255,255,255,0.76)", mb: 2.25 }}>
+                <Typography sx={{ fontSize: 13.5, lineHeight: 1.5, color: "#4B5B7C", mb: 2.25 }}>
                   Create your patient workspace or review the emergency face-scan tool.
                 </Typography>
                 <Stack direction="row" spacing={1.5} sx={{ flexWrap: "wrap", alignItems: "center" }}>
@@ -2450,17 +2449,18 @@ export function FaqSection() {
                     variant="outlined"
                     sx={{
                       borderRadius: "999px",
-                      color: "#FFFFFF",
-                      borderColor: "rgba(255,255,255,0.28)",
-                      bgcolor: "rgba(255,255,255,0.08)",
+                      color: "#0b1d3a",
+                      borderColor: "#DCE7F5",
+                      bgcolor: "#FFFFFF",
                       px: 2.5,
                       py: 0.9,
                       fontSize: 13.5,
                       fontWeight: 500,
                       textTransform: "none",
                       "&:hover": {
-                        borderColor: "rgba(255,255,255,0.5)",
-                        bgcolor: "rgba(255,255,255,0.16)",
+                        borderColor: "#2855FF",
+                        color: "#2855FF",
+                        bgcolor: "#EAF5FF",
                       },
                     }}
                   >
@@ -2510,7 +2510,7 @@ export function FaqSection() {
                             height: 30,
                             borderRadius: "9999px",
                             bgcolor: isOpen ? "#0b1d3a" : "#F4F8FF",
-                            color: isOpen ? "#55D8F2" : "#4B5B7C",
+                            color: isOpen ? "#2855FF" : "#4B5B7C",
                             border: "1px solid",
                             borderColor: isOpen ? "#0b1d3a" : "#DCE7F5",
                             display: "inline-flex",

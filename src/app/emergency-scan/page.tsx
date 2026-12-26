@@ -491,7 +491,7 @@ export default function EmergencyScanPage() {
                 mt: 3.5,
                 borderRadius: "999px",
                 height: 46,
-                bgcolor: "#0b1d3a",
+                bgcolor: "#2855FF",
                 color: "#FFFFFF",
                 fontFamily: "var(--font-inter-tight), sans-serif",
                 fontSize: 14,
@@ -499,7 +499,7 @@ export default function EmergencyScanPage() {
                 textTransform: "none",
                 transition: "background-color 180ms ease, transform 160ms ease",
                 "&:hover": {
-                  bgcolor: "#142d56",
+                  bgcolor: "#1E44D9",
                   transform: "translateY(-1px)",
                 },
               }}
@@ -561,7 +561,7 @@ export default function EmergencyScanPage() {
               sx={{
                 borderRadius: "999px",
                 height: 44,
-                bgcolor: "#0b1d3a",
+                bgcolor: "#2855FF",
                 color: "#FFFFFF",
                 fontFamily: "var(--font-inter-tight), sans-serif",
                 fontSize: 14,
@@ -569,7 +569,7 @@ export default function EmergencyScanPage() {
                 textTransform: "none",
                 transition: "background-color 180ms ease, transform 160ms ease",
                 "&:hover": {
-                  bgcolor: "#142d56",
+                  bgcolor: "#1E44D9",
                   transform: "translateY(-1px)",
                 },
               }}
