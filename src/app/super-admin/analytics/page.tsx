@@ -20,8 +20,12 @@ export default function SuperAdminAnalytics() {
         if (res.data.success) {
           setStats(res.data.data)
         }
-      } catch (err) {
-        console.error("Failed to fetch admin stats:", err)
+      } catch (err: any) {
+        if (!err?.response) {
+          console.warn("Failed to fetch admin stats: backend unreachable")
+        } else {
+          console.warn("Failed to fetch admin stats:", err?.response?.status)
+        }
         toast.error(typeof err === 'string' ? err : "Failed to fetch platform statistics")
       } finally {
         setIsLoading(false)
