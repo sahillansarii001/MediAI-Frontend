@@ -150,7 +150,7 @@ export default function LandingPage() {
             <a
               key={item.href}
               href={item.href}
-              className="relative py-1 text-[#0b1d3a]/90 hover:text-[#2855FF] transition-all duration-200 hover:-translate-y-[1px] after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:rounded-full after:bg-gradient-to-r after:from-[#2855FF] after:to-[#2fe0d0] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250"
+              className="relative py-1 text-[#0b1d3a]/90 hover:text-[#2855FF] transition-all duration-200 hover:-translate-y-[1px] after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:rounded-full after:bg-gradient-to-r after:from-[#2855FF] after:to-[#55D8F2] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250"
             >
               {item.label}
             </a>
@@ -160,7 +160,7 @@ export default function LandingPage() {
         <div className="flex items-center shrink-0">
           <Link
             href="/login"
-            className="relative py-1 text-[14px] font-medium whitespace-nowrap text-[#0b1d3a]/90 hover:text-[#2855FF] transition-all duration-200 hover:-translate-y-[1px] after:content-[''] after:absolute after:left-[6px] md:after:left-[14px] after:right-0 after:bottom-0 after:h-[2px] after:rounded-full after:bg-gradient-to-r after:from-[#2855FF] after:to-[#2fe0d0] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250 pl-[6px] md:pl-[14px] pr-0"
+            className="relative py-1 text-[14px] font-medium whitespace-nowrap text-[#0b1d3a]/90 hover:text-[#2855FF] transition-all duration-200 hover:-translate-y-[1px] after:content-[''] after:absolute after:left-[6px] md:after:left-[14px] after:right-0 after:bottom-0 after:h-[2px] after:rounded-full after:bg-gradient-to-r after:from-[#2855FF] after:to-[#55D8F2] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250 pl-[6px] md:pl-[14px] pr-0"
           >
             Login
           </Link>

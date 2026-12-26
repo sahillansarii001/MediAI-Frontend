@@ -171,7 +171,7 @@ export function Sidebar({ role }) {
             onClick={toggleCollapse}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             className={cn(
-              "hidden sm:flex p-1.5 rounded-lg text-white/45 hover:bg-white/10 hover:text-[#2fe0d0] transition-colors",
+              "hidden sm:flex p-1.5 rounded-lg text-white/45 hover:bg-white/10 hover:text-[#55D8F2] transition-colors",
               collapsed ? "absolute right-1 top-1/2 -translate-y-1/2 scale-75" : ""
             )}
           >
@@ -248,7 +248,7 @@ export function Sidebar({ role }) {
                     isActive && isDestructive ? "text-[#D92D20]" :
                       isActive ? "text-[#2855FF]" :
                         isDestructive ? "text-red-300" :
-                          "text-[#9BB0CE] group-hover:text-[#2fe0d0]"
+                          "text-[#9BB0CE] group-hover:text-[#55D8F2]"
                   )} />
                   {!collapsed && <span className="relative z-10 truncate">{item.name}</span>}
                 </Link>
@@ -271,12 +271,12 @@ export function Sidebar({ role }) {
               }
               className="flex items-center gap-2.5 px-2 py-1.5 text-xs font-medium text-[#9BB0CE] hover:text-white transition-colors"
             >
-              <ShieldCheck className="h-4 w-4 text-[#2fe0d0] shrink-0" />
+              <ShieldCheck className="h-4 w-4 text-[#55D8F2] shrink-0" />
               <span className="truncate">Security &amp; Privacy</span>
             </Link>
           ) : (
             <div className="flex justify-center">
-              <ShieldCheck className="h-4 w-4 text-[#2fe0d0]" />
+              <ShieldCheck className="h-4 w-4 text-[#55D8F2]" />
             </div>
           )}
         </div>

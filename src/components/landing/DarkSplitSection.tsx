@@ -273,7 +273,7 @@ export function DarkSplitSection({
               disableElevation
               sx={{
                 position: "relative",
-                bgcolor: "#0b1d3a",
+                bgcolor: "#2855FF",
                 color: "#ffffff",
                 borderRadius: "999px",
                 height: 44,
@@ -295,12 +295,12 @@ export function DarkSplitSection({
                   width: 24,
                   height: 24,
                   borderRadius: "999px",
-                  bgcolor: "#2fe0d0",
-                  color: "#0b1d3a",
+                  bgcolor: "#FFFFFF",
+                  color: "#2855FF",
                   transition: "transform 220ms cubic-bezier(0.22, 0.7, 0.2, 1), background-color 200ms ease",
                 },
                 "&:hover": {
-                  bgcolor: "#142d56",
+                  bgcolor: "#1E44D9",
                   transform: "translateY(-1px)",
                   "& .portal-arrow": {
                     transform: "translateX(2px) scale(1.06)",

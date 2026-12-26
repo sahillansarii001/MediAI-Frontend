@@ -128,7 +128,7 @@ function FooterCard() {
                       "group relative inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#101B36] hover:text-[#2855FF] transition-all duration-200 hover:translate-x-1";
                     const content = (
                       <>
-                        <span className="relative after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[1.5px] after:w-full after:rounded-full after:bg-gradient-to-r after:from-[#2855FF] after:to-[#2fe0d0] after:origin-left after:scale-x-0 group-hover:after:scale-x-100 after:transition-transform after:duration-200">
+                        <span className="relative after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[1.5px] after:w-full after:rounded-full after:bg-gradient-to-r after:from-[#2855FF] after:to-[#55D8F2] after:origin-left after:scale-x-0 group-hover:after:scale-x-100 after:transition-transform after:duration-200">
                           {item.label}
                         </span>
                         <ArrowRight className="w-3.5 h-3.5 text-[#2855FF] opacity-0 -translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />

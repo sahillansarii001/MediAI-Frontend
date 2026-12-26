@@ -105,9 +105,9 @@ export function SplashScreen() {
               <defs>
                 <linearGradient id="splashEcgGrad" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stopColor="#2855FF" stopOpacity="0" />
-                  <stop offset="40%" stopColor="#2fe0d0" />
+                  <stop offset="40%" stopColor="#55D8F2" />
                   <stop offset="70%" stopColor="#5b7cf0" />
-                  <stop offset="100%" stopColor="#2fe0d0" stopOpacity="0" />
+                  <stop offset="100%" stopColor="#55D8F2" stopOpacity="0" />
                 </linearGradient>
               </defs>
             </svg>
@@ -139,7 +139,7 @@ export function SplashScreen() {
               className="text-center"
             >
               <div className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.035em] text-white">
-                Medi<span className="text-[#2fe0d0]">AI</span>
+                Medi<span className="text-[#55D8F2]">AI</span>
               </div>
               <p className="mt-2 text-xs sm:text-sm tracking-[0.18em] uppercase text-[#C8D7EC]/80">
                 Connected Healthcare Intelligence
@@ -159,12 +159,12 @@ export function SplashScreen() {
                   animate={{ scaleX: 1 }}
                   transition={{ duration: 1.65, delay: 0.2, ease: [0.22, 0.7, 0.2, 1] }}
                   style={{ transformOrigin: "left" }}
-                  className="h-full w-full rounded-full bg-gradient-to-r from-[#2855FF] via-[#5b7cf0] to-[#2fe0d0]"
+                  className="h-full w-full rounded-full bg-gradient-to-r from-[#2855FF] via-[#5b7cf0] to-[#55D8F2]"
                 />
               </div>
 
-              <div className="mt-3 flex items-center justify-center gap-2 font-mono text-[10.5px] tracking-[0.14em] text-[#2fe0d0]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#2fe0d0] animate-pulse" />
+              <div className="mt-3 flex items-center justify-center gap-2 font-mono text-[10.5px] tracking-[0.14em] text-[#55D8F2]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#55D8F2] animate-pulse" />
                 <span>{STATUS_STEPS[statusIdx]}</span>
               </div>
             </motion.div>
@@ -174,7 +174,7 @@ export function SplashScreen() {
           <button
             type="button"
             onClick={dismiss}
-            className="absolute bottom-6 right-6 z-20 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/75 backdrop-blur-md transition-all duration-200 hover:border-[#2fe0d0]/50 hover:bg-white/10 hover:text-white active:scale-95 cursor-pointer"
+            className="absolute bottom-6 right-6 z-20 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/75 backdrop-blur-md transition-all duration-200 hover:border-[#55D8F2]/50 hover:bg-white/10 hover:text-white active:scale-95 cursor-pointer"
           >
             Skip intro →
           </button>

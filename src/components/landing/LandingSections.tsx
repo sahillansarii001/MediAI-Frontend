@@ -739,7 +739,7 @@ export function ConsultationPreviewSection() {
                       borderRadius: "9999px",
                       objectFit: "cover",
                       objectPosition: "center 18%",
-                      border: "2px solid #2fe0d0",
+                      border: "2px solid #55D8F2",
                     }}
                   />
                 </Box>
@@ -767,7 +767,7 @@ export function ConsultationPreviewSection() {
                         width: 4,
                         height: micOn ? barH : 6,
                         borderRadius: "999px",
-                        bgcolor: idx % 2 === 0 ? "#2fe0d0" : "#5b7cf0",
+                        bgcolor: idx % 2 === 0 ? "#55D8F2" : "#5b7cf0",
                         transition: "height 240ms ease",
                         animation: micOn ? `waveBar ${0.9 + (idx % 3) * 0.22}s ease-in-out infinite alternate` : "none",
                         "@keyframes waveBar": {
@@ -974,7 +974,7 @@ export function ConsultationPreviewSection() {
                     color: "#FFFFFF",
                   }}
                 >
-                  <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#2fe0d0" }} />
+                  <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#55D8F2" }} />
                   <Typography
                     sx={{
                       fontFamily: "var(--font-mono), monospace",
@@ -2066,7 +2066,7 @@ export function VerifiedDoctorsSection() {
                       width: 7,
                       height: 7,
                       borderRadius: "9999px",
-                      bgcolor: "#2fe0d0",
+                      bgcolor: "#55D8F2",
                       flexShrink: 0,
                     }}
                   />
@@ -2105,7 +2105,7 @@ export function VerifiedDoctorsSection() {
                 width: "100%",
                 height: "100%",
                 transformOrigin: "left",
-                background: "linear-gradient(90deg, #2855FF 0%, #2fe0d0 100%)",
+                background: "linear-gradient(90deg, #2855FF 0%, #55D8F2 100%)",
               }}
             />
           </Box>
@@ -2424,8 +2424,8 @@ export function FaqSection() {
                     endIcon={<ArrowRight size={15} strokeWidth={1.8} />}
                     sx={{
                       borderRadius: "999px",
-                      bgcolor: "#2fe0d0",
-                      color: "#0b1d3a",
+                      bgcolor: "#2855FF",
+                      color: "#FFFFFF",
                       px: 2.25,
                       py: 0.9,
                       fontFamily: "var(--font-inter-tight), sans-serif",
@@ -2434,7 +2434,7 @@ export function FaqSection() {
                       textTransform: "none",
                       transition: "transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 180ms ease",
                       "&:hover": {
-                        bgcolor: "#4ef0e1",
+                        bgcolor: "#1E44D9",
                         transform: "translateY(-1.5px)",
                       },
                       "&:active": {
@@ -2510,7 +2510,7 @@ export function FaqSection() {
                             height: 30,
                             borderRadius: "9999px",
                             bgcolor: isOpen ? "#0b1d3a" : "#F4F8FF",
-                            color: isOpen ? "#2fe0d0" : "#4B5B7C",
+                            color: isOpen ? "#55D8F2" : "#4B5B7C",
                             border: "1px solid",
                             borderColor: isOpen ? "#0b1d3a" : "#DCE7F5",
                             display: "inline-flex",

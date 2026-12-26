@@ -205,7 +205,7 @@ export default function PatientDashboard() {
             href="/patient/symptom-checker"
             className="dash-btn inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#0b1d3a] hover:bg-[#142d56] text-white text-xs font-semibold shadow-xs whitespace-nowrap"
           >
-            <Activity className="w-3.5 h-3.5 text-[#2fe0d0]" />
+            <Activity className="w-3.5 h-3.5 text-[#55D8F2]" />
             Start AI Checkup
           </Link>
           <Link
@@ -497,7 +497,7 @@ export default function PatientDashboard() {
                 href="/patient/symptom-checker"
                 className="p-3.5 rounded-xl bg-white/8 hover:bg-white/14 border border-white/10 transition-colors flex flex-col gap-1.5"
               >
-                <Activity className="w-4 h-4 text-[#2fe0d0]" />
+                <Activity className="w-4 h-4 text-[#55D8F2]" />
                 <span className="text-xs font-semibold">Symptom Checker</span>
               </Link>
               <Link
@@ -511,7 +511,7 @@ export default function PatientDashboard() {
                 href="/patient/doctor-recommendation"
                 className="p-3.5 rounded-xl bg-white/8 hover:bg-white/14 border border-white/10 transition-colors flex flex-col gap-1.5"
               >
-                <UserCheck className="w-4 h-4 text-[#2fe0d0]" />
+                <UserCheck className="w-4 h-4 text-[#55D8F2]" />
                 <span className="text-xs font-semibold">Find Specialists</span>
               </Link>
               <Link
