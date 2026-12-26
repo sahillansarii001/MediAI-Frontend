@@ -217,13 +217,13 @@ export default function AuthSplitShell({
             transformOrigin: "100% 50%",
           }}
         />
-        {/* Soft readability washes */}
+        {/* Clinical cobalt-tinted readability overlay */}
         <Box
           sx={{
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(90deg, rgba(8,18,36,0.34) 0%, rgba(8,18,36,0.12) 45%, rgba(8,18,36,0.06) 100%)",
+              "linear-gradient(90deg, rgba(11,29,58,0.68) 0%, rgba(11,29,58,0.44) 48%, rgba(20,45,92,0.28) 100%)",
           }}
         />
         <Box
@@ -231,7 +231,7 @@ export default function AuthSplitShell({
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(180deg, rgba(8,18,36,0.28) 0%, rgba(8,18,36,0) 26%, rgba(8,18,36,0.74) 100%)",
+              "linear-gradient(180deg, rgba(11,29,58,0.52) 0%, rgba(11,29,58,0.18) 38%, rgba(11,29,58,0.88) 100%)",
           }}
         />
 
