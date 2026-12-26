@@ -28,7 +28,7 @@
   --hal-ink: #0b1d3a;
   --hal-ink-2: #1d2f4f;
   --hal-accent: #2855FF;
-  --hal-dot: #55D8F2;
+  --hal-dot: #FFFFFF;
   --hal-panel: #0e1f3d;
   --hal-panel-line: rgba(255, 255, 255, 0.12);
   --hal-gut: clamp(20px, 5.7vw, 82px);
@@ -135,7 +135,7 @@ body {
   height: 10px;
   border-radius: 999px;
   background: var(--hal-dot);
-  box-shadow: 0 0 10px rgba(85, 216, 242, 0.75);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
   display: flex;
   align-items: center;
   justify-content: center;

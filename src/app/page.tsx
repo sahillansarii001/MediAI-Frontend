@@ -36,7 +36,7 @@ function ChevronIcon() {
     <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
       <path
         d="M4.5 2.5 8 6l-3.5 3.5"
-        stroke="#0b1d3a"
+        stroke="#2855FF"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
