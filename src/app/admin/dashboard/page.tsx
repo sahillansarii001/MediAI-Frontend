@@ -64,8 +64,8 @@ export default function AdminDashboard() {
               </Button>
             </Link>
             <Link href="/admin/emergency-monitoring">
-              <Button variant="outline" className="border-red-500/30 bg-red-950/40 hover:bg-red-900/40 text-red-200 font-semibold px-4 h-11 rounded-xl transition-all">
-                <AlertTriangle className="w-4 h-4 mr-2 text-red-400" /> SOS Alerts
+              <Button variant="outline" className="border-red-400/50 bg-[#991B1B] hover:bg-[#7F1D1D] text-white font-semibold px-4 h-11 rounded-xl shadow-md shadow-black/15 transition-all">
+                <AlertTriangle className="w-4 h-4 mr-2 text-red-200" /> SOS Alerts
               </Button>
             </Link>
           </div>
