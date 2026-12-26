@@ -129,23 +129,22 @@ export default function PrescriptionOCR() {
             )}
 
             {uploadState === "scanning" && (
-              <div className="relative border border-blue-200 rounded-xl p-10 flex flex-col items-center justify-center text-center bg-slate-900/5 min-h-[300px] overflow-hidden">
-                {previewUrl && (
-                  <img
-                    src={previewUrl}
-                    alt="Scanning prescription"
-                    className="absolute inset-0 w-full h-full object-contain opacity-25 pointer-events-none"
-                  />
-                )}
-                <div className="scan-beam z-10" />
-                <div className="relative z-20 flex flex-col items-center bg-white/85 backdrop-blur-xs px-6 py-5 rounded-2xl border border-blue-100 shadow-sm">
-                  <ScanLine className="h-10 w-10 text-[#2855FF] mb-3 animate-pulse" />
-                  <h3 className="text-lg font-semibold text-slate-900 mb-1.5">Preprocessing & Analyzing</h3>
-                  <p className="text-sm text-slate-600 max-w-xs">Enhancing contrast, correcting orientation, and extracting text...</p>
-                  <div className="w-full max-w-xs h-2 bg-slate-200 rounded-full mt-5 overflow-hidden">
-                    <div className="h-full bg-[#2855FF] w-1/2 animate-[progress_2s_ease-in-out_infinite]" />
-                  </div>
+              <div className="space-y-3">
+                <div className="relative border border-blue-200 rounded-xl bg-slate-50 min-h-[300px] overflow-hidden flex items-center justify-center">
+                  {previewUrl ? (
+                    <img
+                      src={previewUrl}
+                      alt="Scanning prescription"
+                      className="w-full h-auto max-h-[380px] object-contain"
+                    />
+                  ) : (
+                    <ScanLine className="h-12 w-12 text-[#2855FF] animate-pulse" />
+                  )}
+                  <div className="scan-beam z-10" />
                 </div>
+                <p className="text-xs font-medium text-center text-[#2855FF]">
+                  Scanning prescription...
+                </p>
               </div>
             )}
 
