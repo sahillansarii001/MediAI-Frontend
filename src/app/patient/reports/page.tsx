@@ -191,12 +191,12 @@ export default function HealthReports() {
                   </div>
 
                   {/* Right Side: Action & Status */}
-                  <div className="p-5 sm:px-6 flex flex-row items-center justify-between sm:justify-end gap-3 bg-[#F8FAFF] border-t sm:border-t-0 sm:border-l border-[#EEF3FA] shrink-0">
-                    <Badge variant={getStatusConfig(report.status).color} className="flex items-center gap-1 capitalize font-semibold text-[11px] px-2.5 py-1">
+                  <div className="p-6 sm:w-64 flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-center bg-slate-50">
+                    <Badge variant={getStatusConfig(report.status).color} className="flex items-center gap-1 capitalize font-bold text-[10px] tracking-wide">
                       <StatusIcon className="h-3 w-3" /> {report.status || 'Draft'}
                     </Badge>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex gap-2 sm:mt-4">
                       <Button
                         variant="ghost"
                         size="icon"

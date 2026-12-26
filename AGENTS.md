@@ -216,7 +216,6 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/components/shared/IncomingCallModal.tsx`: Ringing call prompt with accept/decline actions.
 - `src/components/shared/Logo.tsx`: Brand logo link component.
 - `src/components/shared/MediaUploadButton.tsx`: Image picker uploading symptom/chat images to `/ai/upload-symptom-image`.
-- `src/components/shared/PageHeader.tsx`: Unified portal page header with mono eyebrow, display title, subtitle, and right-aligned action slot.
 - `src/components/shared/SplashScreen.tsx`: Animated full-screen MediAI intro splash screen with ECG trace, rotating telemetry rings, shockwave logo reveal, and progress bar.
 - `src/components/shared/StatCard.tsx`: Reusable KPI stat card.
 - `src/components/shared/VideoCallRoom.tsx`: Peer-to-peer WebRTC audio/video room over Socket.IO signaling.

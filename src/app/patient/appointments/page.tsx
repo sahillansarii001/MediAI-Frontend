@@ -91,18 +91,11 @@ export default function AppointmentsPage() {
   };
 
   const fetchAppointments = async (isPolling = false) => {
-    const token =
-      typeof window !== "undefined"
-        ? localStorage.getItem("token") || sessionStorage.getItem("token")
-        : null;
-    const role =
-      typeof window !== "undefined"
-        ? localStorage.getItem("role") || sessionStorage.getItem("role")
-        : null;
+    const token = sessionStorage.getItem('token');
+    const role = sessionStorage.getItem('role');
 
     if (!token) {
       setError("Please login to view appointments");
-      setIsLoading(false);
       return;
     }
 

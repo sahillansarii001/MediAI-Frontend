@@ -401,14 +401,14 @@ export default function DoctorRecommendation() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 mt-6 pt-5 border-t border-[#EEF3FA]">
-                    <Link href="/patient/appointments" className="flex-1 sm:flex-initial">
-                      <Button className="w-full sm:w-auto gap-2 bg-[#2855FF] hover:bg-[#1E44D9] shadow-xs">
+                  <div className="flex flex-wrap items-center gap-3 mt-8 pt-6 border-t border-slate-100">
+                    <Link href="/patient/appointments" className="flex-1 sm:flex-none">
+                      <Button className="w-full gap-2 bg-blue-600 hover:bg-blue-700 shadow-sm">
                         <Calendar className="h-4 w-4" /> Book Appointment
                       </Button>
                     </Link>
                     <Button
-                      className="flex-1 sm:flex-initial gap-2 text-[#2855FF] border-[#DCE7F5] hover:bg-[#F4F8FF] hover:border-[#2855FF]"
+                      className="flex-1 sm:flex-none w-full gap-2 text-blue-600 border-blue-200 hover:bg-blue-50"
                       variant="outline"
                       onClick={() => handleStartChat(doctor._id)}
                     >

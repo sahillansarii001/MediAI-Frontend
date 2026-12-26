@@ -186,8 +186,8 @@ export default function HealthRecords() {
             </CardHeader>
             <CardContent className="space-y-8 pt-6">
               <div>
-                <h4 className="text-sm font-semibold text-[#0b1d3a] mb-4 flex items-center gap-2">
-                  <span className="h-1 w-4 bg-[#2855FF] rounded-full"></span>
+                <h4 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2 uppercase tracking-wider">
+                  <span className="h-1 w-4 bg-blue-500 rounded-full"></span>
                   Previous Conditions
                 </h4>
                 <div className="space-y-4">
@@ -207,8 +207,8 @@ export default function HealthRecords() {
               </div>
 
               <div className="pt-6 border-t border-slate-100">
-                <h4 className="text-sm font-semibold text-[#0b1d3a] mb-4 flex items-center gap-2">
-                  <span className="h-1 w-4 bg-[#2855FF] rounded-full"></span>
+                <h4 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2 uppercase tracking-wider">
+                  <span className="h-1 w-4 bg-indigo-500 rounded-full"></span>
                   Family Health History
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

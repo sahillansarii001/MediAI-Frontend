@@ -249,14 +249,10 @@ export default function MedicineReminders() {
                             </span>
                           </div>
                           <div>
-                            <h4 className={`text-base font-semibold ${reminder.status === 'taken' ? 'text-slate-700' : 'text-[#0b1d3a]'}`}>
-                              {reminder.medicineName
-                                ? reminder.medicineName.charAt(0).toUpperCase() + reminder.medicineName.slice(1)
-                                : "Medication"}
+                            <h4 className={`text-lg font-semibold ${reminder.status === 'taken' ? 'text-slate-500 line-through' : 'text-slate-900'}`}>
+                              {reminder.medicineName}
                             </h4>
-                            {reminder.instructions && (
-                              <p className="text-sm text-slate-500">{reminder.instructions}</p>
-                            )}
+                            <p className="text-sm text-slate-500">{reminder.instructions}</p>
                           </div>
                         </div>
 
