@@ -9,7 +9,6 @@ import { FileText, Download, Activity, CheckCircle2, AlertCircle, Clock, Eye, Ca
 import api from "@/lib/apiClient"
 import { jsPDF } from "jspdf"
 import { formatDoctorName } from "@/lib/utils"
-import { PageHeader } from "@/components/shared/PageHeader"
 
 export default function HealthReports() {
   const [reports, setReports] = useState([])
@@ -136,11 +135,12 @@ export default function HealthReports() {
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto pb-10">
-      <PageHeader
-        eyebrow="Clinical Records"
-        title="Health Reports"
-        description="View and download your medical records and physician-approved summaries."
-      />
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Health Reports</h1>
+          <p className="text-slate-500">View and download your medical records and AI-generated summaries.</p>
+        </div>
+      </div>
 
       <div className="grid gap-4">
         {isLoading ? (
@@ -191,12 +191,12 @@ export default function HealthReports() {
                   </div>
 
                   {/* Right Side: Action & Status */}
-                  <div className="p-6 sm:w-64 flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-center bg-slate-50">
-                    <Badge variant={getStatusConfig(report.status).color} className="flex items-center gap-1 capitalize font-bold text-[10px] tracking-wide">
+                  <div className="p-5 sm:px-6 flex flex-row items-center justify-between sm:justify-end gap-3 bg-[#F8FAFF] border-t sm:border-t-0 sm:border-l border-[#EEF3FA] shrink-0">
+                    <Badge variant={getStatusConfig(report.status).color} className="flex items-center gap-1 capitalize font-semibold text-[11px] px-2.5 py-1">
                       <StatusIcon className="h-3 w-3" /> {report.status || 'Draft'}
                     </Badge>
 
-                    <div className="flex gap-2 sm:mt-4">
+                    <div className="flex items-center gap-2">
                       <Button
                         variant="ghost"
                         size="icon"

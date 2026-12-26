@@ -9,7 +9,6 @@ import { Badge } from "@/components/ui/badge"
 import { ShoppingBag, Plus, Trash2, Clock, CheckCircle, Truck, Package, XCircle, Search } from "lucide-react"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
-import { PageHeader } from "@/components/shared/PageHeader"
 
 const SearchableMedicineSelect = ({ availableMedicines, selectedId, onChange }) => {
   const [search, setSearch] = useState("");
@@ -233,12 +232,11 @@ export default function PatientPharmacy() {
   }
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto">
-      <PageHeader
-        eyebrow="Pharmacy Delivery"
-        title="Pharmacy Delivery"
-        description="Order prescribed medicines directly to your doorstep."
-      />
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Pharmacy Delivery</h1>
+        <p className="text-slate-500">Order medicines directly to your doorstep.</p>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
@@ -251,12 +249,12 @@ export default function PatientPharmacy() {
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-6">
-              <form onSubmit={handleSubmitOrder} className="space-y-6">
-                <div className="space-y-4">
+              <form onSubmit={handleSubmitOrder} className="space-y-4">
+                <div className="space-y-3">
                   <Label>Medicines Required</Label>
                   {cart.map((item, index) => (
-                    <div key={index} className="flex items-start gap-2 bg-slate-50 p-3 rounded-lg border border-slate-100">
-                      <div className="flex-1 space-y-3">
+                    <div key={index} className="flex items-start gap-2 bg-[#F8FAFF] p-3 rounded-xl border border-[#DCE7F5]">
+                      <div className="flex-1 space-y-2.5">
                         <SearchableMedicineSelect 
                           availableMedicines={availableMedicines}
                           selectedId={item.medicineId}
@@ -304,17 +302,17 @@ export default function PatientPharmacy() {
                   </Button>
                 </div>
 
-                <div className="flex items-center justify-between py-4 border-t border-slate-100">
-                  <span className="text-slate-700 font-medium">Total Amount:</span>
-                  <span className="text-xl font-bold text-blue-600">₹{cartTotal}</span>
+                <div className="flex items-center justify-between py-3 border-t border-slate-100">
+                  <span className="text-slate-700 font-medium text-sm">Total Amount:</span>
+                  <span className="text-lg font-bold text-[#2855FF] tabular-nums">₹{cartTotal}</span>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <Label htmlFor="address">Delivery Address</Label>
                   <textarea 
                     id="address"
-                    rows={3}
-                    className="flex w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
+                    rows={2}
+                    className="flex w-full rounded-xl border border-[#DCE7F5] bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2855FF]/35 disabled:cursor-not-allowed disabled:opacity-50"
                     placeholder="Enter your full home address..."
                     value={deliveryAddress}
                     onChange={(e) => setDeliveryAddress(e.target.value)}

@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button"
 import { Heart, Activity, Droplet, AlertTriangle, FileText, Download, User, Calendar, Trash2 } from "lucide-react"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
-import { PageHeader } from "@/components/shared/PageHeader"
 
 export default function HealthRecords() {
   const [user, setUser] = useState(null)
@@ -108,17 +107,16 @@ export default function HealthRecords() {
   }
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto">
-      <PageHeader
-        eyebrow="Medical Vault"
-        title="Health Records"
-        description="Your complete medical history, vitals, and uploaded documents."
-        actions={
-          <Button variant="outline" className="gap-2 rounded-full">
-            <Download className="h-4 w-4" /> Export All
-          </Button>
-        }
-      />
+    <div className="space-y-6 max-w-5xl mx-auto">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Health Records</h1>
+          <p className="text-slate-500">Your complete medical history and vitals.</p>
+        </div>
+        <Button variant="outline" className="gap-2 border-slate-200 text-slate-700">
+          <Download className="h-4 w-4" /> Export All
+        </Button>
+      </div>
 
       <div className="grid md:grid-cols-3 gap-6">
         {/* Left Column: Vitals & Basic Info */}
@@ -188,8 +186,8 @@ export default function HealthRecords() {
             </CardHeader>
             <CardContent className="space-y-8 pt-6">
               <div>
-                <h4 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2 uppercase tracking-wider">
-                  <span className="h-1 w-4 bg-blue-500 rounded-full"></span>
+                <h4 className="text-sm font-semibold text-[#0b1d3a] mb-4 flex items-center gap-2">
+                  <span className="h-1 w-4 bg-[#2855FF] rounded-full"></span>
                   Previous Conditions
                 </h4>
                 <div className="space-y-4">
@@ -209,8 +207,8 @@ export default function HealthRecords() {
               </div>
 
               <div className="pt-6 border-t border-slate-100">
-                <h4 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2 uppercase tracking-wider">
-                  <span className="h-1 w-4 bg-indigo-500 rounded-full"></span>
+                <h4 className="text-sm font-semibold text-[#0b1d3a] mb-4 flex items-center gap-2">
+                  <span className="h-1 w-4 bg-[#2855FF] rounded-full"></span>
                   Family Health History
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

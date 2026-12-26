@@ -248,7 +248,7 @@ export default function ProfileSettings() {
             <CardContent className="pt-4 text-center pb-6 px-6">
               <div className="flex items-center justify-center gap-2 mb-1">
                 <h2 className="text-xl font-bold text-slate-900">{form.fullName || "Patient"}</h2>
-                <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold text-blue-800 uppercase tracking-wide">
+                <span className="inline-flex items-center rounded-full bg-[#EAF1FF] px-2.5 py-0.5 text-xs font-medium text-[#1B3A8A]">
                   Patient
                 </span>
               </div>

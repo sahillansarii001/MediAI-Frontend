@@ -12,7 +12,6 @@ import { toast } from "react-hot-toast"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { formatDoctorName } from "@/lib/utils"
-import { PageHeader } from "@/components/shared/PageHeader"
 
 export default function AppointmentsPage() {
   const router = useRouter()
@@ -92,17 +91,22 @@ export default function AppointmentsPage() {
   };
 
   const fetchAppointments = async (isPolling = false) => {
-    const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-    const role = localStorage.getItem('role') || sessionStorage.getItem('role');
+    const token =
+      typeof window !== "undefined"
+        ? localStorage.getItem("token") || sessionStorage.getItem("token")
+        : null;
+    const role =
+      typeof window !== "undefined"
+        ? localStorage.getItem("role") || sessionStorage.getItem("role")
+        : null;
 
     if (!token) {
-      setIsLoading(false);
       setError("Please login to view appointments");
+      setIsLoading(false);
       return;
     }
 
     if (role !== 'patient') {
-      setIsLoading(false);
       setError("Access denied. This page is for patients only.");
       return;
     }
@@ -396,40 +400,35 @@ export default function AppointmentsPage() {
         </div>
       )}
 
-      <PageHeader
-        eyebrow="Consultations"
-        title="Appointments"
-        description="Manage your upcoming and past consultations."
-        actions={
-          <Button
-            variant="cobalt"
-            onClick={() => setIsBookingModalOpen(true)}
-            className="gap-2 rounded-full px-5"
-          >
-            <Plus className="h-4 w-4" /> Book Appointment
-          </Button>
-        }
-      />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Appointments</h1>
+          <p className="text-slate-500">Manage your upcoming and past consultations.</p>
+        </div>
+        <Button onClick={() => setIsBookingModalOpen(true)} className="gap-2 bg-blue-600 hover:bg-blue-700 text-white">
+          <Plus className="h-4 w-4" /> Book Appointment
+        </Button>
+      </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-2xl flex items-center gap-3 text-sm">
-          <AlertCircle className="h-5 w-5 shrink-0" />
+        <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-lg flex items-center gap-3">
+          <AlertCircle className="h-5 w-5" />
           <p>{error}</p>
         </div>
       )}
 
       {/* Tabs and Filters */}
-      <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
-        <div className="flex bg-[#F4F8FF] border border-[#DCE7F5] p-1 rounded-xl self-start">
+      <div className="flex flex-col sm:flex-row gap-4 justify-between">
+        <div className="flex bg-slate-100 p-1 rounded-lg self-start">
           <button
             onClick={() => setActiveTab("upcoming")}
-            className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${activeTab === "upcoming" ? "bg-white text-[#0b1d3a] shadow-xs" : "text-[#4B5B7C] hover:text-[#0b1d3a]"}`}
+            className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${activeTab === "upcoming" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
           >
             Upcoming
           </button>
           <button
             onClick={() => setActiveTab("past")}
-            className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${activeTab === "past" ? "bg-white text-[#0b1d3a] shadow-xs" : "text-[#4B5B7C] hover:text-[#0b1d3a]"}`}
+            className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${activeTab === "past" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
           >
             Past Appointments
           </button>
