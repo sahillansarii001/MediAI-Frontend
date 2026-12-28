@@ -227,9 +227,9 @@ export default function PrescriptionOCR() {
             <AlertCircle size={16} strokeWidth={2} color="#2855FF" style={{ marginTop: 2, flexShrink: 0 }} />
             <Typography sx={{ fontSize: 12.5, lineHeight: 1.45, color: "#0b1d3a" }}>
               <Box component="span" sx={{ fontWeight: 600, color: "#1E44D9" }}>
-                Upload a clean, well-lit image:
+                Note:
               </Box>{" "}
-              Ensure the prescription is flat, sharp, and uncropped with no glare or shadows for accurate medication extraction.
+              Prescription scanning may occasionally contain errors. Unclear or heavily handwritten prescriptions can be difficult to read. Please upload a clear image for better accuracy.
             </Typography>
           </Paper>
 
