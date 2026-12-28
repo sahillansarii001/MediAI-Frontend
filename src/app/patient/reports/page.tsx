@@ -2,9 +2,8 @@
 
 import { useState, useEffect } from "react"
 import { motion, useReducedMotion } from "framer-motion"
-import { Button } from "@/components/ui/button"
 import { Modal } from "@/components/ui/modal"
-import { FileText, Download, Activity, CheckCircle2, Eye, Calendar, User, Stethoscope, Search } from "lucide-react"
+import { FileText, Download, Activity, CheckCircle2, Eye, Calendar, User, Stethoscope, Search, ArrowUpRight } from "lucide-react"
 import Box from "@mui/material/Box"
 import InputAdornment from "@mui/material/InputAdornment"
 import MenuItem from "@mui/material/MenuItem"
@@ -501,122 +500,323 @@ export default function HealthReports() {
           title="Clinical Medical Report"
           className="max-w-2xl"
         >
-          <div className="space-y-6">
-            <div className="flex items-start gap-4 border-b border-slate-100 pb-4">
-              <div className="h-12 w-12 rounded-xl bg-blue-50 flex items-center justify-center shrink-0 border border-blue-100">
-                <FileText className="h-6 w-6 text-blue-600" />
-              </div>
-              <div className="flex-1">
-                <h3 className="text-lg font-bold text-slate-800">{selectedReport.title}</h3>
-                <p className="text-xs text-slate-500 mt-1">
-                  Verified by <span className="font-semibold text-slate-700">{formatDoctorName(selectedReport.doctor?.fullName)}</span> ({selectedReport.doctor?.specialization || 'Clinical Specialist'})
-                </p>
-                <p className="text-[10px] text-slate-400 mt-0.5">Date: {new Date(selectedReport.createdAt).toLocaleString()}</p>
-              </div>
-            </div>
+          <Stack spacing={2.5}>
+            {/* Report Header */}
+            <Paper
+              elevation={0}
+              sx={{
+                p: 2,
+                borderRadius: "12px",
+                bgcolor: "#F8FAFF",
+                border: "1px solid #DCE7F5",
+              }}
+            >
+              <Stack direction="row" spacing={1.75} sx={{ alignItems: "flex-start" }}>
+                <Box
+                  sx={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: "11px",
+                    bgcolor: "#EEF4FF",
+                    border: "1px solid #D4E2FF",
+                    color: "#2855FF",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <FileText size={20} strokeWidth={1.75} />
+                </Box>
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.5 }}>
+                    <Typography sx={{ fontSize: 16.5, fontWeight: 600, color: "#0b1d3a", letterSpacing: "-0.015em" }}>
+                      {selectedReport.title || "Consultation Report"}
+                    </Typography>
+                    {(() => {
+                      const meta = getStatusMeta(selectedReport.status);
+                      return (
+                        <Box
+                          sx={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 0.75,
+                            px: 1.1,
+                            py: 0.3,
+                            borderRadius: "999px",
+                            bgcolor: meta.bg,
+                            border: `1px solid ${meta.border}`,
+                          }}
+                        >
+                          <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: meta.dot }} />
+                          <Typography sx={{ fontSize: 11, fontWeight: 600, color: meta.text, lineHeight: 1 }}>
+                            {meta.label}
+                          </Typography>
+                        </Box>
+                      );
+                    })()}
+                  </Stack>
+                  <Typography sx={{ fontSize: 13, color: "#475569", mt: 0.5 }}>
+                    Verified by{" "}
+                    <Box component="span" sx={{ fontWeight: 600, color: "#0b1d3a" }}>
+                      {formatDoctorName(selectedReport.doctor?.fullName)}
+                    </Box>{" "}
+                    ({selectedReport.doctor?.specialization || "Clinical Specialist"})
+                  </Typography>
+                  <Typography sx={{ fontSize: 12, color: "#898D94", mt: 0.35, fontVariantNumeric: "tabular-nums" }}>
+                    {new Date(selectedReport.createdAt).toLocaleString()}
+                  </Typography>
+                </Box>
+              </Stack>
+            </Paper>
 
             {selectedReport.content || selectedReport.assessment || selectedReport.plan ? (
-              <>
+              <Stack spacing={2}>
                 {selectedReport.content && (
-                  <div className="space-y-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Observations & Findings</h4>
-                    <div className="p-4 bg-slate-50 border border-slate-150 rounded-xl text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+                  <Box>
+                    <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#5B6B8A", mb: 0.75 }}>
+                      Observations &amp; findings
+                    </Typography>
+                    <Paper
+                      elevation={0}
+                      sx={{
+                        p: 2,
+                        borderRadius: "12px",
+                        bgcolor: "#FFFFFF",
+                        border: "1px solid #DCE7F5",
+                        fontSize: 13.5,
+                        color: "#1E293B",
+                        lineHeight: 1.65,
+                        whiteSpace: "pre-wrap",
+                      }}
+                    >
                       {selectedReport.content}
-                    </div>
-                  </div>
-                )}
-                {selectedReport.assessment && (
-                  <div className="space-y-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Clinical Assessment</h4>
-                    <div className="p-4 bg-slate-50 border border-slate-150 rounded-xl text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
-                      {selectedReport.assessment}
-                    </div>
-                  </div>
-                )}
-                {selectedReport.plan && (
-                  <div className="space-y-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Plan & Treatment</h4>
-                    <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
-                      {selectedReport.plan}
-                    </div>
-                  </div>
+                    </Paper>
+                  </Box>
                 )}
 
-                {/* NEW SECTION — Negative Findings */}
-                <div className="space-y-2 mt-4">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Negative Findings</h4>
-                  <div className="p-4 bg-white border border-slate-200 shadow-sm rounded-xl">
-                    <ul className="space-y-3">
+                {selectedReport.assessment && (
+                  <Box>
+                    <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#5B6B8A", mb: 0.75 }}>
+                      Clinical assessment
+                    </Typography>
+                    <Paper
+                      elevation={0}
+                      sx={{
+                        p: 2,
+                        borderRadius: "12px",
+                        bgcolor: "#FFFFFF",
+                        border: "1px solid #DCE7F5",
+                        fontSize: 13.5,
+                        color: "#1E293B",
+                        lineHeight: 1.65,
+                        whiteSpace: "pre-wrap",
+                      }}
+                    >
+                      {selectedReport.assessment}
+                    </Paper>
+                  </Box>
+                )}
+
+                {selectedReport.plan && (
+                  <Box>
+                    <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#5B6B8A", mb: 0.75 }}>
+                      Plan &amp; treatment
+                    </Typography>
+                    <Paper
+                      elevation={0}
+                      sx={{
+                        p: 2,
+                        borderRadius: "12px",
+                        bgcolor: "#FFFFFF",
+                        border: "1px solid #DCE7F5",
+                        fontSize: 13.5,
+                        color: "#1E293B",
+                        lineHeight: 1.65,
+                        whiteSpace: "pre-wrap",
+                      }}
+                    >
+                      {selectedReport.plan}
+                    </Paper>
+                  </Box>
+                )}
+
+                <Box>
+                  <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#5B6B8A", mb: 0.75 }}>
+                    Negative findings
+                  </Typography>
+                  <Paper
+                    elevation={0}
+                    sx={{
+                      p: 2,
+                      borderRadius: "12px",
+                      bgcolor: "#FFFFFF",
+                      border: "1px solid #DCE7F5",
+                    }}
+                  >
+                    <Stack spacing={1.25}>
                       {(selectedReport.negativeFindings || [
                         "No chest pain reported",
                         "No breathing difficulty reported",
-                        "No severe emergency symptoms observed"
+                        "No severe emergency symptoms observed",
                       ]).map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-3 text-sm">
-                          <div className="mt-0.5 p-1 bg-blue-50 rounded-full text-blue-600 border border-blue-100 shrink-0">
-                            <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2.5} />
-                          </div>
-                          <span className="leading-snug font-medium text-slate-700">{item}</span>
-                        </li>
+                        <Stack key={idx} direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+                          <Box
+                            sx={{
+                              width: 22,
+                              height: 22,
+                              borderRadius: "9999px",
+                              bgcolor: "#EEF4FF",
+                              border: "1px solid #D4E2FF",
+                              color: "#2855FF",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              flexShrink: 0,
+                            }}
+                          >
+                            <CheckCircle2 size={13} strokeWidth={2.25} />
+                          </Box>
+                          <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#1E293B" }}>
+                            {item}
+                          </Typography>
+                        </Stack>
                       ))}
-                    </ul>
-                  </div>
-                </div>
-              </>
+                    </Stack>
+                  </Paper>
+                </Box>
+              </Stack>
             ) : (
-              <div className="space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Clinical Summary & Diagnosis</h4>
-                <div className="p-4 bg-slate-50 border border-slate-150 rounded-xl text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+              <Box>
+                <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#5B6B8A", mb: 0.75 }}>
+                  Clinical summary &amp; diagnosis
+                </Typography>
+                <Paper
+                  elevation={0}
+                  sx={{
+                    p: 2,
+                    borderRadius: "12px",
+                    bgcolor: "#FFFFFF",
+                    border: "1px solid #DCE7F5",
+                    fontSize: 13.5,
+                    color: "#1E293B",
+                    lineHeight: 1.65,
+                    whiteSpace: "pre-wrap",
+                  }}
+                >
                   {selectedReport.summary || "No diagnostic summary compiled."}
-                </div>
-              </div>
+                </Paper>
+              </Box>
             )}
 
             {selectedReport.prescription && (
-              <div className="space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-blue-600">Prescribed Medicine & Instructions</h4>
-                <div className="p-4 bg-blue-50/30 border border-blue-100 rounded-xl text-sm text-slate-700 leading-relaxed whitespace-pre-wrap font-medium">
+              <Box>
+                <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#1E44D9", mb: 0.75 }}>
+                  Prescribed medicine &amp; instructions
+                </Typography>
+                <Paper
+                  elevation={0}
+                  sx={{
+                    p: 2,
+                    borderRadius: "12px",
+                    bgcolor: "#F4F8FF",
+                    border: "1px solid #D4E2FF",
+                    borderLeft: "3px solid #2855FF",
+                    fontSize: 13.5,
+                    fontWeight: 500,
+                    color: "#0b1d3a",
+                    lineHeight: 1.65,
+                    whiteSpace: "pre-wrap",
+                  }}
+                >
                   {selectedReport.prescription}
-                </div>
-              </div>
+                </Paper>
+              </Box>
             )}
 
             {selectedReport.reportUploads && selectedReport.reportUploads.length > 0 && (
-              <div className="space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Attachments & Laboratory Uploads</h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <Box>
+                <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#5B6B8A", mb: 0.75 }}>
+                  Attachments &amp; laboratory uploads
+                </Typography>
+                <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" }, gap: 1.25 }}>
                   {selectedReport.reportUploads.map((url, index) => (
-                    <a
+                    <MuiButton
                       key={index}
+                      component="a"
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2.5 rounded-xl border border-slate-200 hover:border-blue-200 bg-white text-xs font-semibold text-slate-700 hover:text-blue-600 flex items-center gap-2 shadow-sm transition-all"
+                      variant="outlined"
+                      startIcon={<FileText size={15} strokeWidth={1.75} />}
+                      endIcon={<ArrowUpRight size={14} strokeWidth={1.75} />}
+                      sx={{
+                        justifyContent: "space-between",
+                        px: 1.5,
+                        py: 1,
+                        borderRadius: "10px",
+                        borderColor: "#DCE7F5",
+                        color: "#0b1d3a",
+                        bgcolor: "#FFFFFF",
+                        fontSize: 12.5,
+                        fontWeight: 500,
+                        textTransform: "none",
+                        "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
+                      }}
                     >
-                      <FileText className="h-4 w-4 text-slate-400 shrink-0" />
-                      <span className="truncate flex-1">View Attachment {index + 1}</span>
-                    </a>
+                      Attachment {index + 1}
+                    </MuiButton>
                   ))}
-                </div>
-              </div>
+                </Box>
+              </Box>
             )}
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 mt-6">
-              <Button
-                variant="outline"
+            {/* Modal Footer */}
+            <Stack
+              direction="row"
+              spacing={1.25}
+              sx={{ justifyContent: "flex-end", pt: 2, borderTop: "1px solid #EEF3FA" }}
+            >
+              <MuiButton
+                type="button"
+                variant="outlined"
                 onClick={() => setSelectedReport(null)}
-                className="text-slate-600 hover:bg-slate-50"
+                sx={{
+                  height: 38,
+                  px: 2.25,
+                  borderRadius: "10px",
+                  borderColor: "#DCE7F5",
+                  color: "#475569",
+                  fontSize: 13.5,
+                  fontWeight: 500,
+                  textTransform: "none",
+                  "&:hover": { borderColor: "#CBD5E1", bgcolor: "#F8FAFC" },
+                }}
               >
                 Close
-              </Button>
-              <Button
+              </MuiButton>
+              <MuiButton
+                type="button"
+                variant="contained"
+                disableElevation
                 onClick={() => handleDownloadPDF(selectedReport)}
-                className="bg-[#2855FF] hover:bg-[#1E44D9] text-white gap-2"
+                startIcon={<Download size={15} strokeWidth={1.85} />}
+                sx={{
+                  height: 38,
+                  px: 2.25,
+                  borderRadius: "10px",
+                  bgcolor: "#2855FF",
+                  color: "#FFFFFF",
+                  fontSize: 13.5,
+                  fontWeight: 500,
+                  textTransform: "none",
+                  "&:hover": { bgcolor: "#1E44D9" },
+                }}
               >
-                <Download className="h-4 w-4" /> Download PDF / Print
-              </Button>
-            </div>
-          </div>
+                Download PDF / Print
+              </MuiButton>
+            </Stack>
+          </Stack>
         </Modal>
       )}
     </Box>
