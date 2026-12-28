@@ -7,10 +7,8 @@ import { Bell, Plus, Check, X, Clock, Moon, Sun, Sunrise, Trash2, Edit2 } from "
 import Box from "@mui/material/Box"
 import Divider from "@mui/material/Divider"
 import IconButton from "@mui/material/IconButton"
-import MenuItem from "@mui/material/MenuItem"
 import MuiButton from "@mui/material/Button"
 import Paper from "@mui/material/Paper"
-import Select from "@mui/material/Select"
 import Stack from "@mui/material/Stack"
 import TextField from "@mui/material/TextField"
 import Tooltip from "@mui/material/Tooltip"
@@ -717,55 +715,140 @@ export default function MedicineReminders() {
       {/* Add / Edit Modal */}
       <Modal isOpen={isAddModalOpen} onClose={handleCloseModal} title={editingId ? "Edit Medicine Reminder" : "Add Medicine Reminder"}>
         <form onSubmit={handleSaveReminder}>
-          <Stack spacing={2.25}>
-            <TextField
-              fullWidth
-              size="small"
-              label="Medicine name"
-              placeholder="e.g. Amoxicillin 500mg"
-              value={formData.medicineName}
-              onChange={(e) => setFormData({ ...formData, medicineName: e.target.value })}
-              required
-              sx={{ "& .MuiOutlinedInput-root": { borderRadius: "10px", fontSize: 14 } }}
-            />
-
-            <Box sx={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 1.75 }}>
+          <Stack spacing={2.5}>
+            <Box>
+              <Typography component="label" htmlFor="medName" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                Medicine name
+              </Typography>
               <TextField
+                id="medName"
                 fullWidth
                 size="small"
-                type="time"
-                label="Time"
-                value={formData.time}
-                onChange={(e) => setFormData({ ...formData, time: e.target.value })}
-                slotProps={{ inputLabel: { shrink: true } }}
+                placeholder="e.g. Amoxicillin 500mg"
+                value={formData.medicineName}
+                onChange={(e) => setFormData({ ...formData, medicineName: e.target.value })}
                 required
-                sx={{ "& .MuiOutlinedInput-root": { borderRadius: "10px", fontSize: 14 } }}
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "10px",
+                    bgcolor: "#F8FAFF",
+                    fontSize: 14,
+                    "& fieldset": { borderColor: "#DCE7F5" },
+                    "&:hover fieldset": { borderColor: "#B6CCF8" },
+                    "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                    "&.Mui-focused": { bgcolor: "#FFFFFF" },
+                  },
+                }}
               />
-
-              <Select
-                fullWidth
-                size="small"
-                value={formData.period}
-                onChange={(e) => setFormData({ ...formData, period: e.target.value })}
-                sx={{ borderRadius: "10px", fontSize: 14 }}
-              >
-                <MenuItem value="Morning" sx={{ fontSize: 14 }}>Morning</MenuItem>
-                <MenuItem value="Afternoon" sx={{ fontSize: 14 }}>Afternoon</MenuItem>
-                <MenuItem value="Night" sx={{ fontSize: 14 }}>Night</MenuItem>
-              </Select>
             </Box>
 
-            <TextField
-              fullWidth
-              size="small"
-              label="Instructions"
-              placeholder="e.g. After food"
-              value={formData.instructions}
-              onChange={(e) => setFormData({ ...formData, instructions: e.target.value })}
-              sx={{ "& .MuiOutlinedInput-root": { borderRadius: "10px", fontSize: 14 } }}
-            />
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1.4fr" }, gap: 2 }}>
+              <Box>
+                <Typography component="label" htmlFor="medTime" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                  Time
+                </Typography>
+                <TextField
+                  id="medTime"
+                  fullWidth
+                  size="small"
+                  type="time"
+                  value={formData.time}
+                  onChange={(e) => setFormData({ ...formData, time: e.target.value })}
+                  required
+                  sx={{
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: "10px",
+                      bgcolor: "#F8FAFF",
+                      fontSize: 14,
+                      fontVariantNumeric: "tabular-nums",
+                      "& fieldset": { borderColor: "#DCE7F5" },
+                      "&:hover fieldset": { borderColor: "#B6CCF8" },
+                      "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                      "&.Mui-focused": { bgcolor: "#FFFFFF" },
+                    },
+                  }}
+                />
+              </Box>
 
-            <Stack direction="row" spacing={1.25} sx={{ justifyContent: "flex-end", pt: 1.5, borderTop: "1px solid #EEF3FA" }}>
+              <Box>
+                <Typography sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                  Schedule period
+                </Typography>
+                <Box
+                  sx={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                    p: 0.45,
+                    borderRadius: "10px",
+                    bgcolor: "#EEF3FA",
+                    gap: 0.4,
+                    height: 40,
+                  }}
+                >
+                  {[
+                    { value: "Morning", icon: <Sunrise size={13.5} strokeWidth={1.85} /> },
+                    { value: "Afternoon", icon: <Sun size={13.5} strokeWidth={1.85} /> },
+                    { value: "Night", icon: <Moon size={13.5} strokeWidth={1.85} /> },
+                  ].map((opt) => {
+                    const active = formData.period === opt.value
+                    return (
+                      <MuiButton
+                        key={opt.value}
+                        type="button"
+                        size="small"
+                        onClick={() => setFormData({ ...formData, period: opt.value })}
+                        startIcon={opt.icon}
+                        sx={{
+                          minWidth: 0,
+                          px: 1,
+                          borderRadius: "8px",
+                          fontSize: 12,
+                          fontWeight: active ? 600 : 500,
+                          textTransform: "none",
+                          color: active ? "#2855FF" : "#5B6B8A",
+                          bgcolor: active ? "#FFFFFF" : "transparent",
+                          boxShadow: active ? "0 1px 3px rgba(11,29,58,0.08)" : "none",
+                          "& .MuiButton-startIcon": { mr: 0.5 },
+                          "&:hover": {
+                            bgcolor: active ? "#FFFFFF" : "rgba(255,255,255,0.55)",
+                            color: active ? "#2855FF" : "#0b1d3a",
+                          },
+                        }}
+                      >
+                        {opt.value}
+                      </MuiButton>
+                    )
+                  })}
+                </Box>
+              </Box>
+            </Box>
+
+            <Box>
+              <Typography component="label" htmlFor="medInstructions" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                Instructions <Box component="span" sx={{ fontWeight: 400, color: "#898D94" }}>(optional)</Box>
+              </Typography>
+              <TextField
+                id="medInstructions"
+                fullWidth
+                size="small"
+                placeholder="e.g. Take 1 tablet after food"
+                value={formData.instructions}
+                onChange={(e) => setFormData({ ...formData, instructions: e.target.value })}
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "10px",
+                    bgcolor: "#F8FAFF",
+                    fontSize: 14,
+                    "& fieldset": { borderColor: "#DCE7F5" },
+                    "&:hover fieldset": { borderColor: "#B6CCF8" },
+                    "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                    "&.Mui-focused": { bgcolor: "#FFFFFF" },
+                  },
+                }}
+              />
+            </Box>
+
+            <Stack direction="row" spacing={1.25} sx={{ justifyContent: "flex-end", pt: 2, borderTop: "1px solid #EEF3FA" }}>
               <MuiButton
                 type="button"
                 variant="outlined"
