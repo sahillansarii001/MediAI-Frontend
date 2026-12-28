@@ -210,6 +210,29 @@ export default function PrescriptionOCR() {
             )}
           </Stack>
 
+          <Paper
+            elevation={0}
+            sx={{
+              px: 1.75,
+              py: 1.25,
+              borderRadius: "10px",
+              bgcolor: "#EEF4FF",
+              border: "1px solid #D4E2FF",
+              borderLeft: "3px solid #2855FF",
+              display: "flex",
+              alignItems: "flex-start",
+              gap: 1.25,
+            }}
+          >
+            <AlertCircle size={16} strokeWidth={2} color="#2855FF" style={{ marginTop: 2, flexShrink: 0 }} />
+            <Typography sx={{ fontSize: 12.5, lineHeight: 1.45, color: "#0b1d3a" }}>
+              <Box component="span" sx={{ fontWeight: 600, color: "#1E44D9" }}>
+                Upload a clean, well-lit image:
+              </Box>{" "}
+              Ensure the prescription is flat, sharp, and uncropped with no glare or shadows for accurate medication extraction.
+            </Typography>
+          </Paper>
+
           {uploadState === "idle" && (
             <Box
               role="button"
