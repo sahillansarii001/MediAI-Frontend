@@ -283,8 +283,13 @@ export function Topbar({ role: propsRole }) {
     document.addEventListener("mousedown", handleClickOutside);
 
     // Socket.io setup for real-time notifications using pooled singleton
+    const notificationRoom =
+      role === 'patient' ? `patient_${user?._id}` :
+      role === 'doctor' ? `doctor_${user?._id}` :
+      (role === 'admin' || role === 'hospital_admin') ? 'admin_room' :
+      role === 'super_admin' ? 'super_admin' : null;
     let socket = null;
-    if (user && user._id) {
+    if (user && user._id && notificationRoom) {
       socket = getSocket();
       if (socket) {
         const handleNewNotification = (data) => {
@@ -292,14 +297,14 @@ export function Topbar({ role: propsRole }) {
         };
 
         const handleConnect = () => {
-          socket.emit('joinRoom', `patient_${user._id}`);
+          socket.emit('joinRoom', notificationRoom);
         };
 
         socket.on('connect', handleConnect);
         socket.on('new_notification', handleNewNotification);
 
         if (socket.connected) {
-          socket.emit('joinRoom', `patient_${user._id}`);
+          socket.emit('joinRoom', notificationRoom);
         }
 
         return () => {
@@ -315,7 +320,7 @@ export function Topbar({ role: propsRole }) {
       clearInterval(interval);
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [user]);
+  }, [user, role]);
 
   const fetchNotifications = async () => {
     if (!user) return;
