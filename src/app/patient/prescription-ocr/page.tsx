@@ -1,29 +1,32 @@
 "use client"
 
 import { useState, useRef } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Upload, ScanLine, FileText, CheckCircle2, Clock, AlertCircle, AlertTriangle, Edit2 } from "lucide-react"
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
+import { Upload, ScanLine, FileText, CheckCircle2, Clock, AlertCircle, AlertTriangle, Edit2, RotateCcw, Check } from "lucide-react"
+import Box from "@mui/material/Box"
+import Divider from "@mui/material/Divider"
+import MuiButton from "@mui/material/Button"
+import Paper from "@mui/material/Paper"
+import Stack from "@mui/material/Stack"
+import TextField from "@mui/material/TextField"
+import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
 export default function PrescriptionOCR() {
+  const prefersReducedMotion = useReducedMotion()
   const [uploadState, setUploadState] = useState("idle") // idle, scanning, complete
-  const [previewUrl, setPreviewUrl] = useState(null)
-  const [extractedData, setExtractedData] = useState(null)
+  const [isDragging, setIsDragging] = useState(false)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [extractedData, setExtractedData] = useState<any>(null)
   const [isEditing, setIsEditing] = useState(false)
-  const fileInputRef = useRef(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const handleUploadClick = () => {
     fileInputRef.current?.click()
   }
 
-  const handleFileChange = async (e) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-
+  const processFile = async (file: File) => {
     if (!file.type.startsWith("image/") && file.type !== "application/pdf") {
       toast.error("Please upload an image or PDF")
       return
@@ -34,9 +37,8 @@ export default function PrescriptionOCR() {
       return
     }
 
-    // Set preview
     const reader = new FileReader()
-    reader.onload = (e) => setPreviewUrl(e.target.result)
+    reader.onload = (ev) => setPreviewUrl((ev.target?.result as string) || null)
     reader.readAsDataURL(file)
 
     setUploadState("scanning")
@@ -52,29 +54,42 @@ export default function PrescriptionOCR() {
       if (res.data.success) {
         setExtractedData(res.data.data)
         setUploadState("complete")
-        
-        const hasUncertainMeds = res.data.data.medicines?.some(m => m.uncertain);
-        // If confidence is low or Vision AI flagged uncertain handwriting, trigger editing mode automatically
+
+        const hasUncertainMeds = res.data.data.medicines?.some((m: any) => m.uncertain)
         if (res.data.data.confidence < 85 || hasUncertainMeds) {
-            setIsEditing(true)
-            toast.error("Low confidence on handwriting. Please verify the highlighted fields manually.", { duration: 6000 })
+          setIsEditing(true)
+          toast.error("Low confidence on handwriting. Please verify the highlighted fields manually.", { duration: 6000 })
         } else {
-            setIsEditing(false)
-            toast.success("Prescription analyzed successfully")
+          setIsEditing(false)
+          toast.success("Prescription analyzed successfully")
         }
       } else {
         throw new Error("Failed to extract data")
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err)
       toast.error(err.response?.data?.message || "Failed to analyze prescription")
       setUploadState("idle")
       setPreviewUrl(null)
     } finally {
       if (fileInputRef.current) {
-        fileInputRef.current.value = "" // Reset input
+        fileInputRef.current.value = ""
       }
     }
+  }
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    await processFile(file)
+  }
+
+  const handleDrop = async (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault()
+    setIsDragging(false)
+    const file = e.dataTransfer.files?.[0]
+    if (!file) return
+    await processFile(file)
   }
 
   const handleScanAnother = () => {
@@ -84,17 +99,17 @@ export default function PrescriptionOCR() {
     setIsEditing(false)
   }
 
-  const handleMedicineChange = (index, field, value) => {
-    const newMeds = [...extractedData.medicines];
-    newMeds[index][field] = value;
-    setExtractedData({...extractedData, medicines: newMeds});
+  const handleMedicineChange = (index: number, field: string, value: string) => {
+    const newMeds = [...extractedData.medicines]
+    newMeds[index][field] = value
+    setExtractedData({ ...extractedData, medicines: newMeds })
   }
 
   const medicines = extractedData?.medicines || []
   const confidence = extractedData?.confidence || 0
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto pb-10">
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3, pb: 5 }}>
       <input
         type="file"
         ref={fileInputRef}
@@ -103,205 +118,575 @@ export default function PrescriptionOCR() {
         accept="image/*,application/pdf"
       />
 
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Prescription Scanner</h1>
-        <p className="text-slate-500">Advanced OCR with AI Fallback. Extracts structured data even from messy handwriting.</p>
-      </div>
+      {/* Header */}
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={2}
+        sx={{ alignItems: { sm: "flex-end" }, justifyContent: "space-between" }}
+      >
+        <Box>
+          <Typography
+            component="h1"
+            sx={{
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: { xs: 22, sm: 26 },
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              color: "#0b1d3a",
+              lineHeight: 1.2,
+            }}
+          >
+            Prescription Scanner
+          </Typography>
+          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+            Extract structured medication names, dosages, and schedules from handwritten or printed prescriptions
+          </Typography>
+        </Box>
+        <Typography
+          sx={{
+            fontSize: 12.5,
+            fontWeight: 500,
+            color: "#898D94",
+            fontVariantNumeric: "tabular-nums",
+            flexShrink: 0,
+          }}
+        >
+          JPG, PNG, PDF · Max 5 MB
+        </Typography>
+      </Stack>
 
-      <div className="grid md:grid-cols-2 gap-6">
-        {/* Upload Section */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Upload Prescription</CardTitle>
-            <CardDescription>Supported formats: JPG, PNG, PDF</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {uploadState === "idle" && (
-              <div
-                className="border-2 border-dashed border-blue-200 rounded-xl p-12 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-blue-50/50 transition-colors bg-slate-50 min-h-[300px]"
-                onClick={handleUploadClick}
-              >
-                <div className="h-16 w-16 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm">
-                  <Upload className="h-8 w-8 text-blue-600" />
-                </div>
-                <h3 className="text-lg font-semibold text-slate-900 mb-1">Click to upload</h3>
-                <p className="text-sm text-slate-500">or drag and drop your file here</p>
-              </div>
-            )}
-
-            {uploadState === "scanning" && (
-              <div className="space-y-3">
-                <div className="relative border border-blue-200 rounded-xl bg-slate-50 min-h-[300px] overflow-hidden flex items-center justify-center">
-                  {previewUrl ? (
-                    <img
-                      src={previewUrl}
-                      alt="Scanning prescription"
-                      className="w-full h-auto max-h-[380px] object-contain"
-                    />
-                  ) : (
-                    <ScanLine className="h-12 w-12 text-[#2855FF] animate-pulse" />
-                  )}
-                  <div className="scan-beam z-10" />
-                </div>
-                <p className="text-xs font-medium text-center text-[#2855FF]">
-                  Scanning prescription...
-                </p>
-              </div>
-            )}
-
-            {uploadState === "complete" && previewUrl && (
-              <div className="border border-slate-200 rounded-xl p-2 bg-slate-50 relative overflow-hidden group min-h-[300px] flex items-center justify-center">
-                <img
-                  src={previewUrl}
-                  alt="Prescription Scan"
-                  className="w-full h-auto max-h-[400px] object-contain rounded-lg opacity-80"
-                />
-                <div className="absolute inset-0 bg-blue-900/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Button variant="default" className="bg-white text-blue-900 hover:bg-slate-100" onClick={handleScanAnother}>
-                    Scan Another Image
-                  </Button>
-                </div>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Results Section */}
-        <div className="space-y-4">
-          <Card className={`h-full transition-all duration-500 ${uploadState !== 'complete' ? 'opacity-50 pointer-events-none' : 'opacity-100 border-blue-200/80 shadow-sm'}`}>
-            <CardHeader className="pb-3 border-b border-slate-100">
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-lg whitespace-nowrap">Extracted Medications</CardTitle>
-                <AnimatePresence>
-                {uploadState === 'complete' && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.92, y: -4 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex flex-wrap justify-end items-center gap-2"
-                  >
-                    <span className={`text-xs font-semibold px-2 py-1 rounded-full flex items-center gap-1 ${confidence >= 70 ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700'}`}>
-                      {confidence >= 70 ? <CheckCircle2 className="h-3 w-3" /> : <AlertTriangle className="h-3 w-3" />}
-                      {confidence}%
-                    </span>
-                    <span className="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded-full">
-                      {medicines.length} Found
-                    </span>
-                  </motion.div>
-                )}
-                </AnimatePresence>
-              </div>
-              {uploadState === 'complete' && extractedData?.doctor && (
-                <div className="text-sm text-slate-500 mt-2">
-                    <strong>Doctor:</strong> {extractedData.doctor}
-                </div>
-              )}
-            </CardHeader>
-            <CardContent className="p-0 max-h-[400px] overflow-y-auto">
-              {uploadState !== 'complete' ? (
-                <div className="p-8 flex flex-col items-center justify-center text-center h-[300px]">
-                  <FileText className="h-12 w-12 text-slate-300 mb-4" />
-                  <p className="text-slate-500">Upload a prescription to see extracted medications here.</p>
-                </div>
-              ) : medicines.length > 0 ? (
-                <div className="divide-y divide-slate-100 overflow-x-hidden">
-                  {medicines.map((med, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, x: 18, y: 10 }}
-                      animate={{ opacity: 1, x: 0, y: 0 }}
-                      transition={{
-                        duration: 0.42,
-                        delay: i * 0.08,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className={`p-4 transition-colors relative ${med.uncertain ? 'bg-amber-50/40 border-x-2 border-x-amber-400' : (isEditing ? 'bg-blue-50/30' : 'hover:bg-slate-50')}`}
-                    >
-                      
-                      {med.uncertain && (
-                        <div className="absolute top-2 right-4 flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold text-amber-600 bg-amber-100 px-2 py-0.5 rounded">
-                          <AlertTriangle className="h-3 w-3" /> Review Needed
-                        </div>
-                      )}
-
-                      {isEditing ? (
-                        <div className="space-y-3 mt-1">
-                            <div>
-                                <label className="text-xs text-slate-500">Medicine Name</label>
-                                <Input value={med.name || ''} onChange={(e) => handleMedicineChange(i, 'name', e.target.value)} className="h-8 mt-1" />
-                            </div>
-                            <div className="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label className="text-xs text-slate-500">Dosage</label>
-                                    <Input value={med.dosage || ''} onChange={(e) => handleMedicineChange(i, 'dosage', e.target.value)} className="h-8 mt-1" />
-                                </div>
-                                <div>
-                                    <label className="text-xs text-slate-500">Frequency</label>
-                                    <Input value={med.frequency || ''} onChange={(e) => handleMedicineChange(i, 'frequency', e.target.value)} className="h-8 mt-1" />
-                                </div>
-                                <div>
-                                    <label className="text-xs text-slate-500">Duration</label>
-                                    <Input value={med.duration || ''} onChange={(e) => handleMedicineChange(i, 'duration', e.target.value)} className="h-8 mt-1" />
-                                </div>
-                            </div>
-                        </div>
-                      ) : (
-                        <>
-                            <div className="flex justify-between items-start mb-2">
-                                <h4 className="font-semibold text-slate-900">{med.name || 'Unknown Medicine'}</h4>
-                                {med.duration && (
-                                <span className="text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">{med.duration}</span>
-                                )}
-                            </div>
-                            <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-sm mt-3">
-                                <div className="flex items-start gap-2">
-                                <AlertCircle className="h-4 w-4 text-blue-600 mt-0.5 shrink-0" />
-                                <div>
-                                    <span className="text-slate-500 text-xs block">Dosage</span>
-                                    <span className="text-slate-700 font-medium">{med.dosage || 'N/A'}</span>
-                                </div>
-                                </div>
-                                <div className="flex items-start gap-2">
-                                <Clock className="h-4 w-4 text-blue-600 mt-0.5 shrink-0" />
-                                <div>
-                                    <span className="text-slate-500 text-xs block">Frequency</span>
-                                    <span className="text-slate-700 font-medium">{med.frequency || 'N/A'}</span>
-                                </div>
-                                </div>
-                            </div>
-                        </>
-                      )}
-                    </motion.div>
-                  ))}
-                </div>
-              ) : (
-                <div className="p-8 flex flex-col items-center justify-center text-center h-[300px]">
-                  <AlertTriangle className="h-12 w-12 text-amber-500 mb-4" />
-                  <p className="text-slate-700 font-medium mb-1">Low Confidence Extraction</p>
-                  <p className="text-slate-500 text-sm">No valid medications could be parsed. The image might be too messy or rotated heavily.</p>
-                </div>
-              )}
-            </CardContent>
-            {uploadState === 'complete' && medicines.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.38,
-                  delay: Math.min(medicines.length * 0.08, 0.35),
-                  ease: [0.22, 1, 0.36, 1],
+      {/* Main 2-Column Workspace */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", lg: "5fr 7fr" },
+          gap: 3,
+          alignItems: "stretch",
+        }}
+      >
+        {/* Left: Upload & Preview */}
+        <Paper
+          elevation={0}
+          sx={{
+            p: 3,
+            borderRadius: "16px",
+            border: "1px solid #DCE7F5",
+            bgcolor: "#FFFFFF",
+            display: "flex",
+            flexDirection: "column",
+            gap: 2.25,
+          }}
+        >
+          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", justifyContent: "space-between" }}>
+            <Box>
+              <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0b1d3a" }}>
+                Upload prescription
+              </Typography>
+              <Typography sx={{ fontSize: 13, color: "#5B6B8A", mt: 0.25 }}>
+                Drop an image or PDF file to begin scanning
+              </Typography>
+            </Box>
+            {uploadState === "complete" && (
+              <MuiButton
+                type="button"
+                size="small"
+                variant="outlined"
+                onClick={handleScanAnother}
+                startIcon={<RotateCcw size={14} strokeWidth={1.85} />}
+                sx={{
+                  height: 32,
+                  px: 1.5,
+                  borderRadius: "8px",
+                  borderColor: "#DCE7F5",
+                  color: "#0b1d3a",
+                  fontSize: 12.5,
+                  fontWeight: 500,
+                  textTransform: "none",
+                  "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
                 }}
               >
-                <CardFooter className="p-4 border-t border-slate-100 bg-slate-50 rounded-b-xl flex gap-3">
-                  <Button className="w-full gap-2 bg-blue-600 hover:bg-blue-700 text-white" onClick={() => toast.success("Saved to Reminders!")}>
-                    <CheckCircle2 className="h-4 w-4" /> Save Verified Prescription
-                  </Button>
-                </CardFooter>
-              </motion.div>
+                Scan another
+              </MuiButton>
             )}
-          </Card>
-        </div>
-      </div>
-    </div>
+          </Stack>
+
+          {uploadState === "idle" && (
+            <Box
+              role="button"
+              tabIndex={0}
+              onClick={handleUploadClick}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault()
+                  handleUploadClick()
+                }
+              }}
+              onDragOver={(e) => {
+                e.preventDefault()
+                setIsDragging(true)
+              }}
+              onDragLeave={() => setIsDragging(false)}
+              onDrop={handleDrop}
+              sx={{
+                flex: 1,
+                minHeight: 320,
+                borderRadius: "14px",
+                border: "1.5px dashed",
+                borderColor: isDragging ? "#2855FF" : "#CBD5E1",
+                bgcolor: isDragging ? "#EEF4FF" : "#F8FAFF",
+                p: 4,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                textAlign: "center",
+                cursor: "pointer",
+                transition: "border-color 180ms ease, background-color 180ms ease",
+                "&:hover": {
+                  borderColor: "#2855FF",
+                  bgcolor: "#F2F6FF",
+                },
+                "&:focus-visible": {
+                  outline: "2px solid #2855FF",
+                  outlineOffset: "2px",
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  width: 54,
+                  height: 54,
+                  borderRadius: "14px",
+                  bgcolor: "#FFFFFF",
+                  border: "1px solid #DCE7F5",
+                  boxShadow: "0 6px 16px -8px rgba(40, 85, 255, 0.25)",
+                  color: "#2855FF",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  mb: 2,
+                }}
+              >
+                <Upload size={22} strokeWidth={1.85} />
+              </Box>
+              <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0b1d3a" }}>
+                Click to upload or drag &amp; drop
+              </Typography>
+              <Typography sx={{ fontSize: 13, color: "#5B6B8A", mt: 0.5 }}>
+                Clear lighting helps improve handwriting accuracy
+              </Typography>
+            </Box>
+          )}
+
+          {uploadState === "scanning" && (
+            <Stack spacing={1.5} sx={{ flex: 1 }}>
+              <Box
+                sx={{
+                  position: "relative",
+                  flex: 1,
+                  minHeight: 320,
+                  borderRadius: "14px",
+                  border: "1px solid #D4E2FF",
+                  bgcolor: "#F8FAFF",
+                  overflow: "hidden",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                {previewUrl ? (
+                  <img
+                    src={previewUrl}
+                    alt="Scanning prescription"
+                    className="w-full h-auto max-h-[360px] object-contain"
+                  />
+                ) : (
+                  <ScanLine className="h-11 w-11 text-[#2855FF]" />
+                )}
+                <div className="scan-beam z-10" />
+              </Box>
+              <Typography sx={{ fontSize: 13, fontWeight: 500, color: "#2855FF", textAlign: "center" }}>
+                Analyzing prescription and extracting medications...
+              </Typography>
+            </Stack>
+          )}
+
+          {uploadState === "complete" && previewUrl && (
+            <Box
+              sx={{
+                flex: 1,
+                minHeight: 320,
+                borderRadius: "14px",
+                border: "1px solid #E2E8F0",
+                bgcolor: "#F8FAFF",
+                p: 1.5,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                overflow: "hidden",
+              }}
+            >
+              <img
+                src={previewUrl}
+                alt="Uploaded prescription"
+                className="w-full h-auto max-h-[360px] object-contain rounded-lg"
+              />
+            </Box>
+          )}
+        </Paper>
+
+        {/* Right: Extracted Medications */}
+        <Paper
+          elevation={0}
+          sx={{
+            borderRadius: "16px",
+            border: "1px solid #DCE7F5",
+            bgcolor: "#FFFFFF",
+            display: "flex",
+            flexDirection: "column",
+            overflow: "hidden",
+          }}
+        >
+          {/* Card Header */}
+          <Box sx={{ px: 3, py: 2.25, borderBottom: "1px solid #EEF3FA" }}>
+            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", rowGap: 1 }}>
+              <Box>
+                <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0b1d3a" }}>
+                  Extracted medications
+                </Typography>
+                {uploadState === "complete" && extractedData?.doctor ? (
+                  <Typography sx={{ fontSize: 13, color: "#5B6B8A", mt: 0.25 }}>
+                    Prescribed by <Box component="span" sx={{ fontWeight: 500, color: "#0b1d3a" }}>{extractedData.doctor}</Box>
+                  </Typography>
+                ) : (
+                  <Typography sx={{ fontSize: 13, color: "#5B6B8A", mt: 0.25 }}>
+                    Verified schedule and dosage breakdown
+                  </Typography>
+                )}
+              </Box>
+
+              <AnimatePresence>
+                {uploadState === "complete" && (
+                  <motion.div
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: 14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                      <Box
+                        sx={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 0.65,
+                          px: 1.15,
+                          py: 0.4,
+                          borderRadius: "999px",
+                          bgcolor: confidence >= 70 ? "#ECFDF5" : "#FEF2F2",
+                          border: "1px solid",
+                          borderColor: confidence >= 70 ? "#A7F3D0" : "#FECACA",
+                          color: confidence >= 70 ? "#047857" : "#B91C1C",
+                        }}
+                      >
+                        {confidence >= 70 ? <CheckCircle2 size={12.5} strokeWidth={2.1} /> : <AlertTriangle size={12.5} strokeWidth={2.1} />}
+                        <Typography sx={{ fontSize: 11.5, fontWeight: 600, fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>
+                          {confidence}% confidence
+                        </Typography>
+                      </Box>
+
+                      <Box
+                        sx={{
+                          px: 1.15,
+                          py: 0.4,
+                          borderRadius: "999px",
+                          bgcolor: "#EEF4FF",
+                          border: "1px solid #D4E2FF",
+                          color: "#1E44D9",
+                        }}
+                      >
+                        <Typography sx={{ fontSize: 11.5, fontWeight: 600, fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>
+                          {medicines.length} found
+                        </Typography>
+                      </Box>
+
+                      {medicines.length > 0 && (
+                        <MuiButton
+                          type="button"
+                          size="small"
+                          variant="outlined"
+                          onClick={() => setIsEditing((prev) => !prev)}
+                          startIcon={isEditing ? <Check size={13.5} strokeWidth={2} /> : <Edit2 size={13.5} strokeWidth={1.85} />}
+                          sx={{
+                            height: 28,
+                            px: 1.25,
+                            borderRadius: "8px",
+                            borderColor: isEditing ? "#2855FF" : "#DCE7F5",
+                            bgcolor: isEditing ? "#EEF4FF" : "#FFFFFF",
+                            color: isEditing ? "#2855FF" : "#475569",
+                            fontSize: 12,
+                            fontWeight: 500,
+                            textTransform: "none",
+                            "&:hover": { borderColor: "#2855FF", color: "#2855FF" },
+                          }}
+                        >
+                          {isEditing ? "Done" : "Edit"}
+                        </MuiButton>
+                      )}
+                    </Stack>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </Stack>
+          </Box>
+
+          {/* Card Body */}
+          <Box sx={{ flex: 1, maxHeight: 420, overflowY: "auto" }}>
+            {uploadState !== "complete" ? (
+              <Box
+                sx={{
+                  p: 5,
+                  minHeight: 320,
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  textAlign: "center",
+                }}
+              >
+                <Box
+                  sx={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: "12px",
+                    bgcolor: "#F8FAFF",
+                    border: "1px solid #EEF3FA",
+                    color: "#898D94",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    mb: 2,
+                  }}
+                >
+                  <FileText size={22} strokeWidth={1.75} />
+                </Box>
+                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0b1d3a" }}>
+                  No prescription scanned yet
+                </Typography>
+                <Typography sx={{ fontSize: 13.5, color: "#5B6B8A", mt: 0.5, maxWidth: 320 }}>
+                  Upload a prescription on the left to view extracted medication names, dosages, and schedules
+                </Typography>
+              </Box>
+            ) : medicines.length > 0 ? (
+              <Box>
+                {medicines.map((med: any, i: number) => (
+                  <Box key={i}>
+                    {i > 0 && <Divider sx={{ borderColor: "#EEF3FA" }} />}
+                    <motion.div
+                      initial={prefersReducedMotion ? false : { opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.38, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <Box
+                        sx={{
+                          p: 2.5,
+                          bgcolor: med.uncertain ? "#FFFBEB" : isEditing ? "#F8FAFF" : "#FFFFFF",
+                          borderLeft: med.uncertain ? "3px solid #F59E0B" : "3px solid transparent",
+                          transition: "background-color 160ms ease",
+                          "&:hover": { bgcolor: med.uncertain ? "#FEF3C7" : "#FAFCFF" },
+                        }}
+                      >
+                        {isEditing ? (
+                          <Stack spacing={1.75}>
+                            <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
+                              <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#5B6B8A" }}>
+                                Medication {i + 1}
+                              </Typography>
+                              {med.uncertain && (
+                                <Box
+                                  sx={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: 0.5,
+                                    px: 1,
+                                    py: 0.25,
+                                    borderRadius: "999px",
+                                    bgcolor: "#FEF3C7",
+                                    border: "1px solid #FDE68A",
+                                    color: "#B45309",
+                                  }}
+                                >
+                                  <AlertTriangle size={11.5} />
+                                  <Typography sx={{ fontSize: 11, fontWeight: 600 }}>Review needed</Typography>
+                                </Box>
+                              )}
+                            </Stack>
+                            <TextField
+                              size="small"
+                              label="Medicine name"
+                              value={med.name || ""}
+                              onChange={(e) => handleMedicineChange(i, "name", e.target.value)}
+                              fullWidth
+                              sx={{ "& .MuiOutlinedInput-root": { borderRadius: "9px", bgcolor: "#FFFFFF", fontSize: 13.5 } }}
+                            />
+                            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 1.25 }}>
+                              <TextField
+                                size="small"
+                                label="Dosage"
+                                value={med.dosage || ""}
+                                onChange={(e) => handleMedicineChange(i, "dosage", e.target.value)}
+                                sx={{ "& .MuiOutlinedInput-root": { borderRadius: "9px", bgcolor: "#FFFFFF", fontSize: 13.5 } }}
+                              />
+                              <TextField
+                                size="small"
+                                label="Frequency"
+                                value={med.frequency || ""}
+                                onChange={(e) => handleMedicineChange(i, "frequency", e.target.value)}
+                                sx={{ "& .MuiOutlinedInput-root": { borderRadius: "9px", bgcolor: "#FFFFFF", fontSize: 13.5 } }}
+                              />
+                              <TextField
+                                size="small"
+                                label="Duration"
+                                value={med.duration || ""}
+                                onChange={(e) => handleMedicineChange(i, "duration", e.target.value)}
+                                sx={{ "& .MuiOutlinedInput-root": { borderRadius: "9px", bgcolor: "#FFFFFF", fontSize: 13.5 } }}
+                              />
+                            </Box>
+                          </Stack>
+                        ) : (
+                          <Box>
+                            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", justifyContent: "space-between", mb: 1.25 }}>
+                              <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0b1d3a" }}>
+                                {med.name || "Unknown Medicine"}
+                              </Typography>
+                              <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                                {med.uncertain && (
+                                  <Box
+                                    sx={{
+                                      display: "inline-flex",
+                                      alignItems: "center",
+                                      gap: 0.5,
+                                      px: 1,
+                                      py: 0.25,
+                                      borderRadius: "999px",
+                                      bgcolor: "#FEF3C7",
+                                      border: "1px solid #FDE68A",
+                                      color: "#B45309",
+                                    }}
+                                  >
+                                    <AlertTriangle size={11.5} />
+                                    <Typography sx={{ fontSize: 11, fontWeight: 600 }}>Review needed</Typography>
+                                  </Box>
+                                )}
+                                {med.duration && (
+                                  <Box
+                                    sx={{
+                                      px: 1.1,
+                                      py: 0.3,
+                                      borderRadius: "6px",
+                                      bgcolor: "#F1F5F9",
+                                      color: "#475569",
+                                    }}
+                                  >
+                                    <Typography sx={{ fontSize: 12, fontWeight: 500, fontVariantNumeric: "tabular-nums" }}>
+                                      {med.duration}
+                                    </Typography>
+                                  </Box>
+                                )}
+                              </Stack>
+                            </Stack>
+
+                            <Box sx={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 2 }}>
+                              <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start" }}>
+                                <AlertCircle size={15} strokeWidth={1.75} color="#2855FF" style={{ marginTop: 2, flexShrink: 0 }} />
+                                <Box>
+                                  <Typography sx={{ fontSize: 11.5, color: "#898D94" }}>Dosage</Typography>
+                                  <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#1E293B" }}>
+                                    {med.dosage || "N/A"}
+                                  </Typography>
+                                </Box>
+                              </Stack>
+
+                              <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start" }}>
+                                <Clock size={15} strokeWidth={1.75} color="#2855FF" style={{ marginTop: 2, flexShrink: 0 }} />
+                                <Box>
+                                  <Typography sx={{ fontSize: 11.5, color: "#898D94" }}>Frequency</Typography>
+                                  <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#1E293B" }}>
+                                    {med.frequency || "N/A"}
+                                  </Typography>
+                                </Box>
+                              </Stack>
+                            </Box>
+                          </Box>
+                        )}
+                      </Box>
+                    </motion.div>
+                  </Box>
+                ))}
+              </Box>
+            ) : (
+              <Box
+                sx={{
+                  p: 5,
+                  minHeight: 320,
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  textAlign: "center",
+                }}
+              >
+                <Box
+                  sx={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: "12px",
+                    bgcolor: "#FFFBEB",
+                    border: "1px solid #FDE68A",
+                    color: "#B45309",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    mb: 2,
+                  }}
+                >
+                  <AlertTriangle size={22} strokeWidth={1.75} />
+                </Box>
+                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0b1d3a" }}>
+                  Low confidence extraction
+                </Typography>
+                <Typography sx={{ fontSize: 13.5, color: "#5B6B8A", mt: 0.5, maxWidth: 340 }}>
+                  No valid medications could be parsed. Try uploading a clearer, upright photo of the prescription
+                </Typography>
+              </Box>
+            )}
+          </Box>
+
+          {/* Footer CTA */}
+          {uploadState === "complete" && medicines.length > 0 && (
+            <Box sx={{ p: 2, borderTop: "1px solid #EEF3FA", bgcolor: "#F8FAFF" }}>
+              <MuiButton
+                type="button"
+                fullWidth
+                variant="contained"
+                disableElevation
+                onClick={() => toast.success("Saved to Reminders!")}
+                startIcon={<CheckCircle2 size={16} strokeWidth={1.9} />}
+                sx={{
+                  height: 42,
+                  borderRadius: "10px",
+                  bgcolor: "#2855FF",
+                  color: "#FFFFFF",
+                  fontSize: 13.5,
+                  fontWeight: 500,
+                  textTransform: "none",
+                  "&:hover": { bgcolor: "#1E44D9" },
+                }}
+              >
+                Save Verified Prescription
+              </MuiButton>
+            </Box>
+          )}
+        </Paper>
+      </Box>
+    </Box>
   )
 }
