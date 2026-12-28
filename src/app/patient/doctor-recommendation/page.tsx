@@ -1,18 +1,34 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Video, Phone, Activity, FileText, CheckCircle2, Clock, Calendar, History, Stethoscope, MessageSquare, Trash2, Camera, Search, MapPin, Star } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Video, Phone, Activity, FileText, CheckCircle2, Clock, Calendar, History, Stethoscope, MessageSquare, Trash2, Camera, Search, MapPin, Star, BadgeCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Box from "@mui/material/Box";
+import MuiButton from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
+import InputAdornment from "@mui/material/InputAdornment";
+import MenuItem from "@mui/material/MenuItem";
+import Paper from "@mui/material/Paper";
+import Select from "@mui/material/Select";
+import Stack from "@mui/material/Stack";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
 import api from "@/lib/apiClient";
 import { Modal } from "@/components/ui/modal";
 import Link from "next/link";
 import { getSocket } from "@/lib/socketClient";
 import { useAuth } from "@/context/AuthContext";
 import { formatDoctorName } from "@/lib/utils";
+
+const getDoctorInitials = (fullName?: string) => {
+  if (!fullName) return "DR";
+  const cleaned = fullName.replace(/^dr\.?\s*/i, "").trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "DR";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+};
 
 const CONSULTATION_PRICES = { chat: 99, voice: 199, video: 299 };
 // Utility to calculate total price with discount
@@ -23,6 +39,7 @@ const calculateTotal = (features) => {
   return hasAll ? Math.round(sum * 0.9) : sum;
 };
 export default function DoctorRecommendation() {
+  const prefersReducedMotion = useReducedMotion();
   const [doctors, setDoctors] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
@@ -294,141 +311,385 @@ export default function DoctorRecommendation() {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
-        <p className="text-slate-500 font-medium">Finding the best doctors for you...</p>
-      </div>
+      <Box sx={{ display: "flex", flexDirection: "column", height: "60vh", alignItems: "center", justifyContent: "center", gap: 2 }}>
+        <div className="h-10 w-10 animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent" />
+        <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#5B6B8A" }}>
+          Finding recommended specialists...
+        </Typography>
+      </Box>
     );
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Recommended Doctors</h1>
-        <p className="text-slate-500">Based on your recent symptom check and medical history.</p>
-      </div>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+      {/* Header */}
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={2}
+        sx={{ alignItems: { sm: "flex-end" }, justifyContent: "space-between" }}
+      >
+        <Box>
+          <Typography
+            component="h1"
+            sx={{
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: { xs: 22, sm: 26 },
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              color: "#0b1d3a",
+              lineHeight: 1.2,
+            }}
+          >
+            Recommended Doctors
+          </Typography>
+          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+            Based on your recent symptom check and medical history
+          </Typography>
+        </Box>
+        <Typography
+          sx={{
+            fontSize: 13,
+            fontWeight: 500,
+            color: "#5B6B8A",
+            fontVariantNumeric: "tabular-nums",
+            flexShrink: 0,
+          }}
+        >
+          {filteredDoctors.length} {filteredDoctors.length === 1 ? "specialist" : "specialists"}
+        </Typography>
+      </Stack>
 
-      <div className="flex flex-col sm:flex-row gap-4">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
-          <Input
-            placeholder="Search doctors, specialties, or clinics..."
-            className="pl-10 text-slate-900 border-slate-200"
+      {/* Filter Bar */}
+      <Paper
+        elevation={0}
+        sx={{
+          p: 1.5,
+          borderRadius: "14px",
+          border: "1px solid #DCE7F5",
+          bgcolor: "#FFFFFF",
+        }}
+      >
+        <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+          <TextField
+            fullWidth
+            size="small"
+            placeholder="Search doctors, specialties, or clinics"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Search size={16} strokeWidth={1.75} color="#898D94" />
+                  </InputAdornment>
+                ),
+              },
+            }}
+            sx={{
+              "& .MuiOutlinedInput-root": {
+                borderRadius: "10px",
+                bgcolor: "#F8FAFF",
+                fontSize: 14,
+                color: "#0b1d3a",
+                "& fieldset": { borderColor: "#E2E8F0" },
+                "&:hover fieldset": { borderColor: "#CBD5E1" },
+                "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                "&.Mui-focused": { bgcolor: "#FFFFFF" },
+              },
+            }}
           />
-        </div>
-        <div className="flex gap-2">
-          <select
-            className="h-10 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+
+          <Select
+            size="small"
             value={specialization}
             onChange={(e) => setSpecialization(e.target.value)}
+            displayEmpty
+            sx={{
+              minWidth: { xs: "100%", sm: 210 },
+              borderRadius: "10px",
+              bgcolor: "#F8FAFF",
+              fontSize: 14,
+              color: "#0b1d3a",
+              "& .MuiOutlinedInput-notchedOutline": { borderColor: "#E2E8F0" },
+              "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
+              "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
+            }}
           >
             {uniqueSpecializations.map((spec) => (
-              <option key={spec} value={spec}>
+              <MenuItem key={spec} value={spec} sx={{ fontSize: 14 }}>
                 {spec === "All" ? "All Specialties" : spec}
-              </option>
+              </MenuItem>
             ))}
-          </select>
-        </div>
-      </div>
+          </Select>
+        </Stack>
+      </Paper>
 
-      <div className="grid gap-6">
-        {filteredDoctors.length > 0 ? (
-          filteredDoctors.map((doctor) => (
-            <Card key={doctor._id} className="overflow-hidden hover:border-blue-200 transition-all hover:shadow-md group">
-              <CardContent className="p-0 sm:flex">
-                <div className="bg-slate-50 w-full sm:w-48 flex flex-col items-center justify-center p-6 border-r border-slate-100">
-                  <div className="h-20 w-20 rounded-full bg-blue-100 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform border-4 border-white shadow-sm">
-                    <span className="text-2xl font-bold text-blue-700">{doctor.fullName?.charAt(0)}</span>
-                  </div>
-                  <div className="flex items-center gap-1 text-sm font-bold text-slate-700 bg-white px-3 py-1 rounded-full shadow-sm border border-slate-100">
-                    <Star className="h-3.5 w-3.5 text-amber-400 fill-amber-400" />
-                    4.9
-                  </div>
-                </div>
+      {/* Doctor Cards Grid */}
+      {filteredDoctors.length > 0 ? (
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", lg: "repeat(2, minmax(0, 1fr))" },
+            gap: 2.5,
+          }}
+        >
+          {filteredDoctors.map((doctor, idx) => {
+            const isAvailable = doctor.onlineStatus === "available" || !doctor.onlineStatus;
+            const isBusy = doctor.onlineStatus === "busy";
+            const formatTime12 = (t?: string) => {
+              if (!t) return "";
+              const [h, m] = t.split(":");
+              const hours = parseInt(h, 10);
+              const ampm = hours >= 12 ? "PM" : "AM";
+              return `${(hours % 12 || 12).toString().padStart(2, "0")}:${m} ${ampm}`;
+            };
+            const statusText = isAvailable
+              ? "Available"
+              : isBusy
+              ? "Busy (In chat)"
+              : doctor.breakExpiresAt
+              ? `On break until ${new Date(doctor.breakExpiresAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+              : doctor.dailyBreak?.enabled
+              ? `Break ${formatTime12(doctor.dailyBreak.startTime)}–${formatTime12(doctor.dailyBreak.endTime)}`
+              : "On break";
 
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex justify-between items-start mb-2">
-                      <div>
-                        <h3 className="text-xl font-bold text-slate-900">{formatDoctorName(doctor.fullName)}</h3>
-                        <p className="text-blue-600 font-semibold flex items-center gap-1.5 mt-0.5">
-                          <Stethoscope className="h-4 w-4" /> {doctor.specialization}
-                        </p>
-                      </div>
-                      <div className="flex flex-col items-end gap-1.5">
-                        <Badge
-                          className="font-extrabold text-[9px] uppercase px-2 py-0.5 border shadow-sm"
-                          style={{
-                            color: doctor.onlineStatus === "available" || !doctor.onlineStatus ? "#10b981" : doctor.onlineStatus === "busy" ? "#ef4444" : "#f97316",
-                            borderColor: doctor.onlineStatus === "available" || !doctor.onlineStatus ? "#a7f3d0" : doctor.onlineStatus === "busy" ? "#fecaca" : "#fed7aa",
-                            backgroundColor: doctor.onlineStatus === "available" || !doctor.onlineStatus ? "#ecfdf5" : doctor.onlineStatus === "busy" ? "#fef2f2" : "#fff7ed",
+            const statusColors = isAvailable
+              ? { dot: "#10B981", text: "#047857", bg: "#ECFDF5", border: "#A7F3D0" }
+              : isBusy
+              ? { dot: "#EF4444", text: "#B91C1C", bg: "#FEF2F2", border: "#FECACA" }
+              : { dot: "#F59E0B", text: "#B45309", bg: "#FFFBEB", border: "#FDE68A" };
+
+            return (
+              <motion.div
+                key={doctor._id}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, delay: Math.min(idx * 0.06, 0.3), ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Paper
+                  elevation={0}
+                  sx={{
+                    height: "100%",
+                    p: 3,
+                    borderRadius: "16px",
+                    border: "1px solid #DCE7F5",
+                    bgcolor: "#FFFFFF",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    gap: 2.5,
+                    transition: "border-color 180ms ease, box-shadow 200ms ease, transform 200ms ease",
+                    "&:hover": {
+                      borderColor: "#B6CCF8",
+                      boxShadow: "0 12px 28px -16px rgba(11, 29, 58, 0.14)",
+                      transform: "translateY(-1px)",
+                    },
+                  }}
+                >
+                  <Box>
+                    {/* Top Row: Avatar + Identity + Status */}
+                    <Stack direction="row" spacing={2} sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
+                      <Stack direction="row" spacing={1.75} sx={{ alignItems: "center", minWidth: 0 }}>
+                        <Box
+                          sx={{
+                            width: 52,
+                            height: 52,
+                            borderRadius: "14px",
+                            bgcolor: "#EEF4FF",
+                            border: "1px solid #D4E2FF",
+                            color: "#2855FF",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontSize: 17,
+                            fontWeight: 600,
+                            letterSpacing: "-0.02em",
+                            flexShrink: 0,
                           }}
                         >
-                          {(() => {
-                            const formatTime12 = (t) => {
-                              if (!t) return "";
-                              const [h, m] = t.split(":");
-                              const hours = parseInt(h, 10);
-                              const ampm = hours >= 12 ? "PM" : "AM";
-                              return `${(hours % 12 || 12).toString().padStart(2, "0")}:${m} ${ampm}`;
-                            };
-                            return doctor.onlineStatus === "available" || !doctor.onlineStatus
-                              ? "🟢 Available"
-                              : doctor.onlineStatus === "busy"
-                              ? "🔴 Busy (In Chat)"
-                              : doctor.breakExpiresAt
-                              ? `🟠 On Break (until ${new Date(doctor.breakExpiresAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})`
-                              : doctor.dailyBreak?.enabled
-                              ? `🟠 Scheduled Break (${formatTime12(doctor.dailyBreak.startTime)} - ${formatTime12(doctor.dailyBreak.endTime)})`
-                              : "🟠 On Break";
-                          })()}
-                        </Badge>
-                        <Badge variant="success" className="bg-blue-100 text-blue-700 border-blue-200">
-                          Verified
-                        </Badge>
-                      </div>
-                    </div>
+                          {getDoctorInitials(doctor.fullName)}
+                        </Box>
 
-                    <div className="flex flex-wrap gap-y-2 gap-x-6 text-sm text-slate-600 mt-4">
-                      <span className="flex items-center gap-1.5">
-                        <Clock className="h-4 w-4 text-slate-400" /> {doctor.yearsOfExperience || 5}+ yrs Exp.
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <MapPin className="h-4 w-4 text-slate-400" /> {doctor.hospitalName || "MediAI Clinic"}
-                      </span>
-                    </div>
-                  </div>
+                        <Box sx={{ minWidth: 0 }}>
+                          <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                            <Typography
+                              sx={{
+                                fontSize: 17,
+                                fontWeight: 600,
+                                color: "#0b1d3a",
+                                letterSpacing: "-0.015em",
+                                overflow: "hidden",
+                                textOverflow: "ellipsis",
+                                whiteSpace: "nowrap",
+                              }}
+                            >
+                              {formatDoctorName(doctor.fullName)}
+                            </Typography>
+                            <BadgeCheck size={16} strokeWidth={2} color="#2855FF" style={{ flexShrink: 0 }} aria-label="Verified doctor" />
+                          </Stack>
 
-                  <div className="flex flex-wrap items-center gap-3 mt-8 pt-6 border-t border-slate-100">
-                    <Link href="/patient/appointments" className="flex-1 sm:flex-none">
-                      <Button className="w-full gap-2 bg-blue-600 hover:bg-blue-700 shadow-sm">
-                        <Calendar className="h-4 w-4" /> Book Appointment
-                      </Button>
-                    </Link>
-                    <Button
-                      className="flex-1 sm:flex-none w-full gap-2 text-blue-600 border-blue-200 hover:bg-blue-50"
-                      variant="outline"
-                      onClick={() => handleStartChat(doctor._id)}
+                          <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mt: 0.35 }}>
+                            <Stethoscope size={14} strokeWidth={1.75} color="#2855FF" />
+                            <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#2855FF" }}>
+                              {doctor.specialization || "General Physician"}
+                            </Typography>
+                          </Stack>
+                        </Box>
+                      </Stack>
+
+                      <Box
+                        sx={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 0.75,
+                          px: 1.25,
+                          py: 0.45,
+                          borderRadius: "999px",
+                          bgcolor: statusColors.bg,
+                          border: `1px solid ${statusColors.border}`,
+                          flexShrink: 0,
+                        }}
+                      >
+                        <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: statusColors.dot }} />
+                        <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: statusColors.text, lineHeight: 1 }}>
+                          {statusText}
+                        </Typography>
+                      </Box>
+                    </Stack>
+
+                    {/* Metadata Row */}
+                    <Stack
+                      direction="row"
+                      spacing={2.5}
+                      sx={{
+                        flexWrap: "wrap",
+                        rowGap: 1,
+                        mt: 2,
+                        pt: 2,
+                        borderTop: "1px solid #EEF3FA",
+                        color: "#5B6B8A",
+                        fontSize: 13,
+                      }}
                     >
-                      <MessageSquare className="h-4 w-4" /> Start Chat
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))
-        ) : (
-          <div className="text-center py-20 bg-slate-50 border border-dashed border-slate-200 rounded-2xl">
-            <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-sm mb-4">
-              <Search className="h-8 w-8 text-slate-300" />
-            </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">No doctors found</h3>
-            <p className="text-slate-500">Try adjusting your search filters or specialization.</p>
-          </div>
-        )}
-      </div>
+                      <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                        <Clock size={14} strokeWidth={1.75} color="#898D94" />
+                        <Typography sx={{ fontSize: 13, color: "#475569", fontVariantNumeric: "tabular-nums" }}>
+                          {doctor.yearsOfExperience || 5}+ yrs exp
+                        </Typography>
+                      </Stack>
+
+                      <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", minWidth: 0 }}>
+                        <MapPin size={14} strokeWidth={1.75} color="#898D94" style={{ flexShrink: 0 }} />
+                        <Typography
+                          sx={{
+                            fontSize: 13,
+                            color: "#475569",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {doctor.hospitalName || "MediAI Clinic"}
+                        </Typography>
+                      </Stack>
+
+                      <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                        <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                        <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#0b1d3a", fontVariantNumeric: "tabular-nums" }}>
+                          4.9
+                        </Typography>
+                      </Stack>
+                    </Stack>
+                  </Box>
+
+                  {/* Actions Row */}
+                  <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+                    <MuiButton
+                      component={Link}
+                      href="/patient/appointments"
+                      variant="contained"
+                      disableElevation
+                      startIcon={<Calendar size={15} strokeWidth={1.85} />}
+                      sx={{
+                        flex: 1,
+                        height: 40,
+                        borderRadius: "10px",
+                        bgcolor: "#2855FF",
+                        color: "#FFFFFF",
+                        fontSize: 13.5,
+                        fontWeight: 500,
+                        textTransform: "none",
+                        "&:hover": { bgcolor: "#1E44D9" },
+                      }}
+                    >
+                      Book Appointment
+                    </MuiButton>
+
+                    <MuiButton
+                      type="button"
+                      variant="outlined"
+                      onClick={() => handleStartChat(doctor._id)}
+                      startIcon={<MessageSquare size={15} strokeWidth={1.85} />}
+                      sx={{
+                        flex: 1,
+                        height: 40,
+                        borderRadius: "10px",
+                        borderColor: "#DCE7F5",
+                        color: "#0b1d3a",
+                        bgcolor: "#FFFFFF",
+                        fontSize: 13.5,
+                        fontWeight: 500,
+                        textTransform: "none",
+                        "&:hover": {
+                          borderColor: "#2855FF",
+                          color: "#2855FF",
+                          bgcolor: "#F8FAFF",
+                        },
+                      }}
+                    >
+                      Start Chat
+                    </MuiButton>
+                  </Stack>
+                </Paper>
+              </motion.div>
+            );
+          })}
+        </Box>
+      ) : (
+        <Paper
+          elevation={0}
+          sx={{
+            textAlign: "center",
+            py: 8,
+            px: 3,
+            bgcolor: "#FFFFFF",
+            border: "1px dashed #DCE7F5",
+            borderRadius: "16px",
+          }}
+        >
+          <Box
+            sx={{
+              display: "inline-flex",
+              width: 52,
+              height: 52,
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: "14px",
+              bgcolor: "#F8FAFF",
+              border: "1px solid #EEF3FA",
+              mb: 2,
+            }}
+          >
+            <Search size={22} strokeWidth={1.75} color="#898D94" />
+          </Box>
+          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0b1d3a", mb: 0.5 }}>
+            No doctors found
+          </Typography>
+          <Typography sx={{ fontSize: 13.5, color: "#5B6B8A" }}>
+            Try adjusting your search filters or specialty selection
+          </Typography>
+        </Paper>
+      )}
 
 
       {consultationModalOpen && (
@@ -539,9 +800,23 @@ export default function DoctorRecommendation() {
                 )}
               </div>
 
-              <Button className="w-full bg-blue-600 hover:bg-blue-700 text-base py-6 font-bold rounded-xl shadow-md" onClick={handleRequestConsultation}>
+              <MuiButton
+                fullWidth
+                variant="contained"
+                disableElevation
+                onClick={handleRequestConsultation}
+                sx={{
+                  py: 1.5,
+                  borderRadius: "12px",
+                  bgcolor: "#2855FF",
+                  fontSize: 15,
+                  fontWeight: 600,
+                  textTransform: "none",
+                  "&:hover": { bgcolor: "#1E44D9" },
+                }}
+              >
                 Request Consultation
-              </Button>
+              </MuiButton>
             </div>
           )}
         </Modal>
@@ -625,6 +900,6 @@ export default function DoctorRecommendation() {
           </div>
         </div>
       )}
-    </div>
+    </Box>
   );
 }
