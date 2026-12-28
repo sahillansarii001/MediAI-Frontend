@@ -288,6 +288,15 @@ export default function SymptomChecker() {
         <ChatWindow
           title="Symptom checker"
           subtitle="Initial symptom assessment and specialist routing"
+          headerLeft={
+            <div className="h-10 w-10 rounded-full bg-[#F4F7FC] border border-[#DCE7F5] flex items-center justify-center shrink-0 shadow-xs">
+              <img
+                src="/logo-icon.png"
+                alt="MediAI"
+                className="h-6 w-6 object-contain"
+              />
+            </div>
+          }
           messages={messages}
           isTyping={isTyping}
           onSendMessage={handleSendMessage}

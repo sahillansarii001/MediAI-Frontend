@@ -27,6 +27,7 @@ export function ChatWindow({
   subtitle,
   isTyping = false,
   typingText = "typing...",
+  headerLeft,
   headerRight,
   placeholder = "Type a message...",
   disabled = false
@@ -39,6 +40,7 @@ export function ChatWindow({
   subtitle?: React.ReactNode;
   isTyping?: boolean;
   typingText?: string;
+  headerLeft?: React.ReactNode;
   headerRight?: React.ReactNode;
   placeholder?: string;
   disabled?: boolean;
@@ -195,25 +197,28 @@ export function ChatWindow({
           flexShrink: 0,
         }}
       >
-        <Box sx={{ minWidth: 0 }}>
-          <Typography
-            component="h2"
-            sx={{
-              fontFamily: "var(--font-display), sans-serif",
-              fontSize: "16px",
-              fontWeight: 600,
-              color: "#0b1d3a",
-              lineHeight: 1.25,
-            }}
-          >
-            {title}
-          </Typography>
-          {subtitle && (
-            <Typography sx={{ fontSize: "12.5px", color: "#5B6B8A", mt: 0.25 }}>
-              {subtitle}
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", minWidth: 0 }}>
+          {headerLeft}
+          <Box sx={{ minWidth: 0 }}>
+            <Typography
+              component="h2"
+              sx={{
+                fontFamily: "var(--font-display), sans-serif",
+                fontSize: "16px",
+                fontWeight: 600,
+                color: "#0b1d3a",
+                lineHeight: 1.25,
+              }}
+            >
+              {title}
             </Typography>
-          )}
-        </Box>
+            {subtitle && (
+              <Typography sx={{ fontSize: "12.5px", color: "#5B6B8A", mt: 0.25 }}>
+                {subtitle}
+              </Typography>
+            )}
+          </Box>
+        </Stack>
         <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexShrink: 0 }}>
           {headerRight}
         </Stack>
