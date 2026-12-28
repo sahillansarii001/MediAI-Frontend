@@ -1,14 +1,21 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Bell, XCircle, CalendarCheck, CheckCircle, AlertCircle, Trash2 } from "lucide-react"
+import { motion, useReducedMotion } from "framer-motion"
+import { Bell, XCircle, CalendarCheck, CheckCircle, Trash2, CheckCheck, Check, FileText, CreditCard, ArrowUpRight } from "lucide-react"
+import Box from "@mui/material/Box"
+import Divider from "@mui/material/Divider"
+import IconButton from "@mui/material/IconButton"
+import MuiButton from "@mui/material/Button"
+import Paper from "@mui/material/Paper"
+import Stack from "@mui/material/Stack"
+import Tooltip from "@mui/material/Tooltip"
+import Typography from "@mui/material/Typography"
 import Link from "next/link"
 import api from "@/lib/apiClient"
 
 export default function NotificationsPage() {
+  const prefersReducedMotion = useReducedMotion()
   const [notifications, setNotifications] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [filter, setFilter] = useState("all") // all, unread, appointment
@@ -75,134 +82,323 @@ export default function NotificationsPage() {
     return true
   })
 
-  const getNotificationIcon = (type) => {
-    switch (type) {
-      case 'appointment_cancel':
-        return <XCircle className="h-5 w-5" />
-      case 'appointment_update':
-        return <CalendarCheck className="h-5 w-5" />
-      case 'appointment_confirm':
-        return <CheckCircle className="h-5 w-5" />
-      default:
-        return <Bell className="h-5 w-5" />
-    }
-  }
+  const unreadCount = notifications.filter(n => !n.isRead).length
+  const appointmentCount = notifications.filter(n => n.type?.includes('appointment')).length
 
-  const getNotificationColor = (type) => {
-    switch (type) {
-      case 'appointment_cancel':
-        return 'bg-red-100 text-red-600'
-      case 'appointment_update':
-        return 'bg-amber-100 text-amber-600'
-      case 'appointment_confirm':
-        return 'bg-blue-100 text-blue-600'
-      default:
-        return 'bg-blue-100 text-blue-600'
+  const getNotificationVisual = (notif) => {
+    const type = notif.type || ""
+    const title = (notif.title || "").toLowerCase()
+    if (type === "appointment_cancel") {
+      return { icon: <XCircle size={18} strokeWidth={1.75} />, color: "#B91C1C", bg: "#FEF2F2", border: "#FECACA" }
     }
+    if (type === "appointment_update") {
+      return { icon: <CalendarCheck size={18} strokeWidth={1.75} />, color: "#B45309", bg: "#FFFBEB", border: "#FDE68A" }
+    }
+    if (type === "appointment_confirm" || type.includes("appointment")) {
+      return { icon: <CheckCircle size={18} strokeWidth={1.75} />, color: "#2855FF", bg: "#EEF4FF", border: "#D4E2FF" }
+    }
+    if (title.includes("payment") || type.includes("payment")) {
+      return { icon: <CreditCard size={18} strokeWidth={1.75} />, color: "#047857", bg: "#ECFDF5", border: "#A7F3D0" }
+    }
+    if (title.includes("report") || type.includes("report")) {
+      return { icon: <FileText size={18} strokeWidth={1.75} />, color: "#2855FF", bg: "#EEF4FF", border: "#D4E2FF" }
+    }
+    return { icon: <Bell size={18} strokeWidth={1.75} />, color: "#2855FF", bg: "#EEF4FF", border: "#D4E2FF" }
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Notifications</h1>
-          <p className="text-slate-500">Stay updated with your appointments and health updates.</p>
-        </div>
-        {notifications.some(n => !n.isRead) && (
-          <Button variant="outline" onClick={handleMarkAllAsRead}>
-            Mark All as Read
-          </Button>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+      {/* Header */}
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={2}
+        sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
+      >
+        <Box>
+          <Typography
+            component="h1"
+            sx={{
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: { xs: 22, sm: 26 },
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              color: "#0b1d3a",
+              lineHeight: 1.2,
+            }}
+          >
+            Notifications
+          </Typography>
+          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+            Stay updated with your appointments and health updates
+          </Typography>
+        </Box>
+
+        {unreadCount > 0 && (
+          <MuiButton
+            type="button"
+            variant="outlined"
+            onClick={handleMarkAllAsRead}
+            startIcon={<CheckCheck size={15} strokeWidth={1.85} />}
+            sx={{
+              height: 38,
+              px: 2,
+              borderRadius: "10px",
+              borderColor: "#DCE7F5",
+              bgcolor: "#FFFFFF",
+              color: "#0b1d3a",
+              fontSize: 13.5,
+              fontWeight: 500,
+              textTransform: "none",
+              alignSelf: { xs: "flex-start", sm: "auto" },
+              "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
+            }}
+          >
+            Mark all as read
+          </MuiButton>
         )}
-      </div>
+      </Stack>
 
-      {/* Filter Tabs */}
-      <div className="flex bg-slate-100 p-1 rounded-lg self-start">
-        <button
-          onClick={() => setFilter("all")}
-          className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${filter === "all" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
-        >
-          All ({notifications.length})
-        </button>
-        <button
-          onClick={() => setFilter("unread")}
-          className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${filter === "unread" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
-        >
-          Unread ({notifications.filter(n => !n.isRead).length})
-        </button>
-        <button
-          onClick={() => setFilter("appointment")}
-          className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${filter === "appointment" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
-        >
-          Appointments ({notifications.filter(n => n.type?.includes('appointment')).length})
-        </button>
-      </div>
-
-      {/* Notifications List */}
-      <div className="space-y-3">
-        {isLoading ? (
-          <div className="text-center py-12 text-slate-500">Loading notifications...</div>
-        ) : filteredNotifications.length > 0 ? (
-          filteredNotifications.map((notif) => (
-            <Card
-              key={notif._id}
-              className={`transition-all hover:shadow-md ${!notif.isRead ? 'border-blue-200 bg-blue-50/30' : ''}`}
+      {/* Compact Segmented Filter Bar */}
+      <Box
+        sx={{
+          display: "inline-flex",
+          p: 0.5,
+          borderRadius: "10px",
+          bgcolor: "#EEF3FA",
+          alignSelf: "flex-start",
+          flexWrap: "wrap",
+          gap: 0.25,
+        }}
+      >
+        {[
+          { id: "all", label: "All", count: notifications.length },
+          { id: "unread", label: "Unread", count: unreadCount },
+          { id: "appointment", label: "Appointments", count: appointmentCount },
+        ].map((tab) => {
+          const isSelected = filter === tab.id
+          return (
+            <MuiButton
+              key={tab.id}
+              type="button"
+              size="small"
+              onClick={() => setFilter(tab.id)}
+              sx={{
+                px: 1.75,
+                py: 0.65,
+                borderRadius: "8px",
+                fontSize: 13.5,
+                fontWeight: isSelected ? 600 : 500,
+                textTransform: "none",
+                color: isSelected ? "#0b1d3a" : "#5B6B8A",
+                bgcolor: isSelected ? "#FFFFFF" : "transparent",
+                boxShadow: isSelected ? "0 1px 3px rgba(11,29,58,0.08)" : "none",
+                "&:hover": {
+                  bgcolor: isSelected ? "#FFFFFF" : "rgba(255,255,255,0.5)",
+                  color: "#0b1d3a",
+                },
+              }}
             >
-              <CardContent className="p-5">
-                <div className="flex items-start gap-4">
-                  <div className={`p-3 rounded-full ${getNotificationColor(notif.type)}`}>
-                    {getNotificationIcon(notif.type)}
-                  </div>
+              {tab.label}
+              <Box
+                component="span"
+                sx={{
+                  ml: 0.75,
+                  fontSize: 12,
+                  fontWeight: 500,
+                  color: isSelected ? "#2855FF" : "#898D94",
+                  fontVariantNumeric: "tabular-nums",
+                }}
+              >
+                {tab.count}
+              </Box>
+            </MuiButton>
+          )
+        })}
+      </Box>
 
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-3 mb-1">
-                      <h3 className="font-semibold text-slate-900">{notif.title}</h3>
-                      {!notif.isRead && (
-                        <Badge variant="teal" className="text-xs flex-shrink-0">New</Badge>
-                      )}
-                    </div>
-                    <p className="text-sm text-slate-600 mb-2">{notif.message}</p>
-                    <div className="flex items-center gap-4 text-xs text-slate-400">
-                      <span>{new Date(notif.createdAt).toLocaleString()}</span>
-                      {notif.type?.includes('appointment') && (
-                        <Link href="/patient/appointments" className="text-blue-600 hover:underline font-medium">
-                          View Appointments →
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-
-                  {!notif.isRead && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => handleMarkAsRead(notif._id)}
-                      className="flex-shrink-0"
-                    >
-                      Mark Read
-                    </Button>
-                  )}
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => handleDelete(notif._id)}
-                    className="flex-shrink-0"
+      {/* Notifications Feed */}
+      {isLoading ? (
+        <Box sx={{ py: 8, textAlign: "center" }}>
+          <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent mb-3" />
+          <Typography sx={{ fontSize: 14, color: "#5B6B8A" }}>Loading notifications...</Typography>
+        </Box>
+      ) : filteredNotifications.length > 0 ? (
+        <Paper
+          elevation={0}
+          sx={{
+            borderRadius: "16px",
+            border: "1px solid #DCE7F5",
+            bgcolor: "#FFFFFF",
+            overflow: "hidden",
+          }}
+        >
+          {filteredNotifications.map((notif, idx) => {
+            const visual = getNotificationVisual(notif)
+            const isUnread = !notif.isRead
+            return (
+              <Box key={notif._id}>
+                {idx > 0 && <Divider sx={{ borderColor: "#EEF3FA" }} />}
+                <motion.div
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: 22 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.36, delay: Math.min(idx * 0.045, 0.25), ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <Box
+                    sx={{
+                      px: { xs: 2, sm: 3 },
+                      py: { xs: 2, sm: 2.25 },
+                      bgcolor: isUnread ? "#F8FAFF" : "#FFFFFF",
+                      borderLeft: isUnread ? "3px solid #2855FF" : "3px solid transparent",
+                      transition: "background-color 160ms ease",
+                      "&:hover": {
+                        bgcolor: isUnread ? "#F2F6FF" : "#FAFCFF",
+                      },
+                    }}
                   >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ))
-        ) : (
-          <div className="text-center py-12 bg-white border border-slate-200 rounded-xl border-dashed">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 mb-4">
-              <Bell className="h-6 w-6 text-slate-400" />
-            </div>
-            <h3 className="text-lg font-medium text-slate-900">No notifications</h3>
-            <p className="text-slate-500 mt-1">You're all caught up!</p>
-          </div>
-        )}
-      </div>
-    </div>
+                    <Stack direction="row" spacing={2} sx={{ alignItems: "flex-start" }}>
+                      <Box
+                        sx={{
+                          width: 40,
+                          height: 40,
+                          borderRadius: "11px",
+                          bgcolor: visual.bg,
+                          border: `1px solid ${visual.border}`,
+                          color: visual.color,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          flexShrink: 0,
+                          mt: 0.25,
+                        }}
+                      >
+                        {visual.icon}
+                      </Box>
+
+                      <Box sx={{ flex: 1, minWidth: 0 }}>
+                        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                          {isUnread && (
+                            <Box
+                              aria-label="Unread"
+                              sx={{
+                                width: 7,
+                                height: 7,
+                                borderRadius: "9999px",
+                                bgcolor: "#2855FF",
+                                flexShrink: 0,
+                              }}
+                            />
+                          )}
+                          <Typography
+                            sx={{
+                              fontSize: 15,
+                              fontWeight: isUnread ? 600 : 500,
+                              color: "#0b1d3a",
+                              lineHeight: 1.35,
+                            }}
+                          >
+                            {notif.title}
+                          </Typography>
+                        </Stack>
+
+                        <Typography sx={{ fontSize: 13.5, color: "#475569", mt: 0.5, lineHeight: 1.5 }}>
+                          {notif.message}
+                        </Typography>
+
+                        <Stack direction="row" spacing={2} sx={{ alignItems: "center", mt: 1, flexWrap: "wrap", rowGap: 0.5 }}>
+                          <Typography sx={{ fontSize: 12, color: "#898D94", fontVariantNumeric: "tabular-nums" }}>
+                            {new Date(notif.createdAt).toLocaleString()}
+                          </Typography>
+                          {notif.type?.includes("appointment") && (
+                            <Link
+                              href="/patient/appointments"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[#2855FF] hover:underline"
+                            >
+                              View appointments
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </Link>
+                          )}
+                        </Stack>
+                      </Box>
+
+                      <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", flexShrink: 0 }}>
+                        {isUnread && (
+                          <Tooltip title="Mark as read">
+                            <IconButton
+                              size="small"
+                              aria-label="Mark as read"
+                              onClick={() => handleMarkAsRead(notif._id)}
+                              sx={{
+                                width: 32,
+                                height: 32,
+                                borderRadius: "8px",
+                                color: "#2855FF",
+                                bgcolor: "#EEF4FF",
+                                "&:hover": { bgcolor: "#2855FF", color: "#FFFFFF" },
+                              }}
+                            >
+                              <Check size={15} strokeWidth={2} />
+                            </IconButton>
+                          </Tooltip>
+                        )}
+                        <Tooltip title="Delete notification">
+                          <IconButton
+                            size="small"
+                            aria-label="Delete notification"
+                            onClick={() => handleDelete(notif._id)}
+                            sx={{
+                              width: 32,
+                              height: 32,
+                              borderRadius: "8px",
+                              color: "#898D94",
+                              "&:hover": { bgcolor: "#FEF2F2", color: "#B91C1C" },
+                            }}
+                          >
+                            <Trash2 size={15} strokeWidth={1.85} />
+                          </IconButton>
+                        </Tooltip>
+                      </Stack>
+                    </Stack>
+                  </Box>
+                </motion.div>
+              </Box>
+            )
+          })}
+        </Paper>
+      ) : (
+        <Paper
+          elevation={0}
+          sx={{
+            textAlign: "center",
+            py: 8,
+            px: 3,
+            bgcolor: "#FFFFFF",
+            border: "1px dashed #DCE7F5",
+            borderRadius: "16px",
+          }}
+        >
+          <Box
+            sx={{
+              display: "inline-flex",
+              width: 48,
+              height: 48,
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: "12px",
+              bgcolor: "#F8FAFF",
+              border: "1px solid #EEF3FA",
+              mb: 1.75,
+            }}
+          >
+            <Bell size={22} strokeWidth={1.75} color="#898D94" />
+          </Box>
+          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0b1d3a" }}>
+            No notifications
+          </Typography>
+          <Typography sx={{ fontSize: 13.5, color: "#5B6B8A", mt: 0.5 }}>
+            You&apos;re all caught up
+          </Typography>
+        </Paper>
+      )}
+    </Box>
   )
 }
