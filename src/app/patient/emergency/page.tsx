@@ -12,6 +12,7 @@ import Switch from "@mui/material/Switch"
 import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
+import { useFlyingLaunch } from "@/components/ui/FlyingLaunchPlane"
 
 const formatClinicalList = (value: unknown, fallback = "None reported") => {
   if (Array.isArray(value)) {
@@ -26,6 +27,7 @@ const formatClinicalList = (value: unknown, fallback = "None reported") => {
 
 export default function EmergencySOS() {
   const prefersReducedMotion = useReducedMotion()
+  const { iconRef: sosIconRef, triggerLaunch: triggerSosLaunch, FlyingPlanePortal } = useFlyingLaunch()
   const [user, setUser] = useState<any>(null)
   const [isAlerting, setIsAlerting] = useState(false)
   const [hospitals, setHospitals] = useState<any[]>([])
@@ -92,6 +94,7 @@ export default function EmergencySOS() {
   }
 
   const handleEmergencyAlert = async () => {
+    triggerSosLaunch()
     if (!locationEnabled) {
       toast.error("Please enable Emergency Location Sharing first to send your live location.")
       return
@@ -411,7 +414,9 @@ export default function EmergencySOS() {
                 onClick={handleEmergencyAlert}
                 disabled={isAlerting || isToggling}
                 startIcon={
-                  isAlerting ? <Loader2 size={17} className="animate-spin" /> : <Navigation size={17} strokeWidth={2} />
+                  <span ref={sosIconRef} className="inline-flex items-center">
+                    {isAlerting ? <Loader2 size={17} className="animate-spin" /> : <Navigation size={17} strokeWidth={2} />}
+                  </span>
                 }
                 sx={{
                   height: 46,
@@ -768,6 +773,7 @@ export default function EmergencySOS() {
           </Box>
         </Paper>
       </motion.div>
+      <FlyingPlanePortal />
     </Box>
   )
 }

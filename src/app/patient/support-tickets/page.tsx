@@ -15,6 +15,7 @@ import Tooltip from "@mui/material/Tooltip"
 import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
+import { useFlyingLaunch } from "@/components/ui/FlyingLaunchPlane"
 
 const inputSx = {
   "& .MuiOutlinedInput-root": {
@@ -31,6 +32,7 @@ const inputSx = {
 
 export default function PatientSupportTickets() {
   const prefersReducedMotion = useReducedMotion()
+  const { iconRef: submitIconRef, triggerLaunch: triggerSubmitLaunch, FlyingPlanePortal } = useFlyingLaunch()
   const [tickets, setTickets] = useState<any[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -68,6 +70,7 @@ export default function PatientSupportTickets() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    triggerSubmitLaunch()
     setIsSubmitting(true)
     try {
       const res = await api.post("/support-tickets", formData)
@@ -374,7 +377,11 @@ export default function PatientSupportTickets() {
                       variant="contained"
                       disableElevation
                       disabled={isSubmitting}
-                      startIcon={<Send size={14.5} strokeWidth={2} />}
+                      startIcon={
+                        <span ref={submitIconRef} className="inline-flex items-center">
+                          <Send size={14.5} strokeWidth={2} />
+                        </span>
+                      }
                       sx={{
                         height: 38,
                         px: 2.5,
@@ -619,6 +626,7 @@ export default function PatientSupportTickets() {
           })}
         </Stack>
       )}
+      <FlyingPlanePortal />
     </Box>
   )
 }
