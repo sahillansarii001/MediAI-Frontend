@@ -2,26 +2,52 @@
 
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input, Label } from "@/components/ui/input"
-import { User, Mail, Phone, Calendar, Droplet, MapPin, Edit3, Upload, MoreVertical, Check, Shield, X, Camera, ShieldAlert, Clock } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { motion, useReducedMotion } from "framer-motion"
+import { User, Mail, Phone, Calendar, Droplet, MapPin, Edit3, Upload, Check, Shield, Camera, ShieldAlert, Clock } from "lucide-react"
+import Box from "@mui/material/Box"
+import Divider from "@mui/material/Divider"
+import MenuItem from "@mui/material/MenuItem"
+import MuiButton from "@mui/material/Button"
+import Paper from "@mui/material/Paper"
+import Select from "@mui/material/Select"
+import Stack from "@mui/material/Stack"
+import TextField from "@mui/material/TextField"
+import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
-import FaceScanner from "@/components/shared/FaceScanner"
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "http://localhost:5000"
 
+const fieldSx = (isEditing: boolean) => ({
+  "& .MuiOutlinedInput-root": {
+    borderRadius: "10px",
+    bgcolor: isEditing ? "#FFFFFF" : "#F8FAFF",
+    fontSize: 14,
+    color: "#0b1d3a",
+    "& fieldset": { borderColor: isEditing ? "#CBD5E1" : "#E2E8F0" },
+    "&:hover fieldset": { borderColor: isEditing ? "#2855FF" : "#E2E8F0" },
+    "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+    "&.Mui-disabled": {
+      bgcolor: "#F8FAFF",
+      WebkitTextFillColor: "#334155",
+    },
+    "& .MuiInputBase-input.Mui-disabled": {
+      WebkitTextFillColor: "#334155",
+      cursor: "default",
+    },
+  },
+})
+
 export default function ProfileSettings() {
+  const prefersReducedMotion = useReducedMotion()
   const [isLoading, setIsLoading] = useState(false)
   const [isUploading, setIsUploading] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
-  const [savedForm, setSavedForm] = useState(null)
-  const [avatarPreview, setAvatarPreview] = useState(null)
-  const fileInputRef = useRef(null)
+  const [savedForm, setSavedForm] = useState<any>(null)
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
-  const [userEmergencies, setUserEmergencies] = useState([])
+  const [userEmergencies, setUserEmergencies] = useState<any[]>([])
   const [isEmergenciesLoading, setIsEmergenciesLoading] = useState(false)
 
   const [form, setForm] = useState({
@@ -60,7 +86,6 @@ export default function ProfileSettings() {
             }
             setForm(initial)
             setSavedForm(initial)
-            // Load avatar
             if (u.avatar) {
               setAvatarPreview(
                 u.avatar.startsWith("http") ? u.avatar : `${BACKEND_URL}/uploads/${u.avatar}`
@@ -71,15 +96,15 @@ export default function ProfileSettings() {
           }
         }
       }
-    };
+    }
 
-    loadProfile();
-    window.addEventListener("profileUpdated", loadProfile);
+    loadProfile()
+    window.addEventListener("profileUpdated", loadProfile)
 
     const fetchEmergencies = async () => {
       setIsEmergenciesLoading(true)
       try {
-        const res = await api.get('/emergency/patient')
+        const res = await api.get("/emergency/patient")
         if (res.data.success) {
           setUserEmergencies(res.data.data)
         }
@@ -91,11 +116,11 @@ export default function ProfileSettings() {
     }
     fetchEmergencies()
 
-    return () => window.removeEventListener("profileUpdated", loadProfile);
+    return () => window.removeEventListener("profileUpdated", loadProfile)
   }, [])
 
-  const handleChange = (e) => {
-    setForm((prev) => ({ ...prev, [e.target.id]: e.target.value }))
+  const updateField = (key: keyof typeof form, value: string) => {
+    setForm((prev) => ({ ...prev, [key]: value }))
   }
 
   const handleDiscard = () => {
@@ -103,16 +128,14 @@ export default function ProfileSettings() {
     setIsEditing(false)
   }
 
-
   const handlePhotoClick = () => {
     fileInputRef.current?.click()
   }
 
-  const handleFileChange = async (e) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
 
-    // Validate type & size
     if (!file.type.startsWith("image/")) {
       toast.error("Please select an image file (JPG, PNG, etc.)")
       return
@@ -122,12 +145,10 @@ export default function ProfileSettings() {
       return
     }
 
-    // Instant local preview via FileReader
     const reader = new FileReader()
-    reader.onloadend = () => setAvatarPreview(reader.result)
+    reader.onloadend = () => setAvatarPreview((reader.result as string) || null)
     reader.readAsDataURL(file)
 
-    // Upload to backend
     try {
       setIsUploading(true)
       const formData = new FormData()
@@ -136,26 +157,21 @@ export default function ProfileSettings() {
         headers: { "Content-Type": "multipart/form-data" },
       })
       if (res.data.success) {
-        toast.success("Profile photo updated!")
-        // Persist avatar filename in session storage
+        toast.success("Profile photo updated")
         const stored = JSON.parse(sessionStorage.getItem("user") || "{}")
         const base = stored.user || stored
         base.avatar = res.data.data.avatar
         sessionStorage.setItem("user", JSON.stringify({ ...stored, ...base }))
-        // Trigger AuthContext update in real-time
         window.dispatchEvent(new CustomEvent("profileUpdated"))
-        // Update preview to the server URL
         setAvatarPreview(`${BACKEND_URL}/uploads/${res.data.data.avatar}`)
       }
-    } catch (err) {
+    } catch (err: any) {
       toast.error(err.response?.data?.message || "Failed to upload photo")
     } finally {
       setIsUploading(false)
-      // reset so same file can be selected again
       if (fileInputRef.current) fileInputRef.current.value = ""
     }
   }
-
 
   const handleSave = async () => {
     try {
@@ -175,36 +191,24 @@ export default function ProfileSettings() {
         },
       })
       if (res.data.success) {
-        toast.success("Profile updated successfully!")
+        toast.success("Profile updated successfully")
         setSavedForm({ ...form })
         const stored = JSON.parse(sessionStorage.getItem("user") || "{}")
         const base = stored.user || stored
         const updated = { ...base, ...res.data.data }
         sessionStorage.setItem("user", JSON.stringify(updated))
-        // Trigger AuthContext update in real-time
         window.dispatchEvent(new CustomEvent("profileUpdated"))
         setIsEditing(false)
       }
-    } catch (err) {
+    } catch (err: any) {
       toast.error(err.response?.data?.message || "Failed to update profile")
     } finally {
       setIsLoading(false)
     }
   }
 
-  const InfoRow = ({ icon: Icon, label, value }) => (
-    <div className="flex items-center justify-between py-2 border-b border-slate-50 last:border-0">
-      <div className="flex items-center gap-3 text-slate-500">
-        <Icon className="h-4 w-4" />
-        <span className="text-xs">{label}</span>
-      </div>
-      <span className="text-xs font-medium text-slate-900">{value || "—"}</span>
-    </div>
-  )
-
   return (
-    <div className="space-y-6 max-w-6xl mx-auto pb-10">
-      {/* Hidden file input */}
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3, pb: 5 }}>
       <input
         ref={fileInputRef}
         type="file"
@@ -213,281 +217,668 @@ export default function ProfileSettings() {
         onChange={handleFileChange}
       />
 
-      <div className="flex flex-col lg:flex-row gap-6">
+      {/* Header */}
+      <Box>
+        <Typography
+          component="h1"
+          sx={{
+            fontFamily: "var(--font-display), sans-serif",
+            fontSize: { xs: 22, sm: 26 },
+            fontWeight: 600,
+            letterSpacing: "-0.02em",
+            color: "#0b1d3a",
+            lineHeight: 1.2,
+          }}
+        >
+          Profile &amp; Settings
+        </Typography>
+        <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+          Manage your personal details, emergency contact, and security preferences
+        </Typography>
+      </Box>
 
+      {/* Main 2-Column Workspace */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", lg: "4fr 8fr" },
+          gap: 3,
+          alignItems: "start",
+        }}
+      >
+        {/* Left: Profile Summary Card */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Paper
+            elevation={0}
+            sx={{
+              borderRadius: "16px",
+              border: "1px solid #DCE7F5",
+              bgcolor: "#FFFFFF",
+              overflow: "hidden",
+            }}
+          >
+            <Box sx={{ height: 96, bgcolor: "#EEF4FF", borderBottom: "1px solid #D4E2FF" }} />
 
-        <div className="w-full lg:w-80 flex-shrink-0">
-          <Card className="overflow-hidden border-slate-200 shadow-sm h-full">
-            <div className="h-28 bg-blue-50 border-b border-blue-100"></div>
-
-            {/* Avatar with camera overlay */}
-            <div className="relative -mt-14 flex justify-center">
-              <div className="relative group">
-                <div className="h-28 w-28 rounded-full border-4 border-white bg-blue-100 flex items-center justify-center shadow-sm overflow-hidden">
+            <Box sx={{ position: "relative", mt: "-48px", display: "flex", justifyContent: "center" }}>
+              <Box className="relative group">
+                <Box
+                  sx={{
+                    width: 96,
+                    height: 96,
+                    borderRadius: "9999px",
+                    border: "4px solid #FFFFFF",
+                    bgcolor: "#EEF4FF",
+                    boxShadow: "0 6px 18px -6px rgba(11, 29, 58, 0.2)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    overflow: "hidden",
+                  }}
+                >
                   {avatarPreview ? (
                     <img src={avatarPreview} alt="Profile" className="h-full w-full object-cover" />
                   ) : (
-                    <User className="h-12 w-12 text-blue-600" />
+                    <User size={38} strokeWidth={1.75} color="#2855FF" />
                   )}
-                </div>
-                {/* Camera overlay on hover */}
+                </Box>
                 <button
+                  type="button"
+                  aria-label="Change profile photo"
                   onClick={handlePhotoClick}
                   disabled={isUploading}
-                  className="absolute inset-0 rounded-full bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                  className="absolute inset-0 rounded-full bg-[#0b1d3a]/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                 >
                   {isUploading ? (
                     <span className="h-5 w-5 rounded-full border-2 border-white border-t-transparent animate-spin" />
                   ) : (
-                    <Camera className="h-6 w-6 text-white" />
+                    <Camera className="h-5 w-5 text-white" />
                   )}
                 </button>
-              </div>
-            </div>
+              </Box>
+            </Box>
 
-            <CardContent className="pt-4 text-center pb-6 px-6">
-              <div className="flex items-center justify-center gap-2 mb-1">
-                <h2 className="text-xl font-bold text-slate-900">{form.fullName || "Patient"}</h2>
-                <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold text-blue-800 uppercase tracking-wide">
+            <Box sx={{ px: 3, pt: 2, pb: 3, textAlign: "center" }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "center" }}>
+                <Typography sx={{ fontSize: 19, fontWeight: 600, color: "#0b1d3a", letterSpacing: "-0.015em" }}>
+                  {form.fullName || "Patient"}
+                </Typography>
+                <Box
+                  sx={{
+                    px: 1.1,
+                    py: 0.3,
+                    borderRadius: "999px",
+                    bgcolor: "#EEF4FF",
+                    border: "1px solid #D4E2FF",
+                    color: "#1E44D9",
+                    fontSize: 11,
+                    fontWeight: 600,
+                  }}
+                >
                   Patient
-                </span>
-              </div>
+                </Box>
+              </Stack>
 
-              <div className="flex items-center justify-center gap-1.5 mt-2 text-sm text-slate-500">
-                <div className="h-2 w-2 rounded-full bg-blue-500"></div>
-                Online
-              </div>
+              <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", justifyContent: "center", mt: 0.75 }}>
+                <Box sx={{ width: 7, height: 7, borderRadius: "9999px", bgcolor: "#10B981" }} />
+                <Typography sx={{ fontSize: 12.5, fontWeight: 500, color: "#047857" }}>
+                  Active session
+                </Typography>
+              </Stack>
 
-              <div className="mt-8 space-y-1 text-sm text-left">
-                <InfoRow icon={Mail} label="Email" value={form.email} />
-                <InfoRow icon={Phone} label="Phone" value={form.phone} />
-                <InfoRow icon={Calendar} label="Date of Birth" value={form.dob} />
-                <InfoRow icon={Droplet} label="Blood Group" value={form.bloodGroup} />
-                <InfoRow icon={MapPin} label="Address" value={form.address} />
-              </div>
+              <Divider sx={{ borderColor: "#EEF3FA", my: 2.5 }} />
 
-              <Link href="/patient/profile/security" className="block w-full mt-8">
-                <Button variant="outline" className="w-full border-slate-200 text-slate-600 hover:bg-slate-50">
-                  <Shield className="mr-2 h-4 w-4" /> Security Settings
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
-        </div>
-
-
-        <div className="flex-1 space-y-6">
-          <Card className="border-slate-200 shadow-sm">
-            <CardHeader className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-slate-50">
-              <div>
-                <CardTitle className="text-xl text-slate-900">Personal Information</CardTitle>
-                <CardDescription className="text-slate-500">
-                  {isEditing ? "Make changes and click Save Changes." : "Update your personal details."}
-                </CardDescription>
-              </div>
-              <div className="flex items-center gap-2">
-                {!isEditing ? (
-                  <>
-                    <Button
-                      variant="outline"
-                      onClick={handlePhotoClick}
-                      disabled={isUploading}
-                      className="text-blue-700 border-blue-200 bg-blue-50 hover:bg-blue-100 shadow-sm transition-colors"
+              <Stack spacing={1.5} sx={{ textAlign: "left" }}>
+                {[
+                  { icon: Mail, label: "Email", value: form.email },
+                  { icon: Phone, label: "Phone", value: form.phone },
+                  { icon: Calendar, label: "Date of birth", value: form.dob },
+                  { icon: Droplet, label: "Blood group", value: form.bloodGroup },
+                  { icon: MapPin, label: "Address", value: form.address },
+                ].map(({ icon: Icon, label, value }) => (
+                  <Stack key={label} direction="row" spacing={1.5} sx={{ alignItems: "center", justifyContent: "space-between" }}>
+                    <Stack direction="row" spacing={1} sx={{ alignItems: "center", color: "#64748B", flexShrink: 0 }}>
+                      <Icon size={14.5} strokeWidth={1.75} />
+                      <Typography sx={{ fontSize: 12.5, color: "#64748B" }}>{label}</Typography>
+                    </Stack>
+                    <Typography
+                      sx={{
+                        fontSize: 12.5,
+                        fontWeight: 500,
+                        color: "#0b1d3a",
+                        textAlign: "right",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                        fontVariantNumeric: "tabular-nums",
+                      }}
                     >
-                      {isUploading ? (
-                        <span className="flex items-center gap-2">
-                          <span className="h-3.5 w-3.5 rounded-full border-2 border-blue-600 border-t-transparent animate-spin" />
-                          Uploading...
-                        </span>
-                      ) : (
-                        <><Upload className="mr-2 h-4 w-4" /> Change Photo</>
-                      )}
-                    </Button>
-                    <Button
-                      onClick={() => setIsEditing(true)}
-                      className="bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-sm"
-                    >
-                      <Edit3 className="mr-2 h-4 w-4" /> Edit Profile
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <Button
-                      variant="outline"
-                      onClick={handleDiscard}
-                      className="border-slate-200 text-slate-600 hover:bg-slate-50 shadow-sm"
-                    >
-                      Discard
-                    </Button>
-                    <Button
-                      onClick={handleSave}
-                      disabled={isLoading}
-                      className="bg-blue-600 hover:bg-blue-700 text-white shadow-sm font-medium"
-                    >
-                      {isLoading ? "Saving..." : "Save Changes"}
-                    </Button>
-                  </>
-                )}
-              </div>
-            </CardHeader>
+                      {value || "—"}
+                    </Typography>
+                  </Stack>
+                ))}
+              </Stack>
 
-            <CardContent className="space-y-8 pt-8">
-              <div className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
-                <div className="space-y-2">
-                  <Label htmlFor="fullName" className="text-slate-700 font-medium text-sm">Full Name</Label>
-                  <Input id="fullName" value={form.fullName} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="text-slate-700 font-medium text-sm">Email Address</Label>
-                  <Input id="email" type="email" value={form.email} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-slate-700 font-medium text-sm">Phone Number</Label>
-                  <Input id="phone" type="tel" value={form.phone} onChange={handleChange} disabled={!isEditing} placeholder="+92 312 3456789" className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="dob" className="text-slate-700 font-medium text-sm">Date of Birth</Label>
-                  <Input id="dob" value={form.dob} onChange={handleChange} disabled={!isEditing} placeholder="DD/MM/YYYY" className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="sex" className="text-slate-700 font-medium text-sm">Gender</Label>
-                  <select
-                    id="sex"
-                    value={form.sex}
-                    onChange={handleChange}
-                    disabled={!isEditing}
-                    className="flex h-10 w-full rounded-md border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-slate-900 disabled:text-slate-600 disabled:cursor-default focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:border-blue-500 transition-colors"
-                  >
-                    <option value="">Select gender</option>
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="bloodGroup" className="text-slate-700 font-medium text-sm">Blood Group</Label>
-                  <select
-                    id="bloodGroup"
-                    value={form.bloodGroup}
-                    onChange={handleChange}
-                    disabled={!isEditing}
-                    className="flex h-10 w-full rounded-md border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-slate-900 disabled:text-slate-600 disabled:cursor-default focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:border-blue-500 transition-colors"
-                  >
-                    <option value="">Select blood group</option>
-                    {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map(g => (
-                      <option key={g} value={g}>{g}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="address" className="text-slate-700 font-medium text-sm">Address</Label>
-                  <Input id="address" value={form.address} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
-                </div>
-              </div>
+              <MuiButton
+                component={Link}
+                href="/patient/profile/security"
+                fullWidth
+                variant="outlined"
+                startIcon={<Shield size={15} strokeWidth={1.85} />}
+                sx={{
+                  mt: 3,
+                  height: 38,
+                  borderRadius: "10px",
+                  borderColor: "#DCE7F5",
+                  color: "#0b1d3a",
+                  bgcolor: "#FFFFFF",
+                  fontSize: 13,
+                  fontWeight: 500,
+                  textTransform: "none",
+                  "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
+                }}
+              >
+                Security Settings
+              </MuiButton>
+            </Box>
+          </Paper>
+        </motion.div>
 
-              {/* Emergency Contact */}
-              <div className="p-6 bg-slate-50/80 rounded-xl border border-slate-100/60 shadow-sm mt-4">
-                <h3 className="text-sm font-semibold text-blue-700 mb-4 tracking-wide">Emergency Contact</h3>
-                <div className="grid sm:grid-cols-3 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="emergencyName" className="text-slate-600 text-xs font-medium">Contact Name</Label>
-                    <Input id="emergencyName" value={form.emergencyName} onChange={handleChange} disabled={!isEditing} className="bg-white border-slate-200 text-sm h-9 disabled:text-slate-600 disabled:cursor-default" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="emergencyPhone" className="text-slate-600 text-xs font-medium">Phone Number</Label>
-                    <Input id="emergencyPhone" value={form.emergencyPhone} onChange={handleChange} disabled={!isEditing} className="bg-white border-slate-200 text-sm h-9 disabled:text-slate-600 disabled:cursor-default" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="emergencyRelation" className="text-slate-600 text-xs font-medium">Relationship</Label>
-                    <Input id="emergencyRelation" value={form.emergencyRelation} onChange={handleChange} disabled={!isEditing} className="bg-white border-slate-200 text-sm h-9 disabled:text-slate-600 disabled:cursor-default" />
-                  </div>
-                </div>
-              </div>
+        {/* Right: Personal Information & Emergency History */}
+        <Stack spacing={3}>
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Paper
+              elevation={0}
+              sx={{
+                borderRadius: "16px",
+                border: "1px solid #DCE7F5",
+                bgcolor: "#FFFFFF",
+                overflow: "hidden",
+              }}
+            >
+              <Box sx={{ px: 3, py: 2.25, borderBottom: "1px solid #EEF3FA" }}>
+                <Stack
+                  direction={{ xs: "column", sm: "row" }}
+                  spacing={2}
+                  sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
+                >
+                  <Box>
+                    <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0b1d3a" }}>
+                      Personal information
+                    </Typography>
+                    <Typography sx={{ fontSize: 13, color: "#5B6B8A", mt: 0.25 }}>
+                      {isEditing ? "Make changes below and click Save Changes" : "Your verified contact and clinical profile details"}
+                    </Typography>
+                  </Box>
 
-              {/* Save / Discard */}
-              {isEditing && (
-                <div className="pt-2 flex items-center justify-end gap-3">
-                  <Button variant="outline" onClick={handleDiscard} className="border-slate-200 text-slate-600 hover:bg-slate-50">
-                    Discard
-                  </Button>
-                  <Button
-                    onClick={handleSave}
-                    disabled={isLoading}
-                    className="bg-blue-600 hover:bg-blue-700 px-8 text-white shadow-sm transition-all h-10"
-                  >
-                    {isLoading ? (
-                      <span className="flex items-center gap-2">
-                        <span className="h-3.5 w-3.5 rounded-full border-2 border-white border-t-transparent animate-spin" />
-                        Saving...
-                      </span>
+                  <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", flexShrink: 0 }}>
+                    {!isEditing ? (
+                      <>
+                        <MuiButton
+                          type="button"
+                          variant="outlined"
+                          disabled={isUploading}
+                          onClick={handlePhotoClick}
+                          startIcon={<Upload size={14.5} strokeWidth={1.85} />}
+                          sx={{
+                            height: 36,
+                            px: 1.75,
+                            borderRadius: "9px",
+                            borderColor: "#DCE7F5",
+                            color: "#0b1d3a",
+                            bgcolor: "#FFFFFF",
+                            fontSize: 13,
+                            fontWeight: 500,
+                            textTransform: "none",
+                            "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
+                          }}
+                        >
+                          {isUploading ? "Uploading..." : "Change photo"}
+                        </MuiButton>
+                        <MuiButton
+                          type="button"
+                          variant="contained"
+                          disableElevation
+                          onClick={() => setIsEditing(true)}
+                          startIcon={<Edit3 size={14.5} strokeWidth={1.85} />}
+                          sx={{
+                            height: 36,
+                            px: 2,
+                            borderRadius: "9px",
+                            bgcolor: "#2855FF",
+                            color: "#FFFFFF",
+                            fontSize: 13,
+                            fontWeight: 500,
+                            textTransform: "none",
+                            "&:hover": { bgcolor: "#1E44D9" },
+                          }}
+                        >
+                          Edit profile
+                        </MuiButton>
+                      </>
                     ) : (
-                      <><Check className="mr-2 h-4 w-4" /> Save Changes</>
+                      <>
+                        <MuiButton
+                          type="button"
+                          variant="outlined"
+                          onClick={handleDiscard}
+                          sx={{
+                            height: 36,
+                            px: 1.75,
+                            borderRadius: "9px",
+                            borderColor: "#DCE7F5",
+                            color: "#475569",
+                            fontSize: 13,
+                            fontWeight: 500,
+                            textTransform: "none",
+                            "&:hover": { borderColor: "#CBD5E1", bgcolor: "#F8FAFC" },
+                          }}
+                        >
+                          Discard
+                        </MuiButton>
+                        <MuiButton
+                          type="button"
+                          variant="contained"
+                          disableElevation
+                          disabled={isLoading}
+                          onClick={handleSave}
+                          startIcon={<Check size={14.5} strokeWidth={2} />}
+                          sx={{
+                            height: 36,
+                            px: 2,
+                            borderRadius: "9px",
+                            bgcolor: "#2855FF",
+                            color: "#FFFFFF",
+                            fontSize: 13,
+                            fontWeight: 500,
+                            textTransform: "none",
+                            "&:hover": { bgcolor: "#1E44D9" },
+                          }}
+                        >
+                          {isLoading ? "Saving..." : "Save changes"}
+                        </MuiButton>
+                      </>
                     )}
-                  </Button>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+                  </Stack>
+                </Stack>
+              </Box>
 
+              <Box sx={{ p: 3 }}>
+                <Box
+                  sx={{
+                    display: "grid",
+                    gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" },
+                    gap: 2.5,
+                  }}
+                >
+                  <Box>
+                    <Typography component="label" htmlFor="fullName" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                      Full name
+                    </Typography>
+                    <TextField
+                      id="fullName"
+                      fullWidth
+                      size="small"
+                      value={form.fullName}
+                      onChange={(e) => updateField("fullName", e.target.value)}
+                      disabled={!isEditing}
+                      sx={fieldSx(isEditing)}
+                    />
+                  </Box>
+
+                  <Box>
+                    <Typography component="label" htmlFor="email" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                      Email address
+                    </Typography>
+                    <TextField
+                      id="email"
+                      type="email"
+                      fullWidth
+                      size="small"
+                      value={form.email}
+                      onChange={(e) => updateField("email", e.target.value)}
+                      disabled={!isEditing}
+                      sx={fieldSx(isEditing)}
+                    />
+                  </Box>
+
+                  <Box>
+                    <Typography component="label" htmlFor="phone" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                      Phone number
+                    </Typography>
+                    <TextField
+                      id="phone"
+                      type="tel"
+                      fullWidth
+                      size="small"
+                      placeholder="+92 312 3456789"
+                      value={form.phone}
+                      onChange={(e) => updateField("phone", e.target.value)}
+                      disabled={!isEditing}
+                      sx={fieldSx(isEditing)}
+                    />
+                  </Box>
+
+                  <Box>
+                    <Typography component="label" htmlFor="dob" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                      Date of birth
+                    </Typography>
+                    <TextField
+                      id="dob"
+                      fullWidth
+                      size="small"
+                      placeholder="DD/MM/YYYY"
+                      value={form.dob}
+                      onChange={(e) => updateField("dob", e.target.value)}
+                      disabled={!isEditing}
+                      sx={fieldSx(isEditing)}
+                    />
+                  </Box>
+
+                  <Box>
+                    <Typography sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                      Gender
+                    </Typography>
+                    <Select
+                      fullWidth
+                      size="small"
+                      displayEmpty
+                      value={form.sex}
+                      onChange={(e) => updateField("sex", e.target.value)}
+                      disabled={!isEditing}
+                      sx={{
+                        borderRadius: "10px",
+                        bgcolor: isEditing ? "#FFFFFF" : "#F8FAFF",
+                        fontSize: 14,
+                        "& .MuiOutlinedInput-notchedOutline": { borderColor: isEditing ? "#CBD5E1" : "#E2E8F0" },
+                        "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                      }}
+                    >
+                      <MenuItem value="" sx={{ fontSize: 14 }}>Select gender</MenuItem>
+                      <MenuItem value="male" sx={{ fontSize: 14 }}>Male</MenuItem>
+                      <MenuItem value="female" sx={{ fontSize: 14 }}>Female</MenuItem>
+                      <MenuItem value="other" sx={{ fontSize: 14 }}>Other</MenuItem>
+                    </Select>
+                  </Box>
+
+                  <Box>
+                    <Typography sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                      Blood group
+                    </Typography>
+                    <Select
+                      fullWidth
+                      size="small"
+                      displayEmpty
+                      value={form.bloodGroup}
+                      onChange={(e) => updateField("bloodGroup", e.target.value)}
+                      disabled={!isEditing}
+                      sx={{
+                        borderRadius: "10px",
+                        bgcolor: isEditing ? "#FFFFFF" : "#F8FAFF",
+                        fontSize: 14,
+                        "& .MuiOutlinedInput-notchedOutline": { borderColor: isEditing ? "#CBD5E1" : "#E2E8F0" },
+                        "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                      }}
+                    >
+                      <MenuItem value="" sx={{ fontSize: 14 }}>Select blood group</MenuItem>
+                      {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((g) => (
+                        <MenuItem key={g} value={g} sx={{ fontSize: 14 }}>{g}</MenuItem>
+                      ))}
+                    </Select>
+                  </Box>
+
+                  <Box sx={{ gridColumn: { sm: "span 2" } }}>
+                    <Typography component="label" htmlFor="address" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                      Address
+                    </Typography>
+                    <TextField
+                      id="address"
+                      fullWidth
+                      size="small"
+                      placeholder="Enter your residential address"
+                      value={form.address}
+                      onChange={(e) => updateField("address", e.target.value)}
+                      disabled={!isEditing}
+                      sx={fieldSx(isEditing)}
+                    />
+                  </Box>
+                </Box>
+
+                {/* Emergency Contact */}
+                <Paper
+                  elevation={0}
+                  sx={{
+                    mt: 3,
+                    p: 2.5,
+                    borderRadius: "12px",
+                    bgcolor: "#F8FAFF",
+                    border: "1px solid #DCE7F5",
+                  }}
+                >
+                  <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#1E44D9", mb: 2 }}>
+                    Emergency contact
+                  </Typography>
+                  <Box
+                    sx={{
+                      display: "grid",
+                      gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" },
+                      gap: 2,
+                    }}
+                  >
+                    <Box>
+                      <Typography component="label" htmlFor="emergencyName" sx={{ display: "block", fontSize: 12, fontWeight: 500, color: "#475569", mb: 0.65 }}>
+                        Contact name
+                      </Typography>
+                      <TextField
+                        id="emergencyName"
+                        fullWidth
+                        size="small"
+                        value={form.emergencyName}
+                        onChange={(e) => updateField("emergencyName", e.target.value)}
+                        disabled={!isEditing}
+                        sx={fieldSx(isEditing)}
+                      />
+                    </Box>
+
+                    <Box>
+                      <Typography component="label" htmlFor="emergencyPhone" sx={{ display: "block", fontSize: 12, fontWeight: 500, color: "#475569", mb: 0.65 }}>
+                        Phone number
+                      </Typography>
+                      <TextField
+                        id="emergencyPhone"
+                        fullWidth
+                        size="small"
+                        value={form.emergencyPhone}
+                        onChange={(e) => updateField("emergencyPhone", e.target.value)}
+                        disabled={!isEditing}
+                        sx={fieldSx(isEditing)}
+                      />
+                    </Box>
+
+                    <Box>
+                      <Typography component="label" htmlFor="emergencyRelation" sx={{ display: "block", fontSize: 12, fontWeight: 500, color: "#475569", mb: 0.65 }}>
+                        Relationship
+                      </Typography>
+                      <TextField
+                        id="emergencyRelation"
+                        fullWidth
+                        size="small"
+                        placeholder="e.g. Father, Spouse"
+                        value={form.emergencyRelation}
+                        onChange={(e) => updateField("emergencyRelation", e.target.value)}
+                        disabled={!isEditing}
+                        sx={fieldSx(isEditing)}
+                      />
+                    </Box>
+                  </Box>
+                </Paper>
+              </Box>
+            </Paper>
+          </motion.div>
 
           {/* Emergency History Card */}
-          <Card className="border-slate-200 shadow-sm">
-            <CardHeader className="border-b border-slate-50">
-              <CardTitle className="text-xl text-slate-900 flex items-center gap-2">
-                <ShieldAlert className="h-5 w-5 text-red-500" /> Emergency History
-              </CardTitle>
-              <CardDescription className="text-slate-500">Your past SOS alerts and their statuses.</CardDescription>
-            </CardHeader>
-            <CardContent className="pt-6">
-              {isEmergenciesLoading ? (
-                <p className="text-slate-500 py-2">Loading emergency history...</p>
-              ) : userEmergencies.length === 0 ? (
-                <p className="text-slate-500 py-2">No emergency history found.</p>
-              ) : (
-                <div className="space-y-6">
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
-                      <p className="text-xs text-slate-500 mb-1 font-medium">Total SOS Raised</p>
-                      <p className="text-2xl font-bold text-slate-900">{userEmergencies.length}</p>
-                    </div>
-                    <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
-                      <p className="text-xs text-blue-600 mb-1 font-medium">Resolved</p>
-                      <p className="text-2xl font-bold text-blue-700">{userEmergencies.filter(e => e.status === 'resolved').length}</p>
-                    </div>
-                    <div className="bg-amber-50 p-4 rounded-xl border border-amber-100">
-                      <p className="text-xs text-amber-600 mb-1 font-medium">Pending/Active</p>
-                      <p className="text-2xl font-bold text-amber-700">{userEmergencies.filter(e => e.status !== 'resolved').length}</p>
-                    </div>
-                    <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
-                      <p className="text-xs text-blue-600 mb-1 font-medium">Last Emergency</p>
-                      <p className="text-sm font-bold text-blue-700 mt-2">{new Date(userEmergencies[0].createdAt).toLocaleDateString()}</p>
-                    </div>
-                  </div>
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Paper
+              elevation={0}
+              sx={{
+                borderRadius: "16px",
+                border: "1px solid #DCE7F5",
+                bgcolor: "#FFFFFF",
+                overflow: "hidden",
+              }}
+            >
+              <Box sx={{ px: 3, py: 2, bgcolor: "#F8FAFF", borderBottom: "1px solid #EEF3FA" }}>
+                <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+                  <ShieldAlert size={18} strokeWidth={1.85} color="#B91C1C" />
+                  <Box>
+                    <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0b1d3a" }}>
+                      Emergency history
+                    </Typography>
+                    <Typography sx={{ fontSize: 12.5, color: "#5B6B8A" }}>
+                      Your past SOS alerts and resolution statuses
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Box>
 
-                  <div className="space-y-3 max-h-[300px] overflow-y-auto pr-2">
-                    {userEmergencies.map(e => (
-                      <div key={e._id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-slate-200 rounded-xl bg-white hover:bg-slate-50 transition-colors gap-4">
-                        <div>
-                          <div className="flex items-center gap-2 mb-2">
-                            <Badge variant={e.status === 'resolved' ? 'success' : 'warning'}>{e.status}</Badge>
-                            <Badge variant={e.riskLevel === 'Critical' ? 'destructive' : 'default'} className={e.riskLevel === 'Critical' ? 'bg-red-500' : ''}>{e.riskLevel} Risk</Badge>
-                          </div>
-                          <p className="text-sm font-medium text-slate-900">{e.symptoms}</p>
-                        </div>
-                        <div className="sm:text-right text-xs text-slate-500 flex flex-row sm:flex-col items-center sm:items-end gap-2 sm:gap-1">
-                          <p className="flex items-center justify-end gap-1"><Clock className="h-3.5 w-3.5" /> {new Date(e.createdAt).toLocaleDateString()}</p>
-                          <p>{new Date(e.createdAt).toLocaleTimeString()}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
+              <Box sx={{ p: 3 }}>
+                {isEmergenciesLoading ? (
+                  <Typography sx={{ fontSize: 13.5, color: "#64748B" }}>Loading emergency history...</Typography>
+                ) : userEmergencies.length === 0 ? (
+                  <Typography sx={{ fontSize: 13.5, color: "#64748B" }}>No emergency history found.</Typography>
+                ) : (
+                  <Stack spacing={2.5}>
+                    <Box
+                      sx={{
+                        display: "grid",
+                        gridTemplateColumns: { xs: "repeat(2, 1fr)", md: "repeat(4, 1fr)" },
+                        gap: 1.5,
+                      }}
+                    >
+                      {[
+                        { label: "Total SOS", value: userEmergencies.length, color: "#0b1d3a" },
+                        { label: "Resolved", value: userEmergencies.filter((e) => e.status === "resolved").length, color: "#047857" },
+                        { label: "Pending", value: userEmergencies.filter((e) => e.status !== "resolved").length, color: "#B45309" },
+                        { label: "Last alert", value: new Date(userEmergencies[0].createdAt).toLocaleDateString(), color: "#2855FF", small: true },
+                      ].map((stat) => (
+                        <Box
+                          key={stat.label}
+                          sx={{
+                            p: 1.75,
+                            borderRadius: "12px",
+                            bgcolor: "#F8FAFF",
+                            border: "1px solid #EEF3FA",
+                          }}
+                        >
+                          <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#64748B" }}>
+                            {stat.label}
+                          </Typography>
+                          <Typography
+                            sx={{
+                              fontSize: stat.small ? 15 : 22,
+                              fontWeight: 600,
+                              color: stat.color,
+                              mt: stat.small ? 1 : 0.25,
+                              fontVariantNumeric: "tabular-nums",
+                            }}
+                          >
+                            {stat.value}
+                          </Typography>
+                        </Box>
+                      ))}
+                    </Box>
 
-      </div>
-    </div>
+                    <Stack spacing={1.25} sx={{ maxHeight: 300, overflowY: "auto" }}>
+                      {userEmergencies.map((e) => (
+                        <Box
+                          key={e._id}
+                          sx={{
+                            p: 2,
+                            borderRadius: "12px",
+                            border: "1px solid #DCE7F5",
+                            bgcolor: "#FFFFFF",
+                            display: "flex",
+                            flexDirection: { xs: "column", sm: "row" },
+                            alignItems: { sm: "center" },
+                            justifyContent: "space-between",
+                            gap: 1.5,
+                          }}
+                        >
+                          <Box>
+                            <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.75 }}>
+                              <Box
+                                sx={{
+                                  px: 1.1,
+                                  py: 0.3,
+                                  borderRadius: "999px",
+                                  bgcolor: e.status === "resolved" ? "#ECFDF5" : "#FFFBEB",
+                                  border: "1px solid",
+                                  borderColor: e.status === "resolved" ? "#A7F3D0" : "#FDE68A",
+                                  color: e.status === "resolved" ? "#047857" : "#B45309",
+                                  fontSize: 11.5,
+                                  fontWeight: 600,
+                                  textTransform: "capitalize",
+                                }}
+                              >
+                                {e.status}
+                              </Box>
+                              <Box
+                                sx={{
+                                  px: 1.1,
+                                  py: 0.3,
+                                  borderRadius: "999px",
+                                  bgcolor: e.riskLevel === "Critical" ? "#FEF2F2" : "#EEF4FF",
+                                  border: "1px solid",
+                                  borderColor: e.riskLevel === "Critical" ? "#FECACA" : "#D4E2FF",
+                                  color: e.riskLevel === "Critical" ? "#B91C1C" : "#1E44D9",
+                                  fontSize: 11.5,
+                                  fontWeight: 600,
+                                }}
+                              >
+                                {e.riskLevel} Risk
+                              </Box>
+                            </Stack>
+                            <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0b1d3a" }}>
+                              {e.symptoms}
+                            </Typography>
+                          </Box>
+
+                          <Stack
+                            direction={{ xs: "row", sm: "column" }}
+                            spacing={{ xs: 1.5, sm: 0.25 }}
+                            sx={{ alignItems: { sm: "flex-end" }, flexShrink: 0 }}
+                          >
+                            <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: "#64748B" }}>
+                              <Clock size={13} strokeWidth={1.75} />
+                              <Typography sx={{ fontSize: 12, fontVariantNumeric: "tabular-nums" }}>
+                                {new Date(e.createdAt).toLocaleDateString()}
+                              </Typography>
+                            </Stack>
+                            <Typography sx={{ fontSize: 11.5, color: "#898D94", fontVariantNumeric: "tabular-nums" }}>
+                              {new Date(e.createdAt).toLocaleTimeString()}
+                            </Typography>
+                          </Stack>
+                        </Box>
+                      ))}
+                    </Stack>
+                  </Stack>
+                )}
+              </Box>
+            </Paper>
+          </motion.div>
+        </Stack>
+      </Box>
+    </Box>
   )
 }
