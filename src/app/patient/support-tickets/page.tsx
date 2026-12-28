@@ -15,7 +15,7 @@ import Tooltip from "@mui/material/Tooltip"
 import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
-import { useFlyingLaunch } from "@/components/ui/FlyingLaunchPlane"
+import { useFlyingLaunch, FlyingPlaneOverlay } from "@/components/ui/FlyingLaunchPlane"
 
 const inputSx = {
   "& .MuiOutlinedInput-root": {
@@ -32,7 +32,7 @@ const inputSx = {
 
 export default function PatientSupportTickets() {
   const prefersReducedMotion = useReducedMotion()
-  const { iconRef: submitIconRef, triggerLaunch: triggerSubmitLaunch, FlyingPlanePortal } = useFlyingLaunch()
+  const { iconRef: submitIconRef, flights: submitFlights, triggerLaunch: triggerSubmitLaunch } = useFlyingLaunch()
   const [tickets, setTickets] = useState<any[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -626,7 +626,7 @@ export default function PatientSupportTickets() {
           })}
         </Stack>
       )}
-      <FlyingPlanePortal />
+      <FlyingPlaneOverlay flights={submitFlights} />
     </Box>
   )
 }

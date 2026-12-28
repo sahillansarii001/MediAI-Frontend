@@ -12,7 +12,7 @@ import Switch from "@mui/material/Switch"
 import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
-import { useFlyingLaunch } from "@/components/ui/FlyingLaunchPlane"
+import { useFlyingLaunch, FlyingPlaneOverlay } from "@/components/ui/FlyingLaunchPlane"
 
 const formatClinicalList = (value: unknown, fallback = "None reported") => {
   if (Array.isArray(value)) {
@@ -27,7 +27,7 @@ const formatClinicalList = (value: unknown, fallback = "None reported") => {
 
 export default function EmergencySOS() {
   const prefersReducedMotion = useReducedMotion()
-  const { iconRef: sosIconRef, triggerLaunch: triggerSosLaunch, FlyingPlanePortal } = useFlyingLaunch()
+  const { iconRef: sosIconRef, flights: sosFlights, triggerLaunch: triggerSosLaunch } = useFlyingLaunch()
   const [user, setUser] = useState<any>(null)
   const [isAlerting, setIsAlerting] = useState(false)
   const [hospitals, setHospitals] = useState<any[]>([])
@@ -773,7 +773,7 @@ export default function EmergencySOS() {
           </Box>
         </Paper>
       </motion.div>
-      <FlyingPlanePortal />
+      <FlyingPlaneOverlay flights={sosFlights} />
     </Box>
   )
 }
