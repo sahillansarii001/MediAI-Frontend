@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { ChatWindow } from "@/components/shared/ChatWindow";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Activity, Plus, AlertCircle, Stethoscope, Calendar, MessageSquare, History, Trash2 } from "lucide-react";
+import { Activity, Plus, AlertCircle, Stethoscope, Calendar, MessageSquare, History, Trash2, Sparkles, ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import Box from "@mui/material/Box";
@@ -267,6 +267,8 @@ export default function SymptomChecker() {
     setUploadedImageUrl(url);
   };
 
+  const hasConversationStarted = messages.some((m) => m.sender === "user");
+
   return (
     <Box
       sx={{
@@ -297,7 +299,45 @@ export default function SymptomChecker() {
               />
             </div>
           }
-          messages={messages}
+          messages={hasConversationStarted ? messages : []}
+          emptyState={
+            <div className="w-full max-w-2xl mx-auto flex flex-col items-center text-center animate-in fade-in slide-in-from-bottom-2 duration-300">
+              <div className="h-14 w-14 rounded-2xl bg-white border border-[#DCE7F5] flex items-center justify-center shadow-[0_12px_30px_-10px_rgba(40,85,255,0.22),0_0_0_6px_rgba(40,85,255,0.06)] mb-5">
+                <img
+                  src="/logo-icon.png"
+                  alt="MediAI"
+                  className="h-8 w-8 object-contain"
+                />
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF1FF] border border-[#D4E2FF] text-[#2855FF] text-[11.5px] font-medium mb-3">
+                <Sparkles className="h-3.5 w-3.5" />
+                MediAI Clinical Assistant
+              </div>
+
+              <h3 className="text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#0b1d3a] leading-tight">
+                How can MediAI help today?
+              </h3>
+              <p className="mt-2 text-[14px] text-[#5B6B8A] max-w-md leading-relaxed">
+                Describe the symptoms you&apos;re experiencing to get an initial assessment and specialist routing.
+              </p>
+
+              <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full">
+                {(initialMessages[0]?.options || []).map((opt: string) => (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => handleSendMessage(opt, null)}
+                    disabled={isTyping}
+                    className="group flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white border border-[#DCE7F5] text-left text-[13px] font-medium text-[#0b1d3a] shadow-[0_2px_8px_rgba(11,29,58,0.03)] hover:border-[#2855FF] hover:bg-[#F4F8FF] hover:text-[#2855FF] hover:-translate-y-0.5 transition-all duration-150 cursor-pointer disabled:opacity-50"
+                  >
+                    <span className="leading-snug">{opt}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:text-[#2855FF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          }
           isTyping={isTyping}
           onSendMessage={handleSendMessage}
           disabled={showChoiceButtons || isTyping}
@@ -378,7 +418,9 @@ export default function SymptomChecker() {
             <div className="space-y-4">
               {(() => {
                 const isHigh = analysisData.riskLevel === 'High' || analysisData.riskLevel === 'Critical';
-                return (
+                const hasConversationStarted = messages.some((m) => m.sender === "user");
+
+  return (
                   <Paper
                     elevation={0}
                     sx={{

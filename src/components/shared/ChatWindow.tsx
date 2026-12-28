@@ -29,6 +29,7 @@ export function ChatWindow({
   typingText = "typing...",
   headerLeft,
   headerRight,
+  emptyState,
   placeholder = "Type a message...",
   disabled = false
 }: {
@@ -42,6 +43,7 @@ export function ChatWindow({
   typingText?: string;
   headerLeft?: React.ReactNode;
   headerRight?: React.ReactNode;
+  emptyState?: React.ReactNode;
   placeholder?: string;
   disabled?: boolean;
 }) {
@@ -227,9 +229,17 @@ export function ChatWindow({
       {/* Messages Area */}
       <div
         ref={messagesContainerRef}
-        className="flex-1 overflow-y-auto p-5 space-y-3 bg-[#F8FAFF] scrollbar-thin scrollbar-thumb-slate-250 scrollbar-track-transparent overscroll-contain"
+        className={cn(
+          "flex-1 overflow-y-auto bg-[#F8FAFF] scrollbar-thin scrollbar-thumb-slate-250 scrollbar-track-transparent overscroll-contain",
+          emptyState && messages.length === 0 && !isTyping
+            ? "flex flex-col items-center justify-center p-6 sm:p-10"
+            : "p-5 space-y-3"
+        )}
       >
-        {messages.map((msg, index) => {
+        {emptyState && messages.length === 0 && !isTyping ? (
+          emptyState
+        ) : (
+          messages.map((msg, index) => {
           const isOwn = msg.sender === "user";
           return (
             <div
@@ -314,7 +324,8 @@ export function ChatWindow({
               )}
             </div>
           );
-        })}
+        })
+        )}
         {isTyping && (
           <div className="flex max-w-[85%] mr-auto justify-start animate-in fade-in duration-200">
             <div className="rounded-2xl px-4 py-2.5 bg-white border border-slate-200 rounded-tl-none shadow-sm flex items-center gap-2">
