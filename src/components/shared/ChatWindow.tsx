@@ -364,7 +364,7 @@ export function ChatWindow({
         )}
         <form
           onSubmit={handleSend}
-          className="flex items-center gap-1.5 rounded-xl border border-[#DCE7F5] bg-[#F8FAFF] px-2 py-1.5 focus-within:border-[#2855FF] focus-within:bg-white transition-colors"
+          className="flex items-center gap-2 rounded-2xl border border-[#DCE7F5] bg-white px-2.5 py-2 shadow-[0_6px_20px_-8px_rgba(11,29,58,0.1)] focus-within:border-[#2855FF] focus-within:shadow-[0_8px_24px_-8px_rgba(40,85,255,0.22)] transition-all duration-200"
         >
           <input
             type="file"
@@ -388,14 +388,35 @@ export function ChatWindow({
                 type="button"
                 size="small"
                 disabled={disabled}
+                aria-label="Attach image"
                 onClick={() => fileInputRef.current?.click()}
                 sx={{
-                  color: "#5B6B8A",
-                  borderRadius: "8px",
-                  "&:hover": { color: "#2855FF", bgcolor: "#EAF1FF" },
+                  width: 36,
+                  height: 36,
+                  borderRadius: "10px",
+                  bgcolor: selectedImage ? "#2855FF" : "#EEF4FF",
+                  color: selectedImage ? "#FFFFFF" : "#2855FF",
+                  border: "1px solid",
+                  borderColor: selectedImage ? "#2855FF" : "#D4E2FF",
+                  boxShadow: "0 2px 6px -2px rgba(40, 85, 255, 0.16)",
+                  transition: "all 180ms cubic-bezier(0.22, 0.7, 0.2, 1)",
+                  "&:hover": {
+                    bgcolor: "#2855FF",
+                    color: "#FFFFFF",
+                    borderColor: "#2855FF",
+                    transform: "translateY(-1px)",
+                    boxShadow: "0 6px 14px -4px rgba(40, 85, 255, 0.38)",
+                  },
+                  "&:active": { transform: "scale(0.95)" },
+                  "&.Mui-disabled": {
+                    bgcolor: "#F1F5F9",
+                    color: "#94A3B8",
+                    borderColor: "#E2E8F0",
+                    boxShadow: "none",
+                  },
                 }}
               >
-                <Image className="h-4 w-4" />
+                <Image className="h-4 w-4" strokeWidth={2} />
               </IconButton>
             </span>
           </Tooltip>
@@ -409,59 +430,95 @@ export function ChatWindow({
             }}
             placeholder={disabled ? "Consultation is inactive or doctor is away" : placeholder}
             disabled={disabled}
-            className="flex-1 bg-transparent px-2 py-1.5 text-sm text-[#0b1d3a] placeholder:text-[#898D94] focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex-1 bg-transparent px-1.5 py-1.5 text-sm text-[#0b1d3a] placeholder:text-[#898D94] focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
           />
-          {input.trim() || isListening || selectedImage ? (
-            <div className="flex items-center gap-1">
-              {isListening && (
+          <div className="flex items-center gap-1.5 shrink-0">
+            {isListening ? (
+              <Tooltip title="Stop voice input">
                 <button
                   type="button"
                   onClick={toggleListening}
-                  className="flex items-center justify-center h-8 w-8 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 transition-colors cursor-pointer"
-                  title="Stop recording"
+                  aria-label="Stop voice input"
+                  className="flex items-center gap-1.5 h-9 px-2.5 rounded-[10px] bg-red-50 border border-red-200 text-red-600 hover:bg-red-100 text-xs font-medium shadow-xs transition-all cursor-pointer"
                 >
-                  <span className="relative flex h-2.5 w-2.5">
+                  <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
                   </span>
+                  <Mic className="h-3.5 w-3.5" strokeWidth={2.2} />
                 </button>
-              )}
-              <IconButton
-                type="submit"
-                size="small"
-                disabled={disabled}
-                sx={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: "9px",
-                  bgcolor: "#2855FF",
-                  color: "#FFFFFF",
-                  "&:hover": { bgcolor: "#1E44D9" },
-                  "&.Mui-disabled": { bgcolor: "#DCE7F5", color: "#898D94" },
-                }}
-              >
-                <Send className="h-4 w-4" />
-              </IconButton>
-            </div>
-          ) : (
-            <Tooltip title="Voice input">
-              <span>
-                <IconButton
-                  type="button"
-                  size="small"
-                  disabled={disabled}
-                  onClick={toggleListening}
-                  sx={{
-                    color: "#5B6B8A",
-                    borderRadius: "8px",
-                    "&:hover": { color: "#2855FF", bgcolor: "#EAF1FF" },
-                  }}
-                >
-                  <Mic className="h-4 w-4" />
-                </IconButton>
-              </span>
-            </Tooltip>
-          )}
+              </Tooltip>
+            ) : (
+              <Tooltip title="Voice input">
+                <span>
+                  <IconButton
+                    type="button"
+                    size="small"
+                    disabled={disabled}
+                    aria-label="Voice input"
+                    onClick={toggleListening}
+                    sx={{
+                      width: 36,
+                      height: 36,
+                      borderRadius: "10px",
+                      bgcolor: "#EEF4FF",
+                      color: "#2855FF",
+                      border: "1px solid #D4E2FF",
+                      boxShadow: "0 2px 6px -2px rgba(40, 85, 255, 0.16)",
+                      transition: "all 180ms cubic-bezier(0.22, 0.7, 0.2, 1)",
+                      "&:hover": {
+                        bgcolor: "#2855FF",
+                        color: "#FFFFFF",
+                        borderColor: "#2855FF",
+                        transform: "translateY(-1px)",
+                        boxShadow: "0 6px 14px -4px rgba(40, 85, 255, 0.38)",
+                      },
+                      "&:active": { transform: "scale(0.95)" },
+                      "&.Mui-disabled": {
+                        bgcolor: "#F1F5F9",
+                        color: "#94A3B8",
+                        borderColor: "#E2E8F0",
+                        boxShadow: "none",
+                      },
+                    }}
+                  >
+                    <Mic className="h-4 w-4" strokeWidth={2} />
+                  </IconButton>
+                </span>
+              </Tooltip>
+            )}
+
+            {(input.trim() || selectedImage) && (
+              <Tooltip title="Send message">
+                <span>
+                  <IconButton
+                    type="submit"
+                    size="small"
+                    disabled={disabled}
+                    aria-label="Send message"
+                    sx={{
+                      width: 36,
+                      height: 36,
+                      borderRadius: "10px",
+                      bgcolor: "#2855FF",
+                      color: "#FFFFFF",
+                      boxShadow: "0 4px 12px -3px rgba(40, 85, 255, 0.45)",
+                      transition: "all 180ms cubic-bezier(0.22, 0.7, 0.2, 1)",
+                      "&:hover": {
+                        bgcolor: "#1E44D9",
+                        transform: "translateY(-1px)",
+                        boxShadow: "0 6px 16px -3px rgba(40, 85, 255, 0.55)",
+                      },
+                      "&:active": { transform: "scale(0.95)" },
+                      "&.Mui-disabled": { bgcolor: "#DCE7F5", color: "#898D94", boxShadow: "none" },
+                    }}
+                  >
+                    <Send className="h-4 w-4" strokeWidth={2} />
+                  </IconButton>
+                </span>
+              </Tooltip>
+            )}
+          </div>
         </form>
       </Box>
     </Paper>
