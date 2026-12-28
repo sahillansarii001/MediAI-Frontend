@@ -33,6 +33,7 @@ export default function EmergencySOS() {
   const [hospitals, setHospitals] = useState<any[]>([])
   const [locationEnabled, setLocationEnabled] = useState(false)
   const [isToggling, setIsToggling] = useState(false)
+  const [locationNotice, setLocationNotice] = useState<string | null>(null)
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -50,30 +51,35 @@ export default function EmergencySOS() {
         }
       }
     }
+
+    if (typeof window === "undefined" || !("permissions" in navigator)) return
+    let mounted = true
+    let permStatus: PermissionStatus | null = null
+
+    navigator.permissions
+      .query({ name: "geolocation" as PermissionName })
+      .then((status) => {
+        if (!mounted) return
+        permStatus = status
+        if (status.state === "granted") {
+          setLocationNotice(null)
+        }
+        status.onchange = () => {
+          if (!mounted) return
+          if (status.state === "granted") {
+            setLocationNotice(null)
+          }
+        }
+      })
+      .catch(() => {})
+
+    return () => {
+      mounted = false
+      if (permStatus) permStatus.onchange = null
+    }
   }, [])
 
-  const handleToggleLocation = async (enabled: boolean) => {
-    if (isToggling) return
-    setIsToggling(true)
-
-    if (enabled) {
-      if (navigator.geolocation) {
-        try {
-          await new Promise((resolve, reject) => {
-            navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 10000 })
-          })
-        } catch (err) {
-          toast.error("Location permission denied. Please allow location from browser settings.")
-          setIsToggling(false)
-          return
-        }
-      } else {
-        toast.error("Geolocation is not supported by your browser.")
-        setIsToggling(false)
-        return
-      }
-    }
-
+  const saveLocationPreference = async (enabled: boolean) => {
     try {
       const res = await api.patch("/auth/profile", { emergencyLocationEnabled: enabled })
       if (res.data.success) {
@@ -84,13 +90,71 @@ export default function EmergencySOS() {
         sessionStorage.setItem("user", JSON.stringify(updatedUser))
         setUser(updatedUser)
         window.dispatchEvent(new CustomEvent("profileUpdated"))
+        return true
       }
     } catch (err) {
       console.error("Failed to update location preference", err)
       toast.error("Failed to save location preference.")
-    } finally {
-      setIsToggling(false)
     }
+    return false
+  }
+
+  const handleToggleLocation = async (enabled: boolean, skipGpsCheck = false) => {
+    if (isToggling) return
+    setIsToggling(true)
+
+    if (enabled && !skipGpsCheck) {
+      if (typeof window !== "undefined" && !window.isSecureContext) {
+        setLocationNotice(
+          "Browser GPS requires HTTPS or localhost. Allow HTTPS or enable SOS without live GPS."
+        )
+        toast.error("Location prompt requires HTTPS or localhost.")
+        setIsToggling(false)
+        return
+      }
+
+      if (navigator.geolocation) {
+        try {
+          await new Promise((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(resolve, reject, {
+              enableHighAccuracy: false,
+              timeout: 10000,
+              maximumAge: 60000,
+            })
+          })
+          setLocationNotice(null)
+        } catch (err: any) {
+          const code = err?.code
+          if (code === 1) {
+            setLocationNotice(
+              "Browser blocked the location popup. Click the icon left of the URL bar → Location → Allow (or check OS Location Services), then click Retry."
+            )
+            toast.error("Location permission is blocked in browser settings.")
+          } else {
+            setLocationNotice(
+              "Could not get a GPS fix right now. You can retry or enable SOS without live GPS."
+            )
+            toast.error("Unable to fetch GPS location right now.")
+          }
+          setIsToggling(false)
+          return
+        }
+      } else {
+        setLocationNotice("Geolocation is not supported by this browser.")
+        toast.error("Geolocation is not supported by your browser.")
+        setIsToggling(false)
+        return
+      }
+    } else if (!enabled) {
+      setLocationNotice(null)
+    }
+
+    const saved = await saveLocationPreference(enabled)
+    if (saved && enabled && skipGpsCheck) {
+      setLocationNotice(null)
+      toast.success("Emergency SOS enabled (without live GPS).")
+    }
+    setIsToggling(false)
   }
 
   const handleEmergencyAlert = async () => {
@@ -111,17 +175,16 @@ export default function EmergencySOS() {
           const pos = await new Promise<GeolocationPosition>((resolve, reject) => {
             navigator.geolocation.getCurrentPosition(resolve, reject, {
               enableHighAccuracy: true,
-              timeout: 10000,
+              timeout: 8000,
+              maximumAge: 60000,
             })
           })
           latitude = pos.coords.latitude
           longitude = pos.coords.longitude
           accuracy = pos.coords.accuracy
         } catch (geoErr) {
-          console.warn("Could not fetch real GPS coordinates.", geoErr)
-          toast.error("Could not fetch GPS coordinates. Please allow location access.")
-          setIsAlerting(false)
-          return
+          console.warn("Could not fetch real GPS coordinates, sending SOS without GPS.", geoErr)
+          toast("GPS unavailable — sending SOS alert without exact coordinates.", { icon: "⚠️" })
         }
       }
 
@@ -405,6 +468,59 @@ export default function EmergencySOS() {
                   }}
                 />
               </Box>
+
+              {locationNotice && !locationEnabled && (
+                <Box
+                  sx={{
+                    px: 1.75,
+                    py: 1.25,
+                    borderRadius: "10px",
+                    bgcolor: "#FFFBEB",
+                    border: "1px solid #FDE68A",
+                  }}
+                >
+                  <Typography sx={{ fontSize: 12.25, color: "#92400E", lineHeight: 1.45 }}>
+                    {locationNotice}
+                  </Typography>
+                  <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+                    <MuiButton
+                      size="small"
+                      variant="outlined"
+                      disabled={isToggling}
+                      onClick={() => handleToggleLocation(true)}
+                      sx={{
+                        textTransform: "none",
+                        fontSize: 12,
+                        fontWeight: 600,
+                        borderRadius: "7px",
+                        borderColor: "#D97706",
+                        color: "#92400E",
+                        py: 0.25,
+                        px: 1.25,
+                      }}
+                    >
+                      Retry
+                    </MuiButton>
+                    <MuiButton
+                      size="small"
+                      variant="text"
+                      disabled={isToggling}
+                      onClick={() => handleToggleLocation(true, true)}
+                      sx={{
+                        textTransform: "none",
+                        fontSize: 12,
+                        fontWeight: 600,
+                        borderRadius: "7px",
+                        color: "#2855FF",
+                        py: 0.25,
+                        px: 1,
+                      }}
+                    >
+                      Enable without GPS
+                    </MuiButton>
+                  </Stack>
+                </Box>
+              )}
 
               <MuiButton
                 type="button"
