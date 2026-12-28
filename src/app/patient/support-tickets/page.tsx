@@ -1,16 +1,37 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input, Label } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Plus, MessageCircle, Clock, CheckCircle2, AlertCircle, Trash2, Send } from "lucide-react"
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
+import { Plus, MessageCircle, Clock, CheckCircle2, AlertCircle, Trash2, Send, X } from "lucide-react"
+import Box from "@mui/material/Box"
+import IconButton from "@mui/material/IconButton"
+import MenuItem from "@mui/material/MenuItem"
+import MuiButton from "@mui/material/Button"
+import Paper from "@mui/material/Paper"
+import Select from "@mui/material/Select"
+import Stack from "@mui/material/Stack"
+import TextField from "@mui/material/TextField"
+import Tooltip from "@mui/material/Tooltip"
+import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
+const inputSx = {
+  "& .MuiOutlinedInput-root": {
+    borderRadius: "10px",
+    bgcolor: "#F8FAFF",
+    fontSize: 14,
+    color: "#0b1d3a",
+    "& fieldset": { borderColor: "#DCE7F5" },
+    "&:hover fieldset": { borderColor: "#B6CCF8" },
+    "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+    "&.Mui-focused": { bgcolor: "#FFFFFF" },
+  },
+} as const
+
 export default function PatientSupportTickets() {
-  const [tickets, setTickets] = useState([])
+  const prefersReducedMotion = useReducedMotion()
+  const [tickets, setTickets] = useState<any[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showForm, setShowForm] = useState(false)
@@ -19,20 +40,24 @@ export default function PatientSupportTickets() {
     title: "",
     category: "Technical",
     priority: "low",
-    message: ""
+    message: "",
   })
 
   useEffect(() => {
     fetchTickets()
-    const interval = setInterval(fetchTickets, 10000) // Poll every 10s
+    const interval = setInterval(fetchTickets, 10000)
     return () => clearInterval(interval)
   }, [])
 
   const fetchTickets = async () => {
     try {
-      const res = await api.get('/support-tickets/my')
+      const res = await api.get("/support-tickets/my")
       if (res.data.success) {
-        setTickets(res.data.data.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()))
+        setTickets(
+          res.data.data.sort(
+            (a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          )
+        )
       }
     } catch (err) {
       console.error("Failed to fetch tickets:", err)
@@ -41,206 +66,538 @@ export default function PatientSupportTickets() {
     }
   }
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
     try {
-      const res = await api.post('/support-tickets', formData)
+      const res = await api.post("/support-tickets", formData)
       if (res.data.success) {
         toast.success("Ticket submitted successfully")
         setFormData({ title: "", category: "Technical", priority: "low", message: "" })
         setShowForm(false)
         fetchTickets()
       }
-    } catch (err) {
+    } catch (err: any) {
       toast.error(err.response?.data?.message || "Failed to submit ticket")
     } finally {
       setIsSubmitting(false)
     }
   }
 
-  const handleDelete = async (id) => {
+  const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to delete this ticket?")) return
-
+    const previous = tickets
+    setTickets((prev) => prev.filter((t) => t._id !== id))
     try {
       const res = await api.delete(`/support-tickets/${id}`)
       if (res.data.success) {
         toast.success("Ticket deleted")
-        fetchTickets()
       }
-    } catch (err) {
+    } catch (err: any) {
+      setTickets(previous)
       toast.error(err.response?.data?.message || "Failed to delete ticket")
     }
   }
 
-  const getStatusIcon = (status) => {
+  const getStatusMeta = (status: string) => {
     switch (status) {
-      case 'pending': return <MessageCircle className="h-4 w-4" />
-      case 'in-progress': return <Clock className="h-4 w-4" />
-      case 'resolved': return <CheckCircle2 className="h-4 w-4" />
-      default: return <AlertCircle className="h-4 w-4" />
+      case "resolved":
+        return { label: "Resolved", icon: <CheckCircle2 size={13.5} strokeWidth={2} />, text: "#047857", bg: "#ECFDF5", border: "#A7F3D0" }
+      case "in-progress":
+        return { label: "In progress", icon: <Clock size={13.5} strokeWidth={2} />, text: "#B45309", bg: "#FFFBEB", border: "#FDE68A" }
+      case "pending":
+        return { label: "Open", icon: <MessageCircle size={13.5} strokeWidth={2} />, text: "#1E44D9", bg: "#EEF4FF", border: "#D4E2FF" }
+      default:
+        return { label: status, icon: <AlertCircle size={13.5} strokeWidth={2} />, text: "#475569", bg: "#F8FAFC", border: "#E2E8F0" }
     }
   }
 
-  const getPriorityColor = (priority) => {
+  const getPriorityMeta = (priority: string) => {
     switch (priority) {
-      case 'high': return "text-red-600 bg-red-50 border-red-100"
-      case 'medium': return "text-amber-600 bg-amber-50 border-amber-100"
-      case 'low': return "text-blue-600 bg-blue-50 border-blue-100"
-      default: return "text-slate-600 bg-slate-50 border-slate-100"
+      case "high":
+        return { label: "High priority", dot: "#EF4444", text: "#B91C1C", bg: "#FEF2F2", border: "#FECACA" }
+      case "medium":
+        return { label: "Medium priority", dot: "#F59E0B", text: "#B45309", bg: "#FFFBEB", border: "#FDE68A" }
+      default:
+        return { label: "Low priority", dot: "#2855FF", text: "#1E44D9", bg: "#EEF4FF", border: "#D4E2FF" }
     }
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Support Tickets</h1>
-          <p className="text-slate-500">Need help? Submit a ticket and our team will assist you.</p>
-        </div>
-        <Button
-          onClick={() => setShowForm(!showForm)}
-          className={showForm ? "bg-slate-100 text-slate-600 hover:bg-slate-200" : "bg-blue-600 hover:bg-blue-700"}
-        >
-          {showForm ? "Cancel" : <><Plus className="h-4 w-4 mr-2" /> New Ticket</>}
-        </Button>
-      </div>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3, pb: 5 }}>
+      {/* Header */}
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={2}
+        sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
+      >
+        <Box>
+          <Typography
+            component="h1"
+            sx={{
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: { xs: 22, sm: 26 },
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              color: "#0b1d3a",
+              lineHeight: 1.2,
+            }}
+          >
+            Support Tickets
+          </Typography>
+          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+            Need help? Submit a ticket and our support team will assist you
+          </Typography>
+        </Box>
 
-      {showForm && (
-        <Card className="animate-in fade-in slide-in-from-top-4 duration-300">
-          <CardHeader>
-            <CardTitle>Submit New Ticket</CardTitle>
-            <CardDescription>Provide details about the issue you're facing.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="title">Issue Title</Label>
-                  <Input
-                    id="title"
-                    placeholder="Brief summary of the problem"
-                    value={formData.title}
-                    onChange={e => setFormData({ ...formData, title: e.target.value })}
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="category">Category</Label>
-                  <select
-                    id="category"
-                    className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
-                    value={formData.category}
-                    onChange={e => setFormData({ ...formData, category: e.target.value })}
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+          {tickets.length > 0 && (
+            <Typography sx={{ fontSize: 13, fontWeight: 500, color: "#5B6B8A", fontVariantNumeric: "tabular-nums" }}>
+              {tickets.length} {tickets.length === 1 ? "ticket" : "tickets"}
+            </Typography>
+          )}
+          <MuiButton
+            type="button"
+            variant={showForm ? "outlined" : "contained"}
+            disableElevation
+            onClick={() => setShowForm((prev) => !prev)}
+            startIcon={showForm ? <X size={15} strokeWidth={2} /> : <Plus size={16} strokeWidth={2} />}
+            sx={
+              showForm
+                ? {
+                    height: 40,
+                    px: 2,
+                    borderRadius: "10px",
+                    borderColor: "#DCE7F5",
+                    bgcolor: "#FFFFFF",
+                    color: "#475569",
+                    fontSize: 13.5,
+                    fontWeight: 500,
+                    textTransform: "none",
+                    "&:hover": { borderColor: "#CBD5E1", bgcolor: "#F8FAFC" },
+                  }
+                : {
+                    height: 40,
+                    px: 2.25,
+                    borderRadius: "10px",
+                    bgcolor: "#2855FF",
+                    color: "#FFFFFF",
+                    fontSize: 13.5,
+                    fontWeight: 500,
+                    textTransform: "none",
+                    "&:hover": { bgcolor: "#1E44D9" },
+                  }
+            }
+          >
+            {showForm ? "Cancel" : "New Ticket"}
+          </MuiButton>
+        </Stack>
+      </Stack>
+
+      {/* New Ticket Form */}
+      <AnimatePresence>
+        {showForm && (
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Paper
+              elevation={0}
+              sx={{
+                borderRadius: "16px",
+                border: "1px solid #DCE7F5",
+                bgcolor: "#FFFFFF",
+                overflow: "hidden",
+              }}
+            >
+              <Box sx={{ px: 3, py: 2.25, bgcolor: "#F8FAFF", borderBottom: "1px solid #EEF3FA" }}>
+                <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0b1d3a" }}>
+                  Submit new ticket
+                </Typography>
+                <Typography sx={{ fontSize: 13, color: "#5B6B8A", mt: 0.25 }}>
+                  Provide details about the issue you&apos;re facing
+                </Typography>
+              </Box>
+
+              <Box component="form" onSubmit={handleSubmit} sx={{ p: 3 }}>
+                <Stack spacing={2.5}>
+                  <Box
+                    sx={{
+                      display: "grid",
+                      gridTemplateColumns: { xs: "1fr", sm: "1.4fr 1fr" },
+                      gap: 2,
+                    }}
                   >
-                    <option value="Technical">Technical Issue</option>
-                    <option value="Billing">Billing & Payments</option>
-                    <option value="Appointment">Appointment Related</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="priority">Priority Level</Label>
-                <div className="flex gap-4">
-                  {['low', 'medium', 'high'].map(p => (
-                    <label key={p} className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="priority"
-                        value={p}
-                        checked={formData.priority === p}
-                        onChange={e => setFormData({ ...formData, priority: e.target.value })}
-                        className="text-blue-600 focus:ring-blue-600"
+                    <Box>
+                      <Typography
+                        component="label"
+                        htmlFor="ticketTitle"
+                        sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}
+                      >
+                        Issue title
+                      </Typography>
+                      <TextField
+                        id="ticketTitle"
+                        fullWidth
+                        size="small"
+                        placeholder="Brief summary of the problem"
+                        value={formData.title}
+                        onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                        required
+                        sx={inputSx}
                       />
-                      <span className="text-sm capitalize text-slate-700">{p}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="message">Detailed Message</Label>
-                <textarea
-                  id="message"
-                  className="w-full min-h-[120px] p-3 rounded-md border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none"
-                  placeholder="Describe your issue in detail..."
-                  value={formData.message}
-                  onChange={e => setFormData({ ...formData, message: e.target.value })}
-                  required
-                />
-              </div>
-              <div className="pt-2 flex justify-end">
-                <Button type="submit" disabled={isSubmitting} className="bg-blue-600 hover:bg-blue-700 min-w-[120px]">
-                  {isSubmitting ? "Submitting..." : <><Send className="h-4 w-4 mr-2" /> Submit Ticket</>}
-                </Button>
-              </div>
-            </form>
-          </CardContent>
-        </Card>
-      )}
+                    </Box>
 
-      <div className="space-y-4">
-        {isLoading ? (
-          <div className="flex justify-center py-12">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
-          </div>
-        ) : tickets.length === 0 ? (
-          <div className="text-center py-16 bg-white border border-slate-200 border-dashed rounded-xl">
-            <MessageCircle className="h-12 w-12 mx-auto text-slate-300 mb-4" />
-            <h3 className="text-lg font-medium text-slate-900">No tickets found</h3>
-            <p className="text-slate-500 mt-1">You haven't submitted any support tickets yet.</p>
-          </div>
-        ) : (
-          tickets.map((ticket) => (
-            <Card key={ticket._id} className="overflow-hidden hover:shadow-md transition-shadow">
-              <CardContent className="p-0">
-                <div className="p-6">
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-3">
-                        <h3 className="text-lg font-bold text-slate-900">{ticket.title}</h3>
-                        <Badge className={getPriorityColor(ticket.priority)}>
-                          {ticket.priority}
-                        </Badge>
-                      </div>
-                      <p className="text-sm text-slate-500">ID: #{ticket._id.slice(-6).toUpperCase()} • Submitted on {new Date(ticket.createdAt).toLocaleDateString()}</p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Badge variant={ticket.status === 'resolved' ? 'success' : ticket.status === 'in-progress' ? 'warning' : 'outline'} className="py-1 px-3">
-                        <span className="flex items-center gap-1.5 font-medium capitalize">
-                          {getStatusIcon(ticket.status)}
-                          {ticket.status === 'in-progress' ? 'In Progress' : ticket.status}
-                        </span>
-                      </Badge>
-                      {ticket.status === 'pending' && (
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-8 w-8 text-red-500 hover:text-red-600 hover:bg-red-50"
-                          onClick={() => handleDelete(ticket._id)}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      )}
-                    </div>
-                  </div>
+                    <Box>
+                      <Typography sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                        Category
+                      </Typography>
+                      <Select
+                        fullWidth
+                        size="small"
+                        value={formData.category}
+                        onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                        sx={{
+                          borderRadius: "10px",
+                          bgcolor: "#F8FAFF",
+                          fontSize: 14,
+                          "& .MuiOutlinedInput-notchedOutline": { borderColor: "#DCE7F5" },
+                          "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#B6CCF8" },
+                          "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                        }}
+                      >
+                        <MenuItem value="Technical" sx={{ fontSize: 14 }}>Technical Issue</MenuItem>
+                        <MenuItem value="Billing" sx={{ fontSize: 14 }}>Billing &amp; Payments</MenuItem>
+                        <MenuItem value="Appointment" sx={{ fontSize: 14 }}>Appointment Related</MenuItem>
+                        <MenuItem value="Other" sx={{ fontSize: 14 }}>Other</MenuItem>
+                      </Select>
+                    </Box>
+                  </Box>
 
-                  <div className="bg-slate-50 rounded-lg p-4 text-sm text-slate-700 border border-slate-100">
-                    <p className="whitespace-pre-wrap">{ticket.message}</p>
-                  </div>
+                  {/* Segmented Priority Selector */}
+                  <Box>
+                    <Typography sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                      Priority level
+                    </Typography>
+                    <Box
+                      sx={{
+                        display: "inline-grid",
+                        gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                        p: 0.5,
+                        borderRadius: "11px",
+                        bgcolor: "#EEF3FA",
+                        gap: 0.5,
+                        width: { xs: "100%", sm: 340 },
+                      }}
+                    >
+                      {[
+                        { value: "low", label: "Low", dot: "#2855FF" },
+                        { value: "medium", label: "Medium", dot: "#F59E0B" },
+                        { value: "high", label: "High", dot: "#EF4444" },
+                      ].map((opt) => {
+                        const active = formData.priority === opt.value
+                        return (
+                          <MuiButton
+                            key={opt.value}
+                            type="button"
+                            size="small"
+                            onClick={() => setFormData({ ...formData, priority: opt.value })}
+                            sx={{
+                              height: 34,
+                              borderRadius: "8px",
+                              fontSize: 13,
+                              fontWeight: active ? 600 : 500,
+                              textTransform: "none",
+                              color: active ? "#0b1d3a" : "#5B6B8A",
+                              bgcolor: active ? "#FFFFFF" : "transparent",
+                              boxShadow: active ? "0 1px 3px rgba(11,29,58,0.08)" : "none",
+                              gap: 0.75,
+                              "&:hover": {
+                                bgcolor: active ? "#FFFFFF" : "rgba(255,255,255,0.55)",
+                                color: "#0b1d3a",
+                              },
+                            }}
+                          >
+                            <Box sx={{ width: 7, height: 7, borderRadius: "9999px", bgcolor: opt.dot }} />
+                            {opt.label}
+                          </MuiButton>
+                        )
+                      })}
+                    </Box>
+                  </Box>
 
-                  {ticket.adminReply && (
-                    <div className="mt-4 pl-4 border-l-4 border-blue-500 py-1">
-                      <p className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">Admin Response</p>
-                      <p className="text-sm text-slate-800 bg-blue-50/30 p-3 rounded-r-lg border border-blue-100/50">{ticket.adminReply}</p>
-                    </div>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          ))
+                  <Box>
+                    <Typography
+                      component="label"
+                      htmlFor="ticketMessage"
+                      sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}
+                    >
+                      Detailed message
+                    </Typography>
+                    <TextField
+                      id="ticketMessage"
+                      fullWidth
+                      multiline
+                      minRows={4}
+                      size="small"
+                      placeholder="Describe your issue in detail..."
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      required
+                      sx={inputSx}
+                    />
+                  </Box>
+
+                  <Stack direction="row" spacing={1.25} sx={{ justifyContent: "flex-end", pt: 1.5, borderTop: "1px solid #EEF3FA" }}>
+                    <MuiButton
+                      type="button"
+                      variant="outlined"
+                      onClick={() => setShowForm(false)}
+                      sx={{
+                        height: 38,
+                        px: 2.25,
+                        borderRadius: "10px",
+                        borderColor: "#DCE7F5",
+                        color: "#475569",
+                        fontSize: 13.5,
+                        fontWeight: 500,
+                        textTransform: "none",
+                        "&:hover": { borderColor: "#CBD5E1", bgcolor: "#F8FAFC" },
+                      }}
+                    >
+                      Cancel
+                    </MuiButton>
+                    <MuiButton
+                      type="submit"
+                      variant="contained"
+                      disableElevation
+                      disabled={isSubmitting}
+                      startIcon={<Send size={14.5} strokeWidth={2} />}
+                      sx={{
+                        height: 38,
+                        px: 2.5,
+                        borderRadius: "10px",
+                        bgcolor: "#2855FF",
+                        color: "#FFFFFF",
+                        fontSize: 13.5,
+                        fontWeight: 500,
+                        textTransform: "none",
+                        "&:hover": { bgcolor: "#1E44D9" },
+                      }}
+                    >
+                      {isSubmitting ? "Submitting..." : "Submit Ticket"}
+                    </MuiButton>
+                  </Stack>
+                </Stack>
+              </Box>
+            </Paper>
+          </motion.div>
         )}
-      </div>
-    </div>
+      </AnimatePresence>
+
+      {/* Tickets List */}
+      {isLoading ? (
+        <Box sx={{ py: 8, textAlign: "center" }}>
+          <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent mb-3" />
+          <Typography sx={{ fontSize: 14, color: "#5B6B8A" }}>Loading tickets...</Typography>
+        </Box>
+      ) : tickets.length === 0 ? (
+        <Paper
+          elevation={0}
+          sx={{
+            textAlign: "center",
+            py: 8,
+            px: 3,
+            bgcolor: "#FFFFFF",
+            border: "1px dashed #DCE7F5",
+            borderRadius: "16px",
+          }}
+        >
+          <Box
+            sx={{
+              display: "inline-flex",
+              width: 48,
+              height: 48,
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: "12px",
+              bgcolor: "#F8FAFF",
+              border: "1px solid #EEF3FA",
+              mb: 1.75,
+            }}
+          >
+            <MessageCircle size={22} strokeWidth={1.75} color="#898D94" />
+          </Box>
+          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0b1d3a" }}>
+            No support tickets yet
+          </Typography>
+          <Typography sx={{ fontSize: 13.5, color: "#5B6B8A", mt: 0.5, mb: showForm ? 0 : 2.5 }}>
+            Submit a ticket anytime if you need help with appointments, payments, or your account
+          </Typography>
+          {!showForm && (
+            <MuiButton
+              type="button"
+              variant="contained"
+              disableElevation
+              onClick={() => setShowForm(true)}
+              startIcon={<Plus size={15} strokeWidth={2} />}
+              sx={{
+                borderRadius: "10px",
+                bgcolor: "#2855FF",
+                textTransform: "none",
+                fontSize: 13.5,
+                fontWeight: 500,
+                "&:hover": { bgcolor: "#1E44D9" },
+              }}
+            >
+              Submit a ticket
+            </MuiButton>
+          )}
+        </Paper>
+      ) : (
+        <Stack spacing={2}>
+          {tickets.map((ticket, idx) => {
+            const statusMeta = getStatusMeta(ticket.status)
+            const priorityMeta = getPriorityMeta(ticket.priority)
+            return (
+              <motion.div
+                key={ticket._id}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 22 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.36, delay: Math.min(idx * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Paper
+                  elevation={0}
+                  sx={{
+                    borderRadius: "16px",
+                    border: "1px solid #DCE7F5",
+                    bgcolor: "#FFFFFF",
+                    overflow: "hidden",
+                    transition: "border-color 180ms ease, box-shadow 200ms ease",
+                    "&:hover": {
+                      borderColor: "#B6CCF8",
+                      boxShadow: "0 10px 24px -16px rgba(11, 29, 58, 0.14)",
+                    },
+                  }}
+                >
+                  <Box
+                    sx={{
+                      px: { xs: 2.25, sm: 3 },
+                      py: 2,
+                      bgcolor: "#F8FAFF",
+                      borderBottom: "1px solid #EEF3FA",
+                    }}
+                  >
+                    <Stack
+                      direction={{ xs: "column", sm: "row" }}
+                      spacing={1.5}
+                      sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
+                    >
+                      <Box>
+                        <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.5 }}>
+                          <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0b1d3a" }}>
+                            {ticket.title}
+                          </Typography>
+                          <Box
+                            sx={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: 0.65,
+                              px: 1.1,
+                              py: 0.3,
+                              borderRadius: "999px",
+                              bgcolor: priorityMeta.bg,
+                              border: `1px solid ${priorityMeta.border}`,
+                            }}
+                          >
+                            <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: priorityMeta.dot }} />
+                            <Typography sx={{ fontSize: 11, fontWeight: 600, color: priorityMeta.text, lineHeight: 1 }}>
+                              {priorityMeta.label}
+                            </Typography>
+                          </Box>
+                        </Stack>
+                        <Typography sx={{ fontSize: 12.5, color: "#64748B", mt: 0.4, fontVariantNumeric: "tabular-nums" }}>
+                          #{ticket._id.slice(-6).toUpperCase()} · {ticket.category} · Submitted{" "}
+                          {new Date(ticket.createdAt).toLocaleDateString()}
+                        </Typography>
+                      </Box>
+
+                      <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexShrink: 0 }}>
+                        <Box
+                          sx={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 0.65,
+                            px: 1.25,
+                            py: 0.4,
+                            borderRadius: "999px",
+                            bgcolor: statusMeta.bg,
+                            border: `1px solid ${statusMeta.border}`,
+                            color: statusMeta.text,
+                          }}
+                        >
+                          {statusMeta.icon}
+                          <Typography sx={{ fontSize: 11.5, fontWeight: 600, lineHeight: 1 }}>
+                            {statusMeta.label}
+                          </Typography>
+                        </Box>
+
+                        {ticket.status === "pending" && (
+                          <Tooltip title="Delete ticket">
+                            <IconButton
+                              size="small"
+                              aria-label="Delete ticket"
+                              onClick={() => handleDelete(ticket._id)}
+                              sx={{
+                                width: 32,
+                                height: 32,
+                                borderRadius: "8px",
+                                color: "#898D94",
+                                "&:hover": { bgcolor: "#FEF2F2", color: "#B91C1C" },
+                              }}
+                            >
+                              <Trash2 size={15} strokeWidth={1.85} />
+                            </IconButton>
+                          </Tooltip>
+                        )}
+                      </Stack>
+                    </Stack>
+                  </Box>
+
+                  <Box sx={{ p: { xs: 2.25, sm: 3 } }}>
+                    <Typography sx={{ fontSize: 13.5, color: "#334155", lineHeight: 1.6, whiteSpace: "pre-wrap" }}>
+                      {ticket.message}
+                    </Typography>
+
+                    {ticket.adminReply && (
+                      <Paper
+                        elevation={0}
+                        sx={{
+                          mt: 2,
+                          p: 2,
+                          borderRadius: "10px",
+                          bgcolor: "#F4F8FF",
+                          border: "1px solid #D4E2FF",
+                          borderLeft: "3px solid #2855FF",
+                        }}
+                      >
+                        <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#1E44D9", mb: 0.5 }}>
+                          Admin response
+                        </Typography>
+                        <Typography sx={{ fontSize: 13.5, color: "#0b1d3a", lineHeight: 1.55 }}>
+                          {ticket.adminReply}
+                        </Typography>
+                      </Paper>
+                    )}
+                  </Box>
+                </Paper>
+              </motion.div>
+            )
+          })}
+        </Stack>
+      )}
+    </Box>
   )
 }
