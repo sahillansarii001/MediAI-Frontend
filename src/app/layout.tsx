@@ -62,7 +62,22 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-white text-[#101B36] font-sans">
         <AuthProvider>
-          <Toaster position="top-right" />
+          <Toaster
+            position="top-right"
+            containerStyle={{ top: 76, right: 20, zIndex: 10000 }}
+            toastOptions={{
+              style: {
+                background: "#FFFFFF",
+                color: "#0b1d3a",
+                border: "1px solid #DCE7F5",
+                borderRadius: "12px",
+                boxShadow: "0 14px 32px -12px rgba(11, 29, 58, 0.22)",
+                fontSize: "13.5px",
+                fontWeight: 500,
+                padding: "10px 14px",
+              },
+            }}
+          />
           {children}
         </AuthProvider>
       </body>
