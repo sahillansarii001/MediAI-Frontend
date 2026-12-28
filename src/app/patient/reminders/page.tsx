@@ -1,19 +1,37 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input, Label } from "@/components/ui/input"
+import { motion, useReducedMotion } from "framer-motion"
 import { Modal } from "@/components/ui/modal"
-import { Bell, Plus, Check, X, Clock, Settings2, Moon, Sun, Sunrise, Trash2, Edit2 } from "lucide-react"
+import { Bell, Plus, Check, X, Clock, Moon, Sun, Sunrise, Trash2, Edit2 } from "lucide-react"
+import Box from "@mui/material/Box"
+import Divider from "@mui/material/Divider"
+import IconButton from "@mui/material/IconButton"
+import MenuItem from "@mui/material/MenuItem"
+import MuiButton from "@mui/material/Button"
+import Paper from "@mui/material/Paper"
+import Select from "@mui/material/Select"
+import Stack from "@mui/material/Stack"
+import TextField from "@mui/material/TextField"
+import Tooltip from "@mui/material/Tooltip"
+import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
+const formatMedicineTitle = (name?: string) => {
+  if (!name) return "Medication"
+  const trimmed = name.trim()
+  if (!trimmed) return "Medication"
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1)
+}
+
 export default function MedicineReminders() {
+  const prefersReducedMotion = useReducedMotion()
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
-  const [editingId, setEditingId] = useState(null)
-  const [reminders, setReminders] = useState([])
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [reminders, setReminders] = useState<any[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [periodFilter, setPeriodFilter] = useState("all")
 
   const [formData, setFormData] = useState({
     medicineName: "",
@@ -27,7 +45,7 @@ export default function MedicineReminders() {
       if (!isPolling) setIsLoading(true)
       const res = await api.get('/medicines/patient')
       if (res.data.success) {
-        setReminders(res.data.data.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()))
+        setReminders(res.data.data.sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()))
       }
     } catch (err) {
       console.error("Failed to fetch medicine reminders:", err)
@@ -40,65 +58,61 @@ export default function MedicineReminders() {
 
   useEffect(() => {
     fetchReminders()
-    const interval = setInterval(() => fetchReminders(true), 30000) // Poll every 30s
+    const interval = setInterval(() => fetchReminders(true), 30000)
     return () => clearInterval(interval)
   }, [])
 
   // Alarm checking effect
   useEffect(() => {
-    if (!reminders || reminders.length === 0) return;
+    if (!reminders || reminders.length === 0) return
 
     const checkAlarms = () => {
-      const now = new Date();
-      const currentHours = now.getHours().toString().padStart(2, '0');
-      const currentMinutes = now.getMinutes().toString().padStart(2, '0');
-      const currentTime = `${currentHours}:${currentMinutes}`;
+      const now = new Date()
+      const currentHours = now.getHours().toString().padStart(2, '0')
+      const currentMinutes = now.getMinutes().toString().padStart(2, '0')
+      const currentTime = `${currentHours}:${currentMinutes}`
 
       reminders.forEach(reminder => {
         if (reminder.status === 'pending' && reminder.time === currentTime) {
-          const alarmKey = `${reminder._id}-${currentTime}`;
+          const alarmKey = `${reminder._id}-${currentTime}`
           if (!triggeredAlarms.has(alarmKey)) {
-            // Mark as triggered in state so it doesn't loop
             setTriggeredAlarms(prev => {
-              const next = new Set(prev);
-              next.add(alarmKey);
-              return next;
-            });
+              const next = new Set(prev)
+              next.add(alarmKey)
+              return next
+            })
 
-            // Visual toast
             toast(`Time to take your medicine: ${reminder.medicineName}`, {
               duration: 10000,
               icon: '🔔',
               style: {
-                border: '1px solid #0d9488',
+                border: '1px solid #2855FF',
                 padding: '16px',
-                color: '#0f766e',
-                fontWeight: 'bold'
+                color: '#0b1d3a',
+                fontWeight: '600'
               },
-            });
+            })
 
-            // Voice alarm
             if ('speechSynthesis' in window) {
-              // Cancel any ongoing speech before starting a new one
-              window.speechSynthesis.cancel();
+              window.speechSynthesis.cancel()
               const utterance = new SpeechSynthesisUtterance(
                 `Reminder! It is time to take your medicine: ${reminder.medicineName}. ${reminder.instructions ? reminder.instructions : ''}`
-              );
-              utterance.rate = 0.9; // Slightly slower for clarity
-              window.speechSynthesis.speak(utterance);
+              )
+              utterance.rate = 0.9
+              window.speechSynthesis.speak(utterance)
             }
           }
         }
-      });
-    };
+      })
+    }
 
-    const interval = setInterval(checkAlarms, 5000); // Check every 5 seconds
-    checkAlarms(); // Run once immediately
+    const interval = setInterval(checkAlarms, 5000)
+    checkAlarms()
 
-    return () => clearInterval(interval);
-  }, [reminders, triggeredAlarms]);
+    return () => clearInterval(interval)
+  }, [reminders, triggeredAlarms])
 
-  const handleSaveReminder = async (e) => {
+  const handleSaveReminder = async (e: React.FormEvent) => {
     e.preventDefault()
     try {
       if (editingId) {
@@ -118,7 +132,7 @@ export default function MedicineReminders() {
     }
   }
 
-  const openEditModal = (reminder) => {
+  const openEditModal = (reminder: any) => {
     setEditingId(reminder._id)
     setFormData({
       medicineName: reminder.medicineName,
@@ -135,213 +149,663 @@ export default function MedicineReminders() {
     setFormData({ medicineName: "", time: "", period: "Morning", instructions: "" })
   }
 
-  const handleDeleteReminder = async (id) => {
-    if (!confirm("Are you sure you want to delete this reminder?")) return;
+  const handleDeleteReminder = async (id: string) => {
+    if (!confirm("Are you sure you want to delete this reminder?")) return
+    const previous = reminders
+    setReminders((prev) => prev.filter((r) => r._id !== id))
     try {
       await api.delete(`/medicines/${id}`)
       toast.success("Reminder deleted")
-      fetchReminders()
     } catch (err) {
       console.error("Failed to delete reminder:", err)
+      setReminders(previous)
       toast.error("Failed to delete reminder")
     }
   }
 
-  const toggleStatus = async (id, newStatus) => {
+  const toggleStatus = async (id: string, newStatus: string) => {
+    const previous = reminders
+    setReminders((prev) => prev.map((r) => (r._id === id ? { ...r, status: newStatus } : r)))
     try {
-      // Optimistic update
-      setReminders(reminders.map(r => r._id === id ? { ...r, status: newStatus } : r))
       await api.put(`/medicines/${id}/status`, { status: newStatus })
     } catch (err) {
       console.error("Failed to update status:", err)
-      // Revert on failure
-      fetchReminders()
+      setReminders(previous)
     }
   }
 
-  const getPeriodIcon = (period) => {
+  const getPeriodIcon = (period: string) => {
     const p = period.toLowerCase()
-    if (p === 'morning') return <Sunrise className="h-5 w-5 text-amber-500" />
-    if (p === 'afternoon') return <Sun className="h-5 w-5 text-orange-500" />
-    if (p === 'night') return <Moon className="h-5 w-5 text-indigo-500" />
-    return <Clock className="h-5 w-5 text-slate-500" />
+    if (p === 'morning') return <Sunrise size={16} strokeWidth={1.85} color="#2855FF" />
+    if (p === 'afternoon') return <Sun size={16} strokeWidth={1.85} color="#2855FF" />
+    if (p === 'night') return <Moon size={16} strokeWidth={1.85} color="#2855FF" />
+    return <Clock size={16} strokeWidth={1.85} color="#2855FF" />
   }
 
   const pendingReminders = reminders.filter(r => r.status === 'pending')
+  const takenCount = reminders.filter(r => r.status === 'taken').length
   const nextReminder = pendingReminders.length > 0 ? pendingReminders[0] : null
+  const visiblePeriods = periodFilter === "all" ? ["Morning", "Afternoon", "Night"] : [periodFilter]
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Medicine Reminders</h1>
-          <p className="text-slate-500">Manage your daily medication schedule.</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" size="icon">
-            <Settings2 className="h-5 w-5 text-slate-600" />
-          </Button>
-          <Button className="gap-2" onClick={() => {
-            setEditingId(null)
-            setFormData({ medicineName: "", time: "", period: "Morning", instructions: "" })
-            setIsAddModalOpen(true)
-          }}>
-            <Plus className="h-4 w-4" /> Add Reminder
-          </Button>
-        </div>
-      </div>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3, pb: 5 }}>
+      {/* Header */}
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={2}
+        sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
+      >
+        <Box>
+          <Typography
+            component="h1"
+            sx={{
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: { xs: 22, sm: 26 },
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              color: "#0b1d3a",
+              lineHeight: 1.2,
+            }}
+          >
+            Medicine Reminders
+          </Typography>
+          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+            Manage your daily medication schedule
+          </Typography>
+        </Box>
 
-      {/* Reminder Notification Banner */}
-      {nextReminder && (
-        <Card className="border-blue-200 bg-blue-50 shadow-sm overflow-hidden animate-in fade-in slide-in-from-top-4">
-          <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="h-10 w-10 bg-blue-100 rounded-full flex items-center justify-center animate-pulse shrink-0">
-                <Bell className="h-5 w-5 text-blue-600" />
-              </div>
-              <div>
-                <p className="font-semibold text-blue-900">Next medication</p>
-                <p className="text-sm text-blue-700 font-medium">{nextReminder.medicineName} • {nextReminder.time}</p>
-              </div>
-            </div>
-            <div className="flex gap-2 w-full sm:w-auto">
-              <Button variant="outline" size="sm" className="bg-white text-slate-600 border-blue-200 flex-1 sm:flex-none" onClick={() => toggleStatus(nextReminder._id, 'skipped')}>Skip</Button>
-              <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white flex-1 sm:flex-none" onClick={() => toggleStatus(nextReminder._id, 'taken')}>Take Now</Button>
-            </div>
-          </CardContent>
-        </Card>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+          {reminders.length > 0 && (
+            <Typography
+              sx={{
+                fontSize: 13,
+                fontWeight: 500,
+                color: "#5B6B8A",
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              {takenCount} of {reminders.length} taken
+            </Typography>
+          )}
+          <MuiButton
+            type="button"
+            variant="contained"
+            disableElevation
+            onClick={() => {
+              setEditingId(null)
+              setFormData({ medicineName: "", time: "", period: "Morning", instructions: "" })
+              setIsAddModalOpen(true)
+            }}
+            startIcon={<Plus size={16} strokeWidth={2} />}
+            sx={{
+              height: 40,
+              px: 2.25,
+              borderRadius: "10px",
+              bgcolor: "#2855FF",
+              color: "#FFFFFF",
+              fontSize: 13.5,
+              fontWeight: 500,
+              textTransform: "none",
+              "&:hover": { bgcolor: "#1E44D9" },
+            }}
+          >
+            Add Reminder
+          </MuiButton>
+        </Stack>
+      </Stack>
+
+      {/* Period Filter Segmented Control */}
+      {reminders.length > 0 && (
+        <Box
+          sx={{
+            display: "inline-flex",
+            p: 0.5,
+            borderRadius: "10px",
+            bgcolor: "#EEF3FA",
+            alignSelf: "flex-start",
+            flexWrap: "wrap",
+            gap: 0.25,
+          }}
+        >
+          {[
+            { id: "all", label: "All", count: reminders.length },
+            { id: "Morning", label: "Morning", count: reminders.filter(r => r.period?.toLowerCase() === "morning").length },
+            { id: "Afternoon", label: "Afternoon", count: reminders.filter(r => r.period?.toLowerCase() === "afternoon").length },
+            { id: "Night", label: "Night", count: reminders.filter(r => r.period?.toLowerCase() === "night").length },
+          ].map((tab) => {
+            const isSelected = periodFilter === tab.id
+            return (
+              <MuiButton
+                key={tab.id}
+                type="button"
+                size="small"
+                onClick={() => setPeriodFilter(tab.id)}
+                sx={{
+                  px: 1.75,
+                  py: 0.65,
+                  borderRadius: "8px",
+                  fontSize: 13,
+                  fontWeight: isSelected ? 600 : 500,
+                  textTransform: "none",
+                  color: isSelected ? "#0b1d3a" : "#5B6B8A",
+                  bgcolor: isSelected ? "#FFFFFF" : "transparent",
+                  boxShadow: isSelected ? "0 1px 3px rgba(11,29,58,0.08)" : "none",
+                  "&:hover": {
+                    bgcolor: isSelected ? "#FFFFFF" : "rgba(255,255,255,0.5)",
+                    color: "#0b1d3a",
+                  },
+                }}
+              >
+                {tab.label}
+                <Box
+                  component="span"
+                  sx={{
+                    ml: 0.75,
+                    fontSize: 12,
+                    fontWeight: 500,
+                    color: isSelected ? "#2855FF" : "#898D94",
+                    fontVariantNumeric: "tabular-nums",
+                  }}
+                >
+                  {tab.count}
+                </Box>
+              </MuiButton>
+            )
+          })}
+        </Box>
       )}
 
-      {/* Schedule List */}
-      <div className="space-y-8">
-        {isLoading ? (
-          <div className="text-center py-8 text-slate-500">Loading reminders...</div>
-        ) : reminders.length === 0 ? (
-          <div className="text-center py-12 bg-white border border-slate-200 rounded-xl border-dashed">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 mb-4">
-              <Clock className="h-6 w-6 text-slate-400" />
-            </div>
-            <h3 className="text-lg font-medium text-slate-900">No active reminders</h3>
-            <p className="text-slate-500 mt-1 mb-4">Add your first medicine reminder.</p>
-            <Button onClick={() => setIsAddModalOpen(true)}>Add Reminder</Button>
-          </div>
-        ) : (
-          ['Morning', 'Afternoon', 'Night'].map((period) => {
-            const periodReminders = reminders.filter(r => r.period.toLowerCase() === period.toLowerCase())
-            if (periodReminders.length === 0) return null;
+      {/* Next Medication Banner */}
+      {nextReminder && (
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Paper
+            elevation={0}
+            sx={{
+              p: 2.25,
+              borderRadius: "14px",
+              bgcolor: "#F4F8FF",
+              border: "1px solid #D4E2FF",
+              borderLeft: "3px solid #2855FF",
+            }}
+          >
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={2}
+              sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
+            >
+              <Stack direction="row" spacing={1.75} sx={{ alignItems: "center" }}>
+                <Box
+                  sx={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: "11px",
+                    bgcolor: "#FFFFFF",
+                    border: "1px solid #D4E2FF",
+                    color: "#2855FF",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Bell size={18} strokeWidth={1.85} />
+                </Box>
+                <Box>
+                  <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#1E44D9" }}>
+                    Next medication
+                  </Typography>
+                  <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: "#0b1d3a", mt: 0.15 }}>
+                    {formatMedicineTitle(nextReminder.medicineName)}{" "}
+                    <Box component="span" sx={{ fontWeight: 500, color: "#5B6B8A", fontVariantNumeric: "tabular-nums" }}>
+                      · {nextReminder.time}
+                    </Box>
+                  </Typography>
+                </Box>
+              </Stack>
+
+              <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+                <MuiButton
+                  type="button"
+                  size="small"
+                  variant="outlined"
+                  onClick={() => toggleStatus(nextReminder._id, "skipped")}
+                  sx={{
+                    flex: { xs: 1, sm: "none" },
+                    height: 36,
+                    px: 2,
+                    borderRadius: "9px",
+                    borderColor: "#D4E2FF",
+                    bgcolor: "#FFFFFF",
+                    color: "#475569",
+                    fontSize: 13,
+                    fontWeight: 500,
+                    textTransform: "none",
+                    "&:hover": { borderColor: "#94A3B8", bgcolor: "#F8FAFC" },
+                  }}
+                >
+                  Skip
+                </MuiButton>
+                <MuiButton
+                  type="button"
+                  size="small"
+                  variant="contained"
+                  disableElevation
+                  onClick={() => toggleStatus(nextReminder._id, "taken")}
+                  sx={{
+                    flex: { xs: 1, sm: "none" },
+                    height: 36,
+                    px: 2,
+                    borderRadius: "9px",
+                    bgcolor: "#2855FF",
+                    color: "#FFFFFF",
+                    fontSize: 13,
+                    fontWeight: 500,
+                    textTransform: "none",
+                    "&:hover": { bgcolor: "#1E44D9" },
+                  }}
+                >
+                  Take Now
+                </MuiButton>
+              </Stack>
+            </Stack>
+          </Paper>
+        </motion.div>
+      )}
+
+      {/* Schedule Groups */}
+      {isLoading ? (
+        <Box sx={{ py: 8, textAlign: "center" }}>
+          <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent mb-3" />
+          <Typography sx={{ fontSize: 14, color: "#5B6B8A" }}>Loading reminders...</Typography>
+        </Box>
+      ) : reminders.length === 0 ? (
+        <Paper
+          elevation={0}
+          sx={{
+            textAlign: "center",
+            py: 8,
+            px: 3,
+            bgcolor: "#FFFFFF",
+            border: "1px dashed #DCE7F5",
+            borderRadius: "16px",
+          }}
+        >
+          <Box
+            sx={{
+              display: "inline-flex",
+              width: 48,
+              height: 48,
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: "12px",
+              bgcolor: "#F8FAFF",
+              border: "1px solid #EEF3FA",
+              mb: 1.75,
+            }}
+          >
+            <Clock size={22} strokeWidth={1.75} color="#898D94" />
+          </Box>
+          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0b1d3a" }}>
+            No active reminders
+          </Typography>
+          <Typography sx={{ fontSize: 13.5, color: "#5B6B8A", mt: 0.5, mb: 2.5 }}>
+            Add your first medicine reminder to stay on schedule
+          </Typography>
+          <MuiButton
+            type="button"
+            variant="contained"
+            disableElevation
+            onClick={() => setIsAddModalOpen(true)}
+            startIcon={<Plus size={15} strokeWidth={2} />}
+            sx={{
+              borderRadius: "10px",
+              bgcolor: "#2855FF",
+              textTransform: "none",
+              fontSize: 13.5,
+              fontWeight: 500,
+              "&:hover": { bgcolor: "#1E44D9" },
+            }}
+          >
+            Add Reminder
+          </MuiButton>
+        </Paper>
+      ) : (
+        <Stack spacing={2.5}>
+          {visiblePeriods.map((period, groupIdx) => {
+            const periodReminders = reminders.filter(r => r.period?.toLowerCase() === period.toLowerCase())
+            if (periodReminders.length === 0) return null
 
             return (
-              <div key={period} className="space-y-4">
-                <h3 className="text-lg font-semibold text-slate-900 border-b border-slate-200 pb-2 flex items-center gap-2">
-                  {getPeriodIcon(period)} {period}
-                </h3>
-                <div className="grid gap-4">
-                  {periodReminders.map((reminder) => (
-                    <Card key={reminder._id} className={`group ${reminder.status === 'taken' ? 'opacity-60 bg-slate-50' : ''}`}>
-                      <CardContent className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div className="flex items-center gap-4">
-                          <div className="h-12 w-12 bg-slate-100 rounded-lg flex flex-col items-center justify-center shrink-0 border border-slate-200">
-                            <span className="text-sm font-bold text-slate-900">
-                              {reminder.time.includes(' ') ? reminder.time.split(' ')[0] : reminder.time}
-                            </span>
-                            <span className="text-[10px] font-medium text-slate-500 uppercase">
-                              {reminder.time.includes(' ') ? reminder.time.split(' ')[1] : ''}
-                            </span>
-                          </div>
-                          <div>
-                            <h4 className={`text-lg font-semibold ${reminder.status === 'taken' ? 'text-slate-500 line-through' : 'text-slate-900'}`}>
-                              {reminder.medicineName}
-                            </h4>
-                            <p className="text-sm text-slate-500">{reminder.instructions}</p>
-                          </div>
-                        </div>
+              <motion.div
+                key={period}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 22 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.38, delay: groupIdx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Paper
+                  elevation={0}
+                  sx={{
+                    borderRadius: "16px",
+                    border: "1px solid #DCE7F5",
+                    bgcolor: "#FFFFFF",
+                    overflow: "hidden",
+                  }}
+                >
+                  {/* Group Header */}
+                  <Box
+                    sx={{
+                      px: 3,
+                      py: 1.5,
+                      bgcolor: "#F8FAFF",
+                      borderBottom: "1px solid #EEF3FA",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+                      {getPeriodIcon(period)}
+                      <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: "#0b1d3a" }}>
+                        {period}
+                      </Typography>
+                    </Stack>
+                    <Typography sx={{ fontSize: 12.5, fontWeight: 500, color: "#898D94", fontVariantNumeric: "tabular-nums" }}>
+                      {periodReminders.length} {periodReminders.length === 1 ? "dose" : "doses"}
+                    </Typography>
+                  </Box>
 
-                        <div className="flex items-center gap-2 ml-16 sm:ml-0">
-                          {reminder.status === 'taken' ? (
-                            <div className="flex items-center gap-2 text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full text-sm font-medium border border-blue-100">
-                              <Check className="h-4 w-4" /> Taken
-                            </div>
-                          ) : reminder.status === 'skipped' ? (
-                            <div className="flex items-center gap-2 text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full text-sm font-medium">
-                              <X className="h-4 w-4" /> Skipped
-                            </div>
-                          ) : (
-                            <>
-                              <Button variant="outline" size="sm" onClick={() => toggleStatus(reminder._id, 'skipped')}>Skip</Button>
-                              <Button size="sm" onClick={() => toggleStatus(reminder._id, 'taken')} className="gap-1 bg-blue-600 hover:bg-blue-700">
-                                <Check className="h-4 w-4" /> Mark Taken
-                              </Button>
-                            </>
-                          )}
-                          <Button variant="ghost" size="icon" onClick={() => openEditModal(reminder)} className="ml-2" title="Edit">
-                            <Edit2 className="h-4 w-4 text-slate-500" />
-                          </Button>
-                          <Button variant="ghost" size="icon" onClick={() => handleDeleteReminder(reminder._id)} title="Delete">
-                            <Trash2 className="h-4 w-4 text-red-500" />
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </div>
+                  {/* Reminder Rows */}
+                  {periodReminders.map((reminder, idx) => {
+                    const isTaken = reminder.status === "taken"
+                    const isSkipped = reminder.status === "skipped"
+                    const timeMain = reminder.time?.includes(" ") ? reminder.time.split(" ")[0] : reminder.time
+                    const timeMeridiem = reminder.time?.includes(" ") ? reminder.time.split(" ")[1] : ""
+
+                    return (
+                      <Box key={reminder._id}>
+                        {idx > 0 && <Divider sx={{ borderColor: "#EEF3FA" }} />}
+                        <Box
+                          sx={{
+                            px: { xs: 2, sm: 3 },
+                            py: 2.25,
+                            bgcolor: isTaken ? "#FAFCFF" : "#FFFFFF",
+                            transition: "background-color 160ms ease",
+                            "&:hover": { bgcolor: "#F8FAFF" },
+                          }}
+                        >
+                          <Stack
+                            direction={{ xs: "column", sm: "row" }}
+                            spacing={2}
+                            sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
+                          >
+                            <Stack direction="row" spacing={2} sx={{ alignItems: "center", minWidth: 0 }}>
+                              <Box
+                                sx={{
+                                  minWidth: 64,
+                                  px: 1.5,
+                                  py: 1,
+                                  borderRadius: "10px",
+                                  bgcolor: "#EEF4FF",
+                                  border: "1px solid #D4E2FF",
+                                  textAlign: "center",
+                                  flexShrink: 0,
+                                }}
+                              >
+                                <Typography sx={{ fontSize: 14, fontWeight: 600, color: "#1E44D9", fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>
+                                  {timeMain}
+                                </Typography>
+                                {timeMeridiem && (
+                                  <Typography sx={{ fontSize: 10.5, fontWeight: 600, color: "#5B6B8A", mt: 0.25 }}>
+                                    {timeMeridiem}
+                                  </Typography>
+                                )}
+                              </Box>
+
+                              <Box sx={{ minWidth: 0 }}>
+                                <Typography
+                                  sx={{
+                                    fontSize: 15.5,
+                                    fontWeight: 600,
+                                    color: isTaken ? "#475569" : "#0b1d3a",
+                                    lineHeight: 1.3,
+                                  }}
+                                >
+                                  {formatMedicineTitle(reminder.medicineName)}
+                                </Typography>
+                                {reminder.instructions && (
+                                  <Typography sx={{ fontSize: 13, color: "#5B6B8A", mt: 0.35 }}>
+                                    {reminder.instructions}
+                                  </Typography>
+                                )}
+                              </Box>
+                            </Stack>
+
+                            <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexShrink: 0, ml: { xs: 10, sm: 0 } }}>
+                              {isTaken ? (
+                                <Box
+                                  sx={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: 0.75,
+                                    px: 1.5,
+                                    py: 0.55,
+                                    borderRadius: "999px",
+                                    bgcolor: "#ECFDF5",
+                                    border: "1px solid #A7F3D0",
+                                    color: "#047857",
+                                  }}
+                                >
+                                  <Check size={14} strokeWidth={2.2} />
+                                  <Typography sx={{ fontSize: 12.5, fontWeight: 600, lineHeight: 1 }}>
+                                    Taken
+                                  </Typography>
+                                </Box>
+                              ) : isSkipped ? (
+                                <Box
+                                  sx={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: 0.75,
+                                    px: 1.5,
+                                    py: 0.55,
+                                    borderRadius: "999px",
+                                    bgcolor: "#F1F5F9",
+                                    border: "1px solid #E2E8F0",
+                                    color: "#475569",
+                                  }}
+                                >
+                                  <X size={14} strokeWidth={2} />
+                                  <Typography sx={{ fontSize: 12.5, fontWeight: 500, lineHeight: 1 }}>
+                                    Skipped
+                                  </Typography>
+                                </Box>
+                              ) : (
+                                <>
+                                  <MuiButton
+                                    type="button"
+                                    size="small"
+                                    variant="outlined"
+                                    onClick={() => toggleStatus(reminder._id, "skipped")}
+                                    sx={{
+                                      height: 34,
+                                      px: 1.5,
+                                      borderRadius: "9px",
+                                      borderColor: "#DCE7F5",
+                                      color: "#475569",
+                                      fontSize: 12.5,
+                                      fontWeight: 500,
+                                      textTransform: "none",
+                                      "&:hover": { borderColor: "#CBD5E1", bgcolor: "#F8FAFC" },
+                                    }}
+                                  >
+                                    Skip
+                                  </MuiButton>
+                                  <MuiButton
+                                    type="button"
+                                    size="small"
+                                    variant="contained"
+                                    disableElevation
+                                    onClick={() => toggleStatus(reminder._id, "taken")}
+                                    startIcon={<Check size={14} strokeWidth={2.1} />}
+                                    sx={{
+                                      height: 34,
+                                      px: 1.75,
+                                      borderRadius: "9px",
+                                      bgcolor: "#2855FF",
+                                      color: "#FFFFFF",
+                                      fontSize: 12.5,
+                                      fontWeight: 500,
+                                      textTransform: "none",
+                                      "&:hover": { bgcolor: "#1E44D9" },
+                                    }}
+                                  >
+                                    Mark Taken
+                                  </MuiButton>
+                                </>
+                              )}
+
+                              <Tooltip title="Edit reminder">
+                                <IconButton
+                                  size="small"
+                                  aria-label="Edit reminder"
+                                  onClick={() => openEditModal(reminder)}
+                                  sx={{
+                                    width: 32,
+                                    height: 32,
+                                    borderRadius: "8px",
+                                    color: "#64748B",
+                                    "&:hover": { bgcolor: "#EEF4FF", color: "#2855FF" },
+                                  }}
+                                >
+                                  <Edit2 size={15} strokeWidth={1.85} />
+                                </IconButton>
+                              </Tooltip>
+
+                              <Tooltip title="Delete reminder">
+                                <IconButton
+                                  size="small"
+                                  aria-label="Delete reminder"
+                                  onClick={() => handleDeleteReminder(reminder._id)}
+                                  sx={{
+                                    width: 32,
+                                    height: 32,
+                                    borderRadius: "8px",
+                                    color: "#898D94",
+                                    "&:hover": { bgcolor: "#FEF2F2", color: "#B91C1C" },
+                                  }}
+                                >
+                                  <Trash2 size={15} strokeWidth={1.85} />
+                                </IconButton>
+                              </Tooltip>
+                            </Stack>
+                          </Stack>
+                        </Box>
+                      </Box>
+                    )
+                  })}
+                </Paper>
+              </motion.div>
             )
-          })
-        )}
-      </div>
+          })}
+        </Stack>
+      )}
 
+      {/* Add / Edit Modal */}
       <Modal isOpen={isAddModalOpen} onClose={handleCloseModal} title={editingId ? "Edit Medicine Reminder" : "Add Medicine Reminder"}>
-        <form onSubmit={handleSaveReminder} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="medName">Medicine Name</Label>
-            <Input
-              id="medName"
+        <form onSubmit={handleSaveReminder}>
+          <Stack spacing={2.25}>
+            <TextField
+              fullWidth
+              size="small"
+              label="Medicine name"
               placeholder="e.g. Amoxicillin 500mg"
               value={formData.medicineName}
               onChange={(e) => setFormData({ ...formData, medicineName: e.target.value })}
               required
+              sx={{ "& .MuiOutlinedInput-root": { borderRadius: "10px", fontSize: 14 } }}
             />
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="time">Time</Label>
-              <Input
-                id="time"
+
+            <Box sx={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 1.75 }}>
+              <TextField
+                fullWidth
+                size="small"
                 type="time"
+                label="Time"
                 value={formData.time}
                 onChange={(e) => setFormData({ ...formData, time: e.target.value })}
+                slotProps={{ inputLabel: { shrink: true } }}
                 required
+                sx={{ "& .MuiOutlinedInput-root": { borderRadius: "10px", fontSize: 14 } }}
               />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="period">Period</Label>
-              <select
-                id="period"
-                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+
+              <Select
+                fullWidth
+                size="small"
                 value={formData.period}
                 onChange={(e) => setFormData({ ...formData, period: e.target.value })}
+                sx={{ borderRadius: "10px", fontSize: 14 }}
               >
-                <option value="Morning">Morning</option>
-                <option value="Afternoon">Afternoon</option>
-                <option value="Night">Night</option>
-              </select>
-            </div>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="instruction">Instructions</Label>
-            <Input
-              id="instruction"
+                <MenuItem value="Morning" sx={{ fontSize: 14 }}>Morning</MenuItem>
+                <MenuItem value="Afternoon" sx={{ fontSize: 14 }}>Afternoon</MenuItem>
+                <MenuItem value="Night" sx={{ fontSize: 14 }}>Night</MenuItem>
+              </Select>
+            </Box>
+
+            <TextField
+              fullWidth
+              size="small"
+              label="Instructions"
               placeholder="e.g. After food"
               value={formData.instructions}
               onChange={(e) => setFormData({ ...formData, instructions: e.target.value })}
+              sx={{ "& .MuiOutlinedInput-root": { borderRadius: "10px", fontSize: 14 } }}
             />
-          </div>
-          <div className="pt-4 flex justify-end gap-2 border-t border-slate-100">
-            <Button type="button" variant="outline" onClick={handleCloseModal}>Cancel</Button>
-            <Button type="submit">{editingId ? "Update Reminder" : "Save Reminder"}</Button>
-          </div>
+
+            <Stack direction="row" spacing={1.25} sx={{ justifyContent: "flex-end", pt: 1.5, borderTop: "1px solid #EEF3FA" }}>
+              <MuiButton
+                type="button"
+                variant="outlined"
+                onClick={handleCloseModal}
+                sx={{
+                  height: 38,
+                  px: 2.25,
+                  borderRadius: "10px",
+                  borderColor: "#DCE7F5",
+                  color: "#475569",
+                  fontSize: 13.5,
+                  fontWeight: 500,
+                  textTransform: "none",
+                  "&:hover": { borderColor: "#CBD5E1", bgcolor: "#F8FAFC" },
+                }}
+              >
+                Cancel
+              </MuiButton>
+              <MuiButton
+                type="submit"
+                variant="contained"
+                disableElevation
+                sx={{
+                  height: 38,
+                  px: 2.5,
+                  borderRadius: "10px",
+                  bgcolor: "#2855FF",
+                  color: "#FFFFFF",
+                  fontSize: 13.5,
+                  fontWeight: 500,
+                  textTransform: "none",
+                  "&:hover": { bgcolor: "#1E44D9" },
+                }}
+              >
+                {editingId ? "Update Reminder" : "Save Reminder"}
+              </MuiButton>
+            </Stack>
+          </Stack>
         </form>
       </Modal>
-    </div>
+    </Box>
   )
 }
