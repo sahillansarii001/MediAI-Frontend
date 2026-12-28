@@ -151,13 +151,39 @@ export function EcosystemTrustShowcase() {
       >
         <div className="relative aspect-[16/9] w-full">
           <Image
-            src="/landing/ecosystem-installation-v2.jpg"
+            src="/landing/ecosystem-installation.jpg"
             alt="3D connected healthcare ecosystem showing patient room, doctor telemedicine suite, medical records archive, and hospital wing connected to a central MediAI hub"
             fill
             priority
             sizes="(max-width: 1280px) 100vw, 1280px"
             className="object-cover"
           />
+
+          {/* Interactive room hover hotspots so hovering any 3D room starts its animation */}
+          {(
+            [
+              { id: "patient" as ZoneId, className: "left-[14%] top-[6%] w-[32%] h-[42%]" },
+              { id: "doctor" as ZoneId, className: "right-[14%] top-[6%] w-[32%] h-[42%]" },
+              { id: "records" as ZoneId, className: "left-[14%] bottom-[6%] w-[32%] h-[42%]" },
+              { id: "hospital" as ZoneId, className: "right-[14%] bottom-[6%] w-[32%] h-[42%]" },
+            ] as const
+          ).map((hotspot) => {
+            const isActive = activeZone === hotspot.id;
+            return (
+              <div
+                key={hotspot.id}
+                onMouseEnter={() => setHoveredZone(hotspot.id)}
+                onMouseLeave={() => setHoveredZone(null)}
+                aria-hidden="true"
+                className={`hidden md:block absolute z-10 rounded-3xl cursor-pointer transition-all duration-300 ${hotspot.className}`}
+                style={{
+                  background: isActive
+                    ? "radial-gradient(circle, rgba(40,85,255,0.14) 0%, rgba(85,216,242,0.08) 45%, rgba(40,85,255,0) 72%)"
+                    : "transparent",
+                }}
+              />
+            );
+          })}
 
           {/* Glowing animated pathway overlay aligned to recessed floor tracks */}
           <svg
