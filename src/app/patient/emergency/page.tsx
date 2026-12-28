@@ -1,32 +1,56 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Phone, MapPin, AlertCircle, HeartPulse, ShieldAlert, Navigation, Loader2 } from "lucide-react"
+import Link from "next/link"
+import { motion, useReducedMotion } from "framer-motion"
+import { Phone, MapPin, AlertCircle, HeartPulse, ShieldAlert, Navigation, Loader2, Plus } from "lucide-react"
+import Box from "@mui/material/Box"
+import MuiButton from "@mui/material/Button"
+import Paper from "@mui/material/Paper"
+import Stack from "@mui/material/Stack"
+import Switch from "@mui/material/Switch"
+import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
+import { toast } from "react-hot-toast"
+
+const formatClinicalList = (value: unknown, fallback = "None reported") => {
+  if (Array.isArray(value)) {
+    const cleaned = value.map((v) => String(v || "").trim()).filter(Boolean)
+    return cleaned.length > 0 ? cleaned.join(", ") : fallback
+  }
+  if (typeof value === "string" && value.trim()) {
+    return value.trim()
+  }
+  return fallback
+}
 
 export default function EmergencySOS() {
-  const [user, setUser] = useState(null)
+  const prefersReducedMotion = useReducedMotion()
+  const [user, setUser] = useState<any>(null)
   const [isAlerting, setIsAlerting] = useState(false)
-  const [hospitals, setHospitals] = useState([])
+  const [hospitals, setHospitals] = useState<any[]>([])
   const [locationEnabled, setLocationEnabled] = useState(false)
   const [isToggling, setIsToggling] = useState(false)
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const storedUser = sessionStorage.getItem('user')
+    if (typeof window !== "undefined") {
+      const storedUser = sessionStorage.getItem("user")
       if (storedUser) {
-        const parsed = JSON.parse(storedUser)
-        setUser(parsed.user || parsed)
-        if ((parsed.user || parsed).emergencyLocationEnabled) {
-          setLocationEnabled(true)
+        try {
+          const parsed = JSON.parse(storedUser)
+          const u = parsed.user || parsed
+          setUser(u)
+          if (u?.emergencyLocationEnabled) {
+            setLocationEnabled(true)
+          }
+        } catch (e) {
+          console.error("Failed to parse session user")
         }
       }
     }
   }, [])
 
-  const handleToggleLocation = async (enabled) => {
+  const handleToggleLocation = async (enabled: boolean) => {
     if (isToggling) return
     setIsToggling(true)
 
@@ -34,35 +58,34 @@ export default function EmergencySOS() {
       if (navigator.geolocation) {
         try {
           await new Promise((resolve, reject) => {
-            navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 10000 });
-          });
+            navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 10000 })
+          })
         } catch (err) {
-          alert("Location permission denied. Please allow location from browser settings.")
+          toast.error("Location permission denied. Please allow location from browser settings.")
           setIsToggling(false)
           return
         }
       } else {
-        alert("Geolocation is not supported by your browser.")
+        toast.error("Geolocation is not supported by your browser.")
         setIsToggling(false)
         return
       }
     }
 
     try {
-      const res = await api.patch('/auth/profile', { emergencyLocationEnabled: enabled })
+      const res = await api.patch("/auth/profile", { emergencyLocationEnabled: enabled })
       if (res.data.success) {
         setLocationEnabled(enabled)
-        // Update session storage
-        const storedUser = JSON.parse(sessionStorage.getItem('user') || "{}")
+        const storedUser = JSON.parse(sessionStorage.getItem("user") || "{}")
         const baseUser = storedUser.user || storedUser
         const updatedUser = { ...baseUser, emergencyLocationEnabled: enabled }
-        sessionStorage.setItem('user', JSON.stringify(updatedUser))
+        sessionStorage.setItem("user", JSON.stringify(updatedUser))
         setUser(updatedUser)
-        window.dispatchEvent(new CustomEvent('profileUpdated'))
+        window.dispatchEvent(new CustomEvent("profileUpdated"))
       }
     } catch (err) {
       console.error("Failed to update location preference", err)
-      alert("Failed to save preference.")
+      toast.error("Failed to save location preference.")
     } finally {
       setIsToggling(false)
     }
@@ -70,33 +93,32 @@ export default function EmergencySOS() {
 
   const handleEmergencyAlert = async () => {
     if (!locationEnabled) {
-      alert("Please enable emergency location sharing to send live location to admin.")
+      toast.error("Please enable Emergency Location Sharing first to send your live location.")
       return
     }
 
     setIsAlerting(true)
     try {
-      let latitude = null;
-      let longitude = null;
-      let accuracy = 0;
+      let latitude: number | null = null
+      let longitude: number | null = null
+      let accuracy = 0
 
-      // Try to get actual GPS location
       if (navigator.geolocation) {
         try {
           const pos = await new Promise<GeolocationPosition>((resolve, reject) => {
             navigator.geolocation.getCurrentPosition(resolve, reject, {
               enableHighAccuracy: true,
-              timeout: 10000
-            });
-          });
-          latitude = pos.coords.latitude;
-          longitude = pos.coords.longitude;
-          accuracy = pos.coords.accuracy;
+              timeout: 10000,
+            })
+          })
+          latitude = pos.coords.latitude
+          longitude = pos.coords.longitude
+          accuracy = pos.coords.accuracy
         } catch (geoErr) {
-          console.warn("Could not fetch real GPS coordinates.", geoErr);
-          alert("Could not fetch GPS coordinates. Please ensure location is allowed.");
-          setIsAlerting(false);
-          return;
+          console.warn("Could not fetch real GPS coordinates.", geoErr)
+          toast.error("Could not fetch GPS coordinates. Please allow location access.")
+          setIsAlerting(false)
+          return
         }
       }
 
@@ -105,19 +127,19 @@ export default function EmergencySOS() {
         riskLevel: "High",
         latitude,
         longitude,
-        accuracy
+        accuracy,
       }
 
-      const res = await api.post('/emergency', payload)
+      const res = await api.post("/emergency", payload)
       if (res.data.success) {
-        alert("Emergency alert sent! Nearby doctors have been notified.")
+        toast.success("Emergency alert sent. Nearby doctors have been notified.")
         if (res.data.mockHospitals) {
           setHospitals(res.data.mockHospitals)
         }
       }
     } catch (err) {
       console.error("Failed to send emergency alert:", err)
-      alert("Failed to send emergency alert. Please call 112 directly.")
+      toast.error("Failed to send emergency alert. Please call 112 directly.")
     } finally {
       setIsAlerting(false)
     }
@@ -157,171 +179,553 @@ export default function EmergencySOS() {
     return ""
   }
 
+  const emergencyPhone = getEmergencyPhone()
+
   return (
-    <div className="space-y-6 max-w-4xl mx-auto">
-      <div className="text-center mb-8">
-        <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-red-100 mb-4">
-          <ShieldAlert className="h-8 w-8 text-red-600" />
-        </div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">Emergency SOS</h1>
-        <p className="text-slate-500 mt-2">Immediate assistance and critical information.</p>
-      </div>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3, pb: 5 }}>
+      {/* Header */}
+      <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
+        <Box
+          sx={{
+            width: 44,
+            height: 44,
+            borderRadius: "12px",
+            bgcolor: "#FEF2F2",
+            border: "1px solid #FECACA",
+            color: "#DC2626",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            flexShrink: 0,
+          }}
+        >
+          <ShieldAlert size={22} strokeWidth={1.85} />
+        </Box>
+        <Box>
+          <Typography
+            component="h1"
+            sx={{
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: { xs: 22, sm: 26 },
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              color: "#0b1d3a",
+              lineHeight: 1.2,
+            }}
+          >
+            Emergency SOS
+          </Typography>
+          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.35 }}>
+            Immediate assistance, live GPS alerting, and responder Medical ID
+          </Typography>
+        </Box>
+      </Stack>
 
-      <div className="grid md:grid-cols-2 gap-6">
-        {/* Call Ambulance */}
-        <Card className="border-red-200 bg-red-50/50 shadow-sm overflow-hidden group">
-          <CardContent className="p-8 text-center flex flex-col items-center justify-center min-h-[250px]">
-            <div className="h-16 w-16 bg-red-100 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-              <Phone className="h-8 w-8 text-red-600" />
-            </div>
-            <h2 className="text-2xl font-bold text-slate-900 mb-2">Ambulance</h2>
-            <p className="text-slate-600 mb-6">Call national emergency services immediately.</p>
-            <a href="tel:112" className="w-full">
-              <Button size="lg" className="w-full bg-red-600 hover:bg-red-700 text-white text-lg h-14 shadow-md">
-                Call 112 Now
-              </Button>
-            </a>
-            <p className="text-xs text-slate-500 mt-4 hidden sm:block">
-              Calling features work best on mobile devices.
-            </p>
-          </CardContent>
-        </Card>
-
-        {/* Nearest Hospital / SOS Alert */}
-        <Card className="border-slate-200 shadow-sm overflow-hidden">
-          <CardContent className="p-8 text-center flex flex-col items-center justify-center min-h-[250px]">
-            <div className="h-16 w-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-              <MapPin className="h-8 w-8 text-blue-600" />
-            </div>
-            <h2 className="text-2xl font-bold text-slate-900 mb-2">Medical Alert</h2>
-            <p className="text-slate-600 mb-4">Notify nearby doctors and locate hospitals.</p>
-
-            <div className="flex items-center justify-between w-full p-3 bg-slate-50 border border-slate-200 rounded-lg mb-6">
-              <span className="text-sm font-medium text-slate-700">Emergency Location Sharing</span>
-              <button
-                onClick={() => handleToggleLocation(!locationEnabled)}
-                disabled={isToggling}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${locationEnabled ? 'bg-blue-600' : 'bg-slate-300'}`}
+      {/* Primary Emergency Actions */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))" },
+          gap: 3,
+          alignItems: "stretch",
+        }}
+      >
+        {/* Ambulance Card */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Paper
+            elevation={0}
+            sx={{
+              height: "100%",
+              p: 3,
+              borderRadius: "16px",
+              border: "1px solid #FECACA",
+              borderTop: "3px solid #DC2626",
+              bgcolor: "#FFFFFF",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              gap: 2.5,
+            }}
+          >
+            <Stack direction="row" spacing={2} sx={{ alignItems: "flex-start" }}>
+              <Box
+                sx={{
+                  width: 46,
+                  height: 46,
+                  borderRadius: "12px",
+                  bgcolor: "#FEF2F2",
+                  border: "1px solid #FECACA",
+                  color: "#DC2626",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                }}
               >
-                <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${locationEnabled ? 'translate-x-6' : 'translate-x-1'}`} />
-              </button>
-            </div>
+                <Phone size={20} strokeWidth={1.85} />
+              </Box>
+              <Box>
+                <Typography sx={{ fontSize: 18, fontWeight: 600, color: "#0b1d3a" }}>
+                  Ambulance dispatch
+                </Typography>
+                <Typography sx={{ fontSize: 13.5, color: "#5B6B8A", mt: 0.35, lineHeight: 1.5 }}>
+                  Call national emergency medical services immediately for urgent ambulance support
+                </Typography>
+              </Box>
+            </Stack>
 
-            <Button
-              size="lg"
-              onClick={handleEmergencyAlert}
-              disabled={isAlerting || isToggling}
-              className="w-full bg-[#2855FF] hover:bg-[#1E44D9] text-white text-lg h-14 shadow-md gap-2"
-            >
-              {isAlerting ? <Loader2 className="h-5 w-5 animate-spin" /> : <Navigation className="h-5 w-5" />}
-              {isAlerting ? "Alerting..." : "Send SOS & Locate"}
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
+            <Box>
+              <MuiButton
+                component="a"
+                href="tel:112"
+                fullWidth
+                variant="contained"
+                disableElevation
+                startIcon={<Phone size={17} strokeWidth={2} />}
+                sx={{
+                  height: 46,
+                  borderRadius: "11px",
+                  bgcolor: "#DC2626",
+                  color: "#FFFFFF",
+                  fontSize: 14.5,
+                  fontWeight: 600,
+                  textTransform: "none",
+                  "&:hover": { bgcolor: "#B91C1C" },
+                }}
+              >
+                Call 112 Now
+              </MuiButton>
+              <Typography sx={{ display: { xs: "none", sm: "block" }, fontSize: 12, color: "#898D94", textAlign: "center", mt: 1.25 }}>
+                Direct calling works best on mobile devices
+              </Typography>
+            </Box>
+          </Paper>
+        </motion.div>
 
+        {/* Medical Alert Card */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.38, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Paper
+            elevation={0}
+            sx={{
+              height: "100%",
+              p: 3,
+              borderRadius: "16px",
+              border: "1px solid #DCE7F5",
+              borderTop: "3px solid #2855FF",
+              bgcolor: "#FFFFFF",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              gap: 2.5,
+            }}
+          >
+            <Stack direction="row" spacing={2} sx={{ alignItems: "flex-start" }}>
+              <Box
+                sx={{
+                  width: 46,
+                  height: 46,
+                  borderRadius: "12px",
+                  bgcolor: "#EEF4FF",
+                  border: "1px solid #D4E2FF",
+                  color: "#2855FF",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                }}
+              >
+                <MapPin size={20} strokeWidth={1.85} />
+              </Box>
+              <Box>
+                <Typography sx={{ fontSize: 18, fontWeight: 600, color: "#0b1d3a" }}>
+                  Medical alert &amp; GPS
+                </Typography>
+                <Typography sx={{ fontSize: 13.5, color: "#5B6B8A", mt: 0.35, lineHeight: 1.5 }}>
+                  Notify nearby on-call doctors and share your live GPS coordinates
+                </Typography>
+              </Box>
+            </Stack>
+
+            <Stack spacing={1.5}>
+              <Box
+                sx={{
+                  px: 2,
+                  py: 1,
+                  borderRadius: "11px",
+                  bgcolor: "#F8FAFF",
+                  border: "1px solid #DCE7F5",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+              >
+                <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0b1d3a" }}>
+                  Emergency location sharing
+                </Typography>
+                <Switch
+                  checked={locationEnabled}
+                  disabled={isToggling}
+                  onChange={(e) => handleToggleLocation(e.target.checked)}
+                  slotProps={{ input: { "aria-label": "Emergency location sharing" } }}
+                  sx={{
+                    "& .MuiSwitch-switchBase.Mui-checked": { color: "#2855FF" },
+                    "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": { bgcolor: "#2855FF" },
+                  }}
+                />
+              </Box>
+
+              <MuiButton
+                type="button"
+                fullWidth
+                variant="contained"
+                disableElevation
+                onClick={handleEmergencyAlert}
+                disabled={isAlerting || isToggling}
+                startIcon={
+                  isAlerting ? <Loader2 size={17} className="animate-spin" /> : <Navigation size={17} strokeWidth={2} />
+                }
+                sx={{
+                  height: 46,
+                  borderRadius: "11px",
+                  bgcolor: "#2855FF",
+                  color: "#FFFFFF",
+                  fontSize: 14.5,
+                  fontWeight: 600,
+                  textTransform: "none",
+                  "&:hover": { bgcolor: "#1E44D9" },
+                }}
+              >
+                {isAlerting ? "Alerting..." : "Send SOS & Locate"}
+              </MuiButton>
+            </Stack>
+          </Paper>
+        </motion.div>
+      </Box>
+
+      {/* Nearby Hospitals */}
       {hospitals.length > 0 && (
-        <Card className="border-blue-200 shadow-sm">
-          <CardHeader>
-            <CardTitle>Nearby Hospitals</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        <Paper
+          elevation={0}
+          sx={{
+            p: 3,
+            borderRadius: "16px",
+            border: "1px solid #D4E2FF",
+            bgcolor: "#FFFFFF",
+          }}
+        >
+          <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0b1d3a", mb: 2 }}>
+            Nearby hospitals
+          </Typography>
+          <Stack spacing={1.25}>
             {hospitals.map((h, i) => (
-              <div key={i} className="flex items-center justify-between p-4 border border-slate-200 rounded-lg bg-white">
-                <div>
-                  <p className="font-semibold text-slate-900">{h.name}</p>
-                  <p className="text-sm text-slate-500">{h.distance} km away</p>
-                </div>
-                <a href={`tel:${h.phone}`}>
-                  <Button variant="outline" size="sm" className="gap-2">
-                    <Phone className="h-4 w-4" /> Call
-                  </Button>
-                </a>
-              </div>
+              <Box
+                key={i}
+                sx={{
+                  p: 2,
+                  borderRadius: "12px",
+                  border: "1px solid #DCE7F5",
+                  bgcolor: "#F8FAFF",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 2,
+                }}
+              >
+                <Box>
+                  <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: "#0b1d3a" }}>{h.name}</Typography>
+                  <Typography sx={{ fontSize: 12.5, color: "#5B6B8A", fontVariantNumeric: "tabular-nums" }}>
+                    {h.distance} km away
+                  </Typography>
+                </Box>
+                <MuiButton
+                  component="a"
+                  href={`tel:${h.phone}`}
+                  variant="outlined"
+                  size="small"
+                  startIcon={<Phone size={14} />}
+                  sx={{
+                    height: 34,
+                    borderRadius: "9px",
+                    borderColor: "#DCE7F5",
+                    bgcolor: "#FFFFFF",
+                    color: "#0b1d3a",
+                    textTransform: "none",
+                    fontSize: 13,
+                    fontWeight: 500,
+                  }}
+                >
+                  Call
+                </MuiButton>
+              </Box>
             ))}
-          </CardContent>
-        </Card>
+          </Stack>
+        </Paper>
       )}
 
       {/* Emergency Contacts */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <HeartPulse className="h-5 w-5 text-red-500" />
-            Emergency Contacts
-          </CardTitle>
-          <CardDescription>People to notify in case of an emergency.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex items-center justify-between p-4 border border-slate-200 rounded-lg bg-white">
-            <div className="flex items-center gap-4">
-              <div className="h-10 w-10 bg-slate-100 rounded-full flex items-center justify-center">
-                <span className="font-semibold text-slate-600">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, x: 22 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Paper
+          elevation={0}
+          sx={{
+            borderRadius: "16px",
+            border: "1px solid #DCE7F5",
+            bgcolor: "#FFFFFF",
+            overflow: "hidden",
+          }}
+        >
+          <Box
+            sx={{
+              px: 3,
+              py: 2,
+              bgcolor: "#F8FAFF",
+              borderBottom: "1px solid #EEF3FA",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 2,
+              flexWrap: "wrap",
+            }}
+          >
+            <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+              <HeartPulse size={18} strokeWidth={1.85} color="#DC2626" />
+              <Box>
+                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0b1d3a" }}>
+                  Emergency contacts
+                </Typography>
+                <Typography sx={{ fontSize: 12.5, color: "#5B6B8A" }}>
+                  People to notify in case of an emergency
+                </Typography>
+              </Box>
+            </Stack>
+
+            <MuiButton
+              component={Link}
+              href="/patient/profile"
+              size="small"
+              variant="outlined"
+              startIcon={<Plus size={14} strokeWidth={2} />}
+              sx={{
+                height: 34,
+                px: 1.75,
+                borderRadius: "9px",
+                borderColor: "#DCE7F5",
+                bgcolor: "#FFFFFF",
+                color: "#2855FF",
+                fontSize: 12.5,
+                fontWeight: 500,
+                textTransform: "none",
+                "&:hover": { borderColor: "#2855FF", bgcolor: "#EEF4FF" },
+              }}
+            >
+              Manage Contact
+            </MuiButton>
+          </Box>
+
+          <Box sx={{ p: 3 }}>
+            <Box
+              sx={{
+                p: 2,
+                borderRadius: "12px",
+                border: "1px solid #DCE7F5",
+                bgcolor: "#F8FAFF",
+                display: "flex",
+                flexDirection: { xs: "column", sm: "row" },
+                alignItems: { sm: "center" },
+                justifyContent: "space-between",
+                gap: 2,
+              }}
+            >
+              <Stack direction="row" spacing={1.75} sx={{ alignItems: "center" }}>
+                <Box
+                  sx={{
+                    width: 42,
+                    height: 42,
+                    borderRadius: "11px",
+                    bgcolor: "#EEF4FF",
+                    border: "1px solid #D4E2FF",
+                    color: "#2855FF",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 15,
+                    fontWeight: 600,
+                    flexShrink: 0,
+                  }}
+                >
                   {getEmergencyContactInitial()}
-                </span>
-              </div>
-              <div>
-                <p className="font-semibold text-slate-900">{getEmergencyContactName()}</p>
-                <p className="text-sm text-slate-500">Primary Contact</p>
-              </div>
-            </div>
-            <div className="flex gap-2">
-              {getEmergencyPhone() ? (
-                <a href={`tel:${getEmergencyPhone()}`}>
-                  <Button variant="outline" size="sm" className="gap-2">
-                    <Phone className="h-4 w-4" /> Call
-                  </Button>
-                </a>
-              ) : (
-                <Button variant="outline" size="sm" className="gap-2" disabled>
-                  <Phone className="h-4 w-4" /> Call
-                </Button>
-              )}
-              <Button variant="danger" size="sm" className="gap-2">
-                <AlertCircle className="h-4 w-4" /> Alert
-              </Button>
-            </div>
-          </div>
+                </Box>
+                <Box>
+                  <Typography sx={{ fontSize: 15, fontWeight: 600, color: "#0b1d3a" }}>
+                    {getEmergencyContactName()}
+                  </Typography>
+                  <Typography sx={{ fontSize: 12.5, color: "#5B6B8A", fontVariantNumeric: "tabular-nums" }}>
+                    Primary contact{emergencyPhone ? ` · ${emergencyPhone}` : ""}
+                  </Typography>
+                </Box>
+              </Stack>
 
-          <Button variant="outline" className="w-full border-dashed">
-            + Add Emergency Contact
-          </Button>
-        </CardContent>
-      </Card>
+              <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+                <MuiButton
+                  component={emergencyPhone ? "a" : "button"}
+                  href={emergencyPhone ? `tel:${emergencyPhone}` : undefined}
+                  disabled={!emergencyPhone}
+                  variant="outlined"
+                  size="small"
+                  startIcon={<Phone size={14} strokeWidth={1.85} />}
+                  sx={{
+                    height: 36,
+                    px: 1.75,
+                    borderRadius: "9px",
+                    borderColor: "#DCE7F5",
+                    bgcolor: "#FFFFFF",
+                    color: "#0b1d3a",
+                    fontSize: 13,
+                    fontWeight: 500,
+                    textTransform: "none",
+                    "&:hover": { borderColor: "#2855FF", color: "#2855FF" },
+                  }}
+                >
+                  Call
+                </MuiButton>
 
-      {/* Basic Medical Info */}
-      <Card className="bg-linear-to-br from-[#1B3A8A] to-[#2855FF] text-white border-transparent">
-        <CardContent className="p-6">
-          <div className="flex items-start justify-between mb-6">
-            <div>
-              <h3 className="text-lg font-bold">Medical ID</h3>
-              <p className="text-blue-100 text-sm">Vital information for first responders.</p>
-            </div>
-            <div className="px-3 py-1 bg-red-500/20 text-red-100 border border-red-400/40 rounded text-sm font-semibold">
-              {user?.bloodGroup || "Unknown Blood Type"}
-            </div>
-          </div>
+                <MuiButton
+                  type="button"
+                  variant="contained"
+                  disableElevation
+                  size="small"
+                  disabled={isAlerting}
+                  onClick={handleEmergencyAlert}
+                  startIcon={<AlertCircle size={14} strokeWidth={2} />}
+                  sx={{
+                    height: 36,
+                    px: 1.75,
+                    borderRadius: "9px",
+                    bgcolor: "#DC2626",
+                    color: "#FFFFFF",
+                    fontSize: 13,
+                    fontWeight: 500,
+                    textTransform: "none",
+                    "&:hover": { bgcolor: "#B91C1C" },
+                  }}
+                >
+                  Alert
+                </MuiButton>
+              </Stack>
+            </Box>
+          </Box>
+        </Paper>
+      </motion.div>
 
-          <div className="grid sm:grid-cols-2 gap-6">
-            <div>
-              <p className="text-blue-100 text-sm mb-1">Severe Allergies</p>
-              <p className="font-medium text-red-200">{user?.allergies || "None reported"}</p>
-            </div>
-            <div>
-              <p className="text-blue-100 text-sm mb-1">Current Medications</p>
-              <p className="font-medium">{user?.currentMedications || "None"}</p>
-            </div>
-            <div>
-              <p className="text-blue-100 text-sm mb-1">Medical Conditions</p>
-              <p className="font-medium">{user?.previousDiseaseHistory || "None"}</p>
-            </div>
-            <div>
-              <p className="text-slate-400 text-sm mb-1">Family History</p>
-              <p className="font-medium">{user?.familyDiseaseHistory || "None"}</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+      {/* Medical ID */}
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.4, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Paper
+          elevation={0}
+          sx={{
+            p: 3,
+            borderRadius: "16px",
+            bgcolor: "#0b1d3a",
+            color: "#FFFFFF",
+            border: "1px solid rgba(255,255,255,0.1)",
+          }}
+        >
+          <Stack
+            direction="row"
+            spacing={2}
+            sx={{ alignItems: "flex-start", justifyContent: "space-between", mb: 3 }}
+          >
+            <Box>
+              <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#FFFFFF" }}>
+                Medical ID
+              </Typography>
+              <Typography sx={{ fontSize: 13, color: "rgba(255,255,255,0.72)", mt: 0.25 }}>
+                Vital information for first responders
+              </Typography>
+            </Box>
+            <Box
+              sx={{
+                px: 1.5,
+                py: 0.6,
+                borderRadius: "8px",
+                bgcolor: "rgba(220, 38, 38, 0.18)",
+                border: "1px solid rgba(248, 113, 113, 0.45)",
+                color: "#FCA5A5",
+                fontSize: 13.5,
+                fontWeight: 700,
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              {user?.bloodGroup || "Unknown"}
+            </Box>
+          </Stack>
+
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" },
+              gap: 2,
+            }}
+          >
+            {[
+              {
+                label: "Severe allergies",
+                value: formatClinicalList(user?.allergies, "None reported"),
+                highlight: Array.isArray(user?.allergies) ? user.allergies.length > 0 : Boolean(user?.allergies),
+              },
+              {
+                label: "Current medications",
+                value: formatClinicalList(user?.currentMedications, "None"),
+              },
+              {
+                label: "Medical conditions",
+                value: formatClinicalList(user?.previousDiseaseHistory, "None"),
+              },
+              {
+                label: "Family history",
+                value: formatClinicalList(user?.familyDiseaseHistory, "None"),
+              },
+            ].map((item) => (
+              <Box
+                key={item.label}
+                sx={{
+                  p: 2,
+                  borderRadius: "12px",
+                  bgcolor: "rgba(255,255,255,0.06)",
+                  border: "1px solid rgba(255,255,255,0.09)",
+                }}
+              >
+                <Typography sx={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,0.68)", mb: 0.5 }}>
+                  {item.label}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontSize: 14,
+                    fontWeight: 500,
+                    color: item.highlight ? "#FCA5A5" : "#FFFFFF",
+                  }}
+                >
+                  {item.value}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+        </Paper>
+      </motion.div>
+    </Box>
   )
 }
