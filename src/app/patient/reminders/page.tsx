@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import { Modal } from "@/components/ui/modal"
+import { ClockTimePicker } from "@/components/ui/ClockTimePicker"
 import { Bell, Plus, Check, X, Clock, Moon, Sun, Sunrise, Trash2, Edit2 } from "lucide-react"
 import Box from "@mui/material/Box"
 import Divider from "@mui/material/Divider"
@@ -746,26 +747,12 @@ export default function MedicineReminders() {
               <Typography component="label" htmlFor="medTime" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
                 Time
               </Typography>
-              <TextField
+              <ClockTimePicker
                 id="medTime"
-                fullWidth
-                size="small"
-                type="time"
                 value={formData.time}
-                onChange={(e) => setFormData({ ...formData, time: e.target.value })}
+                onChange={(newTime) => setFormData({ ...formData, time: newTime })}
                 required
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: "10px",
-                    bgcolor: "#F8FAFF",
-                    fontSize: 14,
-                    fontVariantNumeric: "tabular-nums",
-                    "& fieldset": { borderColor: "#DCE7F5" },
-                    "&:hover fieldset": { borderColor: "#B6CCF8" },
-                    "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
-                    "&.Mui-focused": { bgcolor: "#FFFFFF" },
-                  },
-                }}
+                placeholder="Select reminder time"
               />
             </Box>
 
