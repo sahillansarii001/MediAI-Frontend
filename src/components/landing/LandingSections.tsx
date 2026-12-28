@@ -2393,25 +2393,26 @@ export function FaqSection() {
               <Paper
                 elevation={0}
                 sx={{
-                  p: 2.75,
-                  borderRadius: "16px",
-                  bgcolor: "#F4F8FF",
-                  color: "#0b1d3a",
-                  border: "1px solid #DCE7F5",
+                  p: 3,
+                  borderRadius: "18px",
+                  background: "linear-gradient(135deg, #1B3A8A 0%, #2855FF 100%)",
+                  color: "#FFFFFF",
+                  border: "1px solid rgba(255, 255, 255, 0.18)",
+                  boxShadow: "0 20px 44px -16px rgba(40, 85, 255, 0.38)",
                 }}
               >
                 <Typography
                   sx={{
                     fontFamily: "var(--font-display), sans-serif",
-                    fontSize: 16.5,
+                    fontSize: 17.5,
                     fontWeight: 600,
-                    color: "#0b1d3a",
+                    color: "#FFFFFF",
                     mb: 0.75,
                   }}
                 >
                   Ready to explore MediAI?
                 </Typography>
-                <Typography sx={{ fontSize: 13.5, lineHeight: 1.5, color: "#4B5B7C", mb: 2.25 }}>
+                <Typography sx={{ fontSize: 13.5, lineHeight: 1.55, color: "rgba(255, 255, 255, 0.86)", mb: 2.5 }}>
                   Create your patient workspace or review the emergency face-scan tool.
                 </Typography>
                 <Stack direction="row" spacing={1.5} sx={{ flexWrap: "wrap", alignItems: "center" }}>
@@ -2420,20 +2421,21 @@ export function FaqSection() {
                     href="/register"
                     variant="contained"
                     disableElevation
-                    endIcon={<ArrowRight size={15} strokeWidth={1.8} />}
+                    endIcon={<ArrowRight size={15} strokeWidth={1.9} />}
                     sx={{
                       borderRadius: "999px",
-                      bgcolor: "#2855FF",
-                      color: "#FFFFFF",
-                      px: 2.25,
+                      bgcolor: "#FFFFFF",
+                      color: "#1B3A8A",
+                      px: 2.5,
                       py: 0.9,
                       fontFamily: "var(--font-inter-tight), sans-serif",
                       fontSize: 13.5,
                       fontWeight: 600,
                       textTransform: "none",
+                      boxShadow: "0 8px 20px -6px rgba(11, 29, 58, 0.28)",
                       transition: "transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 180ms ease",
                       "&:hover": {
-                        bgcolor: "#1E44D9",
+                        bgcolor: "#EAF5FF",
                         transform: "translateY(-1.5px)",
                       },
                       "&:active": {
@@ -2449,18 +2451,17 @@ export function FaqSection() {
                     variant="outlined"
                     sx={{
                       borderRadius: "999px",
-                      color: "#0b1d3a",
-                      borderColor: "#DCE7F5",
-                      bgcolor: "#FFFFFF",
+                      color: "#FFFFFF",
+                      borderColor: "rgba(255, 255, 255, 0.45)",
+                      bgcolor: "rgba(255, 255, 255, 0.1)",
                       px: 2.5,
                       py: 0.9,
                       fontSize: 13.5,
                       fontWeight: 500,
                       textTransform: "none",
                       "&:hover": {
-                        borderColor: "#2855FF",
-                        color: "#2855FF",
-                        bgcolor: "#EAF5FF",
+                        borderColor: "#FFFFFF",
+                        bgcolor: "rgba(255, 255, 255, 0.2)",
                       },
                     }}
                   >
