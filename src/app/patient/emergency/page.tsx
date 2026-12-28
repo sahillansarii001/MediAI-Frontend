@@ -182,7 +182,7 @@ export default function EmergencySOS() {
   const emergencyPhone = getEmergencyPhone()
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 3, pb: 5 }}>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3, pb: 5, width: "100%", maxWidth: 920, mx: "auto" }}>
       {/* Header */}
       <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
         <Box
