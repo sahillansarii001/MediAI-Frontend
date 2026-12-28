@@ -1,10 +1,10 @@
 "use client";
 import { useState, useEffect } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ChatWindow } from "@/components/shared/ChatWindow";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Activity, Plus, AlertCircle, Stethoscope, Calendar, MessageSquare, History, Trash2, Sparkles, ArrowUpRight, Brain, Thermometer, HeartPulse } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { Activity, Plus, AlertCircle, Stethoscope, Calendar, MessageSquare, History, Trash2, Sparkles, ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import Box from "@mui/material/Box";
@@ -16,23 +16,7 @@ import api from "@/lib/apiClient";
 import { Modal } from "@/components/ui/modal";
 import { formatDoctorName } from "@/lib/utils";
 
-const STARTER_PROMPTS = [
-  {
-    category: "Neurological",
-    prompt: "I have a headache",
-    icon: Brain,
-  },
-  {
-    category: "Digestive",
-    prompt: "My stomach hurts",
-    icon: HeartPulse,
-  },
-  {
-    category: "Respiratory",
-    prompt: "I have a fever and cough",
-    icon: Thermometer,
-  },
-] as const;
+const STARTER_PROMPTS = ["I have a headache", "My stomach hurts", "I have a fever and cough"];
 
 export default function SymptomChecker() {
   const prefersReducedMotion = useReducedMotion();
@@ -311,17 +295,12 @@ export default function SymptomChecker() {
           }
           messages={messages}
           emptyState={
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, x: 28 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.48, ease: [0.22, 0.7, 0.2, 1] }}
-              className="w-full max-w-2xl mx-auto flex flex-col items-center text-center"
-            >
+            <div className="w-full max-w-2xl mx-auto flex flex-col items-center text-center">
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, x: 20, scale: 0.96 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 0.7, 0.2, 1] }}
-                className="h-14 w-14 rounded-2xl bg-white border border-[#DCE7F5] flex items-center justify-center shadow-[0_12px_30px_-10px_rgba(40,85,255,0.2),0_0_0_6px_rgba(40,85,255,0.05)] mb-5"
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.42, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+                className="h-14 w-14 rounded-2xl bg-white border border-[#DCE7F5] flex items-center justify-center shadow-[0_12px_30px_-10px_rgba(40,85,255,0.22),0_0_0_6px_rgba(40,85,255,0.06)] mb-5"
               >
                 <img
                   src="/logo-icon.png"
@@ -331,82 +310,50 @@ export default function SymptomChecker() {
               </motion.div>
 
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, x: 20 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 26 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.45, delay: 0.09, ease: [0.22, 0.7, 0.2, 1] }}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF4FF] border border-[#D4E2FF] text-[#2855FF] text-[11.5px] font-medium mb-3"
+                transition={{ duration: 0.42, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF1FF] border border-[#D4E2FF] text-[#2855FF] text-[11.5px] font-medium mb-3"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 MediAI Clinical Assistant
               </motion.div>
 
               <motion.h3
-                initial={prefersReducedMotion ? false : { opacity: 0, x: 22 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 28 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.46, delay: 0.14, ease: [0.22, 0.7, 0.2, 1] }}
-                className="text-[24px] sm:text-[30px] font-semibold tracking-[-0.025em] text-[#0b1d3a] leading-tight"
+                transition={{ duration: 0.44, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                className="text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#0b1d3a] leading-tight"
               >
                 How can MediAI help today?
               </motion.h3>
               <motion.p
-                initial={prefersReducedMotion ? false : { opacity: 0, x: 22 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 28 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.46, delay: 0.18, ease: [0.22, 0.7, 0.2, 1] }}
+                transition={{ duration: 0.44, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-2 text-[14px] text-[#5B6B8A] max-w-md leading-relaxed"
               >
-                Describe the symptoms you&apos;re experiencing to receive an initial clinical assessment and specialist routing.
+                Describe the symptoms you&apos;re experiencing to get an initial assessment and specialist routing.
               </motion.p>
 
-              <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
-                {STARTER_PROMPTS.map((item, idx) => {
-                  const Icon = item.icon;
-                  return (
-                    <motion.button
-                      key={item.prompt}
-                      type="button"
-                      initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        duration: 0.44,
-                        delay: 0.22 + idx * 0.06,
-                        ease: [0.22, 0.7, 0.2, 1],
-                      }}
-                      onClick={() => handleSendMessage(item.prompt, null)}
-                      disabled={isTyping}
-                      className="group flex flex-col justify-between gap-3 p-4 rounded-2xl bg-white border border-[#DCE7F5] text-left shadow-[0_4px_14px_-6px_rgba(11,29,58,0.06)] hover:border-[#2855FF] hover:bg-[#F7FAFF] hover:shadow-[0_12px_26px_-12px_rgba(40,85,255,0.24)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer disabled:opacity-50"
-                    >
-                      <div className="flex items-center justify-between w-full">
-                        <span className="h-8 w-8 rounded-xl bg-[#EEF4FF] border border-[#D4E2FF] text-[#2855FF] flex items-center justify-center group-hover:bg-[#2855FF] group-hover:text-white group-hover:border-[#2855FF] transition-colors duration-200">
-                          <Icon className="h-4 w-4" strokeWidth={1.9} />
-                        </span>
-                        <ArrowUpRight className="h-4 w-4 text-[#94A3B8] group-hover:text-[#2855FF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
-                      </div>
-                      <div>
-                        <span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-[#64748B] mb-0.5">
-                          {item.category}
-                        </span>
-                        <span className="block text-[13.5px] font-semibold text-[#0b1d3a] group-hover:text-[#2855FF] transition-colors leading-snug">
-                          {item.prompt}
-                        </span>
-                      </div>
-                    </motion.button>
-                  );
-                })}
+              <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full">
+                {STARTER_PROMPTS.map((opt, idx) => (
+                  <motion.button
+                    key={opt}
+                    type="button"
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: 28 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.42, delay: 0.28 + idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                    onClick={() => handleSendMessage(opt, null)}
+                    disabled={isTyping}
+                    className="group flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white border border-[#DCE7F5] text-left text-[13px] font-medium text-[#0b1d3a] shadow-[0_2px_8px_rgba(11,29,58,0.03)] hover:border-[#2855FF] hover:bg-[#F4F8FF] hover:text-[#2855FF] hover:-translate-y-0.5 transition-all duration-150 cursor-pointer disabled:opacity-50"
+                  >
+                    <span className="leading-snug">{opt}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:text-[#2855FF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </motion.button>
+                ))}
               </div>
-
-              <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.44, delay: 0.4, ease: [0.22, 0.7, 0.2, 1] }}
-                className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12px] text-[#64748B]"
-              >
-                <span>Structured triage</span>
-                <span aria-hidden="true" className="text-[#CBD5E1]">•</span>
-                <span>Specialist routing</span>
-                <span aria-hidden="true" className="text-[#CBD5E1]">•</span>
-                <span>Private &amp; encrypted</span>
-              </motion.div>
-            </motion.div>
+            </div>
           }
           isTyping={isTyping}
           onSendMessage={handleSendMessage}
