@@ -15,16 +15,10 @@ import api from "@/lib/apiClient";
 import { Modal } from "@/components/ui/modal";
 import { formatDoctorName } from "@/lib/utils";
 
-export default function SymptomChecker() {
-  const initialMessages = [
-    {
-      sender: "ai",
-      content: "Describe the symptoms you're experiencing to get an initial assessment and specialist routing.",
-      options: ["I have a headache", "My stomach hurts", "I have a fever and cough"]
-    }
-  ];
+const STARTER_PROMPTS = ["I have a headache", "My stomach hurts", "I have a fever and cough"];
 
-  const [messages, setMessages] = useState<any[]>(initialMessages);
+export default function SymptomChecker() {
+  const [messages, setMessages] = useState<any[]>([]);
   const [isTyping, setIsTyping] = useState(false);
   const [showAnalysis, setShowAnalysis] = useState(false);
   const [analysisData, setAnalysisData] = useState(null);
@@ -55,7 +49,7 @@ export default function SymptomChecker() {
   }, []);
 
   useEffect(() => {
-    if (messages.length > 1 && sessionId) {
+    if (messages.some((m) => m.sender === "user") && sessionId) {
       setChatHistory(prev => {
         const existingSessionIndex = prev.findIndex(s => s.id === sessionId);
         const firstUserMessage = messages.find(m => m.sender === 'user')?.content || "Symptom check";
@@ -248,7 +242,7 @@ export default function SymptomChecker() {
   };
 
   const startNewChat = () => {
-    setMessages(initialMessages);
+    setMessages([]);
     setShowAnalysis(false);
     setAnalysisData(null);
     setError("");
@@ -266,8 +260,6 @@ export default function SymptomChecker() {
   const handleUpload = (url) => {
     setUploadedImageUrl(url);
   };
-
-  const hasConversationStarted = messages.some((m) => m.sender === "user");
 
   return (
     <Box
@@ -299,7 +291,7 @@ export default function SymptomChecker() {
               />
             </div>
           }
-          messages={hasConversationStarted ? messages : []}
+          messages={messages}
           emptyState={
             <div className="w-full max-w-2xl mx-auto flex flex-col items-center text-center animate-in fade-in slide-in-from-bottom-2 duration-300">
               <div className="h-14 w-14 rounded-2xl bg-white border border-[#DCE7F5] flex items-center justify-center shadow-[0_12px_30px_-10px_rgba(40,85,255,0.22),0_0_0_6px_rgba(40,85,255,0.06)] mb-5">
@@ -323,7 +315,7 @@ export default function SymptomChecker() {
               </p>
 
               <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full">
-                {(initialMessages[0]?.options || []).map((opt: string) => (
+                {STARTER_PROMPTS.map((opt) => (
                   <button
                     key={opt}
                     type="button"
@@ -418,9 +410,7 @@ export default function SymptomChecker() {
             <div className="space-y-4">
               {(() => {
                 const isHigh = analysisData.riskLevel === 'High' || analysisData.riskLevel === 'Critical';
-                const hasConversationStarted = messages.some((m) => m.sender === "user");
-
-  return (
+                return (
                   <Paper
                     elevation={0}
                     sx={{
