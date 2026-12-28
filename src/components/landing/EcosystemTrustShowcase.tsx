@@ -263,16 +263,16 @@ export function EcosystemTrustShowcase() {
           {/* Expanding pulse rings behind central MediAI hub */}
           <span
             aria-hidden="true"
-            className="eco-hub-ring pointer-events-none absolute left-1/2 top-[49%] z-10 h-16 w-16 sm:h-20 sm:w-20 md:h-[88px] md:w-[88px] rounded-full border border-[#2855FF]/40"
+            className="eco-hub-ring pointer-events-none absolute left-1/2 top-[45.5%] z-10 h-16 w-16 sm:h-20 sm:w-20 md:h-[88px] md:w-[88px] rounded-full border border-[#2855FF]/40"
           />
           <span
             aria-hidden="true"
-            className="eco-hub-ring-delay pointer-events-none absolute left-1/2 top-[49%] z-10 h-16 w-16 sm:h-20 sm:w-20 md:h-[88px] md:w-[88px] rounded-full border border-[#55D8F2]/50"
+            className="eco-hub-ring-delay pointer-events-none absolute left-1/2 top-[45.5%] z-10 h-16 w-16 sm:h-20 sm:w-20 md:h-[88px] md:w-[88px] rounded-full border border-[#55D8F2]/50"
           />
 
           {/* Floating circular dimensional MediAI hub inside the central pedestal */}
           <div
-            className="absolute left-1/2 top-[49%] -translate-x-1/2 -translate-y-1/2 z-20 flex h-12 w-12 sm:h-16 sm:w-16 md:h-[74px] md:w-[74px] rounded-full items-center justify-center bg-white/95 backdrop-blur-md border border-[#2855FF]/70 shadow-[0_0_0_8px_rgba(40,85,255,0.14),0_18px_36px_-10px_rgba(40,85,255,0.38)] transition-[border-color,box-shadow,transform] duration-300"
+            className="absolute left-1/2 top-[45.5%] -translate-x-1/2 -translate-y-1/2 z-20 flex h-12 w-12 sm:h-16 sm:w-16 md:h-[74px] md:w-[74px] rounded-full items-center justify-center bg-white/95 backdrop-blur-md border border-[#2855FF]/70 shadow-[0_0_0_8px_rgba(40,85,255,0.14),0_18px_36px_-10px_rgba(40,85,255,0.38)] transition-[border-color,box-shadow,transform] duration-300"
             aria-label="Central MediAI connection hub"
           >
             <Image
