@@ -18,12 +18,15 @@ import {
 import Link from "next/link"
 import Box from "@mui/material/Box"
 import Divider from "@mui/material/Divider"
+import InputAdornment from "@mui/material/InputAdornment"
 import List from "@mui/material/List"
 import ListItemButton from "@mui/material/ListItemButton"
 import ListItemIcon from "@mui/material/ListItemIcon"
 import ListItemText from "@mui/material/ListItemText"
+import MuiButton from "@mui/material/Button"
 import Paper from "@mui/material/Paper"
 import Stack from "@mui/material/Stack"
+import TextField from "@mui/material/TextField"
 import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
@@ -867,131 +870,188 @@ export default function PatientDashboard() {
       <Modal
         isOpen={isManualModalOpen}
         onClose={() => setIsManualModalOpen(false)}
-        title="Record Clinical Patient Vitals"
+        title="Log vitals"
       >
-        <form onSubmit={handleManualSubmit} className="space-y-4">
-          <p className="text-xs text-slate-500">
-            Keep your clinical vitals up-to-date. Values will immediately reflect on your health
-            dashboard and physician consultations.
-          </p>
+        <Box component="form" onSubmit={handleManualSubmit} sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
+          <Typography sx={{ fontSize: "13px", color: "#4B5B7C", lineHeight: 1.5 }}>
+            Values update your health overview and consultation context.
+          </Typography>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Heart Rate (bpm)
-              </label>
-              <input
-                type="number"
-                placeholder="e.g. 72"
-                value={manualForm.heartRate}
-                onChange={(e) => setManualForm({ ...manualForm, heartRate: e.target.value })}
-                className="w-full h-10 px-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2855FF] text-slate-900"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Oxygen Level SpO2 (%)
-              </label>
-              <input
-                type="number"
-                placeholder="e.g. 98"
-                min="0"
-                max="100"
-                value={manualForm.oxygenLevel}
-                onChange={(e) => setManualForm({ ...manualForm, oxygenLevel: e.target.value })}
-                className="w-full h-10 px-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2855FF] text-slate-900"
-              />
-            </div>
-          </div>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" },
+              gap: 2,
+              "& input[type=number]::-webkit-outer-spin-button, & input[type=number]::-webkit-inner-spin-button": {
+                WebkitAppearance: "none",
+                margin: 0,
+              },
+              "& input[type=number]": {
+                MozAppearance: "textfield",
+              },
+            }}
+          >
+            {[
+              { key: "heartRate", label: "Heart rate", unit: "bpm", placeholder: "72" },
+              { key: "oxygenLevel", label: "Blood oxygen", unit: "%", placeholder: "98", min: 0, max: 100 },
+              { key: "systolicBP", label: "Systolic BP", unit: "mmHg", placeholder: "120" },
+              { key: "diastolicBP", label: "Diastolic BP", unit: "mmHg", placeholder: "80" },
+            ].map((field) => (
+              <Box key={field.key}>
+                <Typography
+                  component="label"
+                  sx={{ display: "block", fontSize: "12.5px", fontWeight: 500, color: "#0b1d3a", mb: 0.75 }}
+                >
+                  {field.label}
+                </Typography>
+                <TextField
+                  fullWidth
+                  size="small"
+                  type="number"
+                  placeholder={field.placeholder}
+                  value={manualForm[field.key as keyof typeof manualForm]}
+                  onChange={(e) => setManualForm({ ...manualForm, [field.key]: e.target.value })}
+                  slotProps={{
+                    htmlInput: {
+                      inputMode: "decimal",
+                      min: field.min,
+                      max: field.max,
+                    },
+                    input: {
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <Typography sx={{ fontSize: "12px", fontWeight: 500, color: "#64748B" }}>
+                            {field.unit}
+                          </Typography>
+                        </InputAdornment>
+                      ),
+                    },
+                  }}
+                  sx={{
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: "10px",
+                      bgcolor: "#F8FAFF",
+                      fontSize: "14px",
+                      fontVariantNumeric: "tabular-nums",
+                      color: "#0b1d3a",
+                      "& fieldset": { borderColor: "#DCE7F5" },
+                      "&:hover fieldset": { borderColor: "#94B3E8" },
+                      "&.Mui-focused": { bgcolor: "#FFFFFF" },
+                      "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                    },
+                  }}
+                />
+              </Box>
+            ))}
+          </Box>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Systolic BP (mmHg)
-              </label>
-              <input
-                type="number"
-                placeholder="e.g. 120"
-                value={manualForm.systolicBP}
-                onChange={(e) => setManualForm({ ...manualForm, systolicBP: e.target.value })}
-                className="w-full h-10 px-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2855FF] text-slate-900"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Diastolic BP (mmHg)
-              </label>
-              <input
-                type="number"
-                placeholder="e.g. 80"
-                value={manualForm.diastolicBP}
-                onChange={(e) => setManualForm({ ...manualForm, diastolicBP: e.target.value })}
-                className="w-full h-10 px-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2855FF] text-slate-900"
-              />
-            </div>
-          </div>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
+              gap: 2,
+              "& input[type=number]::-webkit-outer-spin-button, & input[type=number]::-webkit-inner-spin-button": {
+                WebkitAppearance: "none",
+                margin: 0,
+              },
+              "& input[type=number]": {
+                MozAppearance: "textfield",
+              },
+            }}
+          >
+            {[
+              { key: "temperature", label: "Temperature", unit: "°F", placeholder: "98.6", step: "0.1" },
+              { key: "weight", label: "Weight", unit: "kg", placeholder: "70", step: "0.1" },
+              { key: "bloodSugar", label: "Blood sugar", unit: "mg/dL", placeholder: "90" },
+            ].map((field) => (
+              <Box key={field.key}>
+                <Typography
+                  component="label"
+                  sx={{ display: "block", fontSize: "12.5px", fontWeight: 500, color: "#0b1d3a", mb: 0.75 }}
+                >
+                  {field.label}
+                </Typography>
+                <TextField
+                  fullWidth
+                  size="small"
+                  type="number"
+                  placeholder={field.placeholder}
+                  value={manualForm[field.key as keyof typeof manualForm]}
+                  onChange={(e) => setManualForm({ ...manualForm, [field.key]: e.target.value })}
+                  slotProps={{
+                    htmlInput: {
+                      inputMode: "decimal",
+                      step: field.step,
+                    },
+                    input: {
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <Typography sx={{ fontSize: "11.5px", fontWeight: 500, color: "#64748B" }}>
+                            {field.unit}
+                          </Typography>
+                        </InputAdornment>
+                      ),
+                    },
+                  }}
+                  sx={{
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: "10px",
+                      bgcolor: "#F8FAFF",
+                      fontSize: "14px",
+                      fontVariantNumeric: "tabular-nums",
+                      color: "#0b1d3a",
+                      "& fieldset": { borderColor: "#DCE7F5" },
+                      "&:hover fieldset": { borderColor: "#94B3E8" },
+                      "&.Mui-focused": { bgcolor: "#FFFFFF" },
+                      "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                    },
+                  }}
+                />
+              </Box>
+            ))}
+          </Box>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Temperature (°F)
-              </label>
-              <input
-                type="number"
-                step="0.1"
-                placeholder="e.g. 98.6"
-                value={manualForm.temperature}
-                onChange={(e) => setManualForm({ ...manualForm, temperature: e.target.value })}
-                className="w-full h-10 px-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2855FF] text-slate-900"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Weight (kg)
-              </label>
-              <input
-                type="number"
-                step="0.1"
-                placeholder="e.g. 70"
-                value={manualForm.weight}
-                onChange={(e) => setManualForm({ ...manualForm, weight: e.target.value })}
-                className="w-full h-10 px-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2855FF] text-slate-900"
-              />
-            </div>
-          </div>
+          <Divider sx={{ borderColor: "#EEF3FA" }} />
 
-          <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-              Blood Sugar (mg/dL)
-            </label>
-            <input
-              type="number"
-              placeholder="e.g. 90"
-              value={manualForm.bloodSugar}
-              onChange={(e) => setManualForm({ ...manualForm, bloodSugar: e.target.value })}
-              className="w-full h-10 px-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2855FF] text-slate-900"
-            />
-          </div>
-
-          <div className="flex gap-3 justify-end pt-4 border-t border-slate-100">
-            <Button
+          <Stack direction="row" spacing={1.25} sx={{ justifyContent: "flex-end" }}>
+            <MuiButton
               type="button"
-              variant="outline"
+              variant="outlined"
               onClick={() => setIsManualModalOpen(false)}
-              className="rounded-xl"
+              sx={{
+                borderRadius: "10px",
+                px: 2.25,
+                py: 0.85,
+                fontSize: "13px",
+                fontWeight: 500,
+                textTransform: "none",
+                color: "#0b1d3a",
+                borderColor: "#DCE7F5",
+                "&:hover": { borderColor: "#2855FF", bgcolor: "#F8FAFF" },
+              }}
             >
               Cancel
-            </Button>
-            <Button
+            </MuiButton>
+            <MuiButton
               type="submit"
-              variant="cobalt"
-              className="px-6 rounded-xl"
+              variant="contained"
+              disableElevation
               disabled={isSubmittingManual}
+              sx={{
+                borderRadius: "10px",
+                px: 2.75,
+                py: 0.85,
+                fontSize: "13px",
+                fontWeight: 500,
+                textTransform: "none",
+                bgcolor: "#2855FF",
+                "&:hover": { bgcolor: "#1E44D9" },
+              }}
             >
-              {isSubmittingManual ? "Saving..." : "Save Vitals"}
-            </Button>
-          </div>
-        </form>
+              {isSubmittingManual ? "Saving..." : "Save vitals"}
+            </MuiButton>
+          </Stack>
+        </Box>
       </Modal>
     </Box>
   )
