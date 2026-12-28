@@ -49,30 +49,39 @@ export default function NotificationsPage() {
   }, [])
 
   const handleMarkAsRead = async (id) => {
+    const previous = notifications
+    setNotifications((prev) =>
+      prev.map((n) => (n._id === id ? { ...n, isRead: true } : n))
+    )
     try {
       await api.patch(`/notifications/${id}/read`)
-      fetchNotifications()
     } catch (err) {
       console.error("Failed to mark as read:", err)
+      setNotifications(previous)
     }
   }
 
   const handleDelete = async (id) => {
+    const previous = notifications
+    setNotifications((prev) => prev.filter((n) => n._id !== id))
     try {
       await api.delete(`/notifications/${id}`)
-      fetchNotifications()
     } catch (err) {
       console.error("Failed to delete notification:", err)
+      setNotifications(previous)
     }
   }
 
   const handleMarkAllAsRead = async () => {
+    const unreadNotifs = notifications.filter((n) => !n.isRead)
+    if (unreadNotifs.length === 0) return
+    const previous = notifications
+    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })))
     try {
-      const unreadNotifs = notifications.filter(n => !n.isRead)
-      await Promise.all(unreadNotifs.map(n => api.patch(`/notifications/${n._id}/read`)))
-      fetchNotifications()
+      await Promise.all(unreadNotifs.map((n) => api.patch(`/notifications/${n._id}/read`)))
     } catch (err) {
       console.error("Failed to mark all as read:", err)
+      setNotifications(previous)
     }
   }
 
