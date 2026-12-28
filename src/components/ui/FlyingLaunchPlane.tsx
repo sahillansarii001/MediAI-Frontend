@@ -45,7 +45,7 @@ export function FlyingPlaneOverlay({ flights }: { flights: LaunchFlight[] }) {
             opacity: [1, 1, 0],
           }}
           transition={{
-            duration: 0.95,
+            duration: 1.45,
             times: [0, 0.16, 1],
             ease: [0.22, 1, 0.36, 1],
           }}
@@ -95,7 +95,7 @@ export function useFlyingLaunch() {
     setFlights((prev) => [...prev, { id, startX, startY, dx, dy }]);
     window.setTimeout(() => {
       setFlights((prev) => prev.filter((f) => f.id !== id));
-    }, 1150);
+    }, 1650);
   }, [prefersReducedMotion]);
 
   return { iconRef, flights, triggerLaunch };
