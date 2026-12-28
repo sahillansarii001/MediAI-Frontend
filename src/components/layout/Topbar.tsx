@@ -249,7 +249,7 @@ export function Topbar({ role: propsRole }) {
   };
 
   useEffect(() => {
-    if (!searchFocused) return;
+    if (!searchFocused && !showNotifications) return;
     const mainEl = document.querySelector("main") as HTMLElement | null;
     const prevBodyOverflow = document.body.style.overflow;
     const prevMainOverflow = mainEl?.style.overflowY ?? "";
@@ -265,7 +265,7 @@ export function Topbar({ role: propsRole }) {
         mainEl.style.overflowY = prevMainOverflow;
       }
     };
-  }, [searchFocused]);
+  }, [searchFocused, showNotifications]);
 
   useEffect(() => {
     fetchNotifications();
@@ -785,7 +785,7 @@ return (
               )}
             </div>
 
-            <div className="max-h-100 overflow-y-auto">
+            <div className="max-h-100 overflow-y-auto overscroll-contain">
               {notifications.length === 0 ? (
                 <div className="p-8 text-center">
                   <Bell className="h-8 w-8 mx-auto text-slate-200 mb-2" />
