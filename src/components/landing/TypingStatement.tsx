@@ -44,11 +44,11 @@ export function TypingStatement({
       const rect = section.getBoundingClientRect();
       const scrollableDistance = Math.max(section.offsetHeight - window.innerHeight, 1);
 
-      // Start typing slightly before the sticky frame locks at the top, and finish
-      // at 90% scroll so the full statement lingers briefly before scrolling away.
+      // Type slowly across 94% of the extended sticky track so each word reveals cleanly,
+      // then hold the complete sentence for the final 6% before releasing scroll.
       const scrolled = -rect.top;
       const rawProgress = clamp(scrolled / scrollableDistance, 0, 1);
-      const typingProgress = clamp(rawProgress / 0.9, 0, 1);
+      const typingProgress = clamp(rawProgress / 0.94, 0, 1);
 
       setHasEntered(rect.top < window.innerHeight && rect.bottom > 0);
       setVisibleCount(Math.round(typingProgress * totalChars));
@@ -95,8 +95,8 @@ export function TypingStatement({
       id={id}
       className={
         prefersReducedMotion
-          ? "relative h-[78vh] min-h-[420px] flex items-center justify-center pointer-events-none px-4"
-          : "relative h-[240vh] md:h-[260vh] pointer-events-none"
+          ? "relative h-[78vh] min-h-105 flex items-center justify-center pointer-events-none px-4"
+          : "relative h-[620vh] md:h-[740vh] pointer-events-none"
       }
     >
       <div
@@ -134,7 +134,7 @@ export function TypingStatement({
                 {text}
                 {index === cursorLineIndex && (
                   <span
-                    className={`inline-block w-[0.06em] h-[0.92em] ml-[0.06em] align-[-0.1em] rounded-full bg-[#2855FF] ${
+                    className={`inline-block w-[0.06em] h-[0.92em] ml-[0.06em] align-[-0.1em] rounded-full bg-cobalt ${
                       isTyping ? "opacity-100" : "animate-pulse"
                     }`}
                   />

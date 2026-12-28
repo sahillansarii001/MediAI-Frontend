@@ -9,15 +9,12 @@ const PTS = 48;
 
 const KEYS: Array<[number, number, number, number]> = [
   [0.0, 0.3, 0.34, 0.22],
-  [0.03, 0.45, 0.38, 0.26],
-  [0.08, 0.65, 0.38, 0.22],
-  [0.18, 0.8, 0.38, 0.22],
-  [0.4, 0.95, 0.38, 0.19],
-  [0.66, 1.05, 0.46, 0.16],
-  [0.87, 1.05, 0.66, 0.13],
-  [1.15, 1.1, 0.9, 0.1],
-  [1.43, 1.3, 1.6, 0.1],
-  [1.8, 2.4, 3.0, 0.1],
+  [0.12, 0.48, 0.36, 0.24],
+  [0.3, 0.7, 0.38, 0.24],
+  [0.55, 0.9, 0.39, 0.24],
+  [0.85, 1.02, 0.42, 0.25],
+  [1.0, 1.08, 0.46, 0.26],
+  [1.2, 1.2, 0.62, 0.24],
 ];
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
@@ -73,14 +70,37 @@ export function BowlGlowCanvas() {
     const curveX = new Float32Array(PTS);
     const curveY = new Float32Array(PTS);
 
-    let tgt = sampleKeys(window.scrollY / Math.max(window.innerHeight, 1));
+    const getScrollProgress = () => {
+      const vh = Math.max(window.innerHeight, 1);
+      const statementEl = document.getElementById("statement");
+      if (!statementEl) {
+        return clamp(window.scrollY / vh, 0, 1.2);
+      }
+
+      const rect = statementEl.getBoundingClientRect();
+      const heroEndScroll = Math.max(statementEl.offsetTop, vh);
+
+      if (rect.top > 0) {
+        return clamp((window.scrollY / heroEndScroll) * 0.55, 0, 0.55);
+      }
+
+      const pinnedDistance = Math.max(statementEl.offsetHeight - vh, 1);
+      if (-rect.top <= pinnedDistance) {
+        return 0.55 + clamp(-rect.top / pinnedDistance, 0, 1) * 0.3;
+      }
+
+      const afterPin = -rect.top - pinnedDistance;
+      return 0.85 + clamp(afterPin / vh, 0, 1) * 0.35;
+    };
+
+    let tgt = sampleKeys(getScrollProgress());
     const cur = { tip: -0.3, half: 0.3, soft: 0.1 };
     let introActive = true;
     let introStart = 0;
     let rafId = 0;
 
     const onScroll = () => {
-      tgt = sampleKeys(window.scrollY / Math.max(window.innerHeight, 1));
+      tgt = sampleKeys(getScrollProgress());
     };
 
     const draw = (now: number) => {

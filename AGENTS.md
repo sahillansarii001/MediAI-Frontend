@@ -81,7 +81,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `public/landing/doctor-marcus-vance.jpg`: Verified specialist portrait (Cardiology) and consultation PiP.
 - `public/landing/doctor-priya-nair.jpg`: Verified specialist portrait (Internal Medicine).
 - `public/landing/doctor-verification-review.jpg`: Editorial daylight photograph of a medical credentialing desk used in the `03 — TRUST & VERIFICATION` landing section.
-- `public/landing/ecosystem-installation.jpg`: Bespoke 3D isometric light-theme connected healthcare ecosystem diorama (Patient, Doctor, Records, Hospital linked to central hub).
+- `public/landing/ecosystem-installation-v4.jpg`: Bespoke 3D isometric light-theme connected healthcare ecosystem diorama (Patient, Doctor, Records, Hospital linked to central hub).
 - `public/landing/hero-ecosystem.jpg`: Stitch landing hero ecosystem visual.
 - `public/landing/login-clinical-backdrop.jpg`: Editorial hospital workstation photograph used as the full-bleed backdrop across auth pages (`/auth/login`, `/auth/register`, `/auth/role-selection`, `/auth/forgot-password`, `/auth/reset-password`).
 - `public/landing/patient-consultation.jpg`: Stitch HD video consultation preview image.
@@ -196,7 +196,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/components/auth/AuthSplitShell.tsx`: Shared split-screen auth shell with clinical workstation backdrop, interactive pitch slides, floating white card container, and `AuthPrimaryButton` (`#0b1d3a` pill with `#2fe0d0` arrow hover).
 - `src/components/emergency/FloatingEmergencyScanButton.tsx`: Floating link button to `/emergency-scan`.
 - `src/components/emergency/GuestSosModal.tsx`: Public SOS trigger modal sending GPS coordinates without login.
-- `src/components/landing/BowlGlowCanvas.tsx`: Fixed `96×60` signed-distance-field canvas rendering the scroll-reactive sky-cyan bowl glow.
+- `src/components/landing/BowlGlowCanvas.tsx`: Fixed `96×60` signed-distance-field canvas rendering the scroll-reactive cyan/lavender bowl glow anchored to `#statement` progress so the rim stays visible through the hero and pinned statement.
 - `src/components/landing/DarkSplitSection.tsx`: Compact light-theme 45/55 Clinical Workflow section using Material UI (`@mui/material`), three ruled rows, primary/secondary actions, and the realistic telemedicine consultation photograph.
 - `src/components/landing/EcosystemTrustShowcase.tsx`: 3D connected healthcare ecosystem installation with floating circular MediAI hub, hover-reactive glowing SVG pathways, and compact glass pins for Patient, Doctor, Records, and Hospital.
 - `src/components/landing/Footer.tsx`: Layered card landing footer (`max-w-7xl`) with MediAI logo mark, social links, 3 directory columns, and legal bar.
