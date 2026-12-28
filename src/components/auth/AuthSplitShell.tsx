@@ -197,9 +197,10 @@ export default function AuthSplitShell({
           position: { xs: "relative", lg: "fixed" },
           inset: { lg: 0 },
           zIndex: 0,
-          height: { xs: 320, sm: 380, lg: "100%" },
+          height: { xs: 235, sm: 290, lg: "100%" },
           width: "100%",
           flexShrink: 0,
+          overflow: "hidden",
         }}
       >
         <Box
@@ -244,52 +245,37 @@ export default function AuthSplitShell({
             height: "100%",
             flexDirection: "column",
             justifyContent: "space-between",
-            p: 3,
+            px: { xs: 2.5, sm: 3.5 },
+            pt: { xs: 2.5, sm: 3 },
+            pb: { xs: 5, sm: 5.5 },
             color: "#FFFFFF",
           }}
         >
           <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
-            <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
-              <IconButton
-                component={Link}
-                href="/"
-                size="small"
-                aria-label="Back to website"
+            <Stack
+              component={Link}
+              href="/"
+              direction="row"
+              spacing={1.1}
+              sx={{ alignItems: "center", textDecoration: "none", color: "#FFFFFF" }}
+            >
+              <Box
                 sx={{
                   width: 34,
                   height: 34,
-                  bgcolor: "#2855FF",
-                  color: "#FFFFFF",
-                  border: "1px solid rgba(255,255,255,0.25)",
-                  "&:hover": { bgcolor: "#1E44D9" },
+                  borderRadius: "9999px",
+                  bgcolor: "#FFFFFF",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.18)",
                 }}
               >
-                <ArrowLeft size={16} strokeWidth={1.7} />
-              </IconButton>
-              <Stack
-                component={Link}
-                href="/"
-                direction="row"
-                spacing={1}
-                sx={{ alignItems: "center", textDecoration: "none", color: "#FFFFFF" }}
-              >
-                <Box
-                  sx={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: "9999px",
-                    bgcolor: "#FFFFFF",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Image src="/logo-icon.png" alt="MediAI" width={20} height={20} className="h-5 w-5 object-contain" />
-                </Box>
-                <Typography sx={{ fontFamily: "var(--font-display), sans-serif", fontSize: 18, fontWeight: 600 }}>
-                  MediAI
-                </Typography>
-              </Stack>
+                <Image src="/logo-icon.png" alt="MediAI" width={21} height={21} className="h-[21px] w-[21px] object-contain" />
+              </Box>
+              <Typography sx={{ fontFamily: "var(--font-display), sans-serif", fontSize: 19, fontWeight: 600, letterSpacing: "-0.02em" }}>
+                MediAI
+              </Typography>
             </Stack>
 
             <Typography
@@ -304,7 +290,7 @@ export default function AuthSplitShell({
                 borderRadius: "999px",
                 bgcolor: "rgba(11, 29, 58, 0.72)",
                 backdropFilter: "blur(10px)",
-                border: "1px solid rgba(255, 255, 255, 0.18)",
+                border: "1px solid rgba(255, 255, 255, 0.2)",
                 fontSize: 12.5,
                 fontWeight: 500,
                 color: "#FFFFFF",
@@ -332,11 +318,11 @@ export default function AuthSplitShell({
                 <Typography
                   sx={{
                     fontFamily: "var(--font-inter-tight), sans-serif",
-                    fontSize: "clamp(22px, 5vw, 32px)",
+                    fontSize: { xs: "22px", sm: "28px" },
                     fontWeight: 600,
-                    lineHeight: 1.12,
+                    lineHeight: 1.15,
                     letterSpacing: "-0.025em",
-                    mb: 1,
+                    mb: { xs: 0.5, sm: 1 },
                   }}
                 >
                   <motion.span
@@ -361,7 +347,7 @@ export default function AuthSplitShell({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.48, delay: 0.22, ease }}
                 >
-                  <Typography sx={{ fontSize: 13.5, lineHeight: 1.45, color: "rgba(255,255,255,0.85)" }}>
+                  <Typography sx={{ display: { xs: "none", sm: "block" }, fontSize: 13.5, lineHeight: 1.45, color: "rgba(255,255,255,0.85)" }}>
                     {slide.subline}
                   </Typography>
                 </motion.div>
@@ -567,14 +553,16 @@ export default function AuthSplitShell({
         </Box>
       </Box>
 
-      {/* Right Floating White Card */}
+      {/* Right Floating White Card / Mobile Bottom Sheet */}
       <Box
         sx={{
           position: "relative",
-          zIndex: 1,
+          zIndex: 2,
           width: { xs: "100%", lg: desktopCardWidth },
-          p: { xs: 2, sm: 3, lg: "16px 16px 20px 0" },
+          mt: { xs: "-24px", sm: "-24px", lg: 0 },
+          p: { xs: 0, lg: "16px 16px 20px 0" },
           display: "flex",
+          flex: { xs: 1, lg: "0 0 auto" },
           alignItems: "stretch",
           flexShrink: 0,
         }}
@@ -583,16 +571,18 @@ export default function AuthSplitShell({
           elevation={0}
           sx={{
             width: "100%",
+            flex: 1,
             maxHeight: { lg: "calc(100dvh - 36px)" },
             overflowY: { lg: "auto" },
-            borderRadius: "20px",
+            borderRadius: { xs: "28px 28px 0 0", lg: "20px" },
             bgcolor: "#FEFEFE",
-            border: "1px solid rgba(255,255,255,0.65)",
-            boxShadow: "0 24px 70px -20px rgba(8, 18, 36, 0.42)",
+            border: { xs: "none", lg: "1px solid rgba(255,255,255,0.65)" },
+            boxShadow: "0 -12px 40px -12px rgba(8, 18, 36, 0.35), 0 24px 70px -20px rgba(8, 18, 36, 0.42)",
             display: "flex",
             flexDirection: "column",
             px: { xs: 3, sm: 5, lg: 6.5 },
-            py: { xs: 4, sm: 5 },
+            pt: { xs: 4, sm: 5 },
+            pb: { xs: 5, sm: 5 },
             animation: "authCardSettle 600ms cubic-bezier(0.22, 0.7, 0.2, 1)",
             "@keyframes authCardSettle": {
               from: { opacity: 0, transform: "scale(0.99) translateY(8px)" },
@@ -601,7 +591,7 @@ export default function AuthSplitShell({
             "@media (prefers-reduced-motion: reduce)": { animation: "none" },
           }}
         >
-          <Box sx={{ width: "100%", maxWidth: cardMaxWidth, m: "auto" }}>
+          <Box sx={{ width: "100%", maxWidth: cardMaxWidth, mx: "auto", my: { xs: 0, sm: "auto" } }}>
             {children}
           </Box>
         </Paper>
