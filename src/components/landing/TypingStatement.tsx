@@ -117,7 +117,7 @@ export function TypingStatement({
             {text}
             {index === cursorLineIndex && (
               <span
-                className={`inline-block w-[0.06em] h-[0.92em] ml-[0.06em] align-[-0.1em] rounded-full bg-[#2855FF] ${
+                className={`inline-block w-[0.06em] h-[0.92em] ml-[0.06em] align-[-0.1em] rounded-full bg-cobalt ${
                   isTyping ? "opacity-100" : "animate-pulse"
                 }`}
               />
