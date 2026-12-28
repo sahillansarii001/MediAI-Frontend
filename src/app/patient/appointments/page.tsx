@@ -1,12 +1,20 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
-import { Card, CardContent } from "@/components/ui/card"
+import { motion, useReducedMotion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { Input, Label } from "@/components/ui/input"
 import { Modal } from "@/components/ui/modal"
-import { Calendar as CalendarIcon, Clock, Video, MapPin, Search, Plus, Filter, XCircle, MessageCircle, BellRing, X, AlertCircle } from "lucide-react"
+import { Calendar as CalendarIcon, Clock, Video, MapPin, Search, Plus, MessageCircle, BellRing, X, AlertCircle, CreditCard } from "lucide-react"
+import Box from "@mui/material/Box"
+import InputAdornment from "@mui/material/InputAdornment"
+import MenuItem from "@mui/material/MenuItem"
+import MuiButton from "@mui/material/Button"
+import Paper from "@mui/material/Paper"
+import Select from "@mui/material/Select"
+import Stack from "@mui/material/Stack"
+import TextField from "@mui/material/TextField"
+import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import Link from "next/link"
@@ -14,8 +22,10 @@ import { useRouter } from "next/navigation"
 import { formatDoctorName } from "@/lib/utils"
 
 export default function AppointmentsPage() {
+  const prefersReducedMotion = useReducedMotion()
   const router = useRouter()
   const [activeTab, setActiveTab] = useState("upcoming")
+  const [typeFilter, setTypeFilter] = useState("all")
   const [appointments, setAppointments] = useState([])
   const [doctors, setDoctors] = useState([])
   const [isLoading, setIsLoading] = useState(true)
@@ -297,38 +307,44 @@ export default function AppointmentsPage() {
     }
   }
 
-  const getStatusBadge = (status) => {
+  const getStatusMeta = (status: string) => {
     switch (status) {
-      case 'scheduled':
-      case 'confirmed':
-        return <Badge className="bg-blue-100 text-blue-800 border-blue-200 font-medium">Confirmed & Scheduled</Badge>;
-      case 'pending':
-        return <Badge className="bg-amber-100 text-amber-800 border-amber-200 font-medium">Awaiting Doctor Approval</Badge>;
-      case 'pending_reschedule_by_doctor':
-        return <Badge className="bg-blue-100 text-blue-800 border-blue-200 font-medium animate-pulse">Doctor Rescheduled</Badge>;
-      case 'pending_reschedule_by_patient':
-        return <Badge className="bg-purple-100 text-purple-800 border-purple-200 font-medium">Waiting for Doctor Response</Badge>;
-      case 'approved_pending_payment':
-        return <Badge className="bg-indigo-100 text-indigo-800 border-indigo-200 font-medium">Approved (Awaiting Payment)</Badge>;
-      case 'completed':
-        return <Badge className="bg-slate-100 text-slate-800 border-slate-200 font-medium">Completed</Badge>;
-      case 'cancelled':
-        return <Badge className="bg-red-100 text-red-800 border-red-200 font-medium">Cancelled</Badge>;
+      case "scheduled":
+      case "confirmed":
+        return { label: "Confirmed", dot: "#2855FF", text: "#1E44D9", bg: "#EEF4FF", border: "#D4E2FF" };
+      case "pending":
+        return { label: "Awaiting approval", dot: "#F59E0B", text: "#B45309", bg: "#FFFBEB", border: "#FDE68A" };
+      case "pending_reschedule_by_doctor":
+        return { label: "Doctor rescheduled", dot: "#2855FF", text: "#1E44D9", bg: "#EEF4FF", border: "#D4E2FF" };
+      case "pending_reschedule_by_patient":
+        return { label: "Reschedule sent", dot: "#64748B", text: "#475569", bg: "#F8FAFC", border: "#E2E8F0" };
+      case "approved_pending_payment":
+        return { label: "Payment required", dot: "#F59E0B", text: "#B45309", bg: "#FFFBEB", border: "#FDE68A" };
+      case "completed":
+        return { label: "Completed", dot: "#10B981", text: "#047857", bg: "#ECFDF5", border: "#A7F3D0" };
+      case "cancelled":
+        return { label: "Cancelled", dot: "#EF4444", text: "#B91C1C", bg: "#FEF2F2", border: "#FECACA" };
       default:
-        return <Badge>{status}</Badge>;
+        return { label: status, dot: "#64748B", text: "#475569", bg: "#F8FAFC", border: "#E2E8F0" };
     }
-  }
+  };
 
-  const filteredAppointments = appointments.filter(apt => {
-    const isUpcoming = ['pending', 'pending_reschedule_by_doctor', 'pending_reschedule_by_patient', 'approved_pending_payment', 'scheduled', 'confirmed'].includes(apt.status);
-    const isPast = apt.status === 'completed' || apt.status === 'cancelled';
+  const upcomingCount = appointments.filter((apt) =>
+    ["pending", "pending_reschedule_by_doctor", "pending_reschedule_by_patient", "approved_pending_payment", "scheduled", "confirmed"].includes(apt.status)
+  ).length;
+  const pastCount = appointments.filter((apt) => apt.status === "completed" || apt.status === "cancelled").length;
+
+  const filteredAppointments = appointments.filter((apt) => {
+    const isUpcoming = ["pending", "pending_reschedule_by_doctor", "pending_reschedule_by_patient", "approved_pending_payment", "scheduled", "confirmed"].includes(apt.status);
+    const isPast = apt.status === "completed" || apt.status === "cancelled";
 
     const matchesTab = activeTab === "upcoming" ? isUpcoming : isPast;
+    const matchesType = typeFilter === "all" || apt.consultationType === typeFilter;
 
     const docName = apt.doctor?.fullName || "";
     const matchesSearch = docName.toLowerCase().includes(searchQuery.toLowerCase());
 
-    return matchesTab && matchesSearch;
+    return matchesTab && matchesType && matchesSearch;
   });
 
   return (
@@ -393,190 +409,580 @@ export default function AppointmentsPage() {
         </div>
       )}
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Appointments</h1>
-          <p className="text-slate-500">Manage your upcoming and past consultations.</p>
-        </div>
-        <Button onClick={() => setIsBookingModalOpen(true)} className="gap-2 bg-blue-600 hover:bg-blue-700 text-white">
-          <Plus className="h-4 w-4" /> Book Appointment
-        </Button>
-      </div>
+      {/* Header */}
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={2}
+        sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
+      >
+        <Box>
+          <Typography
+            component="h1"
+            sx={{
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: { xs: 22, sm: 26 },
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              color: "#0b1d3a",
+              lineHeight: 1.2,
+            }}
+          >
+            Appointments
+          </Typography>
+          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+            Manage your upcoming and past consultations
+          </Typography>
+        </Box>
+
+        <MuiButton
+          type="button"
+          variant="contained"
+          disableElevation
+          onClick={() => setIsBookingModalOpen(true)}
+          startIcon={<Plus size={16} strokeWidth={2} />}
+          sx={{
+            height: 40,
+            px: 2.25,
+            borderRadius: "10px",
+            bgcolor: "#2855FF",
+            color: "#FFFFFF",
+            fontSize: 13.5,
+            fontWeight: 500,
+            textTransform: "none",
+            alignSelf: { xs: "flex-start", sm: "auto" },
+            "&:hover": { bgcolor: "#1E44D9" },
+          }}
+        >
+          Book Appointment
+        </MuiButton>
+      </Stack>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-lg flex items-center gap-3">
-          <AlertCircle className="h-5 w-5" />
-          <p>{error}</p>
-        </div>
+        <Paper
+          elevation={0}
+          sx={{
+            p: 2,
+            borderRadius: "12px",
+            bgcolor: "#FEF2F2",
+            border: "1px solid #FECACA",
+            color: "#B91C1C",
+            display: "flex",
+            alignItems: "center",
+            gap: 1.5,
+          }}
+        >
+          <AlertCircle size={18} />
+          <Typography sx={{ fontSize: 14, fontWeight: 500 }}>{error}</Typography>
+        </Paper>
       )}
 
       {/* Tabs and Filters */}
-      <div className="flex flex-col sm:flex-row gap-4 justify-between">
-        <div className="flex bg-slate-100 p-1 rounded-lg self-start">
-          <button
-            onClick={() => setActiveTab("upcoming")}
-            className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${activeTab === "upcoming" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
+      <Paper
+        elevation={0}
+        sx={{
+          p: 1.5,
+          borderRadius: "14px",
+          border: "1px solid #DCE7F5",
+          bgcolor: "#FFFFFF",
+        }}
+      >
+        <Stack
+          direction={{ xs: "column", md: "row" }}
+          spacing={1.5}
+          sx={{ alignItems: { md: "center" }, justifyContent: "space-between" }}
+        >
+          <Box
+            sx={{
+              display: "inline-flex",
+              p: 0.5,
+              borderRadius: "10px",
+              bgcolor: "#F1F5F9",
+              alignSelf: "flex-start",
+            }}
           >
-            Upcoming
-          </button>
-          <button
-            onClick={() => setActiveTab("past")}
-            className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${activeTab === "past" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
-          >
-            Past Appointments
-          </button>
-        </div>
+            {[
+              { id: "upcoming", label: "Upcoming", count: upcomingCount },
+              { id: "past", label: "Past", count: pastCount },
+            ].map((tab) => {
+              const isSelected = activeTab === tab.id;
+              return (
+                <MuiButton
+                  key={tab.id}
+                  type="button"
+                  size="small"
+                  onClick={() => setActiveTab(tab.id)}
+                  sx={{
+                    px: 1.75,
+                    py: 0.65,
+                    borderRadius: "8px",
+                    fontSize: 13.5,
+                    fontWeight: isSelected ? 600 : 500,
+                    textTransform: "none",
+                    color: isSelected ? "#0b1d3a" : "#5B6B8A",
+                    bgcolor: isSelected ? "#FFFFFF" : "transparent",
+                    boxShadow: isSelected ? "0 1px 3px rgba(11,29,58,0.08)" : "none",
+                    "&:hover": {
+                      bgcolor: isSelected ? "#FFFFFF" : "rgba(255,255,255,0.5)",
+                      color: "#0b1d3a",
+                    },
+                  }}
+                >
+                  {tab.label}
+                  <Box
+                    component="span"
+                    sx={{
+                      ml: 0.75,
+                      fontSize: 12,
+                      fontWeight: 500,
+                      color: isSelected ? "#2855FF" : "#898D94",
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
+                    {tab.count}
+                  </Box>
+                </MuiButton>
+              );
+            })}
+          </Box>
 
-        <div className="flex gap-2">
-          <Button variant="outline" className="gap-2 text-slate-600 bg-white">
-            <Filter className="h-4 w-4" /> Filter
-          </Button>
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-            <input
-              type="text"
-              placeholder="Search doctor..."
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25} sx={{ flex: { md: "0 1 auto" } }}>
+            <Select
+              size="small"
+              value={typeFilter}
+              onChange={(e) => setTypeFilter(e.target.value)}
+              sx={{
+                minWidth: { xs: "100%", sm: 165 },
+                borderRadius: "10px",
+                bgcolor: "#F8FAFF",
+                fontSize: 13.5,
+                color: "#0b1d3a",
+                "& .MuiOutlinedInput-notchedOutline": { borderColor: "#E2E8F0" },
+                "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
+                "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
+              }}
+            >
+              <MenuItem value="all" sx={{ fontSize: 13.5 }}>All types</MenuItem>
+              <MenuItem value="online" sx={{ fontSize: 13.5 }}>Video consultation</MenuItem>
+              <MenuItem value="chat" sx={{ fontSize: 13.5 }}>Chat consultation</MenuItem>
+              <MenuItem value="offline" sx={{ fontSize: 13.5 }}>Clinic visit</MenuItem>
+            </Select>
+
+            <TextField
+              size="small"
+              placeholder="Search doctor"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-10 w-full sm:w-64 rounded-md border border-slate-200 bg-white pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Search size={15} strokeWidth={1.75} color="#898D94" />
+                    </InputAdornment>
+                  ),
+                },
+              }}
+              sx={{
+                width: { xs: "100%", sm: 230 },
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: "10px",
+                  bgcolor: "#F8FAFF",
+                  fontSize: 13.5,
+                  color: "#0b1d3a",
+                  "& fieldset": { borderColor: "#E2E8F0" },
+                  "&:hover fieldset": { borderColor: "#CBD5E1" },
+                  "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                  "&.Mui-focused": { bgcolor: "#FFFFFF" },
+                },
+              }}
             />
-          </div>
-        </div>
-      </div>
+          </Stack>
+        </Stack>
+      </Paper>
 
       {/* Appointments List */}
-      <div className="space-y-4">
+      <Stack spacing={2}>
         {isLoading ? (
-          <div className="text-center py-12 text-slate-500">Loading appointments...</div>
+          <Box sx={{ py: 8, textAlign: "center" }}>
+            <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent mb-3" />
+            <Typography sx={{ fontSize: 14, color: "#5B6B8A" }}>Loading appointments...</Typography>
+          </Box>
         ) : filteredAppointments.length > 0 ? (
-          filteredAppointments.map((apt) => (
-            <Card key={apt._id} className="overflow-hidden hover:shadow-md transition-shadow">
-              <div className="flex flex-col sm:flex-row">
-                {/* Date/Time Block */}
-                <div className="bg-slate-50 sm:w-48 p-6 flex flex-col items-center justify-center border-b sm:border-b-0 sm:border-r border-slate-100">
-                  <div className="text-center">
-                    <p className="text-sm font-medium text-blue-600 uppercase tracking-wider">{new Date(apt.date).toLocaleString('default', { month: 'short' })}</p>
-                    <p className="text-3xl font-bold text-slate-900 leading-none my-1">{new Date(apt.date).getDate()}</p>
-                    <p className="text-sm text-slate-500">{apt.time}</p>
-                  </div>
-                </div>
+          filteredAppointments.map((apt, idx) => {
+            const statusMeta = getStatusMeta(apt.status);
+            const aptDateObj = new Date(apt.date);
+            const monthLabel = aptDateObj.toLocaleString("default", { month: "short" });
+            const dayNum = aptDateObj.getDate();
 
-                {/* Details Block */}
-                <div className="flex-1 p-6 flex flex-col sm:flex-row gap-6 sm:items-center justify-between">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-3 mb-2">
-                      <h3 className="text-xl font-semibold text-slate-900">{formatDoctorName(apt.doctor?.fullName || 'Unknown')}</h3>
-                      {getStatusBadge(apt.status)}
-                      
-                      {apt.paymentStatus === 'paid' ? (
-                        <Badge variant="outline" className="bg-blue-50 text-blue-600 border-blue-200">Paid ₹{apt.amount || 500}</Badge>
-                      ) : (
-                        <Badge variant="outline" className="bg-amber-50 text-amber-600 border-amber-200">Payment Pending</Badge>
+            return (
+              <motion.div
+                key={apt._id}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.38, delay: Math.min(idx * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Paper
+                  elevation={0}
+                  sx={{
+                    p: { xs: 2.25, sm: 2.75 },
+                    borderRadius: "16px",
+                    border: "1px solid #DCE7F5",
+                    bgcolor: "#FFFFFF",
+                    transition: "border-color 180ms ease, box-shadow 200ms ease",
+                    "&:hover": {
+                      borderColor: "#B6CCF8",
+                      boxShadow: "0 10px 24px -16px rgba(11, 29, 58, 0.14)",
+                    },
+                  }}
+                >
+                  <Stack
+                    direction={{ xs: "column", md: "row" }}
+                    spacing={2.5}
+                    sx={{ alignItems: { md: "center" }, justifyContent: "space-between" }}
+                  >
+                    {/* Left: Compact Date Tile + Details */}
+                    <Stack direction={{ xs: "column", sm: "row" }} spacing={2.25} sx={{ alignItems: { sm: "center" }, minWidth: 0, flex: 1 }}>
+                      <Box
+                        sx={{
+                          width: { xs: "100%", sm: 88 },
+                          py: { xs: 1.25, sm: 1.75 },
+                          px: 1.5,
+                          borderRadius: "12px",
+                          bgcolor: "#F8FAFF",
+                          border: "1px solid #E2E8F0",
+                          display: "flex",
+                          flexDirection: { xs: "row", sm: "column" },
+                          alignItems: "center",
+                          justifyContent: { xs: "space-between", sm: "center" },
+                          gap: { xs: 1, sm: 0.25 },
+                          flexShrink: 0,
+                        }}
+                      >
+                        <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: "#2855FF", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                          {monthLabel}
+                        </Typography>
+                        <Typography sx={{ fontSize: { xs: 20, sm: 26 }, fontWeight: 600, color: "#0b1d3a", lineHeight: 1.05, fontVariantNumeric: "tabular-nums" }}>
+                          {dayNum}
+                        </Typography>
+                        <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#5B6B8A", fontVariantNumeric: "tabular-nums" }}>
+                          {apt.time}
+                        </Typography>
+                      </Box>
+
+                      <Box sx={{ minWidth: 0, flex: 1 }}>
+                        <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.75 }}>
+                          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0b1d3a", letterSpacing: "-0.015em" }}>
+                            {formatDoctorName(apt.doctor?.fullName || "Unknown")}
+                          </Typography>
+
+                          <Box
+                            sx={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: 0.75,
+                              px: 1.25,
+                              py: 0.35,
+                              borderRadius: "999px",
+                              bgcolor: statusMeta.bg,
+                              border: `1px solid ${statusMeta.border}`,
+                            }}
+                          >
+                            <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: statusMeta.dot }} />
+                            <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: statusMeta.text, lineHeight: 1 }}>
+                              {statusMeta.label}
+                            </Typography>
+                          </Box>
+                        </Stack>
+
+                        <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#5B6B8A", mt: 0.35 }}>
+                          {apt.doctor?.specialization || "Specialist"}
+                        </Typography>
+
+                        {apt.reason && (
+                          <Typography sx={{ fontSize: 13, color: "#64748B", mt: 0.75 }}>
+                            Reason: {apt.reason}
+                          </Typography>
+                        )}
+
+                        <Stack direction="row" spacing={2.5} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.75, mt: 1.5 }}>
+                          <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                            {apt.consultationType === "online" ? (
+                              <Video size={14} strokeWidth={1.75} color="#2855FF" />
+                            ) : apt.consultationType === "chat" ? (
+                              <MessageCircle size={14} strokeWidth={1.75} color="#2855FF" />
+                            ) : (
+                              <MapPin size={14} strokeWidth={1.75} color="#5B6B8A" />
+                            )}
+                            <Typography sx={{ fontSize: 12.5, fontWeight: 500, color: "#475569" }}>
+                              {apt.consultationType === "online"
+                                ? "Video consultation"
+                                : apt.consultationType === "chat"
+                                ? "Chat consultation"
+                                : "Clinic visit"}
+                            </Typography>
+                          </Stack>
+
+                          <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                            <CreditCard size={14} strokeWidth={1.75} color={apt.paymentStatus === "paid" ? "#047857" : "#B45309"} />
+                            <Typography
+                              sx={{
+                                fontSize: 12.5,
+                                fontWeight: 500,
+                                color: apt.paymentStatus === "paid" ? "#047857" : "#B45309",
+                                fontVariantNumeric: "tabular-nums",
+                              }}
+                            >
+                              {apt.paymentStatus === "paid" ? `Paid ₹${apt.amount || 500}` : "Payment pending"}
+                            </Typography>
+                          </Stack>
+                        </Stack>
+                      </Box>
+                    </Stack>
+
+                    {/* Right: Unified Action Column */}
+                    <Stack
+                      direction={{ xs: "row", md: "column" }}
+                      spacing={1}
+                      sx={{
+                        flexWrap: { xs: "wrap", md: "nowrap" },
+                        minWidth: { md: 172 },
+                        flexShrink: 0,
+                        pt: { xs: 1.5, md: 0 },
+                        pl: { md: 2.5 },
+                        borderTop: { xs: "1px solid #EEF3FA", md: "none" },
+                        borderLeft: { md: "1px solid #EEF3FA" },
+                      }}
+                    >
+                      {apt.status === "pending_reschedule_by_doctor" && (
+                        <>
+                          <MuiButton
+                            type="button"
+                            variant="contained"
+                            disableElevation
+                            onClick={() => handleAcceptReschedule(apt._id)}
+                            sx={{
+                              flex: { xs: 1, md: "none" },
+                              height: 36,
+                              borderRadius: "9px",
+                              bgcolor: "#2855FF",
+                              fontSize: 12.5,
+                              fontWeight: 500,
+                              textTransform: "none",
+                              "&:hover": { bgcolor: "#1E44D9" },
+                            }}
+                          >
+                            Accept Suggested Time
+                          </MuiButton>
+                          <MuiButton
+                            type="button"
+                            variant="outlined"
+                            onClick={() => handleOpenReschedule(apt)}
+                            sx={{
+                              flex: { xs: 1, md: "none" },
+                              height: 36,
+                              borderRadius: "9px",
+                              borderColor: "#DCE7F5",
+                              color: "#0b1d3a",
+                              fontSize: 12.5,
+                              fontWeight: 500,
+                              textTransform: "none",
+                              "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
+                            }}
+                          >
+                            Suggest New Time
+                          </MuiButton>
+                        </>
                       )}
-                    </div>
-                    <p className="text-slate-600">{apt.doctor?.specialization}</p>
-                    {apt.reason && <p className="text-sm text-slate-500 mt-1">Reason: {apt.reason}</p>}
 
-                    <div className="flex items-center gap-4 mt-4 text-sm text-slate-500">
-                      {apt.consultationType === "online" ? (
-                        <span className="flex items-center gap-1.5 bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-md font-medium">
-                          <Video className="h-4 w-4" /> Video Consultation
-                        </span>
-                      ) : (
-                        <span className="flex items-center gap-1.5 bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md font-medium">
-                          <MapPin className="h-4 w-4" /> Clinic Visit
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col sm:items-end gap-3 sm:pl-6 sm:border-l border-slate-100 shrink-0 min-w-37.5">
-                    {/* Collaborative actions */}
-                    {apt.status === "pending_reschedule_by_doctor" && (
-                      <div className="flex flex-col gap-2 w-full">
-                        <Button 
-                          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs"
-                          onClick={() => handleAcceptReschedule(apt._id)}
-                        >
-                          Accept Suggested Time
-                        </Button>
-                        <Button 
-                          variant="outline" 
-                          className="w-full text-xs font-medium border-slate-200 hover:bg-slate-50"
-                          onClick={() => handleOpenReschedule(apt)}
-                        >
-                          Suggest New Time
-                        </Button>
-                      </div>
-                    )}
-
-                    {apt.status === "approved_pending_payment" && (
-                      <div className="flex flex-col gap-2 w-full">
-                        <Button 
-                          className="w-full bg-linear-to-r from-blue-500 to-blue-600 text-white font-bold animate-pulse hover:from-blue-600 hover:to-blue-700 text-sm shadow-md"
+                      {apt.status === "approved_pending_payment" && (
+                        <MuiButton
+                          type="button"
+                          variant="contained"
+                          disableElevation
                           onClick={() => handlePayment(apt._id)}
+                          sx={{
+                            flex: { xs: 1, md: "none" },
+                            height: 38,
+                            borderRadius: "9px",
+                            bgcolor: "#2855FF",
+                            fontSize: 13,
+                            fontWeight: 600,
+                            textTransform: "none",
+                            "&:hover": { bgcolor: "#1E44D9" },
+                          }}
                         >
                           Pay Now to Book
-                        </Button>
-                      </div>
-                    )}
+                        </MuiButton>
+                      )}
 
-                    {/* Standard Action buttons */}
-                    {(apt.status === "confirmed" || apt.status === "scheduled") && (
-                      <div className="flex flex-col gap-2 w-full">
-                        <Button
-                          className="w-full bg-blue-600 hover:bg-blue-700"
-                          onClick={() => window.location.href = `/patient/chat?doctorId=${apt.doctor?._id}`}
+                      {(apt.status === "confirmed" || apt.status === "scheduled") && (
+                        <>
+                          {apt.consultationType === "online" ? (
+                            <>
+                              <MuiButton
+                                type="button"
+                                variant="contained"
+                                disableElevation
+                                startIcon={<Video size={14} strokeWidth={2} />}
+                                onClick={() => handleStartVideoCall(apt)}
+                                sx={{
+                                  flex: { xs: 1, md: "none" },
+                                  height: 36,
+                                  borderRadius: "9px",
+                                  bgcolor: "#2855FF",
+                                  fontSize: 13,
+                                  fontWeight: 500,
+                                  textTransform: "none",
+                                  "&:hover": { bgcolor: "#1E44D9" },
+                                }}
+                              >
+                                Video Call
+                              </MuiButton>
+                              <MuiButton
+                                type="button"
+                                variant="outlined"
+                                startIcon={<MessageCircle size={14} strokeWidth={1.85} />}
+                                onClick={() => (window.location.href = `/patient/chat?doctorId=${apt.doctor?._id}`)}
+                                sx={{
+                                  flex: { xs: 1, md: "none" },
+                                  height: 36,
+                                  borderRadius: "9px",
+                                  borderColor: "#DCE7F5",
+                                  color: "#0b1d3a",
+                                  fontSize: 13,
+                                  fontWeight: 500,
+                                  textTransform: "none",
+                                  "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
+                                }}
+                              >
+                                Chat
+                              </MuiButton>
+                            </>
+                          ) : (
+                            <MuiButton
+                              type="button"
+                              variant="contained"
+                              disableElevation
+                              startIcon={<MessageCircle size={14} strokeWidth={2} />}
+                              onClick={() => (window.location.href = `/patient/chat?doctorId=${apt.doctor?._id}`)}
+                              sx={{
+                                flex: { xs: 1, md: "none" },
+                                height: 36,
+                                borderRadius: "9px",
+                                bgcolor: "#2855FF",
+                                fontSize: 13,
+                                fontWeight: 500,
+                                textTransform: "none",
+                                "&:hover": { bgcolor: "#1E44D9" },
+                              }}
+                            >
+                              Chat
+                            </MuiButton>
+                          )}
+                        </>
+                      )}
+
+                      {apt.status !== "cancelled" && apt.status !== "completed" && (
+                        <MuiButton
+                          type="button"
+                          variant="outlined"
+                          onClick={() => handleCancelAppointment(apt._id)}
+                          sx={{
+                            flex: { xs: 1, md: "none" },
+                            height: 34,
+                            borderRadius: "9px",
+                            borderColor: "#FECACA",
+                            color: "#B91C1C",
+                            bgcolor: "#FFFFFF",
+                            fontSize: 12.5,
+                            fontWeight: 500,
+                            textTransform: "none",
+                            "&:hover": { borderColor: "#FCA5A5", bgcolor: "#FEF2F2" },
+                          }}
                         >
-                          Chat
-                        </Button>
-                        {apt.consultationType === "online" && (
-                          <Button
-                            className="w-full bg-indigo-600 hover:bg-indigo-700"
-                            onClick={() => handleStartVideoCall(apt)}
-                          >
-                            <Video className="h-4 w-4 mr-2" /> Video Call
-                          </Button>
-                        )}
-                      </div>
-                    )}
+                          Cancel
+                        </MuiButton>
+                      )}
 
-                    {apt.status !== 'cancelled' && apt.status !== 'completed' && (
-                      <Button 
-                        variant="outline" 
-                        onClick={() => handleCancelAppointment(apt._id)} 
-                        className="w-full text-xs text-red-600 border-red-100 hover:text-red-700 hover:bg-red-50"
-                      >
-                        Cancel Appointment
-                      </Button>
-                    )}
-
-                    {(apt.status === 'completed' || apt.status === 'cancelled') && (
-                      <Button 
-                        className="w-full bg-[#2855FF] text-white hover:bg-[#1E44D9]" 
-                        onClick={() => setIsBookingModalOpen(true)}
-                      >
-                        Book Follow-up
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </Card>
-          ))
+                      {(apt.status === "completed" || apt.status === "cancelled") && (
+                        <MuiButton
+                          type="button"
+                          variant="contained"
+                          disableElevation
+                          onClick={() => setIsBookingModalOpen(true)}
+                          sx={{
+                            flex: { xs: 1, md: "none" },
+                            height: 36,
+                            borderRadius: "9px",
+                            bgcolor: "#2855FF",
+                            fontSize: 13,
+                            fontWeight: 500,
+                            textTransform: "none",
+                            "&:hover": { bgcolor: "#1E44D9" },
+                          }}
+                        >
+                          Book Follow-up
+                        </MuiButton>
+                      )}
+                    </Stack>
+                  </Stack>
+                </Paper>
+              </motion.div>
+            );
+          })
         ) : (
-          <div className="text-center py-12 bg-white border border-slate-200 rounded-xl border-dashed">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 mb-4">
-              <CalendarIcon className="h-6 w-6 text-slate-400" />
-            </div>
-            <h3 className="text-lg font-medium text-slate-900">No appointments found</h3>
-            <p className="text-slate-500 mt-1 mb-4">You have no {activeTab} appointments.</p>
+          <Paper
+            elevation={0}
+            sx={{
+              textAlign: "center",
+              py: 7,
+              px: 3,
+              bgcolor: "#FFFFFF",
+              border: "1px dashed #DCE7F5",
+              borderRadius: "16px",
+            }}
+          >
+            <Box
+              sx={{
+                display: "inline-flex",
+                width: 48,
+                height: 48,
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: "12px",
+                bgcolor: "#F8FAFF",
+                border: "1px solid #EEF3FA",
+                mb: 1.75,
+              }}
+            >
+              <CalendarIcon size={22} strokeWidth={1.75} color="#898D94" />
+            </Box>
+            <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0b1d3a" }}>
+              No appointments found
+            </Typography>
+            <Typography sx={{ fontSize: 13.5, color: "#5B6B8A", mt: 0.5, mb: 2.5 }}>
+              You have no {activeTab} appointments matching these filters
+            </Typography>
             {activeTab === "upcoming" && (
-              <Button onClick={() => setIsBookingModalOpen(true)}>Book your first appointment</Button>
+              <MuiButton
+                type="button"
+                variant="contained"
+                disableElevation
+                onClick={() => setIsBookingModalOpen(true)}
+                sx={{
+                  borderRadius: "10px",
+                  bgcolor: "#2855FF",
+                  textTransform: "none",
+                  fontSize: 13.5,
+                  fontWeight: 500,
+                  "&:hover": { bgcolor: "#1E44D9" },
+                }}
+              >
+                Book your first appointment
+              </MuiButton>
             )}
-          </div>
+          </Paper>
         )}
-      </div>
+      </Stack>
 
       {/* Booking Modal */}
       <Modal isOpen={isBookingModalOpen} onClose={() => setIsBookingModalOpen(false)} title="Book Appointment">
