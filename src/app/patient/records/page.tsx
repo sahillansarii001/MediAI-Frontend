@@ -1,30 +1,38 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Heart, Activity, Droplet, AlertTriangle, FileText, Download, User, Calendar, Trash2 } from "lucide-react"
+import { motion, useReducedMotion } from "framer-motion"
+import { Heart, Activity, Droplet, AlertTriangle, FileText, Download, User, Calendar, Trash2, Upload } from "lucide-react"
+import Box from "@mui/material/Box"
+import Divider from "@mui/material/Divider"
+import IconButton from "@mui/material/IconButton"
+import MuiButton from "@mui/material/Button"
+import Paper from "@mui/material/Paper"
+import Stack from "@mui/material/Stack"
+import Tooltip from "@mui/material/Tooltip"
+import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
+import { jsPDF } from "jspdf"
 
 export default function HealthRecords() {
-  const [user, setUser] = useState(null)
+  const prefersReducedMotion = useReducedMotion()
+  const [user, setUser] = useState<any>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [isUploading, setIsUploading] = useState(false)
-  const fileInputRef = useRef(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const fetchProfile = async () => {
     try {
-      const res = await api.get('/auth/me');
+      const res = await api.get("/auth/me")
       if (res.data.success) {
-        setUser(res.data.data);
-        sessionStorage.setItem('user', JSON.stringify(res.data.data));
+        setUser(res.data.data)
+        sessionStorage.setItem("user", JSON.stringify(res.data.data))
       }
     } catch (err) {
-      console.error(err);
+      console.error(err)
     } finally {
-      setIsLoading(false);
+      setIsLoading(false)
     }
   }
 
@@ -32,247 +40,661 @@ export default function HealthRecords() {
     fetchProfile()
   }, [])
 
-  const handleFileUpload = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
 
     try {
-      setIsUploading(true);
-      const formData = new FormData();
-      formData.append('file', file);
-      
-      const uploadRes = await api.post('/uploads', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      });
-      
+      setIsUploading(true)
+      const formData = new FormData()
+      formData.append("file", file)
+
+      const uploadRes = await api.post("/uploads", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      })
+
       if (uploadRes.data.success) {
-        const fileUrl = uploadRes.data.data.url;
-        const newDoc = {
-          title: file.name,
-          url: fileUrl
-        };
-        
-        const currentDocs = user.documents || [];
-        const updatedDocs = [...currentDocs, newDoc];
-        
-        const updateRes = await api.patch('/auth/profile', { documents: updatedDocs });
-        
+        const fileUrl = uploadRes.data.data.url
+        const newDoc = { title: file.name, url: fileUrl }
+        const currentDocs = user.documents || []
+        const updatedDocs = [...currentDocs, newDoc]
+
+        const updateRes = await api.patch("/auth/profile", { documents: updatedDocs })
         if (updateRes.data.success) {
-          toast.success("Document uploaded successfully");
-          fetchProfile();
+          toast.success("Document uploaded successfully")
+          fetchProfile()
         }
       }
     } catch (err) {
-      console.error(err);
-      toast.error("Failed to upload document");
+      console.error(err)
+      toast.error("Failed to upload document")
     } finally {
-      setIsUploading(false);
-      if (fileInputRef.current) fileInputRef.current.value = "";
+      setIsUploading(false)
+      if (fileInputRef.current) fileInputRef.current.value = ""
     }
   }
 
-  const handleDeleteDocument = async (docId) => {
-    if (!window.confirm("Delete this document?")) return;
+  const handleDeleteDocument = async (docId: string) => {
+    if (!window.confirm("Delete this document?")) return
     try {
-      const currentDocs = user.documents || [];
-      const updatedDocs = currentDocs.filter(d => d._id !== docId);
-      
-      const updateRes = await api.patch('/auth/profile', { documents: updatedDocs });
-      
+      const currentDocs = user.documents || []
+      const updatedDocs = currentDocs.filter((d: any) => d._id !== docId)
+
+      const updateRes = await api.patch("/auth/profile", { documents: updatedDocs })
       if (updateRes.data.success) {
-        toast.success("Document deleted");
-        fetchProfile();
+        toast.success("Document deleted")
+        fetchProfile()
       }
     } catch (err) {
-      toast.error("Failed to delete document");
+      toast.error("Failed to delete document")
+    }
+  }
+
+  const handleExportAll = () => {
+    if (!user) return
+    try {
+      const doc = new jsPDF()
+      doc.setFont("helvetica", "bold")
+      doc.setFontSize(20)
+      doc.setTextColor(40, 85, 255)
+      doc.text("MediAI - Personal Health Records", 14, 22)
+
+      doc.setFont("helvetica", "normal")
+      doc.setFontSize(11)
+      doc.setTextColor(71, 85, 105)
+      doc.text(`Patient: ${user.fullName || "N/A"}`, 14, 34)
+      doc.text(`Age / Sex: ${user.age || "N/A"} yrs / ${user.sex || "N/A"}`, 14, 41)
+      doc.text(`Height / Weight: ${user.height || "N/A"} / ${user.weight || "N/A"}`, 14, 48)
+      doc.text(`Blood Group: ${user.bloodGroup || "N/A"}`, 14, 55)
+
+      let y = 68
+      const addListSection = (heading: string, items: string[], emptyText: string) => {
+        doc.setFont("helvetica", "bold")
+        doc.setFontSize(13)
+        doc.setTextColor(11, 29, 58)
+        doc.text(heading, 14, y)
+        y += 7
+        doc.setFont("helvetica", "normal")
+        doc.setFontSize(10.5)
+        doc.setTextColor(71, 85, 105)
+        if (items && items.length > 0) {
+          items.forEach((item) => {
+            doc.text(`• ${item}`, 16, y)
+            y += 6
+          })
+        } else {
+          doc.text(emptyText, 16, y)
+          y += 6
+        }
+        y += 6
+      }
+
+      addListSection("Allergies", user.allergies || [], "No allergies reported.")
+      addListSection("Previous Conditions", user.previousDiseaseHistory || [], "No medical history on record.")
+      addListSection("Family Health History", user.familyDiseaseHistory || [], "No family medical history reported.")
+
+      doc.save("MediAI_Health_Records.pdf")
+      toast.success("Health records exported")
+    } catch (err) {
+      console.error(err)
+      toast.error("Failed to export health records")
     }
   }
 
   if (isLoading) {
     return (
-      <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
-        <p className="text-slate-500 font-medium">Loading your health profile...</p>
-      </div>
+      <Box sx={{ display: "flex", flexDirection: "column", height: "60vh", alignItems: "center", justifyContent: "center", gap: 2 }}>
+        <div className="h-10 w-10 animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent" />
+        <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#5B6B8A" }}>
+          Loading your health profile...
+        </Typography>
+      </Box>
     )
   }
 
   if (!user) {
     return (
-      <div className="text-center py-20">
-        <h3 className="text-xl font-bold text-slate-900">User Profile Not Found</h3>
-        <p className="text-slate-500 mt-2">Please login to view your health records.</p>
-      </div>
+      <Paper elevation={0} sx={{ textAlign: "center", py: 10, px: 3, borderRadius: "16px", border: "1px solid #DCE7F5", bgcolor: "#FFFFFF" }}>
+        <Typography sx={{ fontSize: 18, fontWeight: 600, color: "#0b1d3a" }}>User Profile Not Found</Typography>
+        <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.75 }}>Please login to view your health records.</Typography>
+      </Paper>
     )
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Health Records</h1>
-          <p className="text-slate-500">Your complete medical history and vitals.</p>
-        </div>
-        <Button variant="outline" className="gap-2 border-slate-200 text-slate-700">
-          <Download className="h-4 w-4" /> Export All
-        </Button>
-      </div>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3, pb: 5 }}>
+      {/* Header */}
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={2}
+        sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
+      >
+        <Box>
+          <Typography
+            component="h1"
+            sx={{
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: { xs: 22, sm: 26 },
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              color: "#0b1d3a",
+              lineHeight: 1.2,
+            }}
+          >
+            Health Records
+          </Typography>
+          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+            Your complete medical history, physical profile, and uploaded documents
+          </Typography>
+        </Box>
 
-      <div className="grid md:grid-cols-3 gap-6">
-        {/* Left Column: Vitals & Basic Info */}
-        <div className="space-y-6">
-          <Card className="border-slate-200 shadow-sm overflow-hidden">
-            <CardHeader className="pb-3 bg-slate-50/50 border-b border-slate-100">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <User className="h-4 w-4 text-blue-600" />
-                Physical Details
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 pt-6">
-              <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-white rounded-lg shadow-sm text-slate-500"><Activity className="h-4 w-4" /></div>
-                  <span className="text-sm font-medium text-slate-700">Age / Sex</span>
-                </div>
-                <span className="font-semibold text-slate-900">{user.age || 'N/A'} yrs • <span className="capitalize">{user.sex || 'N/A'}</span></span>
-              </div>
-              <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-white rounded-lg shadow-sm text-slate-500"><Heart className="h-4 w-4" /></div>
-                  <span className="text-sm font-medium text-slate-700">Height / Weight</span>
-                </div>
-                <span className="font-semibold text-slate-900">{user.height || 'N/A'} / {user.weight || 'N/A'}</span>
-              </div>
-              <div className="flex justify-between items-center p-3 bg-red-50 rounded-xl border border-red-100 shadow-sm shadow-red-50">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-white rounded-lg shadow-sm text-red-500"><Droplet className="h-4 w-4" /></div>
-                  <span className="text-sm font-medium text-red-900">Blood Group</span>
-                </div>
-                <span className="font-bold text-red-700 text-lg">{user.bloodGroup || 'N/A'}</span>
-              </div>
-            </CardContent>
-          </Card>
+        <MuiButton
+          type="button"
+          variant="outlined"
+          onClick={handleExportAll}
+          startIcon={<Download size={15} strokeWidth={1.85} />}
+          sx={{
+            height: 40,
+            px: 2,
+            borderRadius: "10px",
+            borderColor: "#DCE7F5",
+            bgcolor: "#FFFFFF",
+            color: "#0b1d3a",
+            fontSize: 13.5,
+            fontWeight: 500,
+            textTransform: "none",
+            alignSelf: { xs: "flex-start", sm: "auto" },
+            "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
+          }}
+        >
+          Export PDF
+        </MuiButton>
+      </Stack>
 
-          <Card className="border-slate-200 shadow-sm overflow-hidden">
-            <CardHeader className="pb-3 bg-slate-50/50 border-b border-slate-100">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-amber-500" /> Allergies
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-6">
-              <div className="flex flex-wrap gap-2">
+      {/* Main 2-Column Workspace */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", lg: "4fr 8fr" },
+          gap: 3,
+          alignItems: "start",
+        }}
+      >
+        {/* Left Column: Physical Details & Allergies */}
+        <Stack spacing={3}>
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Paper
+              elevation={0}
+              sx={{
+                borderRadius: "16px",
+                border: "1px solid #DCE7F5",
+                bgcolor: "#FFFFFF",
+                overflow: "hidden",
+              }}
+            >
+              <Box
+                sx={{
+                  px: 2.75,
+                  py: 2,
+                  bgcolor: "#F8FAFF",
+                  borderBottom: "1px solid #EEF3FA",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 1.25,
+                }}
+              >
+                <User size={17} strokeWidth={1.85} color="#2855FF" />
+                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0b1d3a" }}>
+                  Physical details
+                </Typography>
+              </Box>
+
+              <Stack spacing={1.25} sx={{ p: 2.5 }}>
+                {[
+                  {
+                    label: "Age / Sex",
+                    icon: <Activity size={16} strokeWidth={1.75} color="#2855FF" />,
+                    value: (
+                      <>
+                        {user.age || "N/A"} yrs ·{" "}
+                        <Box component="span" sx={{ textTransform: "capitalize" }}>
+                          {user.sex || "N/A"}
+                        </Box>
+                      </>
+                    ),
+                  },
+                  {
+                    label: "Height / Weight",
+                    icon: <Heart size={16} strokeWidth={1.75} color="#2855FF" />,
+                    value: `${user.height || "N/A"} / ${user.weight || "N/A"}`,
+                  },
+                  {
+                    label: "Blood group",
+                    icon: <Droplet size={16} strokeWidth={1.75} color="#2855FF" />,
+                    value: user.bloodGroup || "N/A",
+                    accent: true,
+                  },
+                ].map((row) => (
+                  <Box
+                    key={row.label}
+                    sx={{
+                      px: 1.75,
+                      py: 1.5,
+                      borderRadius: "12px",
+                      bgcolor: "#F8FAFF",
+                      border: "1px solid #EEF3FA",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 1.5,
+                    }}
+                  >
+                    <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+                      <Box
+                        sx={{
+                          width: 32,
+                          height: 32,
+                          borderRadius: "9px",
+                          bgcolor: "#FFFFFF",
+                          border: "1px solid #DCE7F5",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          flexShrink: 0,
+                        }}
+                      >
+                        {row.icon}
+                      </Box>
+                      <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#475569" }}>
+                        {row.label}
+                      </Typography>
+                    </Stack>
+
+                    <Typography
+                      sx={{
+                        fontSize: row.accent ? 15 : 14,
+                        fontWeight: 600,
+                        color: row.accent ? "#2855FF" : "#0b1d3a",
+                        fontVariantNumeric: "tabular-nums",
+                      }}
+                    >
+                      {row.value}
+                    </Typography>
+                  </Box>
+                ))}
+              </Stack>
+            </Paper>
+          </motion.div>
+
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.38, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Paper
+              elevation={0}
+              sx={{
+                borderRadius: "16px",
+                border: "1px solid #DCE7F5",
+                bgcolor: "#FFFFFF",
+                overflow: "hidden",
+              }}
+            >
+              <Box
+                sx={{
+                  px: 2.75,
+                  py: 2,
+                  bgcolor: "#F8FAFF",
+                  borderBottom: "1px solid #EEF3FA",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 1.25,
+                }}
+              >
+                <AlertTriangle size={17} strokeWidth={1.85} color="#B45309" />
+                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0b1d3a" }}>
+                  Allergies
+                </Typography>
+              </Box>
+
+              <Box sx={{ p: 2.5 }}>
                 {user.allergies && user.allergies.length > 0 ? (
-                  user.allergies.map((allergy, i) => (
-                    <Badge key={i} variant="outline" className="bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100 transition-colors">
-                      {allergy}
-                    </Badge>
-                  ))
+                  <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
+                    {user.allergies.map((allergy: string, i: number) => (
+                      <Box
+                        key={i}
+                        sx={{
+                          px: 1.5,
+                          py: 0.6,
+                          borderRadius: "999px",
+                          bgcolor: "#FFFBEB",
+                          border: "1px solid #FDE68A",
+                          color: "#B45309",
+                          fontSize: 12.5,
+                          fontWeight: 600,
+                        }}
+                      >
+                        {allergy}
+                      </Box>
+                    ))}
+                  </Stack>
                 ) : (
-                  <p className="text-sm text-slate-500 italic">No allergies reported.</p>
+                  <Typography sx={{ fontSize: 13.5, color: "#64748B" }}>
+                    No allergies reported
+                  </Typography>
                 )}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+              </Box>
+            </Paper>
+          </motion.div>
+        </Stack>
 
-        {/* Middle & Right Column: History */}
-        <div className="md:col-span-2 space-y-6">
-          <Card className="border-slate-200 shadow-sm overflow-hidden">
-            <CardHeader className="bg-slate-50/50 border-b border-slate-100">
-              <CardTitle className="flex items-center gap-2">
-                <Calendar className="h-5 w-5 text-blue-600" />
-                Medical History
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-8 pt-6">
-              <div>
-                <h4 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2 uppercase tracking-wider">
-                  <span className="h-1 w-4 bg-blue-500 rounded-full"></span>
-                  Previous Conditions
-                </h4>
-                <div className="space-y-4">
+        {/* Right Column: Medical History & Documents */}
+        <Stack spacing={3}>
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Paper
+              elevation={0}
+              sx={{
+                borderRadius: "16px",
+                border: "1px solid #DCE7F5",
+                bgcolor: "#FFFFFF",
+                overflow: "hidden",
+              }}
+            >
+              <Box
+                sx={{
+                  px: 3,
+                  py: 2,
+                  bgcolor: "#F8FAFF",
+                  borderBottom: "1px solid #EEF3FA",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 1.25,
+                }}
+              >
+                <Calendar size={17} strokeWidth={1.85} color="#2855FF" />
+                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0b1d3a" }}>
+                  Medical history
+                </Typography>
+              </Box>
+
+              <Stack spacing={3} sx={{ p: 3 }}>
+                <Box>
+                  <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#334155", mb: 1.25 }}>
+                    Previous conditions
+                  </Typography>
                   {user.previousDiseaseHistory && user.previousDiseaseHistory.length > 0 ? (
-                    user.previousDiseaseHistory.map((disease, i) => (
-                      <div key={i} className="flex gap-4 p-4 bg-slate-50/50 rounded-xl border border-slate-100">
-                        <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 shrink-0" />
-                        <p className="font-medium text-slate-900">{disease}</p>
-                      </div>
-                    ))
+                    <Stack spacing={1.25}>
+                      {user.previousDiseaseHistory.map((disease: string, i: number) => (
+                        <Box
+                          key={i}
+                          sx={{
+                            px: 2,
+                            py: 1.5,
+                            borderRadius: "11px",
+                            bgcolor: "#F8FAFF",
+                            border: "1px solid #EEF3FA",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 1.5,
+                          }}
+                        >
+                          <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#2855FF", flexShrink: 0 }} />
+                          <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#0b1d3a" }}>
+                            {disease}
+                          </Typography>
+                        </Box>
+                      ))}
+                    </Stack>
                   ) : (
-                    <div className="text-center py-6 border border-dashed border-slate-200 rounded-xl">
-                      <p className="text-sm text-slate-500">No medical history on record.</p>
-                    </div>
+                    <Box
+                      sx={{
+                        py: 3,
+                        px: 2,
+                        textAlign: "center",
+                        borderRadius: "12px",
+                        border: "1px dashed #DCE7F5",
+                        bgcolor: "#FAFCFF",
+                      }}
+                    >
+                      <Typography sx={{ fontSize: 13.5, color: "#64748B" }}>
+                        No medical history on record
+                      </Typography>
+                    </Box>
                   )}
-                </div>
-              </div>
+                </Box>
 
-              <div className="pt-6 border-t border-slate-100">
-                <h4 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2 uppercase tracking-wider">
-                  <span className="h-1 w-4 bg-indigo-500 rounded-full"></span>
-                  Family Health History
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Divider sx={{ borderColor: "#EEF3FA" }} />
+
+                <Box>
+                  <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#334155", mb: 1.25 }}>
+                    Family health history
+                  </Typography>
                   {user.familyDiseaseHistory && user.familyDiseaseHistory.length > 0 ? (
-                    user.familyDiseaseHistory.map((history, i) => (
-                      <div key={i} className="flex items-center gap-3 p-3 bg-indigo-50/30 rounded-xl border border-indigo-100">
-                        <div className="h-2 w-2 rounded-full bg-indigo-400" />
-                        <span className="text-sm font-medium text-indigo-900">{history}</span>
-                      </div>
-                    ))
+                    <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" }, gap: 1.25 }}>
+                      {user.familyDiseaseHistory.map((history: string, i: number) => (
+                        <Box
+                          key={i}
+                          sx={{
+                            px: 2,
+                            py: 1.5,
+                            borderRadius: "11px",
+                            bgcolor: "#F8FAFF",
+                            border: "1px solid #EEF3FA",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 1.25,
+                          }}
+                        >
+                          <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#2855FF", flexShrink: 0 }} />
+                          <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0b1d3a" }}>
+                            {history}
+                          </Typography>
+                        </Box>
+                      ))}
+                    </Box>
                   ) : (
-                    <div className="col-span-2 text-center py-6 border border-dashed border-slate-200 rounded-xl">
-                      <p className="text-sm text-slate-500">No family medical history reported.</p>
-                    </div>
+                    <Box
+                      sx={{
+                        py: 3,
+                        px: 2,
+                        textAlign: "center",
+                        borderRadius: "12px",
+                        border: "1px dashed #DCE7F5",
+                        bgcolor: "#FAFCFF",
+                      }}
+                    >
+                      <Typography sx={{ fontSize: 13.5, color: "#64748B" }}>
+                        No family medical history reported
+                      </Typography>
+                    </Box>
                   )}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+                </Box>
+              </Stack>
+            </Paper>
+          </motion.div>
 
-          <Card className="border-slate-200 shadow-sm overflow-hidden">
-            <CardHeader className="flex flex-row items-center justify-between bg-slate-50/50 border-b border-slate-100 py-3">
-              <CardTitle className="text-base flex items-center gap-2">
-                <FileText className="h-5 w-5 text-indigo-600" />
-                Medical Documents
-              </CardTitle>
-              <input type="file" className="hidden" ref={fileInputRef} onChange={handleFileUpload} accept="image/*,.pdf,.doc,.docx" />
-              <Button variant="ghost" size="sm" className="text-blue-600 hover:bg-blue-50 font-semibold" onClick={() => fileInputRef.current?.click()} disabled={isUploading}>
-                {isUploading ? "Uploading..." : "Upload New"}
-              </Button>
-            </CardHeader>
-            <CardContent className="pt-6">
-              {user.documents && user.documents.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {user.documents.map((doc, i) => (
-                    <div key={doc._id || i} className="flex items-center justify-between p-4 bg-slate-50/50 rounded-xl border border-slate-200 hover:border-blue-200 transition-colors">
-                      <div className="flex items-center gap-3 overflow-hidden">
-                        <div className="p-2 bg-white rounded-lg shadow-sm">
-                          <FileText className="h-5 w-5 text-blue-600" />
-                        </div>
-                        <div className="flex flex-col min-w-0">
-                          <a href={doc.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-slate-800 hover:text-blue-600 truncate">{doc.title}</a>
-                          <span className="text-xs text-slate-500">{new Date(doc.uploadedAt).toLocaleDateString()}</span>
-                        </div>
-                      </div>
-                      <Button variant="ghost" size="icon" className="text-red-400 hover:text-red-600 hover:bg-red-50 h-8 w-8 rounded-lg shrink-0" onClick={() => handleDeleteDocument(doc._id)}>
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="text-center py-12 bg-slate-50/50 border border-dashed border-slate-200 rounded-2xl">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm mb-3">
-                    <FileText className="h-6 w-6 text-slate-400" />
-                  </div>
-                  <h4 className="text-sm font-semibold text-slate-900">No documents uploaded</h4>
-                  <p className="text-xs text-slate-500 max-w-[200px] mx-auto mt-1">Keep your prescriptions and test results organized in one place.</p>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Paper
+              elevation={0}
+              sx={{
+                borderRadius: "16px",
+                border: "1px solid #DCE7F5",
+                bgcolor: "#FFFFFF",
+                overflow: "hidden",
+              }}
+            >
+              <Box
+                sx={{
+                  px: 3,
+                  py: 1.75,
+                  bgcolor: "#F8FAFF",
+                  borderBottom: "1px solid #EEF3FA",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 1.5,
+                }}
+              >
+                <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+                  <FileText size={17} strokeWidth={1.85} color="#2855FF" />
+                  <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0b1d3a" }}>
+                    Medical documents
+                  </Typography>
+                </Stack>
+
+                <input
+                  type="file"
+                  className="hidden"
+                  ref={fileInputRef}
+                  onChange={handleFileUpload}
+                  accept="image/*,.pdf,.doc,.docx"
+                />
+                <MuiButton
+                  type="button"
+                  size="small"
+                  variant="outlined"
+                  disabled={isUploading}
+                  onClick={() => fileInputRef.current?.click()}
+                  startIcon={<Upload size={14} strokeWidth={1.85} />}
+                  sx={{
+                    height: 34,
+                    px: 1.75,
+                    borderRadius: "9px",
+                    borderColor: "#DCE7F5",
+                    bgcolor: "#FFFFFF",
+                    color: "#2855FF",
+                    fontSize: 12.5,
+                    fontWeight: 500,
+                    textTransform: "none",
+                    "&:hover": { borderColor: "#2855FF", bgcolor: "#EEF4FF" },
+                  }}
+                >
+                  {isUploading ? "Uploading..." : "Upload new"}
+                </MuiButton>
+              </Box>
+
+              <Box sx={{ p: 3 }}>
+                {user.documents && user.documents.length > 0 ? (
+                  <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" }, gap: 1.5 }}>
+                    {user.documents.map((doc: any, i: number) => (
+                      <Box
+                        key={doc._id || i}
+                        sx={{
+                          p: 1.75,
+                          borderRadius: "12px",
+                          bgcolor: "#F8FAFF",
+                          border: "1px solid #DCE7F5",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          gap: 1.25,
+                          transition: "border-color 160ms ease",
+                          "&:hover": { borderColor: "#B6CCF8" },
+                        }}
+                      >
+                        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", minWidth: 0 }}>
+                          <Box
+                            sx={{
+                              width: 36,
+                              height: 36,
+                              borderRadius: "9px",
+                              bgcolor: "#FFFFFF",
+                              border: "1px solid #DCE7F5",
+                              color: "#2855FF",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              flexShrink: 0,
+                            }}
+                          >
+                            <FileText size={17} strokeWidth={1.75} />
+                          </Box>
+                          <Box sx={{ minWidth: 0 }}>
+                            <a
+                              href={doc.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block text-[13.5px] font-medium text-[#0b1d3a] hover:text-[#2855FF] truncate"
+                            >
+                              {doc.title}
+                            </a>
+                            <Typography sx={{ fontSize: 11.5, color: "#898D94", fontVariantNumeric: "tabular-nums" }}>
+                              {doc.uploadedAt ? new Date(doc.uploadedAt).toLocaleDateString() : "Uploaded"}
+                            </Typography>
+                          </Box>
+                        </Stack>
+
+                        <Tooltip title="Delete document">
+                          <IconButton
+                            size="small"
+                            aria-label="Delete document"
+                            onClick={() => handleDeleteDocument(doc._id)}
+                            sx={{
+                              width: 30,
+                              height: 30,
+                              borderRadius: "8px",
+                              color: "#898D94",
+                              flexShrink: 0,
+                              "&:hover": { bgcolor: "#FEF2F2", color: "#B91C1C" },
+                            }}
+                          >
+                            <Trash2 size={14.5} strokeWidth={1.85} />
+                          </IconButton>
+                        </Tooltip>
+                      </Box>
+                    ))}
+                  </Box>
+                ) : (
+                  <Box
+                    sx={{
+                      py: 5,
+                      px: 3,
+                      textAlign: "center",
+                      borderRadius: "14px",
+                      border: "1px dashed #DCE7F5",
+                      bgcolor: "#FAFCFF",
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "inline-flex",
+                        width: 44,
+                        height: 44,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: "11px",
+                        bgcolor: "#FFFFFF",
+                        border: "1px solid #EEF3FA",
+                        mb: 1.5,
+                      }}
+                    >
+                      <FileText size={20} strokeWidth={1.75} color="#898D94" />
+                    </Box>
+                    <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: "#0b1d3a" }}>
+                      No documents uploaded
+                    </Typography>
+                    <Typography sx={{ fontSize: 12.5, color: "#64748B", mt: 0.5, maxWidth: 260, mx: "auto" }}>
+                      Keep your prescriptions and test results organized in one place
+                    </Typography>
+                  </Box>
+                )}
+              </Box>
+            </Paper>
+          </motion.div>
+        </Stack>
+      </Box>
+    </Box>
   )
 }
