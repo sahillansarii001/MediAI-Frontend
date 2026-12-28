@@ -591,7 +591,7 @@ export default function AuthSplitShell({
             "@media (prefers-reduced-motion: reduce)": { animation: "none" },
           }}
         >
-          <Box sx={{ width: "100%", maxWidth: cardMaxWidth, mx: "auto", my: { xs: 0, sm: "auto" } }}>
+          <Box sx={{ width: "100%", maxWidth: cardMaxWidth, m: "auto" }}>
             {children}
           </Box>
         </Paper>
