@@ -643,29 +643,122 @@ export default function AppointmentsPage() {
                     <Stack direction={{ xs: "column", sm: "row" }} spacing={2.25} sx={{ alignItems: { sm: "center" }, minWidth: 0, flex: 1 }}>
                       <Box
                         sx={{
-                          width: { xs: "100%", sm: 88 },
-                          py: { xs: 1.25, sm: 1.75 },
-                          px: 1.5,
-                          borderRadius: "12px",
-                          bgcolor: "#F8FAFF",
-                          border: "1px solid #E2E8F0",
+                          width: { xs: "100%", sm: 92 },
+                          borderRadius: "13px",
+                          bgcolor: "#FFFFFF",
+                          border: "1px solid #DCE7F5",
+                          boxShadow: "0 4px 12px -6px rgba(11, 29, 58, 0.1)",
+                          overflow: "hidden",
                           display: "flex",
                           flexDirection: { xs: "row", sm: "column" },
-                          alignItems: "center",
-                          justifyContent: { xs: "space-between", sm: "center" },
-                          gap: { xs: 1, sm: 0.25 },
+                          alignItems: "stretch",
                           flexShrink: 0,
                         }}
                       >
-                        <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: "#2855FF", textTransform: "uppercase", letterSpacing: "0.04em" }}>
-                          {monthLabel}
-                        </Typography>
-                        <Typography sx={{ fontSize: { xs: 20, sm: 26 }, fontWeight: 600, color: "#0b1d3a", lineHeight: 1.05, fontVariantNumeric: "tabular-nums" }}>
-                          {dayNum}
-                        </Typography>
-                        <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#5B6B8A", fontVariantNumeric: "tabular-nums" }}>
-                          {apt.time}
-                        </Typography>
+                        {/* Calendar Header Strip with Binding Rings */}
+                        <Box
+                          sx={{
+                            position: "relative",
+                            bgcolor: "#2855FF",
+                            color: "#FFFFFF",
+                            px: { xs: 2, sm: 1.5 },
+                            py: { xs: 1.25, sm: 0.75 },
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            minWidth: { xs: 76, sm: "auto" },
+                          }}
+                        >
+                          <Stack
+                            direction="row"
+                            spacing={3.5}
+                            sx={{
+                              display: { xs: "none", sm: "flex" },
+                              position: "absolute",
+                              top: 3,
+                              left: "50%",
+                              transform: "translateX(-50%)",
+                            }}
+                          >
+                            <Box sx={{ width: 5, height: 5, borderRadius: "9999px", bgcolor: "rgba(255,255,255,0.45)" }} />
+                            <Box sx={{ width: 5, height: 5, borderRadius: "9999px", bgcolor: "rgba(255,255,255,0.45)" }} />
+                          </Stack>
+                          <Typography
+                            sx={{
+                              fontSize: 11,
+                              fontWeight: 600,
+                              letterSpacing: "0.08em",
+                              textTransform: "uppercase",
+                              lineHeight: 1.1,
+                              mt: { sm: 0.35 },
+                            }}
+                          >
+                            {monthLabel}
+                          </Typography>
+                        </Box>
+
+                        {/* Calendar Day Body */}
+                        <Box
+                          sx={{
+                            flex: 1,
+                            py: { xs: 1, sm: 1.15 },
+                            px: 1.5,
+                            display: "flex",
+                            flexDirection: { xs: "row", sm: "column" },
+                            alignItems: "center",
+                            justifyContent: { xs: "space-between", sm: "center" },
+                            gap: { xs: 1, sm: 0.15 },
+                          }}
+                        >
+                          <Typography
+                            sx={{
+                              fontSize: { xs: 22, sm: 27 },
+                              fontWeight: 700,
+                              color: "#0b1d3a",
+                              lineHeight: 1.05,
+                              fontVariantNumeric: "tabular-nums",
+                            }}
+                          >
+                            {dayNum}
+                          </Typography>
+                          <Typography
+                            sx={{
+                              fontSize: 11,
+                              fontWeight: 500,
+                              color: "#898D94",
+                              textTransform: "uppercase",
+                              letterSpacing: "0.04em",
+                            }}
+                          >
+                            {aptDateObj.toLocaleString("default", { weekday: "short" })}
+                          </Typography>
+                        </Box>
+
+                        {/* Time Footer */}
+                        <Box
+                          sx={{
+                            bgcolor: "#F8FAFF",
+                            borderTop: { xs: "none", sm: "1px solid #EEF3FA" },
+                            borderLeft: { xs: "1px solid #EEF3FA", sm: "none" },
+                            px: 1.5,
+                            py: { xs: 1, sm: 0.6 },
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          <Typography
+                            sx={{
+                              fontSize: 11.5,
+                              fontWeight: 600,
+                              color: "#475569",
+                              fontVariantNumeric: "tabular-nums",
+                            }}
+                          >
+                            {apt.time}
+                          </Typography>
+                        </Box>
                       </Box>
 
                       <Box sx={{ minWidth: 0, flex: 1 }}>
