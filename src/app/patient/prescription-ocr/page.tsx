@@ -261,10 +261,25 @@ export default function PrescriptionOCR() {
                 justifyContent: "center",
                 textAlign: "center",
                 cursor: "pointer",
-                transition: "border-color 180ms ease, background-color 180ms ease",
+                transition: "border-color 220ms ease, background-color 220ms ease, transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 240ms ease",
                 "&:hover": {
                   borderColor: "#2855FF",
-                  bgcolor: "#F2F6FF",
+                  bgcolor: "#EEF4FF",
+                  transform: "translateY(-2px)",
+                  boxShadow: "0 16px 34px -18px rgba(40, 85, 255, 0.32)",
+                  "& .ocr-upload-badge": {
+                    bgcolor: "#2855FF",
+                    color: "#FFFFFF",
+                    borderColor: "#2855FF",
+                    transform: "translateY(-4px) scale(1.08)",
+                    boxShadow: "0 12px 24px -8px rgba(40, 85, 255, 0.5)",
+                  },
+                  "& .ocr-upload-icon": {
+                    transform: "translateY(-2px)",
+                  },
+                },
+                "&:active": {
+                  transform: "scale(0.985)",
                 },
                 "&:focus-visible": {
                   outline: "2px solid #2855FF",
@@ -273,21 +288,29 @@ export default function PrescriptionOCR() {
               }}
             >
               <Box
+                className="ocr-upload-badge"
                 sx={{
                   width: 54,
                   height: 54,
                   borderRadius: "14px",
-                  bgcolor: "#FFFFFF",
-                  border: "1px solid #DCE7F5",
+                  bgcolor: isDragging ? "#2855FF" : "#FFFFFF",
+                  border: "1px solid",
+                  borderColor: isDragging ? "#2855FF" : "#DCE7F5",
                   boxShadow: "0 6px 16px -8px rgba(40, 85, 255, 0.25)",
-                  color: "#2855FF",
+                  color: isDragging ? "#FFFFFF" : "#2855FF",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   mb: 2,
+                  transition: "background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 240ms ease",
                 }}
               >
-                <Upload size={22} strokeWidth={1.85} />
+                <Upload
+                  className="ocr-upload-icon"
+                  size={22}
+                  strokeWidth={1.85}
+                  style={{ transition: "transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1)" }}
+                />
               </Box>
               <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0b1d3a" }}>
                 Click to upload or drag &amp; drop
