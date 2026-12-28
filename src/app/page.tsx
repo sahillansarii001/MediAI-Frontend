@@ -12,6 +12,7 @@ import { BowlGlowCanvas } from "@/components/landing/BowlGlowCanvas";
 import { DarkSplitSection } from "@/components/landing/DarkSplitSection";
 import { EcosystemTrustShowcase } from "@/components/landing/EcosystemTrustShowcase";
 import { ScrollReveal } from "@/components/landing/ScrollReveal";
+import { TypingStatement } from "@/components/landing/TypingStatement";
 import {
   paintRevealChars,
   REVEAL_COLORS,
@@ -30,6 +31,13 @@ import {
 } from "@/components/landing/LandingSections";
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
+
+const STATEMENT_LINES = [
+  "MediAI is an AI healthcare platform",
+  "that connects patients, tracks vitals, scans prescriptions,",
+  "coordinates doctors, triggers SOS and handles everything",
+  "in between to keep care moving",
+] as const;
 
 function ChevronIcon() {
   return (
@@ -50,8 +58,6 @@ export default function LandingPage() {
   const [rowOn, setRowOn] = useState(false);
 
   const h1Ref = useRef<HTMLHeadingElement | null>(null);
-  const stmtSectionRef = useRef<HTMLElement | null>(null);
-  const stmtRef = useRef<HTMLParagraphElement | null>(null);
   const h2Ref = useRef<HTMLHeadingElement | null>(null);
   const splitRef = useRef<HTMLElement | null>(null);
   const mediaRef = useRef<HTMLImageElement | null>(null);
@@ -62,26 +68,21 @@ export default function LandingPage() {
 
   useEffect(() => {
     const h1El = h1Ref.current;
-    const stmtSectionEl = stmtSectionRef.current;
-    const stmtEl = stmtRef.current;
     const h2El = h2Ref.current;
     const splitEl = splitRef.current;
     const mediaEl = mediaRef.current;
 
-    if (!h1El || !stmtSectionEl || !stmtEl || !h2El || !splitEl || !mediaEl) return;
+    if (!h1El || !h2El || !splitEl || !mediaEl) return;
 
     const h1Chars: RevealChar[] = splitRevealChars(h1El);
-    const stmtChars: RevealChar[] = splitRevealChars(stmtEl);
     const h2Chars: RevealChar[] = splitRevealChars(h2El);
 
     paintRevealChars(h1Chars, 0, 0.35, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
-    paintRevealChars(stmtChars, 1, 0.1, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
     paintRevealChars(h2Chars, 1, 0.28, REVEAL_COLORS.ink, REVEAL_COLORS.accent, REVEAL_COLORS.white);
     setRowOn(true);
 
     const onScroll = () => {
       const vh = Math.max(window.innerHeight, 1);
-      stmtEl.style.transform = "translateY(0px)";
 
       const splitTop = splitEl.getBoundingClientRect().top;
       const shipP = clamp(1 - splitTop / vh, 0, 1);
@@ -192,17 +193,12 @@ export default function LandingPage() {
         </section>
 
         {/* Scene 2: Centered Statement (always readable on scroll) */}
-        <section ref={stmtSectionRef} id="statement" className="relative h-[78vh] min-h-[420px] flex items-center justify-center pointer-events-none px-4">
+        <section id="statement" className="relative h-[78vh] min-h-[420px] flex items-center justify-center pointer-events-none px-4">
           <ScrollReveal direction="up" distance={24}>
-            <p
-              ref={stmtRef}
+            <TypingStatement
+              lines={STATEMENT_LINES}
               className="text-center font-normal text-[23px] md:text-[clamp(22px,2.8vw,42px)] leading-[1.18] tracking-[-0.03em] text-[#0b1d3a] max-w-[15em] md:max-w-none mx-auto md:whitespace-nowrap [&_br]:hidden md:[&_br]:inline"
-            >
-              MediAI is an AI healthcare platform
-              <br /> that connects patients, tracks vitals, scans prescriptions,
-              <br /> coordinates doctors, triggers SOS and handles everything
-              <br /> in between to keep care moving
-            </p>
+            />
           </ScrollReveal>
         </section>
 
