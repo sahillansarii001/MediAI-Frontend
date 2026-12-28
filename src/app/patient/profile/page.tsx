@@ -511,214 +511,309 @@ export default function ProfileSettings() {
               </Box>
 
               <Box sx={{ p: 3 }}>
-                <Box
-                  sx={{
-                    display: "grid",
-                    gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" },
-                    gap: 2.5,
-                  }}
-                >
-                  <Box>
-                    <Typography component="label" htmlFor="fullName" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
-                      Full name
-                    </Typography>
-                    <TextField
-                      id="fullName"
-                      fullWidth
-                      size="small"
-                      value={form.fullName}
-                      onChange={(e) => updateField("fullName", e.target.value)}
-                      disabled={!isEditing}
-                      sx={fieldSx(isEditing)}
-                    />
-                  </Box>
-
-                  <Box>
-                    <Typography component="label" htmlFor="email" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
-                      Email address
-                    </Typography>
-                    <TextField
-                      id="email"
-                      type="email"
-                      fullWidth
-                      size="small"
-                      value={form.email}
-                      onChange={(e) => updateField("email", e.target.value)}
-                      disabled={!isEditing}
-                      sx={fieldSx(isEditing)}
-                    />
-                  </Box>
-
-                  <Box>
-                    <Typography component="label" htmlFor="phone" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
-                      Phone number
-                    </Typography>
-                    <TextField
-                      id="phone"
-                      type="tel"
-                      fullWidth
-                      size="small"
-                      placeholder="+92 312 3456789"
-                      value={form.phone}
-                      onChange={(e) => updateField("phone", e.target.value)}
-                      disabled={!isEditing}
-                      sx={fieldSx(isEditing)}
-                    />
-                  </Box>
-
-                  <Box>
-                    <Typography component="label" htmlFor="dob" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
-                      Date of birth
-                    </Typography>
-                    <TextField
-                      id="dob"
-                      fullWidth
-                      size="small"
-                      placeholder="DD/MM/YYYY"
-                      value={form.dob}
-                      onChange={(e) => updateField("dob", e.target.value)}
-                      disabled={!isEditing}
-                      sx={fieldSx(isEditing)}
-                    />
-                  </Box>
-
-                  <Box>
-                    <Typography sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
-                      Gender
-                    </Typography>
-                    <Select
-                      fullWidth
-                      size="small"
-                      displayEmpty
-                      value={form.sex}
-                      onChange={(e) => updateField("sex", e.target.value)}
-                      disabled={!isEditing}
+                {!isEditing ? (
+                  <>
+                    <Box
                       sx={{
-                        borderRadius: "10px",
-                        bgcolor: isEditing ? "#FFFFFF" : "#F8FAFF",
-                        fontSize: 14,
-                        "& .MuiOutlinedInput-notchedOutline": { borderColor: isEditing ? "#CBD5E1" : "#E2E8F0" },
-                        "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                        display: "grid",
+                        gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" },
+                        gap: 2,
                       }}
                     >
-                      <MenuItem value="" sx={{ fontSize: 14 }}>Select gender</MenuItem>
-                      <MenuItem value="male" sx={{ fontSize: 14 }}>Male</MenuItem>
-                      <MenuItem value="female" sx={{ fontSize: 14 }}>Female</MenuItem>
-                      <MenuItem value="other" sx={{ fontSize: 14 }}>Other</MenuItem>
-                    </Select>
-                  </Box>
-
-                  <Box>
-                    <Typography sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
-                      Blood group
-                    </Typography>
-                    <Select
-                      fullWidth
-                      size="small"
-                      displayEmpty
-                      value={form.bloodGroup}
-                      onChange={(e) => updateField("bloodGroup", e.target.value)}
-                      disabled={!isEditing}
-                      sx={{
-                        borderRadius: "10px",
-                        bgcolor: isEditing ? "#FFFFFF" : "#F8FAFF",
-                        fontSize: 14,
-                        "& .MuiOutlinedInput-notchedOutline": { borderColor: isEditing ? "#CBD5E1" : "#E2E8F0" },
-                        "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
-                      }}
-                    >
-                      <MenuItem value="" sx={{ fontSize: 14 }}>Select blood group</MenuItem>
-                      {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((g) => (
-                        <MenuItem key={g} value={g} sx={{ fontSize: 14 }}>{g}</MenuItem>
+                      {[
+                        { label: "Full name", value: form.fullName },
+                        { label: "Email address", value: form.email },
+                        { label: "Phone number", value: form.phone, tabular: true },
+                        { label: "Date of birth", value: form.dob, tabular: true },
+                        { label: "Gender", value: form.sex ? form.sex.charAt(0).toUpperCase() + form.sex.slice(1) : "" },
+                        { label: "Blood group", value: form.bloodGroup },
+                        { label: "Address", value: form.address, full: true },
+                      ].map((item) => (
+                        <Box
+                          key={item.label}
+                          sx={{
+                            gridColumn: item.full ? { sm: "span 2" } : undefined,
+                            px: 2,
+                            py: 1.5,
+                            borderRadius: "12px",
+                            bgcolor: "#F8FAFF",
+                            border: "1px solid #EEF3FA",
+                          }}
+                        >
+                          <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#64748B", mb: 0.35 }}>
+                            {item.label}
+                          </Typography>
+                          <Typography
+                            sx={{
+                              fontSize: 14.5,
+                              fontWeight: item.value ? 500 : 400,
+                              color: item.value ? "#0b1d3a" : "#94A3B8",
+                              fontVariantNumeric: item.tabular ? "tabular-nums" : undefined,
+                            }}
+                          >
+                            {item.value || "Not provided"}
+                          </Typography>
+                        </Box>
                       ))}
-                    </Select>
-                  </Box>
-
-                  <Box sx={{ gridColumn: { sm: "span 2" } }}>
-                    <Typography component="label" htmlFor="address" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
-                      Address
-                    </Typography>
-                    <TextField
-                      id="address"
-                      fullWidth
-                      size="small"
-                      placeholder="Enter your residential address"
-                      value={form.address}
-                      onChange={(e) => updateField("address", e.target.value)}
-                      disabled={!isEditing}
-                      sx={fieldSx(isEditing)}
-                    />
-                  </Box>
-                </Box>
-
-                {/* Emergency Contact */}
-                <Paper
-                  elevation={0}
-                  sx={{
-                    mt: 3,
-                    p: 2.5,
-                    borderRadius: "12px",
-                    bgcolor: "#F8FAFF",
-                    border: "1px solid #DCE7F5",
-                  }}
-                >
-                  <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#1E44D9", mb: 2 }}>
-                    Emergency contact
-                  </Typography>
-                  <Box
-                    sx={{
-                      display: "grid",
-                      gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" },
-                      gap: 2,
-                    }}
-                  >
-                    <Box>
-                      <Typography component="label" htmlFor="emergencyName" sx={{ display: "block", fontSize: 12, fontWeight: 500, color: "#475569", mb: 0.65 }}>
-                        Contact name
-                      </Typography>
-                      <TextField
-                        id="emergencyName"
-                        fullWidth
-                        size="small"
-                        value={form.emergencyName}
-                        onChange={(e) => updateField("emergencyName", e.target.value)}
-                        disabled={!isEditing}
-                        sx={fieldSx(isEditing)}
-                      />
                     </Box>
 
-                    <Box>
-                      <Typography component="label" htmlFor="emergencyPhone" sx={{ display: "block", fontSize: 12, fontWeight: 500, color: "#475569", mb: 0.65 }}>
-                        Phone number
+                    <Paper
+                      elevation={0}
+                      sx={{
+                        mt: 3,
+                        p: 2.5,
+                        borderRadius: "12px",
+                        bgcolor: "#F4F8FF",
+                        border: "1px solid #D4E2FF",
+                        borderLeft: "3px solid #2855FF",
+                      }}
+                    >
+                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#1E44D9", mb: 1.75 }}>
+                        Emergency contact
                       </Typography>
-                      <TextField
-                        id="emergencyPhone"
-                        fullWidth
-                        size="small"
-                        value={form.emergencyPhone}
-                        onChange={(e) => updateField("emergencyPhone", e.target.value)}
-                        disabled={!isEditing}
-                        sx={fieldSx(isEditing)}
-                      />
+                      <Box
+                        sx={{
+                          display: "grid",
+                          gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" },
+                          gap: 2,
+                        }}
+                      >
+                        {[
+                          { label: "Contact name", value: form.emergencyName },
+                          { label: "Phone number", value: form.emergencyPhone, tabular: true },
+                          { label: "Relationship", value: form.emergencyRelation },
+                        ].map((ec) => (
+                          <Box
+                            key={ec.label}
+                            sx={{
+                              px: 1.75,
+                              py: 1.25,
+                              borderRadius: "10px",
+                              bgcolor: "#FFFFFF",
+                              border: "1px solid #DCE7F5",
+                            }}
+                          >
+                            <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#64748B", mb: 0.25 }}>
+                              {ec.label}
+                            </Typography>
+                            <Typography
+                              sx={{
+                                fontSize: 14,
+                                fontWeight: ec.value ? 500 : 400,
+                                color: ec.value ? "#0b1d3a" : "#94A3B8",
+                                fontVariantNumeric: ec.tabular ? "tabular-nums" : undefined,
+                              }}
+                            >
+                              {ec.value || "Not provided"}
+                            </Typography>
+                          </Box>
+                        ))}
+                      </Box>
+                    </Paper>
+                  </>
+                ) : (
+                  <>
+                    <Box
+                      sx={{
+                        display: "grid",
+                        gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" },
+                        gap: 2.5,
+                      }}
+                    >
+                      <Box>
+                        <Typography component="label" htmlFor="fullName" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                          Full name
+                        </Typography>
+                        <TextField
+                          id="fullName"
+                          fullWidth
+                          size="small"
+                          value={form.fullName}
+                          onChange={(e) => updateField("fullName", e.target.value)}
+                          sx={fieldSx(true)}
+                        />
+                      </Box>
+
+                      <Box>
+                        <Typography component="label" htmlFor="email" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                          Email address
+                        </Typography>
+                        <TextField
+                          id="email"
+                          type="email"
+                          fullWidth
+                          size="small"
+                          value={form.email}
+                          onChange={(e) => updateField("email", e.target.value)}
+                          sx={fieldSx(true)}
+                        />
+                      </Box>
+
+                      <Box>
+                        <Typography component="label" htmlFor="phone" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                          Phone number
+                        </Typography>
+                        <TextField
+                          id="phone"
+                          type="tel"
+                          fullWidth
+                          size="small"
+                          placeholder="+92 312 3456789"
+                          value={form.phone}
+                          onChange={(e) => updateField("phone", e.target.value)}
+                          sx={fieldSx(true)}
+                        />
+                      </Box>
+
+                      <Box>
+                        <Typography component="label" htmlFor="dob" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                          Date of birth
+                        </Typography>
+                        <TextField
+                          id="dob"
+                          fullWidth
+                          size="small"
+                          placeholder="DD/MM/YYYY"
+                          value={form.dob}
+                          onChange={(e) => updateField("dob", e.target.value)}
+                          sx={fieldSx(true)}
+                        />
+                      </Box>
+
+                      <Box>
+                        <Typography sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                          Gender
+                        </Typography>
+                        <Select
+                          fullWidth
+                          size="small"
+                          displayEmpty
+                          value={form.sex}
+                          onChange={(e) => updateField("sex", e.target.value)}
+                          sx={{
+                            borderRadius: "10px",
+                            bgcolor: "#FFFFFF",
+                            fontSize: 14,
+                            "& .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
+                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF" },
+                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                          }}
+                        >
+                          <MenuItem value="" sx={{ fontSize: 14 }}>Select gender</MenuItem>
+                          <MenuItem value="male" sx={{ fontSize: 14 }}>Male</MenuItem>
+                          <MenuItem value="female" sx={{ fontSize: 14 }}>Female</MenuItem>
+                          <MenuItem value="other" sx={{ fontSize: 14 }}>Other</MenuItem>
+                        </Select>
+                      </Box>
+
+                      <Box>
+                        <Typography sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                          Blood group
+                        </Typography>
+                        <Select
+                          fullWidth
+                          size="small"
+                          displayEmpty
+                          value={form.bloodGroup}
+                          onChange={(e) => updateField("bloodGroup", e.target.value)}
+                          sx={{
+                            borderRadius: "10px",
+                            bgcolor: "#FFFFFF",
+                            fontSize: 14,
+                            "& .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
+                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF" },
+                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                          }}
+                        >
+                          <MenuItem value="" sx={{ fontSize: 14 }}>Select blood group</MenuItem>
+                          {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((g) => (
+                            <MenuItem key={g} value={g} sx={{ fontSize: 14 }}>{g}</MenuItem>
+                          ))}
+                        </Select>
+                      </Box>
+
+                      <Box sx={{ gridColumn: { sm: "span 2" } }}>
+                        <Typography component="label" htmlFor="address" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                          Address
+                        </Typography>
+                        <TextField
+                          id="address"
+                          fullWidth
+                          size="small"
+                          placeholder="Enter your residential address"
+                          value={form.address}
+                          onChange={(e) => updateField("address", e.target.value)}
+                          sx={fieldSx(true)}
+                        />
+                      </Box>
                     </Box>
 
-                    <Box>
-                      <Typography component="label" htmlFor="emergencyRelation" sx={{ display: "block", fontSize: 12, fontWeight: 500, color: "#475569", mb: 0.65 }}>
-                        Relationship
+                    <Paper
+                      elevation={0}
+                      sx={{
+                        mt: 3,
+                        p: 2.5,
+                        borderRadius: "12px",
+                        bgcolor: "#F8FAFF",
+                        border: "1px solid #DCE7F5",
+                      }}
+                    >
+                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#1E44D9", mb: 2 }}>
+                        Emergency contact
                       </Typography>
-                      <TextField
-                        id="emergencyRelation"
-                        fullWidth
-                        size="small"
-                        placeholder="e.g. Father, Spouse"
-                        value={form.emergencyRelation}
-                        onChange={(e) => updateField("emergencyRelation", e.target.value)}
-                        disabled={!isEditing}
-                        sx={fieldSx(isEditing)}
-                      />
-                    </Box>
-                  </Box>
-                </Paper>
+                      <Box
+                        sx={{
+                          display: "grid",
+                          gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" },
+                          gap: 2,
+                        }}
+                      >
+                        <Box>
+                          <Typography component="label" htmlFor="emergencyName" sx={{ display: "block", fontSize: 12, fontWeight: 500, color: "#475569", mb: 0.65 }}>
+                            Contact name
+                          </Typography>
+                          <TextField
+                            id="emergencyName"
+                            fullWidth
+                            size="small"
+                            value={form.emergencyName}
+                            onChange={(e) => updateField("emergencyName", e.target.value)}
+                            sx={fieldSx(true)}
+                          />
+                        </Box>
+
+                        <Box>
+                          <Typography component="label" htmlFor="emergencyPhone" sx={{ display: "block", fontSize: 12, fontWeight: 500, color: "#475569", mb: 0.65 }}>
+                            Phone number
+                          </Typography>
+                          <TextField
+                            id="emergencyPhone"
+                            fullWidth
+                            size="small"
+                            value={form.emergencyPhone}
+                            onChange={(e) => updateField("emergencyPhone", e.target.value)}
+                            sx={fieldSx(true)}
+                          />
+                        </Box>
+
+                        <Box>
+                          <Typography component="label" htmlFor="emergencyRelation" sx={{ display: "block", fontSize: 12, fontWeight: 500, color: "#475569", mb: 0.65 }}>
+                            Relationship
+                          </Typography>
+                          <TextField
+                            id="emergencyRelation"
+                            fullWidth
+                            size="small"
+                            placeholder="e.g. Father, Spouse"
+                            value={form.emergencyRelation}
+                            onChange={(e) => updateField("emergencyRelation", e.target.value)}
+                            sx={fieldSx(true)}
+                          />
+                        </Box>
+                      </Box>
+                    </Paper>
+                  </>
+                )}
               </Box>
             </Paper>
           </motion.div>
