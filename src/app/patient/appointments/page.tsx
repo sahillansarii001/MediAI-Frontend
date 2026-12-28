@@ -644,10 +644,11 @@ export default function AppointmentsPage() {
                       <Box
                         sx={{
                           width: { xs: "100%", sm: 92 },
-                          borderRadius: "13px",
+                          borderRadius: "12px",
                           bgcolor: "#FFFFFF",
                           border: "1px solid #DCE7F5",
-                          boxShadow: "0 4px 12px -6px rgba(11, 29, 58, 0.1)",
+                          borderTop: { xs: "1px solid #DCE7F5", sm: "3px solid #2855FF" },
+                          borderLeft: { xs: "3px solid #2855FF", sm: "1px solid #DCE7F5" },
                           overflow: "hidden",
                           display: "flex",
                           flexDirection: { xs: "row", sm: "column" },
@@ -655,54 +656,39 @@ export default function AppointmentsPage() {
                           flexShrink: 0,
                         }}
                       >
-                        {/* Calendar Header Strip with Binding Rings */}
+                        {/* Month Strip */}
                         <Box
                           sx={{
-                            position: "relative",
-                            bgcolor: "#2855FF",
-                            color: "#FFFFFF",
+                            bgcolor: "#F4F8FF",
+                            borderBottom: { xs: "none", sm: "1px solid #E2E8F0" },
+                            borderRight: { xs: "1px solid #E2E8F0", sm: "none" },
                             px: { xs: 2, sm: 1.5 },
-                            py: { xs: 1.25, sm: 0.75 },
+                            py: { xs: 1.25, sm: 0.65 },
                             display: "flex",
-                            flexDirection: "column",
                             alignItems: "center",
                             justifyContent: "center",
-                            minWidth: { xs: 76, sm: "auto" },
+                            minWidth: { xs: 72, sm: "auto" },
                           }}
                         >
-                          <Stack
-                            direction="row"
-                            spacing={3.5}
-                            sx={{
-                              display: { xs: "none", sm: "flex" },
-                              position: "absolute",
-                              top: 3,
-                              left: "50%",
-                              transform: "translateX(-50%)",
-                            }}
-                          >
-                            <Box sx={{ width: 5, height: 5, borderRadius: "9999px", bgcolor: "rgba(255,255,255,0.45)" }} />
-                            <Box sx={{ width: 5, height: 5, borderRadius: "9999px", bgcolor: "rgba(255,255,255,0.45)" }} />
-                          </Stack>
                           <Typography
                             sx={{
                               fontSize: 11,
                               fontWeight: 600,
+                              color: "#1E44D9",
                               letterSpacing: "0.08em",
                               textTransform: "uppercase",
                               lineHeight: 1.1,
-                              mt: { sm: 0.35 },
                             }}
                           >
                             {monthLabel}
                           </Typography>
                         </Box>
 
-                        {/* Calendar Day Body */}
+                        {/* Day & Weekday */}
                         <Box
                           sx={{
                             flex: 1,
-                            py: { xs: 1, sm: 1.15 },
+                            py: { xs: 1, sm: 1.1 },
                             px: 1.5,
                             display: "flex",
                             flexDirection: { xs: "row", sm: "column" },
@@ -713,8 +699,8 @@ export default function AppointmentsPage() {
                         >
                           <Typography
                             sx={{
-                              fontSize: { xs: 22, sm: 27 },
-                              fontWeight: 700,
+                              fontSize: { xs: 22, sm: 26 },
+                              fontWeight: 600,
                               color: "#0b1d3a",
                               lineHeight: 1.05,
                               fontVariantNumeric: "tabular-nums",
@@ -724,11 +710,9 @@ export default function AppointmentsPage() {
                           </Typography>
                           <Typography
                             sx={{
-                              fontSize: 11,
+                              fontSize: 11.5,
                               fontWeight: 500,
-                              color: "#898D94",
-                              textTransform: "uppercase",
-                              letterSpacing: "0.04em",
+                              color: "#64748B",
                             }}
                           >
                             {aptDateObj.toLocaleString("default", { weekday: "short" })}
@@ -738,7 +722,7 @@ export default function AppointmentsPage() {
                         {/* Time Footer */}
                         <Box
                           sx={{
-                            bgcolor: "#F8FAFF",
+                            bgcolor: "#F8FAFC",
                             borderTop: { xs: "none", sm: "1px solid #EEF3FA" },
                             borderLeft: { xs: "1px solid #EEF3FA", sm: "none" },
                             px: 1.5,
@@ -746,13 +730,15 @@ export default function AppointmentsPage() {
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
+                            gap: 0.5,
                           }}
                         >
+                          <Clock size={11.5} strokeWidth={1.85} color="#64748B" />
                           <Typography
                             sx={{
                               fontSize: 11.5,
-                              fontWeight: 600,
-                              color: "#475569",
+                              fontWeight: 500,
+                              color: "#334155",
                               fontVariantNumeric: "tabular-nums",
                             }}
                           >
