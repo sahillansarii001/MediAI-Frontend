@@ -294,7 +294,28 @@ export default function EmergencySOS() {
                   fontSize: 14.5,
                   fontWeight: 600,
                   textTransform: "none",
-                  "&:hover": { bgcolor: "#B91C1C" },
+                  transition: "background-color 180ms ease, box-shadow 220ms ease, transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                  "@keyframes phoneWindup": {
+                    "0%": { transform: "rotate(0deg) scale(1)" },
+                    "25%": { transform: "rotate(-16deg) scale(0.92)" },
+                    "65%": { transform: "rotate(12deg) scale(1.1)" },
+                    "100%": { transform: "rotate(0deg) scale(1.04)" },
+                  },
+                  "& .MuiButton-startIcon": {
+                    transition: "transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                  },
+                  "&:hover": {
+                    bgcolor: "#B91C1C",
+                    transform: "translateY(-1.5px)",
+                    boxShadow: "0 12px 24px -10px rgba(220, 38, 38, 0.55)",
+                    "& .MuiButton-startIcon": {
+                      animation: "phoneWindup 460ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
+                    },
+                  },
+                  "&:active": {
+                    transform: "scale(0.97) translateY(0.5px)",
+                    transitionDuration: "90ms",
+                  },
                 }}
               >
                 Call 112 Now
@@ -400,7 +421,28 @@ export default function EmergencySOS() {
                   fontSize: 14.5,
                   fontWeight: 600,
                   textTransform: "none",
-                  "&:hover": { bgcolor: "#1E44D9" },
+                  transition: "background-color 180ms ease, box-shadow 220ms ease, transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                  "@keyframes sosWindup": {
+                    "0%": { transform: "translate(0, 0) rotate(0deg) scale(1)" },
+                    "30%": { transform: "translate(-3px, 2.5px) rotate(-14deg) scale(0.9)" },
+                    "70%": { transform: "translate(3px, -2.5px) rotate(10deg) scale(1.1)" },
+                    "100%": { transform: "translate(1.5px, -1.5px) rotate(4deg) scale(1.04)" },
+                  },
+                  "& .MuiButton-startIcon": {
+                    transition: "transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                  },
+                  "&:hover": {
+                    bgcolor: "#1E44D9",
+                    transform: "translateY(-1.5px)",
+                    boxShadow: "0 12px 24px -10px rgba(40, 85, 255, 0.55)",
+                    "& .MuiButton-startIcon": {
+                      animation: "sosWindup 460ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
+                    },
+                  },
+                  "&:active": {
+                    transform: "scale(0.97) translateY(0.5px)",
+                    transitionDuration: "90ms",
+                  },
                 }}
               >
                 {isAlerting ? "Alerting..." : "Send SOS & Locate"}

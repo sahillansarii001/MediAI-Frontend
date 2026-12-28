@@ -384,7 +384,28 @@ export default function PatientSupportTickets() {
                         fontSize: 13.5,
                         fontWeight: 500,
                         textTransform: "none",
-                        "&:hover": { bgcolor: "#1E44D9" },
+                        transition: "background-color 180ms ease, box-shadow 220ms ease, transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                        "@keyframes sendWindup": {
+                          "0%": { transform: "translate(0, 0) rotate(0deg) scale(1)" },
+                          "30%": { transform: "translate(-3px, 2.5px) rotate(-14deg) scale(0.9)" },
+                          "70%": { transform: "translate(3px, -2.5px) rotate(10deg) scale(1.1)" },
+                          "100%": { transform: "translate(1.5px, -1.5px) rotate(4deg) scale(1.04)" },
+                        },
+                        "& .MuiButton-startIcon": {
+                          transition: "transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                        },
+                        "&:hover": {
+                          bgcolor: "#1E44D9",
+                          transform: "translateY(-1.5px)",
+                          boxShadow: "0 10px 22px -10px rgba(40, 85, 255, 0.55)",
+                          "& .MuiButton-startIcon": {
+                            animation: "sendWindup 460ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
+                          },
+                        },
+                        "&:active": {
+                          transform: "scale(0.97) translateY(0.5px)",
+                          transitionDuration: "90ms",
+                        },
                       }}
                     >
                       {isSubmitting ? "Submitting..." : "Submit Ticket"}
