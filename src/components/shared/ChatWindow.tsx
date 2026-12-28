@@ -1,9 +1,13 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Send, Mic, Paperclip, Trash2, Camera, Image, CheckCheck } from "lucide-react"
+import { Send, Mic, Trash2, Image, CheckCheck } from "lucide-react"
+import Box from "@mui/material/Box"
+import IconButton from "@mui/material/IconButton"
+import Paper from "@mui/material/Paper"
+import Stack from "@mui/material/Stack"
+import Tooltip from "@mui/material/Tooltip"
+import Typography from "@mui/material/Typography"
 import { cn } from "@/lib/utils"
 import { toast } from "react-hot-toast"
 
@@ -165,22 +169,60 @@ export function ChatWindow({
   }
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <Paper
+      elevation={0}
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        bgcolor: "#FFFFFF",
+        borderRadius: "16px",
+        border: "1px solid #DCE7F5",
+        overflow: "hidden",
+      }}
+    >
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-slate-200 bg-white shrink-0">
-        <div>
-          <h2 className="text-base font-bold text-slate-900">{title}</h2>
-          {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
-        </div>
-        <div className="flex items-center gap-2">
+      <Stack
+        direction="row"
+        spacing={2}
+        sx={{
+          alignItems: "center",
+          justifyContent: "space-between",
+          px: 2.5,
+          py: 1.75,
+          borderBottom: "1px solid #EEF3FA",
+          bgcolor: "#FFFFFF",
+          flexShrink: 0,
+        }}
+      >
+        <Box sx={{ minWidth: 0 }}>
+          <Typography
+            component="h2"
+            sx={{
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: "16px",
+              fontWeight: 600,
+              color: "#0b1d3a",
+              lineHeight: 1.25,
+            }}
+          >
+            {title}
+          </Typography>
+          {subtitle && (
+            <Typography sx={{ fontSize: "12.5px", color: "#5B6B8A", mt: 0.25 }}>
+              {subtitle}
+            </Typography>
+          )}
+        </Box>
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexShrink: 0 }}>
           {headerRight}
-        </div>
-      </div>
+        </Stack>
+      </Stack>
 
       {/* Messages Area */}
-      <div 
+      <div
         ref={messagesContainerRef}
-        className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50 scrollbar-thin scrollbar-thumb-slate-250 scrollbar-track-transparent overscroll-contain"
+        className="flex-1 overflow-y-auto p-5 space-y-3 bg-[#F8FAFF] scrollbar-thin scrollbar-thumb-slate-250 scrollbar-track-transparent overscroll-contain"
       >
         {messages.map((msg, index) => {
           const isOwn = msg.sender === "user";
@@ -204,10 +246,10 @@ export function ChatWindow({
               )}
               <div
                 className={cn(
-                  "rounded-2xl px-4 py-2.5 text-sm shadow-sm flex flex-col gap-1 max-w-[70%]",
+                  "rounded-2xl px-4 py-3 text-[13.5px] flex flex-col gap-1 max-w-[78%] sm:max-w-[70%]",
                   isOwn
-                    ? "bg-blue-600 text-white rounded-tr-none"
-                    : "bg-white border border-slate-200 text-slate-800 rounded-tl-none"
+                    ? "bg-[#2855FF] text-white rounded-tr-xs"
+                    : "bg-white border border-[#DCE7F5] text-[#0b1d3a] rounded-tl-xs"
                 )}
               >
                 {msg.imageUrl && (
@@ -240,13 +282,14 @@ export function ChatWindow({
                   )}
                 </div>
                 {msg.options && (
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {msg.options.map((opt, i) => (
                       <button
                         key={i}
+                        type="button"
                         onClick={() => onSendMessage(opt)}
                         disabled={disabled}
-                        className="px-3 py-1.5 text-xs font-medium rounded-full bg-blue-50 text-blue-700 border border-blue-100 hover:bg-blue-100 transition-colors disabled:opacity-50"
+                        className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#F4F8FF] text-[#0b1d3a] border border-[#DCE7F5] hover:border-[#2855FF] hover:text-[#2855FF] hover:bg-[#EAF1FF] transition-colors disabled:opacity-50 cursor-pointer"
                       >
                         {opt}
                       </button>
@@ -283,10 +326,10 @@ export function ChatWindow({
       </div>
 
       {/* Input Area */}
-      <div className="p-4 bg-white border-t border-slate-200 shrink-0">
+      <Box sx={{ p: 2, bgcolor: "#FFFFFF", borderTop: "1px solid #EEF3FA", flexShrink: 0 }}>
         {imagePreview && (
-          <div className="mb-3 relative inline-block">
-            <div className="rounded-lg overflow-hidden border border-slate-200 bg-slate-50 relative">
+          <div className="mb-2.5 relative inline-block">
+            <div className="rounded-xl overflow-hidden border border-[#DCE7F5] bg-[#F8FAFF] relative">
               <img src={imagePreview} alt="Preview" className="h-20 w-auto object-contain" />
               <button
                 type="button"
@@ -295,7 +338,7 @@ export function ChatWindow({
                   setImagePreview(null)
                   if (fileInputRef.current) fileInputRef.current.value = ""
                 }}
-                className="absolute top-1 right-1 bg-white/80 hover:bg-red-100 hover:text-red-600 text-slate-600 p-1 rounded-full transition-colors"
+                className="absolute top-1 right-1 bg-white/90 hover:bg-red-100 hover:text-red-600 text-slate-600 p-1 rounded-full transition-colors cursor-pointer"
                 title="Remove image"
               >
                 <Trash2 className="h-3 w-3" />
@@ -303,8 +346,10 @@ export function ChatWindow({
             </div>
           </div>
         )}
-        <form onSubmit={handleSend} className="flex items-center gap-2">
-          {/* Image upload button */}
+        <form
+          onSubmit={handleSend}
+          className="flex items-center gap-1.5 rounded-xl border border-[#DCE7F5] bg-[#F8FAFF] px-2 py-1.5 focus-within:border-[#2855FF] focus-within:bg-white transition-colors"
+        >
           <input
             type="file"
             accept="image/*"
@@ -321,11 +366,25 @@ export function ChatWindow({
               reader.readAsDataURL(file);
             }}
           />
-          <Button type="button" variant="ghost" size="icon" className="bg-slate-100 text-slate-500 shrink-0 hover:text-blue-600 hover:bg-blue-50 rounded-full" disabled={disabled} onClick={() => fileInputRef.current?.click()} title="Add image">
-            <Image className="h-5 w-5" />
-          </Button>
+          <Tooltip title="Attach image">
+            <span>
+              <IconButton
+                type="button"
+                size="small"
+                disabled={disabled}
+                onClick={() => fileInputRef.current?.click()}
+                sx={{
+                  color: "#5B6B8A",
+                  borderRadius: "8px",
+                  "&:hover": { color: "#2855FF", bgcolor: "#EAF1FF" },
+                }}
+              >
+                <Image className="h-4 w-4" />
+              </IconButton>
+            </span>
+          </Tooltip>
 
-          <Input
+          <input
             ref={inputRef}
             value={input}
             onChange={(e) => {
@@ -334,43 +393,61 @@ export function ChatWindow({
             }}
             placeholder={disabled ? "Consultation is inactive or doctor is away" : placeholder}
             disabled={disabled}
-            className="flex-1 bg-slate-50 border-transparent focus-visible:ring-blue-600 focus-visible:bg-white rounded-full px-4 text-sm py-2 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex-1 bg-transparent px-2 py-1.5 text-sm text-[#0b1d3a] placeholder:text-[#898D94] focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
           />
           {input.trim() || isListening || selectedImage ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               {isListening && (
                 <button
                   type="button"
                   onClick={toggleListening}
-                  className="flex items-center justify-center h-8 w-8 rounded-full bg-red-100 text-red-600 hover:bg-red-200 transition-colors mr-1"
+                  className="flex items-center justify-center h-8 w-8 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 transition-colors cursor-pointer"
                   title="Stop recording"
                 >
-                  <span className="relative flex h-3 w-3">
+                  <span className="relative flex h-2.5 w-2.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
                   </span>
                 </button>
               )}
-              <Button type="submit" size="icon" className="shrink-0 rounded-full h-10 w-10 bg-blue-600 hover:bg-blue-700 animate-in fade-in zoom-in duration-200" disabled={disabled}>
+              <IconButton
+                type="submit"
+                size="small"
+                disabled={disabled}
+                sx={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: "9px",
+                  bgcolor: "#2855FF",
+                  color: "#FFFFFF",
+                  "&:hover": { bgcolor: "#1E44D9" },
+                  "&.Mui-disabled": { bgcolor: "#DCE7F5", color: "#898D94" },
+                }}
+              >
                 <Send className="h-4 w-4" />
-              </Button>
+              </IconButton>
             </div>
           ) : (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="bg-slate-100 text-slate-500 shrink-0 hover:text-blue-600 hover:bg-blue-50 rounded-full"
-              disabled={disabled}
-              onClick={toggleListening}
-              title="Voice typing"
-            >
-              <Mic className="h-5 w-5" />
-            </Button>
+            <Tooltip title="Voice input">
+              <span>
+                <IconButton
+                  type="button"
+                  size="small"
+                  disabled={disabled}
+                  onClick={toggleListening}
+                  sx={{
+                    color: "#5B6B8A",
+                    borderRadius: "8px",
+                    "&:hover": { color: "#2855FF", bgcolor: "#EAF1FF" },
+                  }}
+                >
+                  <Mic className="h-4 w-4" />
+                </IconButton>
+              </span>
+            </Tooltip>
           )}
         </form>
-        <div className="text-sm text-slate-500 mt-2 text-left">Chat Consultation</div>
-      </div>
-    </div>
+      </Box>
+    </Paper>
   )
 }

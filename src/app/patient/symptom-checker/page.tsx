@@ -6,6 +6,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Activity, Plus, AlertCircle, Stethoscope, Calendar, MessageSquare, History, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import Box from "@mui/material/Box";
+import MuiButton from "@mui/material/Button";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import api from "@/lib/apiClient";
 import { Modal } from "@/components/ui/modal";
 import { formatDoctorName } from "@/lib/utils";
@@ -14,7 +19,7 @@ export default function SymptomChecker() {
   const initialMessages = [
     {
       sender: "ai",
-      content: "Hello! I'm your MediAI medical assistant. Please describe the symptoms you're experiencing, and I'll help you assess them.",
+      content: "Describe the symptoms you're experiencing to get an initial assessment and specialist routing.",
       options: ["I have a headache", "My stomach hurts", "I have a fever and cough"]
     }
   ];
@@ -263,31 +268,74 @@ export default function SymptomChecker() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-8rem)] md:h-[calc(100vh-8rem)] flex flex-col md:flex-row gap-6">
+    <Box
+      sx={{
+        minHeight: "calc(100vh - 8.5rem)",
+        height: { md: "calc(100vh - 8.5rem)" },
+        display: "flex",
+        flexDirection: { xs: "column", md: "row" },
+        gap: 2.5,
+      }}
+    >
       {/* Main Chat Area */}
       <div className={`flex flex-col h-130 md:h-full transition-all duration-300 ${showAnalysis ? 'w-full md:w-7/12 lg:w-8/12' : 'w-full'}`}>
         {error && (
-          <div className="mb-4 p-3 bg-red-50 text-red-700 text-sm rounded-md border border-red-200 flex items-center gap-2">
-            <AlertCircle className="h-4 w-4" />
+          <div className="mb-3 p-3 bg-red-50 text-red-700 text-sm rounded-xl border border-red-200 flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 shrink-0" />
             {error}
           </div>
         )}
         <ChatWindow
-          title="AI Symptom Checker"
-          subtitle="Get an initial assessment based on your symptoms"
+          title="Symptom checker"
+          subtitle="Initial symptom assessment and specialist routing"
           messages={messages}
           isTyping={isTyping}
           onSendMessage={handleSendMessage}
           disabled={showChoiceButtons || isTyping}
+          placeholder="Describe your symptoms..."
           headerRight={
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" onClick={() => setIsHistoryOpen(true)} className="gap-2">
-                <History className="h-4 w-4" /> History
-              </Button>
-              <Button variant="outline" size="sm" onClick={startNewChat} className="gap-2">
-                <Plus className="h-4 w-4" /> New Chat
-              </Button>
-            </div>
+            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+              <MuiButton
+                type="button"
+                variant="outlined"
+                size="small"
+                onClick={() => setIsHistoryOpen(true)}
+                startIcon={<History size={14} strokeWidth={1.7} />}
+                sx={{
+                  borderRadius: "9px",
+                  px: 1.5,
+                  py: 0.65,
+                  fontSize: "12.5px",
+                  fontWeight: 500,
+                  textTransform: "none",
+                  color: "#0b1d3a",
+                  borderColor: "#DCE7F5",
+                  "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
+                }}
+              >
+                History
+              </MuiButton>
+              <MuiButton
+                type="button"
+                variant="contained"
+                size="small"
+                disableElevation
+                onClick={startNewChat}
+                startIcon={<Plus size={14} strokeWidth={2} />}
+                sx={{
+                  borderRadius: "9px",
+                  px: 1.75,
+                  py: 0.65,
+                  fontSize: "12.5px",
+                  fontWeight: 500,
+                  textTransform: "none",
+                  bgcolor: "#2855FF",
+                  "&:hover": { bgcolor: "#1E44D9" },
+                }}
+              >
+                New chat
+              </MuiButton>
+            </Stack>
           }
         />
         {/* Choice Buttons */}
@@ -319,18 +367,38 @@ export default function SymptomChecker() {
           {/* Analysis View */}
           {showAnalysis && analysisData && !showDoctorCards && (
             <div className="space-y-4">
-              <Card className={`border-${analysisData.riskLevel === 'High' || analysisData.riskLevel === 'Critical' ? 'red' : 'amber'}-200 bg-${analysisData.riskLevel === 'High' || analysisData.riskLevel === 'Critical' ? 'red' : 'amber'}-50 shadow-sm`}>
-                <CardContent className="p-4 flex gap-3">
-                  <AlertCircle className={`h-5 w-5 text-${analysisData.riskLevel === 'High' || analysisData.riskLevel === 'Critical' ? 'red' : 'amber'}-600 shrink-0 mt-0.5`} />
-                  <div>
-                    <h3 className={`font-semibold text-${analysisData.riskLevel === 'High' || analysisData.riskLevel === 'Critical' ? 'red' : 'amber'}-900 text-sm`}>Initial Assessment (Risk: {analysisData.riskLevel})</h3>
-                    <p className={`text-xs text-${analysisData.riskLevel === 'High' || analysisData.riskLevel === 'Critical' ? 'red' : 'amber'}-800 mt-1`}>This is an AI-generated assessment and not a definitive medical diagnosis. Please consult a doctor for confirmation.</p>
-                    {analysisData.emergencyWarning && (
-                      <p className="text-xs font-bold text-red-700 mt-2 bg-red-100 p-2 rounded border border-red-200">WARNING: {analysisData.emergencyWarning}</p>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
+              {(() => {
+                const isHigh = analysisData.riskLevel === 'High' || analysisData.riskLevel === 'Critical';
+                return (
+                  <Paper
+                    elevation={0}
+                    sx={{
+                      p: 2,
+                      borderRadius: "14px",
+                      border: "1px solid",
+                      borderColor: isHigh ? "#FECACA" : "#FDE68A",
+                      bgcolor: isHigh ? "#FEF2F2" : "#FFFBEB",
+                    }}
+                  >
+                    <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>
+                      <AlertCircle className={`h-5 w-5 shrink-0 mt-0.5 ${isHigh ? "text-red-600" : "text-amber-600"}`} />
+                      <Box>
+                        <Typography sx={{ fontSize: "13.5px", fontWeight: 600, color: isHigh ? "#7F1D1D" : "#78350F" }}>
+                          Initial assessment (Risk: {analysisData.riskLevel})
+                        </Typography>
+                        <Typography sx={{ fontSize: "12px", color: isHigh ? "#991B1B" : "#92400E", mt: 0.5, lineHeight: 1.5 }}>
+                          This is an AI-generated assessment and not a definitive medical diagnosis. Please consult a doctor for confirmation.
+                        </Typography>
+                        {analysisData.emergencyWarning && (
+                          <p className="text-xs font-bold text-red-700 mt-2 bg-red-100 p-2 rounded border border-red-200">
+                            WARNING: {analysisData.emergencyWarning}
+                          </p>
+                        )}
+                      </Box>
+                    </Stack>
+                  </Paper>
+                );
+              })()}
 
               <Card className="shadow-sm border-slate-200">
                 <CardContent className="p-4 space-y-4">
@@ -479,6 +547,6 @@ export default function SymptomChecker() {
           </div>
         )}
       </Modal>
-    </div>
+    </Box>
   );
 }

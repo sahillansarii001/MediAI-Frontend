@@ -151,7 +151,7 @@ export function EcosystemTrustShowcase() {
       >
         <div className="relative aspect-[16/9] w-full">
           <Image
-            src="/landing/ecosystem-installation.jpg"
+            src="/landing/ecosystem-installation-v2.jpg"
             alt="3D connected healthcare ecosystem showing patient room, doctor telemedicine suite, medical records archive, and hospital wing connected to a central MediAI hub"
             fill
             priority
