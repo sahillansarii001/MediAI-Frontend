@@ -742,84 +742,81 @@ export default function MedicineReminders() {
               />
             </Box>
 
-            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1.4fr" }, gap: 2 }}>
-              <Box>
-                <Typography component="label" htmlFor="medTime" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
-                  Time
-                </Typography>
-                <TextField
-                  id="medTime"
-                  fullWidth
-                  size="small"
-                  type="time"
-                  value={formData.time}
-                  onChange={(e) => setFormData({ ...formData, time: e.target.value })}
-                  required
-                  sx={{
-                    "& .MuiOutlinedInput-root": {
-                      borderRadius: "10px",
-                      bgcolor: "#F8FAFF",
-                      fontSize: 14,
-                      fontVariantNumeric: "tabular-nums",
-                      "& fieldset": { borderColor: "#DCE7F5" },
-                      "&:hover fieldset": { borderColor: "#B6CCF8" },
-                      "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
-                      "&.Mui-focused": { bgcolor: "#FFFFFF" },
-                    },
-                  }}
-                />
-              </Box>
-
-              <Box>
-                <Typography sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
-                  Schedule period
-                </Typography>
-                <Box
-                  sx={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-                    p: 0.45,
+            <Box>
+              <Typography component="label" htmlFor="medTime" sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                Time
+              </Typography>
+              <TextField
+                id="medTime"
+                fullWidth
+                size="small"
+                type="time"
+                value={formData.time}
+                onChange={(e) => setFormData({ ...formData, time: e.target.value })}
+                required
+                sx={{
+                  "& .MuiOutlinedInput-root": {
                     borderRadius: "10px",
-                    bgcolor: "#EEF3FA",
-                    gap: 0.4,
-                    height: 40,
-                  }}
-                >
-                  {[
-                    { value: "Morning", icon: <Sunrise size={13.5} strokeWidth={1.85} /> },
-                    { value: "Afternoon", icon: <Sun size={13.5} strokeWidth={1.85} /> },
-                    { value: "Night", icon: <Moon size={13.5} strokeWidth={1.85} /> },
-                  ].map((opt) => {
-                    const active = formData.period === opt.value
-                    return (
-                      <MuiButton
-                        key={opt.value}
-                        type="button"
-                        size="small"
-                        onClick={() => setFormData({ ...formData, period: opt.value })}
-                        startIcon={opt.icon}
-                        sx={{
-                          minWidth: 0,
-                          px: 1,
-                          borderRadius: "8px",
-                          fontSize: 12,
-                          fontWeight: active ? 600 : 500,
-                          textTransform: "none",
-                          color: active ? "#2855FF" : "#5B6B8A",
-                          bgcolor: active ? "#FFFFFF" : "transparent",
-                          boxShadow: active ? "0 1px 3px rgba(11,29,58,0.08)" : "none",
-                          "& .MuiButton-startIcon": { mr: 0.5 },
-                          "&:hover": {
-                            bgcolor: active ? "#FFFFFF" : "rgba(255,255,255,0.55)",
-                            color: active ? "#2855FF" : "#0b1d3a",
-                          },
-                        }}
-                      >
-                        {opt.value}
-                      </MuiButton>
-                    )
-                  })}
-                </Box>
+                    bgcolor: "#F8FAFF",
+                    fontSize: 14,
+                    fontVariantNumeric: "tabular-nums",
+                    "& fieldset": { borderColor: "#DCE7F5" },
+                    "&:hover fieldset": { borderColor: "#B6CCF8" },
+                    "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                    "&.Mui-focused": { bgcolor: "#FFFFFF" },
+                  },
+                }}
+              />
+            </Box>
+
+            <Box>
+              <Typography sx={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "#334155", mb: 0.75 }}>
+                Schedule period
+              </Typography>
+              <Box
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                  p: 0.5,
+                  borderRadius: "12px",
+                  bgcolor: "#EEF3FA",
+                  gap: 0.5,
+                }}
+              >
+                {[
+                  { value: "Morning", icon: <Sunrise size={15} strokeWidth={1.85} /> },
+                  { value: "Afternoon", icon: <Sun size={15} strokeWidth={1.85} /> },
+                  { value: "Night", icon: <Moon size={15} strokeWidth={1.85} /> },
+                ].map((opt) => {
+                  const active = formData.period === opt.value
+                  return (
+                    <MuiButton
+                      key={opt.value}
+                      type="button"
+                      size="small"
+                      onClick={() => setFormData({ ...formData, period: opt.value })}
+                      startIcon={opt.icon}
+                      sx={{
+                        height: 36,
+                        px: 1.5,
+                        borderRadius: "9px",
+                        fontSize: 13,
+                        fontWeight: active ? 600 : 500,
+                        textTransform: "none",
+                        color: active ? "#2855FF" : "#5B6B8A",
+                        bgcolor: active ? "#FFFFFF" : "transparent",
+                        boxShadow: active ? "0 1px 3px rgba(11,29,58,0.08)" : "none",
+                        "& .MuiButton-startIcon": { mr: 0.75 },
+                        "&:hover": {
+                          bgcolor: active ? "#FFFFFF" : "rgba(255,255,255,0.55)",
+                          color: active ? "#2855FF" : "#0b1d3a",
+                        },
+                      }}
+                    >
+                      {opt.value}
+                    </MuiButton>
+                  )
+                })}
               </Box>
             </Box>
 
