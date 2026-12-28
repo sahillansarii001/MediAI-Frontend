@@ -11,7 +11,6 @@ import { FloatingEmergencyScanButton } from "@/components/emergency/FloatingEmer
 import { BowlGlowCanvas } from "@/components/landing/BowlGlowCanvas";
 import { DarkSplitSection } from "@/components/landing/DarkSplitSection";
 import { EcosystemTrustShowcase } from "@/components/landing/EcosystemTrustShowcase";
-import { ScrollReveal } from "@/components/landing/ScrollReveal";
 import { TypingStatement } from "@/components/landing/TypingStatement";
 import {
   paintRevealChars,
@@ -192,15 +191,12 @@ export default function LandingPage() {
           <EcosystemTrustShowcase />
         </section>
 
-        {/* Scene 2: Centered Statement (always readable on scroll) */}
-        <section id="statement" className="relative h-[78vh] min-h-[420px] flex items-center justify-center pointer-events-none px-4">
-          <ScrollReveal direction="up" distance={24}>
-            <TypingStatement
-              lines={STATEMENT_LINES}
-              className="text-center font-normal text-[23px] md:text-[clamp(22px,2.8vw,42px)] leading-[1.18] tracking-[-0.03em] text-[#0b1d3a] max-w-[15em] md:max-w-none mx-auto md:whitespace-nowrap [&_br]:hidden md:[&_br]:inline"
-            />
-          </ScrollReveal>
-        </section>
+        {/* Scene 2: Scroll-pinned Statement Typing Reveal */}
+        <TypingStatement
+          id="statement"
+          lines={STATEMENT_LINES}
+          className="text-center font-normal text-[23px] md:text-[clamp(22px,2.8vw,42px)] leading-[1.18] tracking-[-0.03em] text-[#0b1d3a] max-w-[15em] md:max-w-none mx-auto md:whitespace-nowrap [&_br]:hidden md:[&_br]:inline"
+        />
 
         {/* Scene 3: Dark Split (MUI + unslop) */}
         <DarkSplitSection

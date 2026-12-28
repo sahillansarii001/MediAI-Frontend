@@ -203,7 +203,7 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/components/landing/LandingData.ts`: Typed data for landing navigation, ecosystem workspaces, verified specialists, benchmarks, and FAQ items.
 - `src/components/landing/LetterReveal.tsx`: Word-preserving character splitter and blur/color reveal painter for hero, statement, and dark-split headlines.
 - `src/components/landing/ScrollReveal.tsx`: Directional (`up`, `left`, `right`) `framer-motion` `whileInView` entrance wrapper with reduced-motion support.
-- `src/components/landing/TypingStatement.tsx`: Viewport-triggered typewriter reveal with blinking cobalt caret, layout-shift reservation, and reduced-motion support for the `#statement` section.
+- `src/components/landing/TypingStatement.tsx`: Sticky scroll-driven typewriter reveal for `#statement` that pins in place until all text types out on scroll (with reduced-motion fallback).
 - `src/components/landing/LandingSections.tsx`: Modular Stitch-aligned landing page sections (hero stage, ecosystem switcher, consultation preview, OCR vault & emergency ID, interactive report approval workflow, filterable doctors, benchmarks, FAQ).
 - `src/components/landing/SosStepCycler.tsx`: 4-step SOS animation timer wrapper (currently unused by `page.tsx`).
 - `src/components/layout/Sidebar.tsx`: Role-aware navigation sidebar.
