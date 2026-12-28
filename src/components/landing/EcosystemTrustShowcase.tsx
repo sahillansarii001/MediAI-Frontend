@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Calendar, FileText, Hospital, Video } from "lucide-react";
@@ -80,7 +80,18 @@ function ChevronIcon() {
 }
 
 export function EcosystemTrustShowcase() {
-  const [activeZone, setActiveZone] = useState<ZoneId | null>(null);
+  const [hoveredZone, setHoveredZone] = useState<ZoneId | null>(null);
+  const [autoIndex, setAutoIndex] = useState(0);
+
+  useEffect(() => {
+    if (hoveredZone !== null) return;
+    const timer = setInterval(() => {
+      setAutoIndex((prev) => (prev + 1) % ECOSYSTEM_ZONES.length);
+    }, 2200);
+    return () => clearInterval(timer);
+  }, [hoveredZone]);
+
+  const activeZone: ZoneId = hoveredZone ?? ECOSYSTEM_ZONES[autoIndex].id;
 
   return (
     <div className="w-full max-w-7xl mx-auto mt-16 md:mt-24 space-y-12 md:space-y-16">
@@ -158,16 +169,33 @@ export function EcosystemTrustShowcase() {
               @keyframes pathwayFlow {
                 to { stroke-dashoffset: -48; }
               }
+              @keyframes ecoHubRing {
+                0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.55; }
+                100% { transform: translate(-50%, -50%) scale(1.75); opacity: 0; }
+              }
+              @keyframes ecoFloat {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-4px); }
+              }
               .eco-flow {
                 stroke-dasharray: 10 14;
-                animation: pathwayFlow 2.2s linear infinite;
-                transition: opacity 220ms ease, stroke-width 220ms ease, stroke 220ms ease;
+                animation: pathwayFlow 1.6s linear infinite;
+                transition: opacity 260ms ease, stroke-width 260ms ease, stroke 260ms ease;
+              }
+              .eco-hub-ring {
+                animation: ecoHubRing 2.6s cubic-bezier(0.22, 0.7, 0.2, 1) infinite;
+              }
+              .eco-hub-ring-delay {
+                animation: ecoHubRing 2.6s cubic-bezier(0.22, 0.7, 0.2, 1) 1.3s infinite;
+              }
+              .eco-float {
+                animation: ecoFloat 4.8s ease-in-out infinite;
               }
               @media (prefers-reduced-motion: reduce) {
-                .eco-flow { animation: none; }
+                .eco-flow, .eco-hub-ring, .eco-hub-ring-delay, .eco-float { animation: none; }
               }
             `}</style>
-            {ECOSYSTEM_ZONES.map((zone) => {
+            {ECOSYSTEM_ZONES.map((zone, idx) => {
               const isActive = activeZone === zone.id;
               return (
                 <g key={zone.id}>
@@ -175,9 +203,10 @@ export function EcosystemTrustShowcase() {
                     d={zone.pathD}
                     fill="none"
                     stroke={isActive ? "#2855FF" : "#55D8F2"}
-                    strokeWidth={isActive ? 10 : 5}
+                    strokeWidth={isActive ? 11 : 5}
                     strokeLinecap="round"
-                    opacity={isActive ? 0.45 : activeZone ? 0.08 : 0.25}
+                    opacity={isActive ? 0.42 : 0.16}
+                    style={{ transition: "opacity 280ms ease, stroke-width 280ms ease, stroke 280ms ease" }}
                   />
                   <path
                     d={zone.pathD}
@@ -185,21 +214,39 @@ export function EcosystemTrustShowcase() {
                     stroke={isActive ? "#2855FF" : "#55D8F2"}
                     strokeWidth={isActive ? 4 : 2.5}
                     strokeLinecap="round"
-                    opacity={isActive ? 1 : activeZone ? 0.22 : 0.85}
+                    opacity={isActive ? 1 : 0.55}
                     className="eco-flow"
                   />
+                  <circle
+                    r={isActive ? 5.5 : 3.5}
+                    fill={isActive ? "#2855FF" : "#55D8F2"}
+                    opacity={isActive ? 1 : 0.75}
+                  >
+                    <animateMotion
+                      dur={isActive ? "1.35s" : "2.4s"}
+                      begin={`${idx * 0.4}s`}
+                      repeatCount="indefinite"
+                      path={zone.pathD}
+                    />
+                  </circle>
                 </g>
               );
             })}
           </svg>
 
+          {/* Expanding pulse rings behind central MediAI hub */}
+          <span
+            aria-hidden="true"
+            className="eco-hub-ring pointer-events-none absolute left-1/2 top-[49%] z-10 h-16 w-16 sm:h-20 sm:w-20 md:h-[88px] md:w-[88px] rounded-full border border-[#2855FF]/40"
+          />
+          <span
+            aria-hidden="true"
+            className="eco-hub-ring-delay pointer-events-none absolute left-1/2 top-[49%] z-10 h-16 w-16 sm:h-20 sm:w-20 md:h-[88px] md:w-[88px] rounded-full border border-[#55D8F2]/50"
+          />
+
           {/* Floating circular dimensional MediAI hub inside the central pedestal */}
           <div
-            className={`absolute left-1/2 top-[49%] -translate-x-1/2 -translate-y-1/2 z-20 flex h-12 w-12 sm:h-16 sm:w-16 md:h-[74px] md:w-[74px] rounded-full items-center justify-center bg-white/90 backdrop-blur-md border transition-[border-color,box-shadow,transform] duration-300 ${
-              activeZone
-                ? "border-[#2855FF] shadow-[0_0_0_8px_rgba(85,216,242,0.22),0_18px_36px_-10px_rgba(40,85,255,0.45)] scale-105"
-                : "border-[#55D8F2]/80 shadow-[0_0_0_6px_rgba(85,216,242,0.16),0_16px_32px_-12px_rgba(11,29,58,0.28)]"
-            }`}
+            className="absolute left-1/2 top-[49%] -translate-x-1/2 -translate-y-1/2 z-20 flex h-12 w-12 sm:h-16 sm:w-16 md:h-[74px] md:w-[74px] rounded-full items-center justify-center bg-white/95 backdrop-blur-md border border-[#2855FF]/70 shadow-[0_0_0_8px_rgba(40,85,255,0.14),0_18px_36px_-10px_rgba(40,85,255,0.38)] transition-[border-color,box-shadow,transform] duration-300"
             aria-label="Central MediAI connection hub"
           >
             <Image
@@ -212,7 +259,7 @@ export function EcosystemTrustShowcase() {
           </div>
 
           {/* Desktop/Tablet compact floating pins (MUI + unslop) */}
-          {ECOSYSTEM_ZONES.map((zone) => {
+          {ECOSYSTEM_ZONES.map((zone, idx) => {
             const Icon = zone.icon;
             const isActive = activeZone === zone.id;
             return (
@@ -221,11 +268,12 @@ export function EcosystemTrustShowcase() {
                 component="button"
                 type="button"
                 elevation={0}
-                onMouseEnter={() => setActiveZone(zone.id)}
-                onMouseLeave={() => setActiveZone(null)}
-                onFocus={() => setActiveZone(zone.id)}
-                onBlur={() => setActiveZone(null)}
-                className={`hidden md:flex ${zone.posClass}`}
+                onMouseEnter={() => setHoveredZone(zone.id)}
+                onMouseLeave={() => setHoveredZone(null)}
+                onFocus={() => setHoveredZone(zone.id)}
+                onBlur={() => setHoveredZone(null)}
+                className={`hidden md:flex eco-float ${zone.posClass}`}
+                style={{ animationDelay: `${idx * 0.7}s` }}
                 sx={{
                   position: "absolute",
                   zIndex: 20,
@@ -240,11 +288,11 @@ export function EcosystemTrustShowcase() {
                   bgcolor: isActive ? "#ffffff" : "rgba(255, 255, 255, 0.9)",
                   backdropFilter: "blur(12px)",
                   boxShadow: isActive
-                    ? "0 12px 28px -12px rgba(40, 85, 255, 0.28)"
+                    ? "0 14px 32px -10px rgba(40, 85, 255, 0.34)"
                     : "0 6px 18px -10px rgba(11, 29, 58, 0.14)",
-                  transform: isActive ? "translateY(-1px)" : "none",
-                  transition: "border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease",
-                  cursor: "default",
+                  scale: isActive ? "1.02" : "1",
+                  transition: "border-color 240ms ease, background-color 240ms ease, box-shadow 240ms ease, scale 280ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                  cursor: "pointer",
                   outline: "none",
                   "&:focus-visible": {
                     boxShadow: "0 0 0 2px #2855FF",
@@ -262,7 +310,8 @@ export function EcosystemTrustShowcase() {
                     flexShrink: 0,
                     bgcolor: isActive ? "#2855FF" : "#F4F8FF",
                     color: isActive ? "#ffffff" : "#4B5B7C",
-                    transition: "background-color 180ms ease, color 180ms ease",
+                    transition: "background-color 220ms ease, color 220ms ease, transform 240ms ease",
+                    transform: isActive ? "scale(1.06)" : "scale(1)",
                   }}
                 >
                   <Icon size={16} strokeWidth={1.5} />
@@ -275,8 +324,9 @@ export function EcosystemTrustShowcase() {
                         fontFamily: "var(--font-mono), monospace",
                         fontSize: 11,
                         fontWeight: 500,
-                        color: "#4B5B7C",
+                        color: isActive ? "#2855FF" : "#4B5B7C",
                         fontVariantNumeric: "tabular-nums",
+                        transition: "color 220ms ease",
                       }}
                     >
                       {zone.index}
@@ -296,11 +346,13 @@ export function EcosystemTrustShowcase() {
                     <Box
                       component="span"
                       aria-hidden="true"
+                      className={isActive ? "animate-pulse" : undefined}
                       sx={{
-                        width: 5,
-                        height: 5,
+                        width: 6,
+                        height: 6,
                         borderRadius: "9999px",
-                        bgcolor: isActive ? "#2855FF" : "#16865D",
+                        bgcolor: isActive ? "#2855FF" : "#94A3B8",
+                        transition: "background-color 220ms ease",
                       }}
                     />
                   </Stack>
