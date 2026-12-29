@@ -1,36 +1,40 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { StatCard } from "@/components/shared/StatCard"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { 
-  Users, Stethoscope, Calendar, AlertTriangle, FileText, Activity, 
-  ShieldCheck, ArrowUpRight, CheckCircle2, Server, TrendingUp, Sparkles, Hospital 
-} from "lucide-react"
 import Link from "next/link"
+import {
+  Users,
+  Stethoscope,
+  Calendar,
+  AlertTriangle,
+  FileText,
+  ShieldCheck,
+  Server,
+  Hospital,
+  ArrowUpRight,
+} from "lucide-react"
+import Box from "@mui/material/Box"
+import MuiButton from "@mui/material/Button"
+import Paper from "@mui/material/Paper"
+import Stack from "@mui/material/Stack"
+import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
-import { toast } from "react-hot-toast"
 import { useAuth } from "@/context/AuthContext"
 import { DashboardReveal } from "@/components/shared/DashboardMotion"
 
 export default function AdminDashboard() {
   const { user } = useAuth()
-  const [stats, setStats] = useState(null)
-  const [isLoading, setIsLoading] = useState(false)
+  const [stats, setStats] = useState<any>(null)
 
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const res = await api.get('/admin/stats')
+        const res = await api.get("/admin/stats")
         if (res.data.success) {
           setStats(res.data.data)
         }
       } catch (err) {
         console.error("Failed to fetch admin stats:", err)
-      } finally {
-        setIsLoading(false)
       }
     }
     fetchStats()
@@ -38,215 +42,435 @@ export default function AdminDashboard() {
     return () => clearInterval(interval)
   }, [])
 
+  const kpiCards = [
+    {
+      label: "Registered patients",
+      value: stats?.users ?? "--",
+      note: "Verified patient accounts",
+      href: "/admin/users",
+      icon: Users,
+      isAlert: false,
+    },
+    {
+      label: "Active doctors",
+      value: stats?.doctors ?? "--",
+      note: "Approved specialists on duty",
+      href: "/admin/doctors",
+      icon: Stethoscope,
+      isAlert: false,
+    },
+    {
+      label: "Appointments",
+      value: stats?.appointments ?? "--",
+      note: "Telemedicine & clinic visits",
+      href: "/admin/appointments",
+      icon: Calendar,
+      isAlert: false,
+    },
+    {
+      label: "Emergency dispatches",
+      value: stats?.emergencies ?? "0",
+      note: "Live GPS telemetry tracked",
+      href: "/admin/emergency-monitoring",
+      icon: AlertTriangle,
+      isAlert: true,
+    },
+    {
+      label: "Clinical reports",
+      value: stats?.reports ?? "--",
+      note: "Consultations & OCR records",
+      href: "/admin/reports",
+      icon: FileText,
+      isAlert: false,
+    },
+    {
+      label: "Platform uptime",
+      value: stats?.uptime || "99.9%",
+      note: "High-availability cluster",
+      href: null,
+      icon: Server,
+      isAlert: false,
+    },
+  ]
+
+  const services = [
+    { name: "REST API Gateway", status: "Operational" },
+    { name: "Socket.IO Signaling (WebRTC)", status: "Connected" },
+    { name: "AI Diagnostic Routing (Gemini & Groq)", status: "Online" },
+    { name: "MongoDB Geospatial Clusters", status: "Synced" },
+  ]
+
   return (
-    <div className="space-y-8 animate-in fade-in duration-300">
-      {/* Header Banner */}
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3, pb: 4 }}>
+      {/* Hero Header Banner */}
       <DashboardReveal delay={0}>
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#2855FF] via-[#1E40AF] to-[#2855FF] p-6 sm:p-8 text-white shadow-xl border border-blue-400/30">
-        <div className="absolute right-0 top-0 -mt-8 -mr-8 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold uppercase tracking-wider">
-              <Hospital className="w-3.5 h-3.5" />
-              Hospital Operations Console
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              Hospital Operations & Clinical Overview
-            </h1>
-            <p className="text-blue-100 text-sm max-w-xl">
-              Welcome back, <span className="text-white font-semibold">{user?.fullName || "Hospital Administrator"}</span>. Real-time physician verification and clinical triage overview.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link href="/admin/doctor-verification">
-              <Button className="bg-white hover:bg-[#f5f5f5] text-[#1E44D9] font-bold px-5 h-11 rounded-xl shadow-lg shadow-black/15 transition-all">
-                <ShieldCheck className="w-4 h-4 mr-2" /> Verify Physicians
-              </Button>
-            </Link>
-            <Link href="/admin/emergency-monitoring">
-              <Button variant="outline" className="border-red-400/50 bg-[#991B1B] hover:bg-[#7F1D1D] text-white font-semibold px-4 h-11 rounded-xl shadow-md shadow-black/15 transition-all">
-                <AlertTriangle className="w-4 h-4 mr-2 text-red-200" /> SOS Alerts
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </div>
+        <Box
+          sx={{
+            position: "relative",
+            overflow: "hidden",
+            borderRadius: "20px",
+            background: "linear-gradient(115deg, #2855FF 0%, #1E40AF 55%, #2855FF 100%)",
+            p: { xs: 3, sm: 4 },
+            color: "#FFFFFF",
+            border: "1px solid rgba(255, 255, 255, 0.16)",
+            boxShadow: "0 18px 38px -22px rgba(40, 85, 255, 0.55)",
+          }}
+        >
+          <Stack
+            direction={{ xs: "column", md: "row" }}
+            spacing={3}
+            sx={{ alignItems: { md: "center" }, justifyContent: "space-between", position: "relative", zIndex: 1 }}
+          >
+            <Box sx={{ maxWidth: 620 }}>
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  px: 1.5,
+                  py: 0.6,
+                  borderRadius: "999px",
+                  bgcolor: "rgba(255,255,255,0.14)",
+                  border: "1px solid rgba(255,255,255,0.22)",
+                  mb: 1.5,
+                }}
+              >
+                <Hospital size={14} strokeWidth={1.75} />
+                <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#FFFFFF" }}>
+                  Hospital operations console
+                </Typography>
+              </Stack>
+
+              <Typography
+                component="h1"
+                sx={{
+                  fontFamily: "var(--font-display), sans-serif",
+                  fontSize: { xs: 22, sm: 28 },
+                  fontWeight: 600,
+                  letterSpacing: "-0.02em",
+                  color: "#FFFFFF",
+                  lineHeight: 1.2,
+                }}
+              >
+                Clinical operations overview
+              </Typography>
+              <Typography sx={{ fontSize: 14, color: "rgba(255,255,255,0.85)", mt: 0.75 }}>
+                {user?.fullName || "Hospital Administrator"} — physician verification, triage monitoring, and facility activity
+              </Typography>
+            </Box>
+
+            <Stack direction="row" spacing={1.5} sx={{ flexWrap: "wrap", rowGap: 1.5, flexShrink: 0 }}>
+              <MuiButton
+                component={Link}
+                href="/admin/doctor-verification"
+                variant="contained"
+                disableElevation
+                startIcon={<ShieldCheck size={16} strokeWidth={1.8} />}
+                sx={{
+                  height: 40,
+                  px: 2.25,
+                  borderRadius: "10px",
+                  bgcolor: "#FFFFFF",
+                  color: "#1E44D9",
+                  fontSize: 13.5,
+                  fontWeight: 600,
+                  textTransform: "none",
+                  "&:hover": { bgcolor: "#F4F8FF" },
+                }}
+              >
+                Verify physicians
+              </MuiButton>
+              <MuiButton
+                component={Link}
+                href="/admin/emergency-monitoring"
+                variant="outlined"
+                startIcon={<AlertTriangle size={16} strokeWidth={1.8} />}
+                sx={{
+                  height: 40,
+                  px: 2.25,
+                  borderRadius: "10px",
+                  borderColor: "rgba(255,255,255,0.32)",
+                  bgcolor: "rgba(185, 28, 28, 0.35)",
+                  color: "#FFFFFF",
+                  fontSize: 13.5,
+                  fontWeight: 500,
+                  textTransform: "none",
+                  "&:hover": {
+                    borderColor: "rgba(255,255,255,0.5)",
+                    bgcolor: "rgba(185, 28, 28, 0.55)",
+                  },
+                }}
+              >
+                SOS alerts
+              </MuiButton>
+            </Stack>
+          </Stack>
+        </Box>
       </DashboardReveal>
 
-      {/* KPI Cards Grid */}
-      <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-        <DashboardReveal delay={0.05}>
-        <Link href="/admin/users" className="block h-full">
-          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Registered Patients</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0B1D3A] flex items-center justify-center">
-                <Users className="w-5 h-5" />
-              </div>
-            </div>
-            <div className="text-3xl font-black text-slate-900 mb-1">{stats?.users ?? "--"}</div>
-            <p className="text-xs text-[#0B1D3A] font-medium flex items-center gap-1">
-              <TrendingUp className="w-3.5 h-3.5" /> Total verified patient base
-            </p>
-          </div>
-        </Link>
-        </DashboardReveal>
+      {/* KPI Strip */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))", lg: "repeat(3, minmax(0, 1fr))" },
+          gap: 2,
+        }}
+      >
+        {kpiCards.map((item, idx) => {
+          const Icon = item.icon
+          const cardContent = (
+            <Paper
+              elevation={0}
+              sx={{
+                p: 2.5,
+                height: "100%",
+                borderRadius: "16px",
+                bgcolor: "#FFFFFF",
+                border: item.isAlert ? "1px solid #FECACA" : "1px solid #DCE7F5",
+                transition: "border-color 160ms ease, box-shadow 160ms ease",
+                "&:hover": item.href
+                  ? {
+                      borderColor: item.isAlert ? "#F87171" : "#93B4FF",
+                      boxShadow: "0 10px 24px -18px rgba(11, 29, 58, 0.25)",
+                    }
+                  : undefined,
+              }}
+            >
+              <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between", mb: 2 }}>
+                <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: item.isAlert ? "#B91C1C" : "#5B6B8A" }}>
+                  {item.label}
+                </Typography>
+                <Box
+                  sx={{
+                    width: 36,
+                    height: 36,
+                    borderRadius: "10px",
+                    bgcolor: item.isAlert ? "#FEF2F2" : "#F4F8FF",
+                    border: item.isAlert ? "1px solid #FECACA" : "1px solid #DCE7F5",
+                    color: item.isAlert ? "#DC2626" : "#2855FF",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Icon size={17} strokeWidth={1.6} />
+                </Box>
+              </Stack>
 
-        <DashboardReveal delay={0.1}>
-        <Link href="/admin/doctors" className="block h-full">
-          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Active Doctors</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0B1D3A] flex items-center justify-center">
-                <Stethoscope className="w-5 h-5" />
-              </div>
-            </div>
-            <div className="text-3xl font-black text-slate-900 mb-1">{stats?.doctors ?? "--"}</div>
-            <p className="text-xs text-[#0B1D3A] font-medium flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5" /> Approved specialists on-duty
-            </p>
-          </div>
-        </Link>
-        </DashboardReveal>
+              <Typography
+                sx={{
+                  fontSize: 30,
+                  fontWeight: 600,
+                  letterSpacing: "-0.025em",
+                  color: item.isAlert ? "#991B1B" : "#0B1D3A",
+                  fontVariantNumeric: "tabular-nums",
+                  lineHeight: 1.15,
+                }}
+              >
+                {item.value}
+              </Typography>
 
-        <DashboardReveal delay={0.15}>
-        <Link href="/admin/appointments" className="block h-full">
-          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-purple-300 h-full">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Appointments</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-                <Calendar className="w-5 h-5" />
-              </div>
-            </div>
-            <div className="text-3xl font-black text-slate-900 mb-1">{stats?.appointments ?? "--"}</div>
-            <p className="text-xs text-purple-600 font-medium flex items-center gap-1">
-              Booked telemedicine &amp; clinic visits
-            </p>
-          </div>
-        </Link>
-        </DashboardReveal>
+              <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mt: 1 }}>
+                <Typography sx={{ fontSize: 12.5, color: item.isAlert ? "#B91C1C" : "#64748B" }}>
+                  {item.note}
+                </Typography>
+                {item.href && <ArrowUpRight size={14} color={item.isAlert ? "#DC2626" : "#898D94"} />}
+              </Stack>
+            </Paper>
+          )
 
-        <DashboardReveal delay={0.2}>
-        <Link href="/admin/emergency-monitoring" className="block h-full">
-          <div className="dash-card p-5 rounded-2xl bg-red-50/20 border border-red-200/80 shadow-xs hover:border-red-400 h-full">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-red-700">Emergency Dispatches</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center">
-                <AlertTriangle className="w-5 h-5" />
-              </div>
-            </div>
-            <div className="text-3xl font-black text-red-900 mb-1">{stats?.emergencies ?? "0"}</div>
-            <p className="text-xs text-red-600 font-semibold flex items-center gap-1">
-              Satellite GPS telemetry tracked
-            </p>
-          </div>
-        </Link>
-        </DashboardReveal>
+          return (
+            <DashboardReveal key={item.label} delay={0.04 * (idx + 1)}>
+              {item.href ? (
+                <Link href={item.href} style={{ display: "block", height: "100%", textDecoration: "none" }}>
+                  {cardContent}
+                </Link>
+              ) : (
+                cardContent
+              )}
+            </DashboardReveal>
+          )
+        })}
+      </Box>
 
-        <DashboardReveal delay={0.25}>
-        <Link href="/admin/reports" className="block h-full">
-          <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Clinical Reports</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0B1D3A] flex items-center justify-center">
-                <FileText className="w-5 h-5" />
-              </div>
-            </div>
-            <div className="text-3xl font-black text-slate-900 mb-1">{stats?.reports ?? "--"}</div>
-            <p className="text-xs text-[#0B1D3A] font-medium flex items-center gap-1">
-              AI Prescriptions &amp; Lab OCR records
-            </p>
-          </div>
-        </Link>
-        </DashboardReveal>
+      {/* Activity Chart & Operational Health */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))" },
+          gap: 2.5,
+        }}
+      >
+        <Paper
+          elevation={0}
+          sx={{
+            borderRadius: "16px",
+            border: "1px solid #DCE7F5",
+            bgcolor: "#FFFFFF",
+            overflow: "hidden",
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <Box sx={{ px: 3, py: 2.25, borderBottom: "1px solid #EEF2F7" }}>
+            <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0B1D3A" }}>
+              Patient activity trend
+            </Typography>
+            <Typography sx={{ fontSize: 12.5, color: "#5B6B8A", mt: 0.25 }}>
+              Consultations scheduled over the last 7 days
+            </Typography>
+          </Box>
 
-        <DashboardReveal delay={0.3}>
-        <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs h-full">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Platform Uptime</span>
-            <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0B1D3A] flex items-center justify-center">
-              <Server className="w-5 h-5" />
-            </div>
-          </div>
-          <div className="text-3xl font-black text-slate-900 mb-1">{stats?.uptime || "99.9%"}</div>
-          <p className="text-xs text-[#0B1D3A] font-medium flex items-center gap-1">
-            <CheckCircle2 className="w-3.5 h-3.5" /> High-availability WebSocket cluster
-          </p>
-        </div>
-        </DashboardReveal>
-      </div>
-
-      {/* Analytics & System Health */}
-      <div className="grid md:grid-cols-2 gap-6">
-        <Card className="rounded-2xl border-slate-200/80 shadow-xs overflow-hidden">
-          <CardHeader className="border-b border-slate-100 bg-slate-50/50 py-4 px-6">
-            <CardTitle className="text-base font-bold text-slate-900">Patient Activity Trend</CardTitle>
-            <CardDescription className="text-xs text-slate-500">System engagement over the last 7 intervals</CardDescription>
-          </CardHeader>
-          <CardContent className="p-6">
-            {stats?.weeklyActivity && stats.weeklyActivity.length > 0 && stats.weeklyActivity.some(d => d.count > 0) ? (
+          <Box sx={{ p: 3, flex: 1, display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
+            {stats?.weeklyActivity &&
+            stats.weeklyActivity.length > 0 &&
+            stats.weeklyActivity.some((d: any) => d.count > 0) ? (
               (() => {
-                const maxCount = Math.max(...stats.weeklyActivity.map(d => d.count), 1);
+                const maxCount = Math.max(...stats.weeklyActivity.map((d: any) => d.count), 1)
                 return (
-                  <div className="flex items-end gap-3 h-44 px-2 pb-2">
-                    {stats.weeklyActivity.map((item, i) => {
-                      const pct = Math.max(Math.round((item.count / maxCount) * 100), item.count > 0 ? 15 : 4);
+                  <Box
+                    sx={{
+                      position: "relative",
+                      display: "flex",
+                      alignItems: "flex-end",
+                      gap: 1.5,
+                      height: 184,
+                      pt: 2,
+                      px: 1,
+                      borderBottom: "1px solid #E2E8F0",
+                    }}
+                  >
+                    {stats.weeklyActivity.map((item: any, i: number) => {
+                      const pct = item.count > 0 ? Math.max(Math.round((item.count / maxCount) * 100), 14) : 4
                       return (
-                        <div key={i} className="flex-1 flex flex-col items-center justify-end gap-2 h-full group">
-                          <div className="text-[10px] font-mono text-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity font-bold">
+                        <Stack
+                          key={i}
+                          sx={{
+                            flex: 1,
+                            height: "100%",
+                            alignItems: "center",
+                            justifyContent: "flex-end",
+                            gap: 1,
+                          }}
+                        >
+                          <Typography
+                            sx={{
+                              fontSize: 11.5,
+                              fontWeight: 600,
+                              color: item.count > 0 ? "#2855FF" : "transparent",
+                              fontVariantNumeric: "tabular-nums",
+                            }}
+                          >
                             {item.count}
-                          </div>
-                          <div
-                            className="w-full bg-linear-to-t from-indigo-600 to-blue-400 rounded-lg hover:from-indigo-500 hover:to-blue-300 transition-all cursor-pointer shadow-xs"
-                            style={{ 
+                          </Typography>
+                          <Box
+                            sx={{
+                              width: "100%",
+                              maxWidth: 42,
                               height: `${pct}%`,
-                              background: item.count > 0 ? 'linear-gradient(to top, #4f46e5, #60a5fa)' : '#f1f5f9'
+                              borderRadius: item.count > 0 ? "8px 8px 2px 2px" : "4px",
+                              bgcolor: item.count > 0 ? "#2855FF" : "#E8EEF7",
+                              transition: "background-color 160ms ease, height 240ms ease",
+                              "&:hover": {
+                                bgcolor: item.count > 0 ? "#1E44D9" : "#DCE7F5",
+                              },
                             }}
                           />
-                          <span className="text-xs font-semibold text-slate-500">{item.day}</span>
-                        </div>
-                      );
+                          <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#5B6B8A", pb: 0.75 }}>
+                            {item.day}
+                          </Typography>
+                        </Stack>
+                      )
                     })}
-                  </div>
-                );
+                  </Box>
+                )
               })()
             ) : (
-              <div className="flex flex-col items-center justify-center py-10 text-center border border-dashed border-slate-200 rounded-xl">
-                <Calendar className="w-8 h-8 text-slate-300 mb-2" />
-                <p className="text-xs font-semibold text-slate-500">No appointments scheduled this week</p>
-                <p className="text-[11px] text-slate-400 mt-0.5">Live booking transactions will automatically chart here as patients schedule.</p>
-              </div>
+              <Stack
+                spacing={1}
+                sx={{
+                  py: 5,
+                  alignItems: "center",
+                  textAlign: "center",
+                  border: "1px dashed #DCE7F5",
+                  borderRadius: "12px",
+                  bgcolor: "#F8FAFF",
+                }}
+              >
+                <Calendar size={24} strokeWidth={1.5} color="#898D94" />
+                <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0B1D3A" }}>
+                  No appointments scheduled this week
+                </Typography>
+                <Typography sx={{ fontSize: 12, color: "#64748B", maxWidth: 280 }}>
+                  Live booking activity appears here as patients schedule consultations
+                </Typography>
+              </Stack>
             )}
-          </CardContent>
-        </Card>
+          </Box>
+        </Paper>
 
-        <Card className="rounded-2xl border-slate-200/80 shadow-xs overflow-hidden">
-          <CardHeader className="border-b border-slate-100 bg-slate-50/50 py-4 px-6">
-            <CardTitle className="text-base font-bold text-slate-900">Hospital Operational Health</CardTitle>
-            <CardDescription className="text-xs text-slate-500">Real-time status of backend clinical services</CardDescription>
-          </CardHeader>
-          <CardContent className="p-6">
-            <div className="space-y-3">
-              <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
-                <span className="text-xs font-semibold text-slate-700">REST API Gateway</span>
-                <span className="text-xs font-bold text-[#0B1D3A] bg-blue-100/80 px-2.5 py-0.5 rounded-full">Operational</span>
-              </div>
-              <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
-                <span className="text-xs font-semibold text-slate-700">Socket.IO Signaling (WebRTC)</span>
-                <span className="text-xs font-bold text-[#0B1D3A] bg-blue-100/80 px-2.5 py-0.5 rounded-full">Connected</span>
-              </div>
-              <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
-                <span className="text-xs font-semibold text-slate-700">AI Diagnostic Routing (Gemini & Groq)</span>
-                <span className="text-xs font-bold text-[#0B1D3A] bg-blue-100/80 px-2.5 py-0.5 rounded-full">Online</span>
-              </div>
-              <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
-                <span className="text-xs font-semibold text-slate-700">MongoDB Geospatial Clusters</span>
-                <span className="text-xs font-bold text-[#0B1D3A] bg-blue-100/80 px-2.5 py-0.5 rounded-full">Synced</span>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+        <Paper
+          elevation={0}
+          sx={{
+            borderRadius: "16px",
+            border: "1px solid #DCE7F5",
+            bgcolor: "#FFFFFF",
+            overflow: "hidden",
+          }}
+        >
+          <Box sx={{ px: 3, py: 2.25, borderBottom: "1px solid #EEF2F7" }}>
+            <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0B1D3A" }}>
+              Hospital operational health
+            </Typography>
+            <Typography sx={{ fontSize: 12.5, color: "#5B6B8A", mt: 0.25 }}>
+              Real-time status of core clinical services
+            </Typography>
+          </Box>
+
+          <Stack spacing={1.25} sx={{ p: 3 }}>
+            {services.map((service) => (
+              <Box
+                key={service.name}
+                sx={{
+                  px: 2,
+                  py: 1.5,
+                  borderRadius: "12px",
+                  bgcolor: "#F8FAFF",
+                  border: "1px solid #E6EEF8",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 2,
+                }}
+              >
+                <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0B1D3A" }}>
+                  {service.name}
+                </Typography>
+                <Stack
+                  direction="row"
+                  spacing={0.75}
+                  sx={{
+                    alignItems: "center",
+                    px: 1.25,
+                    py: 0.45,
+                    borderRadius: "999px",
+                    bgcolor: "#EEF4FF",
+                    border: "1px solid #D4E2FF",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#10B981" }} />
+                  <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: "#1E44D9", lineHeight: 1 }}>
+                    {service.status}
+                  </Typography>
+                </Stack>
+              </Box>
+            ))}
+          </Stack>
+        </Paper>
+      </Box>
+    </Box>
   )
 }
