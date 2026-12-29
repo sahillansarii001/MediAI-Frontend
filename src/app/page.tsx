@@ -18,7 +18,6 @@ import {
   splitRevealChars,
   type RevealChar,
 } from "@/components/landing/LetterReveal";
-import { LANDING_NAV_ITEMS } from "@/components/landing/LandingData";
 import {
   BenchmarksSection,
   ConsultationPreviewSection,
@@ -73,6 +72,9 @@ export default function LandingPage() {
 
     if (!h1El || !h2El || !splitEl || !mediaEl) return;
 
+    const originalH1 = h1El.innerHTML;
+    const originalH2 = h2El.innerHTML;
+
     const h1Chars: RevealChar[] = splitRevealChars(h1El);
     const h2Chars: RevealChar[] = splitRevealChars(h2El);
 
@@ -118,6 +120,8 @@ export default function LandingPage() {
       cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      h1El.innerHTML = originalH1;
+      h2El.innerHTML = originalH2;
     };
   }, []);
 
@@ -132,13 +136,13 @@ export default function LandingPage() {
 
       {/* Floating white pill navbar */}
       <header
-        className="hal-nav on fixed z-50 top-3 md:top-5 left-[var(--hal-gut)] right-[var(--hal-gut)] h-[54px] md:h-[60px] rounded-full bg-white flex items-center justify-between pl-[18px] md:pl-[22px] pr-[6px] md:pr-[10px]"
+        className="hal-nav on fixed z-50 top-3 md:top-5 inset-x-(--hal-gut) h-13 md:h-13.5 rounded-full bg-white flex items-center justify-between pl-4.5 md:pl-5.5 pr-1.5"
       >
         <Logo href="#hero" imageClassName="h-7 w-7" textClassName="text-[17px] font-medium tracking-[-0.02em]" />
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-[31px] absolute left-1/2 -translate-x-1/2 text-[14px] font-medium tracking-[-0.005em] whitespace-nowrap"
+          className="hidden md:flex items-center gap-7 xl:gap-8 absolute left-1/2 -translate-x-1/2 text-[14px] font-medium tracking-[-0.005em] whitespace-nowrap"
         >
           {[
             { label: "Platform", href: "#statement" },
@@ -150,7 +154,7 @@ export default function LandingPage() {
             <a
               key={item.href}
               href={item.href}
-              className="relative py-1 text-[#0b1d3a]/90 hover:text-[#2855FF] transition-all duration-200 hover:-translate-y-[1px] after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:rounded-full after:bg-gradient-to-r after:from-[#2855FF] after:to-[#55D8F2] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250"
+              className="relative py-1 text-[#0b1d3a]/90 hover:text-[#2855FF] transition-all duration-200 hover:-translate-y-px after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:rounded-full after:bg-linear-to-r after:from-[#2855FF] after:to-[#55D8F2] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250"
             >
               {item.label}
             </a>
@@ -160,12 +164,12 @@ export default function LandingPage() {
         <div className="flex items-center shrink-0">
           <Link
             href="/login"
-            className="relative py-1 text-[14px] font-medium whitespace-nowrap text-[#0b1d3a]/90 hover:text-[#2855FF] transition-all duration-200 hover:-translate-y-[1px] after:content-[''] after:absolute after:left-[6px] md:after:left-[14px] after:right-0 after:bottom-0 after:h-[2px] after:rounded-full after:bg-gradient-to-r after:from-[#2855FF] after:to-[#55D8F2] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250 pl-[6px] md:pl-[14px] pr-0"
+            className="relative py-1 text-[14px] font-medium whitespace-nowrap text-[#0b1d3a]/90 hover:text-cobalt transition-all duration-200 hover:-translate-y-px after:content-[''] after:absolute after:left-1.5 md:after:left-3 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-linear-to-r after:from-cobalt after:to-cyan-signal after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250 pl-1.5 md:pl-3 pr-0"
           >
             Login
           </Link>
           <div className="hal-navcta flex justify-end shrink-0">
-            <Link href="/register" className="hal-btn w-[146px] flex-none justify-start">
+            <Link href="/register" className="hal-btn w-34.5 flex-none justify-start">
               <span className="hal-lbl">Get started</span>
               <span className="hal-dot" aria-hidden="true">
                 <ChevronIcon />
@@ -178,7 +182,7 @@ export default function LandingPage() {
       <main className="relative z-10 flex-1 overflow-x-clip">
         <MotionConfig reducedMotion="user">
         {/* Scene 1: Bowl-glow Hero */}
-        <section id="hero" className="relative w-full px-[var(--hal-gut)] pt-[13vh] md:pt-[15vh] pb-14 md:pb-20">
+        <section id="hero" className="relative w-full px-(--hal-gut) pt-[13vh] md:pt-[15vh] pb-14 md:pb-20">
           <h1
             ref={h1Ref}
             className="max-w-7xl mx-auto font-normal text-[7.4vw] md:text-[clamp(34px,4.4vw,66px)] leading-[1.03] tracking-[-0.035em] md:whitespace-nowrap text-[#0b1d3a]"
@@ -210,7 +214,7 @@ export default function LandingPage() {
         <div className="relative z-20 bg-white font-sans">
           <section
             id="clinical-features"
-            className="py-16 sm:py-24 bg-[#F4F8FF]/60 border-b border-[#DCE7F5] space-y-16 sm:space-y-24"
+            className="py-16 sm:py-24 bg-surface-subtle/60 border-b border-border-hairline space-y-16 sm:space-y-24"
           >
             <EcosystemSection />
             <ConsultationPreviewSection />
@@ -225,7 +229,7 @@ export default function LandingPage() {
         </MotionConfig>
       </main>
 
-      <div className="relative z-20 bg-gradient-to-b from-[#F4F8FF] via-[#EAF5FF] to-[#DFECFF] py-10 px-4 overflow-hidden border-t border-[#DCE7F5]">
+      <div className="relative z-20 bg-linear-to-b from-surface-subtle via-surface-tint to-[#DFECFF] py-10 px-4 overflow-hidden border-t border-border-hairline">
         <Footer />
       </div>
 
