@@ -556,7 +556,7 @@ export default function DoctorChatSession() {
             <h2 className="text-2xl font-bold text-slate-900">Request Declined</h2>
             <p className="text-slate-500 mt-2">The patient declined your chat request.</p>
           </div>
-          <Button className="w-full bg-[#111111] hover:bg-[#262626]" onClick={() => router.push('/doctor/patients')}>Go Back</Button>
+          <Button className="w-full bg-[#00DCE5] hover:bg-[#00C4CC]" onClick={() => router.push('/doctor/patients')}>Go Back</Button>
         </Card>
       </div>
     )
@@ -570,10 +570,10 @@ export default function DoctorChatSession() {
       {/* Sidebar Area: Consultations List */}
       <div className="hidden lg:flex w-full lg:w-3/12 h-full flex-col gap-4 overflow-hidden">
         {/* Active Patient Card */}
-        <Card className="bg-[#111111] text-white border-transparent shrink-0">
+        <Card className="bg-[#00DCE5] text-[#0a0a0a] border-transparent shrink-0">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-[#111111] flex items-center justify-center font-bold text-base">
+              <div className="h-10 w-10 rounded-full bg-[#00DCE5] flex items-center justify-center font-bold text-base">
                 {chat.patient?.fullName?.charAt(0) || 'P'}
               </div>
               <div className="overflow-hidden">
@@ -609,7 +609,7 @@ export default function DoctorChatSession() {
                       <div className="flex justify-between items-start">
                         <p className="text-xs font-bold text-slate-800 truncate pr-1">{c.patient?.fullName}</p>
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="bg-[#111111] text-white text-[9px] px-2.5 py-0.5 rounded-full font-bold capitalize shadow-sm">
+                          <span className="bg-[#00DCE5] text-[#0a0a0a] text-[9px] px-2.5 py-0.5 rounded-full font-bold capitalize shadow-sm">
                             {c.status}
                           </span>
                           <button
@@ -753,7 +753,7 @@ export default function DoctorChatSession() {
               <button
                 onClick={handleSendFollowUp}
                 disabled={isSendingFollowUp || !followUpText.trim()}
-                className="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl bg-[#111111] hover:bg-[#f5f5f5]0 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-md transition-all"
+                className="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl bg-[#00DCE5] hover:bg-[#f5f5f5]0 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-md transition-all"
                 title="Send follow-up"
               >
                 {isSendingFollowUp
@@ -785,7 +785,7 @@ export default function DoctorChatSession() {
 
                 {vitalsLoading ? (
                   <div className="flex flex-col items-center justify-center py-6">
-                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#111111] border-t-transparent"></div>
+                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#00DCE5] border-t-transparent"></div>
                   </div>
                 ) : !latestVitals ? (
                   <div className="text-center py-6 px-3 bg-white rounded-xl border border-blue-100/50">
@@ -895,12 +895,12 @@ export default function DoctorChatSession() {
         ) : (
           <Card className="border-slate-200 bg-white shadow-lg flex-1 overflow-hidden flex flex-col min-h-0 relative">
             {/* Header */}
-            <div className="bg-[#111111] text-white px-4 py-3 shrink-0 flex justify-between items-center gap-2 overflow-hidden rounded-t-[inherit]">
+            <div className="bg-[#00DCE5] text-[#0a0a0a] px-4 py-3 shrink-0 flex justify-between items-center gap-2 overflow-hidden rounded-t-[inherit]">
               <h4 className="font-bold text-base flex items-center gap-2 tracking-wide whitespace-nowrap truncate">
                 <FileText className="h-4 w-4 text-blue-200 shrink-0" /> <span className="truncate">Clinical Report</span>
               </h4>
               {report && (
-                <Badge className={`whitespace-nowrap shrink-0 ${report.status === 'Sent to Patient' ? 'bg-[#111111] hover:bg-[#262626] text-[10px] px-2 py-0.5' : 'bg-amber-500 hover:bg-amber-600 text-[10px] px-2 py-0.5'}`}>
+                <Badge className={`whitespace-nowrap shrink-0 ${report.status === 'Sent to Patient' ? 'bg-[#00DCE5] hover:bg-[#00C4CC] text-[10px] px-2 py-0.5' : 'bg-amber-500 hover:bg-amber-600 text-[10px] px-2 py-0.5'}`}>
                   {report.status}
                 </Badge>
               )}
@@ -909,7 +909,7 @@ export default function DoctorChatSession() {
             <div className="flex-1 min-h-0 overflow-y-auto px-6 sm:px-8 py-8">
               {!report ? (
                 <div className="flex flex-col items-center justify-center h-48 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 p-4">
-                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#111111] border-t-transparent mb-2"></div>
+                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#00DCE5] border-t-transparent mb-2"></div>
                   <p className="text-xs text-slate-500 font-medium">Generating Report Document...</p>
                 </div>
               ) : (
@@ -992,7 +992,7 @@ export default function DoctorChatSession() {
                         <Button variant="outline" className="flex-1 text-xs py-1 h-8" onClick={() => setIsEditingReport(false)}>
                           Cancel
                         </Button>
-                        <Button className="flex-1 text-xs py-1 h-8 bg-[#111111] hover:bg-[#262626] text-white gap-1" onClick={handleSaveReport}>
+                        <Button className="flex-1 text-xs py-1 h-8 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] gap-1" onClick={handleSaveReport}>
                           <CheckCircle className="h-3.5 w-3.5" /> Save Changes
                         </Button>
                       </div>
@@ -1002,7 +1002,7 @@ export default function DoctorChatSession() {
                       </Button>
                     )}
                     <Button
-                      className="w-full text-xs py-1 h-8 bg-[#111111] hover:bg-[#262626] text-white gap-1 font-bold shadow-sm"
+                      className="w-full text-xs py-1 h-8 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] gap-1 font-bold shadow-sm"
                       onClick={handleSendToPatient}
                       disabled={isEditingReport}
                     >

@@ -361,7 +361,7 @@ export default function EmergencyMonitoring() {
                        {emergency.status === 'pending' && (
                          <Button
                            onClick={() => handleUpdateStatus(emergency._id, 'assigned')}
-                           className="w-full h-10 gap-2 bg-[#111111] hover:bg-[#262626] text-white shadow-sm font-semibold"
+                           className="w-full h-10 gap-2 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] shadow-sm font-semibold"
                          >
                            <Shield className="h-4 w-4" /> Mark Dispatched
                          </Button>
@@ -369,7 +369,7 @@ export default function EmergencyMonitoring() {
                        {emergency.status !== 'resolved' && (
                          <Button
                            onClick={() => handleUpdateStatus(emergency._id, 'resolved')}
-                           className="w-full h-10 gap-2 bg-[#111111] hover:bg-[#262626] text-white shadow-sm font-semibold"
+                           className="w-full h-10 gap-2 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] shadow-sm font-semibold"
                          >
                            <Check className="h-4 w-4" /> Mark Resolved
                          </Button>

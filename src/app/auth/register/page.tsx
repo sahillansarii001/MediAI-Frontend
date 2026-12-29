@@ -84,7 +84,7 @@ const FileDropzone = ({
     </Label>
     <Label
       htmlFor={id}
-      className="border border-dashed border-[#D0D5DD] bg-[#FFFFFF] rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#f5f5f5] hover:border-[#111111] transition-colors group"
+      className="border border-dashed border-[#D0D5DD] bg-[#FFFFFF] rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#f5f5f5] hover:border-[#00DCE5] transition-colors group"
     >
       <input
         type="file"
@@ -94,8 +94,8 @@ const FileDropzone = ({
         required={required}
         accept={accept}
       />
-      <div className="p-2 bg-white border border-[#E2E4E7] rounded-lg mb-2 group-hover:border-[#111111] transition-colors">
-        <Icon className="h-4 w-4 text-[#5F636B] group-hover:text-[#111111]" strokeWidth={1.6} />
+      <div className="p-2 bg-white border border-[#E2E4E7] rounded-lg mb-2 group-hover:border-[#00DCE5] transition-colors">
+        <Icon className="h-4 w-4 text-[#5F636B] group-hover:text-[#00B8C4]" strokeWidth={1.6} />
       </div>
       <span className="text-xs font-medium text-[#0a0a0a] truncate w-full px-2">
         {fileName || placeholder}
@@ -106,10 +106,10 @@ const FileDropzone = ({
 );
 
 const selectClassName =
-  "flex h-[50px] w-full rounded-[10px] border border-[#E2E4E7] bg-white px-3.5 py-2 text-[15px] text-[#0a0a0a] focus-visible:outline-none focus-visible:border-[#111111] focus-visible:ring-2 focus-visible:ring-[#111111]/15";
+  "flex h-[50px] w-full rounded-[10px] border border-[#E2E4E7] bg-white px-3.5 py-2 text-[15px] text-[#0a0a0a] focus-visible:outline-none focus-visible:border-[#00DCE5] focus-visible:ring-2 focus-visible:ring-[#111111]/15";
 
 const inputOverrideClassName =
-  "h-[50px] rounded-[10px] border-[#E2E4E7] text-[15px] text-[#0a0a0a] focus-visible:ring-[#111111]/20 focus-visible:border-[#111111]";
+  "h-[50px] rounded-[10px] border-[#E2E4E7] text-[15px] text-[#0a0a0a] focus-visible:ring-[#111111]/20 focus-visible:border-[#00DCE5]";
 
 function RegisterContent() {
   const router = useRouter();
@@ -721,13 +721,13 @@ function RegisterContent() {
                   transition:
                     "border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease, background-color 200ms ease",
                   "&:hover": {
-                    borderColor: "#111111",
+                    borderColor: "#00DCE5",
                     bgcolor: "#FFFFFF",
                     boxShadow: "0 10px 24px -14px rgba(40, 85, 255, 0.35)",
                     transform: "translateY(-1px)",
                     "& .role-arrow": {
                       transform: "translateX(3px)",
-                      color: "#111111",
+                      color: "#00DCE5",
                     },
                   },
                 }}
@@ -738,7 +738,7 @@ function RegisterContent() {
                     height: 44,
                     borderRadius: "12px",
                     bgcolor: "#f5f5f5",
-                    color: "#111111",
+                    color: "#00DCE5",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -822,7 +822,7 @@ function RegisterContent() {
                   Registering as a{" "}
                   <Box
                     component="span"
-                    sx={{ fontWeight: 600, color: "#111111", textTransform: "capitalize" }}
+                    sx={{ fontWeight: 600, color: "#00DCE5", textTransform: "capitalize" }}
                   >
                     {role === "admin" ? "hospital" : role}
                   </Box>
@@ -1182,7 +1182,7 @@ function RegisterContent() {
                               onClick={capturePhoto}
                               variant="contained"
                               disableElevation
-                              sx={{ bgcolor: "#111111", "&:hover": { bgcolor: "#262626" }, textTransform: "none", borderRadius: "999px" }}
+                              sx={{ bgcolor: "#00DCE5", "&:hover": { bgcolor: "#00C4CC" }, textTransform: "none", borderRadius: "999px" }}
                             >
                               Capture
                             </Button>
@@ -1199,7 +1199,7 @@ function RegisterContent() {
                       ) : (
                         <Label
                           htmlFor="file-pho-patient"
-                          className="border border-dashed border-[#D0D5DD] bg-[#FFFFFF] rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#f5f5f5] hover:border-[#111111] transition-colors group"
+                          className="border border-dashed border-[#D0D5DD] bg-[#FFFFFF] rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#f5f5f5] hover:border-[#00DCE5] transition-colors group"
                         >
                           <input
                             type="file"
@@ -1220,14 +1220,14 @@ function RegisterContent() {
                               <img
                                 src={URL.createObjectURL(files.profilePhoto)}
                                 alt="Preview"
-                                className="w-20 h-20 object-cover rounded-full mb-2 border-2 border-[#111111] shadow-md"
+                                className="w-20 h-20 object-cover rounded-full mb-2 border-2 border-[#00DCE5] shadow-md"
                               />
-                              <span className="text-xs font-medium text-[#111111]">Change Photo</span>
+                              <span className="text-xs font-medium text-[#00B8C4]">Change Photo</span>
                             </div>
                           ) : (
                             <>
-                              <div className="p-2 bg-white border border-[#E2E4E7] rounded-full mb-2 group-hover:border-[#111111]">
-                                <ImageIcon className="h-5 w-5 text-[#5F636B] group-hover:text-[#111111]" />
+                              <div className="p-2 bg-white border border-[#E2E4E7] rounded-full mb-2 group-hover:border-[#00DCE5]">
+                                <ImageIcon className="h-5 w-5 text-[#5F636B] group-hover:text-[#00B8C4]" />
                               </div>
                               <span className="text-sm font-medium text-[#0a0a0a]">Upload Photo</span>
                               <span className="text-xs text-[#898D94] mt-0.5">Clear headshot</span>
@@ -1244,7 +1244,7 @@ function RegisterContent() {
                             onClick={startCamera}
                             sx={{
                               fontSize: 13,
-                              color: "#111111",
+                              color: "#00DCE5",
                               textTransform: "none",
                               "&:hover": { bgcolor: "#f5f5f5" },
                             }}
@@ -1425,7 +1425,7 @@ function RegisterContent() {
                           </Label>
                           <Label
                             htmlFor="file-pho"
-                            className="border border-dashed border-[#D0D5DD] bg-[#FFFFFF] rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#f5f5f5] hover:border-[#111111] transition-colors group"
+                            className="border border-dashed border-[#D0D5DD] bg-[#FFFFFF] rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#f5f5f5] hover:border-[#00DCE5] transition-colors group"
                           >
                             <input
                               type="file"
@@ -1446,14 +1446,14 @@ function RegisterContent() {
                                 <img
                                   src={URL.createObjectURL(files.profilePhoto)}
                                   alt="Preview"
-                                  className="w-12 h-12 object-cover rounded-full mb-1 border border-[#111111]"
+                                  className="w-12 h-12 object-cover rounded-full mb-1 border border-[#00DCE5]"
                                 />
-                                <span className="text-xs font-medium text-[#111111]">Change Photo</span>
+                                <span className="text-xs font-medium text-[#00B8C4]">Change Photo</span>
                               </div>
                             ) : (
                               <>
-                                <div className="p-2 bg-white border border-[#E2E4E7] rounded-lg mb-2 group-hover:border-[#111111]">
-                                  <ImageIcon className="h-4 w-4 text-[#5F636B] group-hover:text-[#111111]" />
+                                <div className="p-2 bg-white border border-[#E2E4E7] rounded-lg mb-2 group-hover:border-[#00DCE5]">
+                                  <ImageIcon className="h-4 w-4 text-[#5F636B] group-hover:text-[#00B8C4]" />
                                 </div>
                                 <span className="text-xs font-medium text-[#0a0a0a]">Upload Photo</span>
                                 <span className="text-[11px] text-[#898D94] mt-0.5">Clear headshot</span>
@@ -1699,7 +1699,7 @@ function RegisterContent() {
                     sx={{
                       fontSize: 13.5,
                       fontWeight: 600,
-                      color: "#111111",
+                      color: "#00DCE5",
                       textTransform: "none",
                       "&:hover": { bgcolor: "#f5f5f5" },
                     }}
@@ -1723,7 +1723,7 @@ function RegisterContent() {
           sx={{
             fontSize: 14,
             fontWeight: 600,
-            color: "#111111",
+            color: "#00DCE5",
             textDecoration: "none",
             "&:hover": { textDecoration: "underline" },
           }}

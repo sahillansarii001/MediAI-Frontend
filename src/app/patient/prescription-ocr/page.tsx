@@ -202,7 +202,7 @@ export default function PrescriptionOCR() {
                   fontSize: 12.5,
                   fontWeight: 500,
                   textTransform: "none",
-                  "&:hover": { borderColor: "#111111", color: "#111111", bgcolor: "#FFFFFF" },
+                  "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
                 }}
               >
                 Scan another
@@ -224,7 +224,7 @@ export default function PrescriptionOCR() {
               gap: 1.25,
             }}
           >
-            <AlertCircle size={16} strokeWidth={2} color="#111111" style={{ marginTop: 2, flexShrink: 0 }} />
+            <AlertCircle size={16} strokeWidth={2} color="#00DCE5" style={{ marginTop: 2, flexShrink: 0 }} />
             <Typography sx={{ fontSize: 12.5, lineHeight: 1.45, color: "#0a0a0a" }}>
               Blurry or heavily handwritten prescriptions may be difficult to read. Upload a clear image for better accuracy.
             </Typography>
@@ -252,7 +252,7 @@ export default function PrescriptionOCR() {
                 minHeight: 320,
                 borderRadius: "14px",
                 border: "1.5px dashed",
-                borderColor: isDragging ? "#111111" : "#CBD5E1",
+                borderColor: isDragging ? "#00DCE5" : "#CBD5E1",
                 bgcolor: isDragging ? "#f5f5f5" : "#FFFFFF",
                 p: 4,
                 display: "flex",
@@ -263,14 +263,14 @@ export default function PrescriptionOCR() {
                 cursor: "pointer",
                 transition: "border-color 220ms ease, background-color 220ms ease, transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 240ms ease",
                 "&:hover": {
-                  borderColor: "#111111",
+                  borderColor: "#00DCE5",
                   bgcolor: "#f5f5f5",
                   transform: "translateY(-2px)",
                   boxShadow: "0 16px 34px -18px rgba(40, 85, 255, 0.32)",
                   "& .ocr-upload-badge": {
-                    bgcolor: "#111111",
+                    bgcolor: "#00DCE5",
                     color: "#FFFFFF",
-                    borderColor: "#111111",
+                    borderColor: "#00DCE5",
                     transform: "translateY(-4px) scale(1.08)",
                     boxShadow: "0 12px 24px -8px rgba(40, 85, 255, 0.5)",
                   },
@@ -293,11 +293,11 @@ export default function PrescriptionOCR() {
                   width: 54,
                   height: 54,
                   borderRadius: "14px",
-                  bgcolor: isDragging ? "#111111" : "#FFFFFF",
+                  bgcolor: isDragging ? "#00DCE5" : "#FFFFFF",
                   border: "1px solid",
-                  borderColor: isDragging ? "#111111" : "#E5E5E5",
+                  borderColor: isDragging ? "#00DCE5" : "#E5E5E5",
                   boxShadow: "0 6px 16px -8px rgba(40, 85, 255, 0.25)",
-                  color: isDragging ? "#FFFFFF" : "#111111",
+                  color: isDragging ? "#FFFFFF" : "#00DCE5",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -344,11 +344,11 @@ export default function PrescriptionOCR() {
                     className="w-full h-auto max-h-[360px] object-contain"
                   />
                 ) : (
-                  <ScanLine className="h-11 w-11 text-[#111111]" />
+                  <ScanLine className="h-11 w-11 text-[#00B8C4]" />
                 )}
                 <div className="scan-beam z-10" />
               </Box>
-              <Typography sx={{ fontSize: 13, fontWeight: 500, color: "#111111", textAlign: "center" }}>
+              <Typography sx={{ fontSize: 13, fontWeight: 500, color: "#00DCE5", textAlign: "center" }}>
                 Analyzing prescription and extracting medications...
               </Typography>
             </Stack>
@@ -443,7 +443,7 @@ export default function PrescriptionOCR() {
                           borderRadius: "999px",
                           bgcolor: "#f5f5f5",
                           border: "1px solid #D4D4D4",
-                          color: "#262626",
+                          color: "#00C4CC",
                         }}
                       >
                         <Typography sx={{ fontSize: 11.5, fontWeight: 600, fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>
@@ -462,13 +462,13 @@ export default function PrescriptionOCR() {
                             height: 28,
                             px: 1.25,
                             borderRadius: "8px",
-                            borderColor: isEditing ? "#111111" : "#E5E5E5",
+                            borderColor: isEditing ? "#00DCE5" : "#E5E5E5",
                             bgcolor: isEditing ? "#f5f5f5" : "#FFFFFF",
-                            color: isEditing ? "#111111" : "#475569",
+                            color: isEditing ? "#00DCE5" : "#475569",
                             fontSize: 12,
                             fontWeight: 500,
                             textTransform: "none",
-                            "&:hover": { borderColor: "#111111", color: "#111111" },
+                            "&:hover": { borderColor: "#00DCE5", color: "#00DCE5" },
                           }}
                         >
                           {isEditing ? "Done" : "Edit"}
@@ -639,7 +639,7 @@ export default function PrescriptionOCR() {
 
                             <Box sx={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 2 }}>
                               <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start" }}>
-                                <AlertCircle size={15} strokeWidth={1.75} color="#111111" style={{ marginTop: 2, flexShrink: 0 }} />
+                                <AlertCircle size={15} strokeWidth={1.75} color="#00DCE5" style={{ marginTop: 2, flexShrink: 0 }} />
                                 <Box>
                                   <Typography sx={{ fontSize: 11.5, color: "#898D94" }}>Dosage</Typography>
                                   <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#1E293B" }}>
@@ -649,7 +649,7 @@ export default function PrescriptionOCR() {
                               </Stack>
 
                               <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start" }}>
-                                <Clock size={15} strokeWidth={1.75} color="#111111" style={{ marginTop: 2, flexShrink: 0 }} />
+                                <Clock size={15} strokeWidth={1.75} color="#00DCE5" style={{ marginTop: 2, flexShrink: 0 }} />
                                 <Box>
                                   <Typography sx={{ fontSize: 11.5, color: "#898D94" }}>Frequency</Typography>
                                   <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#1E293B" }}>
@@ -716,12 +716,12 @@ export default function PrescriptionOCR() {
                 sx={{
                   height: 42,
                   borderRadius: "10px",
-                  bgcolor: "#111111",
+                  bgcolor: "#00DCE5",
                   color: "#FFFFFF",
                   fontSize: 13.5,
                   fontWeight: 500,
                   textTransform: "none",
-                  "&:hover": { bgcolor: "#262626" },
+                  "&:hover": { bgcolor: "#00C4CC" },
                 }}
               >
                 Save Verified Prescription

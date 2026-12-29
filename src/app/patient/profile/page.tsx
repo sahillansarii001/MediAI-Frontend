@@ -25,8 +25,8 @@ const fieldSx = (isEditing: boolean) => ({
     fontSize: 14,
     color: "#0a0a0a",
     "& fieldset": { borderColor: isEditing ? "#CBD5E1" : "#E2E8F0" },
-    "&:hover fieldset": { borderColor: isEditing ? "#111111" : "#E2E8F0" },
-    "&.Mui-focused fieldset": { borderColor: "#111111", borderWidth: "1.5px" },
+    "&:hover fieldset": { borderColor: isEditing ? "#00DCE5" : "#E2E8F0" },
+    "&.Mui-focused fieldset": { borderColor: "#00DCE5", borderWidth: "1.5px" },
     "&.Mui-disabled": {
       bgcolor: "#FFFFFF",
       WebkitTextFillColor: "#334155",
@@ -282,7 +282,7 @@ export default function ProfileSettings() {
                   {avatarPreview ? (
                     <img src={avatarPreview} alt="Profile" className="h-full w-full object-cover" />
                   ) : (
-                    <User size={38} strokeWidth={1.75} color="#111111" />
+                    <User size={38} strokeWidth={1.75} color="#00DCE5" />
                   )}
                 </Box>
                 <button
@@ -313,7 +313,7 @@ export default function ProfileSettings() {
                     borderRadius: "999px",
                     bgcolor: "#f5f5f5",
                     border: "1px solid #D4D4D4",
-                    color: "#262626",
+                    color: "#00C4CC",
                     fontSize: 11,
                     fontWeight: 600,
                   }}
@@ -378,7 +378,7 @@ export default function ProfileSettings() {
                   fontSize: 13,
                   fontWeight: 500,
                   textTransform: "none",
-                  "&:hover": { borderColor: "#111111", color: "#111111", bgcolor: "#FFFFFF" },
+                  "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
                 }}
               >
                 Security Settings
@@ -437,7 +437,7 @@ export default function ProfileSettings() {
                             fontSize: 13,
                             fontWeight: 500,
                             textTransform: "none",
-                            "&:hover": { borderColor: "#111111", color: "#111111", bgcolor: "#FFFFFF" },
+                            "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
                           }}
                         >
                           {isUploading ? "Uploading..." : "Change photo"}
@@ -452,12 +452,12 @@ export default function ProfileSettings() {
                             height: 36,
                             px: 2,
                             borderRadius: "9px",
-                            bgcolor: "#111111",
+                            bgcolor: "#00DCE5",
                             color: "#FFFFFF",
                             fontSize: 13,
                             fontWeight: 500,
                             textTransform: "none",
-                            "&:hover": { bgcolor: "#262626" },
+                            "&:hover": { bgcolor: "#00C4CC" },
                           }}
                         >
                           Edit profile
@@ -494,12 +494,12 @@ export default function ProfileSettings() {
                             height: 36,
                             px: 2,
                             borderRadius: "9px",
-                            bgcolor: "#111111",
+                            bgcolor: "#00DCE5",
                             color: "#FFFFFF",
                             fontSize: 13,
                             fontWeight: 500,
                             textTransform: "none",
-                            "&:hover": { bgcolor: "#262626" },
+                            "&:hover": { bgcolor: "#00C4CC" },
                           }}
                         >
                           {isLoading ? "Saving..." : "Save changes"}
@@ -568,7 +568,7 @@ export default function ProfileSettings() {
                         borderLeft: "3px solid #111111",
                       }}
                     >
-                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#262626", mb: 1.75 }}>
+                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#00C4CC", mb: 1.75 }}>
                         Emergency contact
                       </Typography>
                       <Box
@@ -695,8 +695,8 @@ export default function ProfileSettings() {
                             bgcolor: "#FFFFFF",
                             fontSize: 14,
                             "& .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
-                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#111111" },
-                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#111111", borderWidth: "1.5px" },
+                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#00DCE5" },
+                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#00DCE5", borderWidth: "1.5px" },
                           }}
                         >
                           <MenuItem value="" sx={{ fontSize: 14 }}>Select gender</MenuItem>
@@ -721,8 +721,8 @@ export default function ProfileSettings() {
                             bgcolor: "#FFFFFF",
                             fontSize: 14,
                             "& .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
-                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#111111" },
-                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#111111", borderWidth: "1.5px" },
+                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#00DCE5" },
+                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#00DCE5", borderWidth: "1.5px" },
                           }}
                         >
                           <MenuItem value="" sx={{ fontSize: 14 }}>Select blood group</MenuItem>
@@ -758,7 +758,7 @@ export default function ProfileSettings() {
                         border: "1px solid #E5E5E5",
                       }}
                     >
-                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#262626", mb: 2 }}>
+                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#00C4CC", mb: 2 }}>
                         Emergency contact
                       </Typography>
                       <Box
@@ -865,7 +865,7 @@ export default function ProfileSettings() {
                         { label: "Total SOS", value: userEmergencies.length, color: "#0a0a0a" },
                         { label: "Resolved", value: userEmergencies.filter((e) => e.status === "resolved").length, color: "#047857" },
                         { label: "Pending", value: userEmergencies.filter((e) => e.status !== "resolved").length, color: "#B45309" },
-                        { label: "Last alert", value: new Date(userEmergencies[0].createdAt).toLocaleDateString(), color: "#111111", small: true },
+                        { label: "Last alert", value: new Date(userEmergencies[0].createdAt).toLocaleDateString(), color: "#00DCE5", small: true },
                       ].map((stat) => (
                         <Box
                           key={stat.label}
@@ -936,7 +936,7 @@ export default function ProfileSettings() {
                                   bgcolor: e.riskLevel === "Critical" ? "#FEF2F2" : "#f5f5f5",
                                   border: "1px solid",
                                   borderColor: e.riskLevel === "Critical" ? "#FECACA" : "#D4D4D4",
-                                  color: e.riskLevel === "Critical" ? "#B91C1C" : "#262626",
+                                  color: e.riskLevel === "Critical" ? "#B91C1C" : "#00C4CC",
                                   fontSize: 11.5,
                                   fontWeight: 600,
                                 }}

@@ -422,7 +422,7 @@ export default function EmergencySOS() {
                   borderRadius: "12px",
                   bgcolor: "#f5f5f5",
                   border: "1px solid #D4D4D4",
-                  color: "#111111",
+                  color: "#00DCE5",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -463,8 +463,8 @@ export default function EmergencySOS() {
                   onChange={(e) => handleToggleLocation(e.target.checked)}
                   slotProps={{ input: { "aria-label": "Emergency location sharing" } }}
                   sx={{
-                    "& .MuiSwitch-switchBase.Mui-checked": { color: "#111111" },
-                    "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": { bgcolor: "#111111" },
+                    "& .MuiSwitch-switchBase.Mui-checked": { color: "#00DCE5" },
+                    "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": { bgcolor: "#00DCE5" },
                   }}
                 />
               </Box>
@@ -511,7 +511,7 @@ export default function EmergencySOS() {
                         fontSize: 12,
                         fontWeight: 600,
                         borderRadius: "7px",
-                        color: "#111111",
+                        color: "#00DCE5",
                         py: 0.25,
                         px: 1,
                       }}
@@ -537,7 +537,7 @@ export default function EmergencySOS() {
                 sx={{
                   height: 46,
                   borderRadius: "11px",
-                  bgcolor: "#111111",
+                  bgcolor: "#00DCE5",
                   color: "#FFFFFF",
                   fontSize: 14.5,
                   fontWeight: 600,
@@ -553,7 +553,7 @@ export default function EmergencySOS() {
                     transition: "transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1)",
                   },
                   "&:hover": {
-                    bgcolor: "#262626",
+                    bgcolor: "#00C4CC",
                     transform: "translateY(-1.5px)",
                     boxShadow: "0 12px 24px -10px rgba(40, 85, 255, 0.55)",
                     "& .MuiButton-startIcon": {
@@ -685,11 +685,11 @@ export default function EmergencySOS() {
                 borderRadius: "9px",
                 borderColor: "#E5E5E5",
                 bgcolor: "#FFFFFF",
-                color: "#111111",
+                color: "#00DCE5",
                 fontSize: 12.5,
                 fontWeight: 500,
                 textTransform: "none",
-                "&:hover": { borderColor: "#111111", bgcolor: "#f5f5f5" },
+                "&:hover": { borderColor: "#00DCE5", bgcolor: "#f5f5f5" },
               }}
             >
               Manage Contact
@@ -718,7 +718,7 @@ export default function EmergencySOS() {
                     borderRadius: "11px",
                     bgcolor: "#f5f5f5",
                     border: "1px solid #D4D4D4",
-                    color: "#111111",
+                    color: "#00DCE5",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -757,7 +757,7 @@ export default function EmergencySOS() {
                     fontSize: 13,
                     fontWeight: 500,
                     textTransform: "none",
-                    "&:hover": { borderColor: "#111111", color: "#111111" },
+                    "&:hover": { borderColor: "#00DCE5", color: "#00DCE5" },
                   }}
                 >
                   Call

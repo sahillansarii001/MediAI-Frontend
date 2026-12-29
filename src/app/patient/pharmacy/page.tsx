@@ -73,7 +73,7 @@ const SearchableMedicineSelect = ({
           gap: 1,
           cursor: "pointer",
           transition: "border-color 160ms ease",
-          "&:hover": { borderColor: isOpen ? "#111111" : "#B6CCF8" },
+          "&:hover": { borderColor: isOpen ? "#00DCE5" : "#B6CCF8" },
         }}
       >
         <Typography
@@ -173,7 +173,7 @@ const SearchableMedicineSelect = ({
                       </Box>
                     )}
                   </Typography>
-                  <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#111111", fontVariantNumeric: "tabular-nums" }}>
+                  <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#00DCE5", fontVariantNumeric: "tabular-nums" }}>
                     ₹{discountedPrice}
                   </Typography>
                 </Box>
@@ -344,9 +344,9 @@ export default function PatientPharmacy() {
       case "pending":
         return { label: "Pending approval", dot: "#F59E0B", text: "#B45309", bg: "#FFFBEB", border: "#FDE68A", icon: <Clock size={14} strokeWidth={1.85} /> }
       case "confirmed":
-        return { label: "Confirmed", dot: "#111111", text: "#262626", bg: "#f5f5f5", border: "#D4D4D4", icon: <CheckCircle size={14} strokeWidth={1.85} /> }
+        return { label: "Confirmed", dot: "#00DCE5", text: "#00C4CC", bg: "#f5f5f5", border: "#D4D4D4", icon: <CheckCircle size={14} strokeWidth={1.85} /> }
       case "out_for_delivery":
-        return { label: "Out for delivery", dot: "#111111", text: "#262626", bg: "#f5f5f5", border: "#D4D4D4", icon: <Truck size={14} strokeWidth={1.85} /> }
+        return { label: "Out for delivery", dot: "#00DCE5", text: "#00C4CC", bg: "#f5f5f5", border: "#D4D4D4", icon: <Truck size={14} strokeWidth={1.85} /> }
       case "delivered":
         return { label: "Delivered", dot: "#10B981", text: "#047857", bg: "#ECFDF5", border: "#A7F3D0", icon: <Package size={14} strokeWidth={1.85} /> }
       case "cancelled":
@@ -435,7 +435,7 @@ export default function PatientPharmacy() {
                 borderRadius: "10px",
                 bgcolor: "#f5f5f5",
                 border: "1px solid #D4D4D4",
-                color: "#111111",
+                color: "#00DCE5",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -582,12 +582,12 @@ export default function PatientPharmacy() {
                       height: 36,
                       borderRadius: "9px",
                       borderColor: "#E5E5E5",
-                      color: "#111111",
+                      color: "#00DCE5",
                       bgcolor: "#FFFFFF",
                       fontSize: 13,
                       fontWeight: 500,
                       textTransform: "none",
-                      "&:hover": { borderColor: "#111111", bgcolor: "#FFFFFF" },
+                      "&:hover": { borderColor: "#00DCE5", bgcolor: "#FFFFFF" },
                     }}
                   >
                     Add another medicine
@@ -620,7 +620,7 @@ export default function PatientPharmacy() {
                       fontSize: 13.5,
                       "& fieldset": { borderColor: "#E5E5E5" },
                       "&:hover fieldset": { borderColor: "#B6CCF8" },
-                      "&.Mui-focused fieldset": { borderColor: "#111111", borderWidth: "1.5px" },
+                      "&.Mui-focused fieldset": { borderColor: "#00DCE5", borderWidth: "1.5px" },
                       "&.Mui-focused": { bgcolor: "#FFFFFF" },
                     },
                   }}
@@ -654,12 +654,12 @@ export default function PatientPharmacy() {
                   sx={{
                     height: 44,
                     borderRadius: "10px",
-                    bgcolor: "#111111",
+                    bgcolor: "#00DCE5",
                     color: "#FFFFFF",
                     fontSize: 14,
                     fontWeight: 500,
                     textTransform: "none",
-                    "&:hover": { bgcolor: "#262626" },
+                    "&:hover": { bgcolor: "#00C4CC" },
                     "&.Mui-disabled": { bgcolor: "#CBD5E1", color: "#FFFFFF" },
                   }}
                 >
@@ -678,7 +678,7 @@ export default function PatientPharmacy() {
 
           {isLoading ? (
             <Box sx={{ py: 8, textAlign: "center" }}>
-              <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#111111] border-t-transparent mb-3" />
+              <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#00DCE5] border-t-transparent mb-3" />
               <Typography sx={{ fontSize: 14, color: "#6b6b6b" }}>Loading orders...</Typography>
             </Box>
           ) : orders.length === 0 ? (

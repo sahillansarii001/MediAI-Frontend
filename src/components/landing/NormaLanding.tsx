@@ -272,7 +272,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
               </Link>
               <Link
                 href="/register"
-                className="min-h-[40px] px-4 inline-flex items-center gap-1.5 rounded-full bg-[#111111] text-white text-[13.5px] font-medium hover:bg-[#262626] transition-colors"
+                className="min-h-[40px] px-4 inline-flex items-center gap-1.5 rounded-full bg-[#00DCE5] text-[#0a0a0a] text-[13.5px] font-medium hover:bg-[#00C4CC] transition-colors"
               >
                 <span>Get Care</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -318,7 +318,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
         {/* 2. Full-bleed Hero */}
         <section id="hero" className="pt-4 pb-16 sm:pb-24 px-4">
           <div className="norma-container">
-            <div className="relative overflow-hidden rounded-[28px] bg-[#111111] text-white px-6 sm:px-12 pt-10 sm:pt-14 pb-10 sm:pb-12 min-h-[540px] sm:min-h-[600px] flex flex-col justify-between border border-white/10">
+            <div className="relative overflow-hidden rounded-[28px] bg-[#00DCE5] text-[#0a0a0a] px-6 sm:px-12 pt-10 sm:pt-14 pb-10 sm:pb-12 min-h-[540px] sm:min-h-[600px] flex flex-col justify-between border border-[#0a0a0a]/12">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
@@ -330,10 +330,10 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
 
               {/* Top Micro-Badges */}
               <div className="relative z-10 flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[12px] font-medium text-white/90">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0a0a0a]/8 border border-[#0a0a0a]/12 text-[12px] font-medium text-[#0a0a0a]">
                   <Activity className="w-3.5 h-3.5" /> 24/7 AI Triage
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[12px] font-medium text-white/90">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0a0a0a]/8 border border-[#0a0a0a]/12 text-[12px] font-medium text-[#0a0a0a]">
                   <ShieldCheck className="w-3.5 h-3.5" /> Verified Doctors Only
                 </span>
               </div>
@@ -341,26 +341,26 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
               {/* Center Split Headline + Right Copy & CTAs */}
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end my-auto py-12">
                 <div className="lg:col-span-7">
-                  <h1 className="text-[40px] sm:text-[56px] lg:text-[64px] font-semibold tracking-[-0.035em] leading-[1.03] text-white">
+                  <h1 className="text-[40px] sm:text-[56px] lg:text-[64px] font-semibold tracking-[-0.035em] leading-[1.03] text-[#0a0a0a]">
                     Cut your wait time.
                     <br />
                     In one scan.
                   </h1>
                 </div>
                 <div className="lg:col-span-5 space-y-5">
-                  <p className="text-[16px] sm:text-[17px] leading-[1.55] text-white/75 max-w-[400px]">
+                  <p className="text-[16px] sm:text-[17px] leading-[1.55] text-[#0a0a0a]/80 max-w-[400px]">
                     A calm clinical workspace. Describe symptoms or scan a prescription — connect with verified doctors and get signed care in minutes.
                   </p>
                   <div className="flex flex-wrap items-center gap-3">
                     <Link
                       href="/register"
-                      className="min-h-[46px] px-6 inline-flex items-center justify-center rounded-full bg-white text-[#0a0a0a] text-[14.5px] font-medium hover:bg-[#ececec] transition-colors"
+                      className="min-h-[46px] px-6 inline-flex items-center justify-center rounded-full bg-[#0a0a0a] text-white text-[14.5px] font-medium hover:bg-[#262626] transition-colors"
                     >
                       Start triage
                     </Link>
                     <Link
                       href="#features"
-                      className="min-h-[46px] px-6 inline-flex items-center justify-center rounded-full bg-white/12 text-white border border-white/15 text-[14.5px] font-medium hover:bg-white/20 transition-colors"
+                      className="min-h-[46px] px-6 inline-flex items-center justify-center rounded-full bg-[#0a0a0a]/10 text-[#0a0a0a] border border-[#0a0a0a]/15 text-[14.5px] font-medium hover:bg-white/20 transition-colors"
                     >
                       What are the features
                     </Link>
@@ -369,11 +369,11 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
               </div>
 
               {/* Bottom Centered Announcement Pill + SOS Quick Trigger */}
-              <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-white/10">
+              <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-[#0a0a0a]/12">
                 <button
                   type="button"
                   onClick={onOpenSos}
-                  className="min-h-[40px] px-4 inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/16 border border-white/15 text-[12.5px] font-medium text-white transition-colors cursor-pointer"
+                  className="min-h-[40px] px-4 inline-flex items-center gap-2 rounded-full bg-[#0a0a0a]/10 hover:bg-[#0a0a0a]/15 border border-[#0a0a0a]/15 text-[12.5px] font-medium text-white transition-colors cursor-pointer"
                 >
                   <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
                   <span>Emergency SOS Ready</span>
@@ -381,9 +381,9 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
 
                 <Link
                   href="/emergency-scan"
-                  className="min-h-[40px] px-4 inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/16 border border-white/15 text-[13px] font-medium text-white transition-colors"
+                  className="min-h-[40px] px-4 inline-flex items-center gap-2 rounded-full bg-[#0a0a0a]/10 hover:bg-[#0a0a0a]/15 border border-[#0a0a0a]/15 text-[13px] font-medium text-white transition-colors"
                 >
-                  <span className="px-2 py-0.5 rounded-full bg-white text-[#0a0a0a] text-[11px] font-semibold">
+                  <span className="px-2 py-0.5 rounded-full bg-[#0a0a0a] text-white text-[11px] font-semibold">
                     New
                   </span>
                   <span>Instant Emergency Face Scan &amp; Rx OCR</span>
@@ -434,7 +434,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                   preview: (
                     <div className="mt-6 rounded-2xl bg-white border border-[rgba(10,10,10,0.08)] p-4 space-y-3 text-left">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-[#111111] text-white text-[12px] font-semibold flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-full bg-[#00DCE5] text-[#0a0a0a] text-[12px] font-semibold flex items-center justify-center">
                           DR
                         </div>
                         <div>
@@ -443,7 +443,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                         </div>
                       </div>
                       <div className="flex gap-2">
-                        <span className="flex-1 py-1.5 rounded-full bg-[#111111] text-white text-[12px] font-medium text-center">
+                        <span className="flex-1 py-1.5 rounded-full bg-[#00DCE5] text-[#0a0a0a] text-[12px] font-medium text-center">
                           Chat
                         </span>
                         <span className="flex-1 py-1.5 rounded-full bg-[#f5f5f5] text-[#0a0a0a] text-[12px] font-medium text-center">
@@ -458,15 +458,15 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                   title: "Signed report & care",
                   desc: "Receive doctor-signed reports, prescriptions, and dose reminders.",
                   preview: (
-                    <div className="mt-6 rounded-2xl bg-[#111111] text-white p-4 space-y-2.5 text-left">
-                      <div className="flex items-center justify-between text-[12px] text-white/70">
+                    <div className="mt-6 rounded-2xl bg-[#00DCE5] text-[#0a0a0a] p-4 space-y-2.5 text-left">
+                      <div className="flex items-center justify-between text-[12px] text-[#0a0a0a]/75">
                         <span>Clinical Report</span>
-                        <span className="px-2 py-0.5 rounded-full bg-white/15 text-white font-medium">Signed</span>
+                        <span className="px-2 py-0.5 rounded-full bg-[#0a0a0a]/10 text-[#0a0a0a] font-medium">Signed</span>
                       </div>
                       <p className="text-[13px] font-medium text-white">
                         Doctor prescription &amp; PDF ready
                       </p>
-                      <p className="text-[12px] text-white/65">Synced to Patient Portal</p>
+                      <p className="text-[12px] text-[#0a0a0a]/70">Synced to Patient Portal</p>
                     </div>
                   ),
                 },
@@ -513,7 +513,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
         {/* 4. Dark Coal Interactive Feature Showcase */}
         <section id="features" className="px-4 py-6">
           <div className="norma-container">
-            <div className="rounded-[28px] bg-[#111111] text-white p-6 sm:p-12 border border-white/10">
+            <div className="rounded-[28px] bg-[#00DCE5] text-[#0a0a0a] p-6 sm:p-12 border border-[#0a0a0a]/12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div className="lg:col-span-6 space-y-6">
                   <h2 className="text-[28px] sm:text-[36px] font-semibold tracking-[-0.025em] leading-tight">
@@ -533,7 +533,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                           className={`min-h-[40px] px-4 inline-flex items-center gap-2 rounded-full text-[13.5px] font-medium transition-all cursor-pointer ${
                             isActive
                               ? "bg-white text-[#0a0a0a]"
-                              : "bg-white/10 text-white/80 hover:bg-white/16 border border-white/10"
+                              : "bg-[#0a0a0a]/8 text-[#0a0a0a]/80 hover:bg-[#0a0a0a]/14 border border-[#0a0a0a]/12"
                           }`}
                         >
                           <Icon className="w-3.5 h-3.5" />
@@ -543,11 +543,11 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                     })}
                   </div>
 
-                  <div key={activeFeature.id} className="pt-4 border-t border-white/12 animate-slide-in">
-                    <h3 className="text-[19px] font-semibold text-white">
+                  <div key={activeFeature.id} className="pt-4 border-t border-[#0a0a0a]/12 animate-slide-in">
+                    <h3 className="text-[19px] font-semibold text-[#0a0a0a]">
                       {activeFeature.headline}
                     </h3>
-                    <p className="mt-2 text-[15px] text-white/70 leading-relaxed">
+                    <p className="mt-2 text-[15px] text-[#0a0a0a]/75 leading-relaxed">
                       {activeFeature.description}
                     </p>
                   </div>
@@ -561,7 +561,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                   >
                     <div className="flex items-center justify-between pb-4 border-b border-[rgba(10,10,10,0.08)]">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center">
+                        <div className="w-9 h-9 rounded-full bg-[#00DCE5] text-[#0a0a0a] flex items-center justify-center">
                           <ActiveFeatureIcon className="w-4 h-4" />
                         </div>
                         <div>
@@ -592,7 +592,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
 
                     <Link
                       href="/register"
-                      className="mt-5 min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#111111] text-white text-[13.5px] font-medium hover:bg-[#262626] transition-colors"
+                      className="mt-5 min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#00DCE5] text-[#0a0a0a] text-[13.5px] font-medium hover:bg-[#00C4CC] transition-colors"
                     >
                       <span>Open {activeFeature.label}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -650,26 +650,26 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                 </Link>
               </div>
 
-              <div className="lg:col-span-4 rounded-2xl bg-[#111111] text-white p-6 flex flex-col justify-between">
+              <div className="lg:col-span-4 rounded-2xl bg-[#00DCE5] text-[#0a0a0a] p-6 flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <span className="text-[13px] font-semibold">Patient Mobile</span>
-                  <Bell className="w-4 h-4 text-white/75" />
+                  <Bell className="w-4 h-4 text-[#0a0a0a]/80" />
                 </div>
                 <div className="my-6 space-y-2.5">
-                  <div className="p-3.5 rounded-xl bg-white/10 border border-white/12">
-                    <p className="text-[12px] text-white/65">Just now</p>
-                    <p className="text-[13.5px] font-medium text-white mt-0.5">
+                  <div className="p-3.5 rounded-xl bg-white border border-[#0a0a0a]/10">
+                    <p className="text-[12px] text-[#0a0a0a]/70">Just now</p>
+                    <p className="text-[13.5px] font-medium text-[#0a0a0a] mt-0.5">
                       Clinical Medical Report signed &amp; delivered
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white/10 border border-white/12">
-                    <p className="text-[12px] text-white/65">Reminder</p>
-                    <p className="text-[13.5px] font-medium text-white mt-0.5">
+                  <div className="p-3.5 rounded-xl bg-white border border-[#0a0a0a]/10">
+                    <p className="text-[12px] text-[#0a0a0a]/70">Reminder</p>
+                    <p className="text-[13.5px] font-medium text-[#0a0a0a] mt-0.5">
                       Evening medication schedule ready
                     </p>
                   </div>
                 </div>
-                <span className="text-[12.5px] text-white/65">Instant push + PDF export</span>
+                <span className="text-[12.5px] text-[#0a0a0a]/70">Instant push + PDF export</span>
               </div>
             </div>
           </div>
@@ -709,7 +709,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                   aria-label={`Show testimonial page ${idx + 1}`}
                   onClick={() => setReviewPage(idx)}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
-                    reviewPage === idx ? "w-8 bg-[#111111]" : "w-2 bg-[#d4d4d4]"
+                    reviewPage === idx ? "w-8 bg-[#00DCE5]" : "w-2 bg-[#d4d4d4]"
                   }`}
                 />
               ))}
@@ -789,7 +789,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                   </div>
                   <div className="h-2.5 w-full rounded-full bg-[#f5f5f5] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#111111] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      className="h-full rounded-full bg-[#00DCE5] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                       style={{ width: `${impact.savedPct}%` }}
                     />
                   </div>
@@ -816,7 +816,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                 <thead>
                   <tr className="border-b border-[rgba(10,10,10,0.08)]">
                     <th className="p-5 text-[13.5px] font-medium text-[#6b6b6b] w-[36%]">Capability</th>
-                    <th className="p-5 text-[14px] font-semibold bg-[#111111] text-white text-center">MediAI</th>
+                    <th className="p-5 text-[14px] font-semibold bg-[#00DCE5] text-[#0a0a0a] text-center">MediAI</th>
                     <th className="p-5 text-[13.5px] font-semibold text-[#0a0a0a] text-center">Walk-in Clinic</th>
                     <th className="p-5 text-[13.5px] font-semibold text-[#0a0a0a] text-center">Generic AI</th>
                     <th className="p-5 text-[13.5px] font-semibold text-[#0a0a0a] text-center">Paper Files</th>
@@ -830,7 +830,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                         <td
                           key={idx}
                           className={`p-4 sm:p-5 text-center text-[13.5px] ${
-                            idx === 0 ? "bg-[#111111] text-white font-medium" : "text-[#6b6b6b]"
+                            idx === 0 ? "bg-[#00DCE5] text-[#0a0a0a] font-medium" : "text-[#6b6b6b]"
                           }`}
                         >
                           {typeof val === "boolean" ? (
@@ -871,7 +871,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                   key={`${selectedCareTier}-${consultMode}`}
                   className="animate-photo-swap w-full max-w-[300px] rounded-2xl bg-white border border-[rgba(10,10,10,0.1)] p-6 shadow-sm text-center space-y-4"
                 >
-                  <div className="w-14 h-14 mx-auto rounded-2xl bg-[#111111] text-white flex items-center justify-center">
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-[#00DCE5] text-[#0a0a0a] flex items-center justify-center">
                     {selectedCareTier === "triage" ? (
                       <Sparkles className="w-6 h-6" />
                     ) : consultMode === "video" ? (
@@ -925,7 +925,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                           : "border-[rgba(10,10,10,0.1)] bg-white hover:bg-[#f5f5f5]/60"
                       }`}
                     >
-                      <span className="absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-[#111111] text-white text-[10.5px] font-semibold">
+                      <span className="absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-[#00DCE5] text-[#0a0a0a] text-[10.5px] font-semibold">
                         Best value
                       </span>
                       <p className="text-[14px] font-semibold text-[#0a0a0a]">Doctor Consult</p>
@@ -944,7 +944,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                             onClick={() => setConsultMode(mode)}
                             className={`min-h-[42px] rounded-full text-[13.5px] font-medium capitalize transition-colors cursor-pointer ${
                               consultMode === mode
-                                ? "bg-[#111111] text-white"
+                                ? "bg-[#00DCE5] text-[#0a0a0a]"
                                 : "bg-[#f5f5f5] text-[#0a0a0a] hover:bg-[#ececec]"
                             }`}
                           >
@@ -976,7 +976,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                   </div>
                   <Link
                     href="/register"
-                    className="min-h-[48px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#111111] text-white text-[15px] font-medium hover:bg-[#262626] transition-colors"
+                    className="min-h-[48px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#00DCE5] text-[#0a0a0a] text-[15px] font-medium hover:bg-[#00C4CC] transition-colors"
                   >
                     <span>Continue to Portal</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1035,18 +1035,18 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
         {/* 11. Closing Dark CTA Banner */}
         <section className="px-4 pb-20">
           <div className="norma-container">
-            <div className="relative overflow-hidden rounded-[28px] bg-[#111111] text-white p-8 sm:p-14 border border-white/10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div className="relative overflow-hidden rounded-[28px] bg-[#00DCE5] text-[#0a0a0a] p-8 sm:p-14 border border-[#0a0a0a]/12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div className="md:col-span-7 space-y-5">
                 <h2 className="text-[30px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.08]">
                   One platform. Built for real-time care.
                 </h2>
-                <p className="text-[15.5px] text-white/70 max-w-[400px]">
+                <p className="text-[15.5px] text-[#0a0a0a]/75 max-w-[400px]">
                   Structured clinical triage, verified physicians, and instant SOS coordination — without the noise.
                 </p>
                 <div className="pt-1">
                   <Link
                     href="/register"
-                    className="min-h-[46px] px-6 inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#0a0a0a] text-[14.5px] font-medium hover:bg-[#ececec] transition-colors"
+                    className="min-h-[46px] px-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#0a0a0a] text-white text-[14.5px] font-medium hover:bg-[#262626] transition-colors"
                   >
                     <span>Get started with MediAI</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1059,7 +1059,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                   <span
                     key={pill}
                     style={{ animationDelay: `${i * 120}ms` }}
-                    className="animate-float-soft px-4 py-2 rounded-full bg-white/10 border border-white/15 text-[13px] font-medium text-white"
+                    className="animate-float-soft px-4 py-2 rounded-full bg-[#0a0a0a]/10 border border-[#0a0a0a]/15 text-[13px] font-medium text-[#0a0a0a]"
                   >
                     {pill}
                   </span>

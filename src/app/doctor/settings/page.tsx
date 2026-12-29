@@ -264,7 +264,7 @@ export default function DoctorSettings() {
                     >
                       {isUploading ? (
                         <span className="flex items-center gap-2">
-                          <span className="h-3.5 w-3.5 rounded-full border-2 border-[#111111] border-t-transparent animate-spin" />
+                          <span className="h-3.5 w-3.5 rounded-full border-2 border-[#00DCE5] border-t-transparent animate-spin" />
                           Uploading...
                         </span>
                       ) : (
@@ -273,7 +273,7 @@ export default function DoctorSettings() {
                     </Button>
                     <Button
                       onClick={() => setIsEditing(true)}
-                      className="bg-[#111111] hover:bg-[#262626] text-white font-medium shadow-sm"
+                      className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-medium shadow-sm"
                     >
                       <Edit3 className="mr-2 h-4 w-4" /> Edit Profile
                     </Button>
@@ -290,7 +290,7 @@ export default function DoctorSettings() {
                     <Button
                       onClick={handleSave}
                       disabled={isLoading}
-                      className="bg-[#111111] hover:bg-[#262626] text-white shadow-sm font-medium"
+                      className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] shadow-sm font-medium"
                     >
                       {isLoading ? "Saving..." : "Save Changes"}
                     </Button>
@@ -344,7 +344,7 @@ export default function DoctorSettings() {
                   onChange={handleChange}
                   disabled={!isEditing}
                   placeholder="Write a brief professional description about your credentials and specialty..."
-                  className="w-full p-3 rounded-md border border-slate-200 text-sm text-slate-900 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-[#111111] disabled:text-slate-600 disabled:cursor-default resize-none h-28"
+                  className="w-full p-3 rounded-md border border-slate-200 text-sm text-slate-900 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-[#00DCE5] disabled:text-slate-600 disabled:cursor-default resize-none h-28"
                 />
               </div>
 
@@ -357,7 +357,7 @@ export default function DoctorSettings() {
                   <Button
                     onClick={handleSave}
                     disabled={isLoading}
-                    className="bg-[#111111] hover:bg-[#262626] px-8 text-white shadow-sm transition-all h-10 font-medium"
+                    className="bg-[#00DCE5] hover:bg-[#00C4CC] px-8 text-white shadow-sm transition-all h-10 font-medium"
                   >
                     {isLoading ? (
                       <span className="flex items-center gap-2">

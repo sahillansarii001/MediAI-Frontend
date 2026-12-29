@@ -177,7 +177,7 @@ export default function SuperAdminDoctorVerification() {
                     </div>
 
                     <div className="flex lg:flex-col justify-center gap-2 lg:border-l border-slate-100 lg:pl-6 min-w-36">
-                      <Button onClick={() => handleVerify(doc._id, 'approved')} className="flex-1 bg-[#111111] hover:bg-[#262626] text-white gap-2 font-semibold shadow-xs">
+                      <Button onClick={() => handleVerify(doc._id, 'approved')} className="flex-1 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] gap-2 font-semibold shadow-xs">
                         <CheckCircle2 className="h-4 w-4" /> Approve
                       </Button>
                       <Button onClick={() => handleVerify(doc._id, 'rejected')} variant="danger" className="flex-1 bg-white text-red-600 border border-red-200 hover:bg-red-50 gap-2 font-semibold">

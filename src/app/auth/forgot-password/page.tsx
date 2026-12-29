@@ -247,7 +247,7 @@ export default function ForgotPasswordPage() {
                   cursor: "pointer",
                   fontSize: 14,
                   fontWeight: 500,
-                  color: "#111111",
+                  color: "#00DCE5",
                   "&:hover": { textDecoration: "underline" },
                 }}
               >

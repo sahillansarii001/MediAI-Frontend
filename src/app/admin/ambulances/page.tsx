@@ -179,7 +179,7 @@ export default function AdminAmbulancesPage() {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">Ambulance Management</h1>
           <p className="text-slate-500 mt-1">Register and manage ambulance fleet — updates in real time.</p>
         </div>
-        <Button onClick={openAdd} className="bg-[#111111] hover:bg-[#262626] flex items-center gap-2">
+        <Button onClick={openAdd} className="bg-[#00DCE5] hover:bg-[#00C4CC] flex items-center gap-2">
           <Plus className="w-4 h-4" /> Add Ambulance
         </Button>
       </div>
@@ -438,7 +438,7 @@ export default function AdminAmbulancesPage() {
             <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>
               Cancel
             </Button>
-            <Button type="submit" className="bg-[#111111] hover:bg-[#262626]" disabled={submitting}>
+            <Button type="submit" className="bg-[#00DCE5] hover:bg-[#00C4CC]" disabled={submitting}>
               {submitting ? "Saving..." : editTarget ? "Update" : "Add Ambulance"}
             </Button>
           </div>

@@ -84,7 +84,7 @@ export default function Footer() {
               />
               <button
                 type="submit"
-                className="min-h-[44px] px-5 rounded-full bg-[#111111] text-white text-[13.5px] font-medium hover:bg-[#262626] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a0a0a]/30"
+                className="min-h-[44px] px-5 rounded-full bg-[#00DCE5] text-[#0a0a0a] text-[13.5px] font-medium hover:bg-[#00C4CC] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a0a0a]/30"
               >
                 Join
               </button>

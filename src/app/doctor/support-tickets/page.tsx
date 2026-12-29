@@ -99,7 +99,7 @@ export default function DoctorSupportTickets() {
         </div>
         <Button
           onClick={() => setShowForm(!showForm)}
-          className={showForm ? "bg-slate-100 text-slate-600 hover:bg-slate-200" : "bg-[#111111] hover:bg-[#262626]"}
+          className={showForm ? "bg-slate-100 text-slate-600 hover:bg-slate-200" : "bg-[#00DCE5] hover:bg-[#00C4CC]"}
         >
           {showForm ? "Cancel" : <><Plus className="h-4 w-4 mr-2" /> Submit Ticket</>}
         </Button>
@@ -170,7 +170,7 @@ export default function DoctorSupportTickets() {
                 />
               </div>
               <div className="pt-2 flex justify-end">
-                <Button type="submit" disabled={isSubmitting} className="bg-[#111111] hover:bg-[#262626]">
+                <Button type="submit" disabled={isSubmitting} className="bg-[#00DCE5] hover:bg-[#00C4CC]">
                   {isSubmitting ? "Submitting..." : <><Send className="h-4 w-4 mr-2" /> Send Request</>}
                 </Button>
               </div>
@@ -182,7 +182,7 @@ export default function DoctorSupportTickets() {
       <div className="space-y-4">
         {isLoading ? (
           <div className="flex justify-center py-12">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#111111] border-t-transparent"></div>
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#00DCE5] border-t-transparent"></div>
           </div>
         ) : tickets.length === 0 ? (
           <div className="text-center py-20 bg-white border border-slate-200 border-dashed rounded-xl shadow-sm">
@@ -246,7 +246,7 @@ export default function DoctorSupportTickets() {
                 {ticket.adminReply && (
                   <div className="mt-5 p-4 bg-[#f5f5f5]/30 rounded-lg border border-blue-100">
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="h-6 w-6 rounded-full bg-[#111111] flex items-center justify-center">
+                      <div className="h-6 w-6 rounded-full bg-[#00DCE5] flex items-center justify-center">
                         <CheckCircle2 className="h-3.5 w-3.5 text-white" />
                       </div>
                       <span className="text-xs font-bold text-[#0a0a0a] uppercase tracking-tighter">Official Response</span>
@@ -309,7 +309,7 @@ export default function DoctorSupportTickets() {
             {selectedTicket.adminReply ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <div className="h-7 w-7 rounded-full bg-[#111111] flex items-center justify-center shadow-sm">
+                  <div className="h-7 w-7 rounded-full bg-[#00DCE5] flex items-center justify-center shadow-sm">
                     <CheckCircle2 className="h-4 w-4 text-white" />
                   </div>
                   <span className="text-xs font-bold text-[#0a0a0a] uppercase tracking-tighter">Official Admin Response</span>
@@ -327,7 +327,7 @@ export default function DoctorSupportTickets() {
             )}
 
             <div className="pt-4 border-t border-slate-100 flex justify-end">
-              <Button onClick={() => setIsModalOpen(false)} className="bg-[#111111] hover:bg-[#262626]">Close Details</Button>
+              <Button onClick={() => setIsModalOpen(false)} className="bg-[#00DCE5] hover:bg-[#00C4CC]">Close Details</Button>
             </div>
           </div>
         )}

@@ -52,7 +52,7 @@ export default function PatientSecurityPage() {
             fontWeight: 500,
             textTransform: "none",
             alignSelf: { xs: "flex-start", sm: "auto" },
-            "&:hover": { borderColor: "#111111", color: "#111111", bgcolor: "#FFFFFF" },
+            "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
           }}
         >
           Back to Profile

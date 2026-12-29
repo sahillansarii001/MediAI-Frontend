@@ -108,7 +108,7 @@ export default function DoctorDashboard() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/doctor/chat">
-              <Button className="bg-white hover:bg-[#f5f5f5] text-[#111111] font-bold px-5 h-11 rounded-xl shadow-lg shadow-black/15 transition-all">
+              <Button className="bg-white hover:bg-[#f5f5f5] text-[#00B8C4] font-bold px-5 h-11 rounded-xl shadow-lg shadow-black/15 transition-all">
                 <Video className="w-4 h-4 mr-2" /> Start Consultation
               </Button>
             </Link>
@@ -251,7 +251,7 @@ export default function DoctorDashboard() {
                       <div className="flex items-center gap-3 self-end sm:self-center">
                         <span className="text-xs font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">{apt.time || "09:00 AM"}</span>
                         <Link href="/doctor/chat">
-                          <Button size="sm" className="bg-[#111111] hover:bg-[#262626] text-white text-xs h-8 px-3 rounded-lg font-medium">
+                          <Button size="sm" className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] text-xs h-8 px-3 rounded-lg font-medium">
                             Consult
                           </Button>
                         </Link>

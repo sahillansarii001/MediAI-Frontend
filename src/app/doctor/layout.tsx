@@ -141,7 +141,7 @@ export default function DoctorLayout({ children }) {
             </span>
             <Button
               size="sm"
-              className="bg-[#111111] hover:bg-[#262626] text-white font-bold text-xs mt-1"
+              className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-bold text-xs mt-1"
               onClick={() => {
                 toast.dismiss(t.id);
                 if (data.requiresPayment || mode === 'chat') {
@@ -337,7 +337,7 @@ export default function DoctorLayout({ children }) {
   }
 
   return (
-    <div className="flex h-screen bg-[#111111] overflow-hidden">
+    <div className="flex h-screen bg-[#00DCE5] overflow-hidden">
       <Sidebar role="doctor" />
       <div className="flex flex-col flex-1 overflow-hidden bg-[#FFFFFF] sm:rounded-l-[28px] shadow-[-12px_0_32px_-14px_rgba(8,20,40,0.4)]">
         <Topbar role="doctor" />
@@ -441,7 +441,7 @@ export default function DoctorLayout({ children }) {
                   </div>
                   <div className="flex gap-3">
                     <Button variant="outline" className="flex-1 h-12 rounded-xl border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900" onClick={() => setIsRescheduling(false)}>Back</Button>
-                    <Button className="flex-1 h-12 rounded-xl bg-[#111111] hover:bg-[#262626] text-white font-bold" onClick={handleReschedule}>Confirm Time</Button>
+                    <Button className="flex-1 h-12 rounded-xl bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-bold" onClick={handleReschedule}>Confirm Time</Button>
                   </div>
                 </div>
               ) : (
@@ -450,7 +450,7 @@ export default function DoctorLayout({ children }) {
                     <Button variant="outline" className="h-12 rounded-xl border-slate-200 bg-white text-slate-700 font-bold hover:bg-slate-50 hover:text-slate-900 transition-all shadow-sm" onClick={() => setIsRescheduling(true)}>
                       Busy / Schedule
                     </Button>
-                    <Button className="h-12 rounded-xl bg-[#111111] hover:bg-[#262626] text-white font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2" onClick={handleAccept}>
+                    <Button className="h-12 rounded-xl bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2" onClick={handleAccept}>
                       Accept & Request Pay
                     </Button>
                   </div>

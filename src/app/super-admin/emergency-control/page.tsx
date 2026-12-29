@@ -186,8 +186,8 @@ export default function EmergencyControlCenter() {
         {[
           { key: 'all', label: 'All', activeClass: 'bg-slate-800 text-white' },
           { key: 'pending', label: 'Pending', activeClass: 'bg-red-600 text-white' },
-          { key: 'assigned', label: 'Assigned', activeClass: 'bg-[#111111] text-white' },
-          { key: 'resolved', label: 'Resolved', activeClass: 'bg-[#111111] text-white' },
+          { key: 'assigned', label: 'Assigned', activeClass: 'bg-[#00DCE5] text-[#0a0a0a]' },
+          { key: 'resolved', label: 'Resolved', activeClass: 'bg-[#00DCE5] text-[#0a0a0a]' },
         ].map(tab => (
           <button
             key={tab.key}
@@ -250,10 +250,10 @@ export default function EmergencyControlCenter() {
               >
                 {/* Card Header */}
                 <div className={`${config.headerBg} px-6 py-4 flex justify-between items-center`}>
-                  <span className="text-xs font-bold uppercase tracking-widest text-white/90 bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm">
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#0a0a0a] bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm">
                     {emergency.status}
                   </span>
-                  <span className="text-xs text-white/80 flex items-center gap-1.5 font-medium">
+                  <span className="text-xs text-[#0a0a0a]/80 flex items-center gap-1.5 font-medium">
                     <Clock className="w-3.5 h-3.5" />
                     {new Date(emergency.createdAt).toLocaleTimeString()}
                   </span>
@@ -334,7 +334,7 @@ export default function EmergencyControlCenter() {
                       ) : (
                         <button
                           onClick={() => handleStatusUpdate(emergency._id, 'assigned')}
-                          className="w-full bg-[#111111] hover:bg-[#262626] text-white py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
+                          className="w-full bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
                         >
                           <Shield className="w-4 h-4" />
                           Force Assign
@@ -364,7 +364,7 @@ export default function EmergencyControlCenter() {
                     <div className="flex gap-2 pt-3 border-t border-slate-100">
                       <button
                         onClick={() => handleStatusUpdate(emergency._id, 'resolved')}
-                        className="flex-1 bg-[#111111] hover:bg-[#262626] text-white py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
+                        className="flex-1 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
                       >
                         <CheckCircle className="w-4 h-4" />
                         Mark Resolved

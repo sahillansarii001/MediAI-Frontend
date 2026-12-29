@@ -437,7 +437,7 @@ return (
             }
           }}
           placeholder="Search records, appointments, or doctors..."
-          className="pl-10 h-10 rounded-full bg-white border-[#E5E5E5] text-sm text-[#0a0a0a] placeholder:text-[#898D94] focus-visible:ring-[#111111]/25 focus-visible:border-[#111111]"
+          className="pl-10 h-10 rounded-full bg-white border-[#E5E5E5] text-sm text-[#0a0a0a] placeholder:text-[#898D94] focus-visible:ring-[#111111]/25 focus-visible:border-[#00DCE5]"
         />
 
         <Fade in={searchFocused} timeout={160} unmountOnExit>
@@ -520,8 +520,8 @@ return (
                           color: active ? "#FFFFFF" : "#6b6b6b",
                           transition: "background-color 140ms ease, border-color 140ms ease, color 140ms ease",
                           "&:hover": {
-                            borderColor: active ? "#0a0a0a" : "#111111",
-                            color: active ? "#FFFFFF" : "#111111",
+                            borderColor: active ? "#0a0a0a" : "#00DCE5",
+                            color: active ? "#FFFFFF" : "#00DCE5",
                           },
                         }}
                       >
@@ -609,8 +609,8 @@ return (
                               height: 34,
                               fontSize: "12px",
                               fontWeight: 600,
-                              bgcolor: isHighlighted ? "#111111" : "#ececec",
-                              color: isHighlighted ? "#FFFFFF" : "#111111",
+                              bgcolor: isHighlighted ? "#00DCE5" : "#ececec",
+                              color: isHighlighted ? "#FFFFFF" : "#00DCE5",
                               transition: "background-color 140ms ease, color 140ms ease",
                             }}
                           >
@@ -626,7 +626,7 @@ return (
                               alignItems: "center",
                               justifyContent: "center",
                               bgcolor: isHighlighted ? "#ececec" : "#F4F7FC",
-                              color: isHighlighted ? "#111111" : "#6b6b6b",
+                              color: isHighlighted ? "#00DCE5" : "#6b6b6b",
                               transition: "background-color 140ms ease, color 140ms ease",
                             }}
                           >
@@ -663,7 +663,7 @@ return (
                           sx={{
                             fontSize: "11px",
                             fontWeight: 500,
-                            color: isHighlighted ? "#111111" : "#898D94",
+                            color: isHighlighted ? "#00DCE5" : "#898D94",
                           }}
                         >
                           {item.category}
@@ -672,7 +672,7 @@ return (
                           size={14}
                           strokeWidth={1.75}
                           style={{
-                            color: isHighlighted ? "#111111" : "#9AA7BD",
+                            color: isHighlighted ? "#00DCE5" : "#9AA7BD",
                             transform: isHighlighted ? "translate(1px, -1px)" : "none",
                             transition: "transform 140ms ease, color 140ms ease",
                           }}
@@ -763,8 +763,8 @@ return (
           onClick={() => setShowNotifications(!showNotifications)}
           className={`relative inline-flex items-center gap-2 h-9 px-3.5 rounded-full border text-xs font-medium transition-all cursor-pointer ${
             showNotifications
-              ? "bg-[#f5f5f5] border-[#111111] text-[#111111]"
-              : "bg-white border-[#E5E5E5] text-[#0a0a0a] hover:border-[#111111]"
+              ? "bg-[#f5f5f5] border-[#00DCE5] text-[#00B8C4]"
+              : "bg-white border-[#E5E5E5] text-[#0a0a0a] hover:border-[#00DCE5]"
           }`}
         >
           <Bell className="h-3.5 w-3.5" />
@@ -772,7 +772,7 @@ return (
             {unreadCount} {unreadCount === 1 ? "Alert" : "Alerts"}
           </span>
           {unreadCount > 0 && (
-            <span className="h-2 w-2 rounded-full bg-[#111111]" />
+            <span className="h-2 w-2 rounded-full bg-[#00DCE5]" />
           )}
         </button>
 
@@ -878,7 +878,7 @@ return (
                         : '🟠 On Break'
                     : (
                       <>
-                        <span className="h-2 w-2 rounded-full bg-[#111111] shrink-0" />
+                        <span className="h-2 w-2 rounded-full bg-[#00DCE5] shrink-0" />
                         <span>Active</span>
                       </>
                     );

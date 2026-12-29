@@ -220,7 +220,7 @@ export default function AdminReports() {
                       variant={currentPage === page ? "default" : "outline"}
                       size="sm"
                       onClick={() => setCurrentPage(page)}
-                      className={`h-8 min-w-8 px-2 ${currentPage === page ? "bg-[#111111] text-white hover:bg-[#262626]" : "text-slate-600"}`}
+                      className={`h-8 min-w-8 px-2 ${currentPage === page ? "bg-[#00DCE5] text-[#0a0a0a] hover:bg-[#00C4CC]" : "text-slate-600"}`}
                     >
                       {page}
                     </Button>

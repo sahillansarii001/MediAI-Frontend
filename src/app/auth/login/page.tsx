@@ -255,7 +255,7 @@ function LoginContent() {
                 sx={{
                   fontSize: 13.5,
                   fontWeight: 500,
-                  color: "#111111",
+                  color: "#00DCE5",
                   textDecoration: "none",
                   "&:hover": { textDecoration: "underline" },
                 }}
@@ -279,7 +279,7 @@ function LoginContent() {
           sx={{
             fontSize: 14,
             fontWeight: 600,
-            color: "#111111",
+            color: "#00DCE5",
             textDecoration: "none",
             "&:hover": { textDecoration: "underline" },
           }}

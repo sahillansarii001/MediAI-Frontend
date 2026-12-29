@@ -75,13 +75,13 @@ export default function RoleSelectionPage() {
               transition:
                 "border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease, background-color 200ms ease",
               "&:hover": {
-                borderColor: "#111111",
+                borderColor: "#00DCE5",
                 bgcolor: "#FFFFFF",
                 boxShadow: "0 10px 24px -14px rgba(40, 85, 255, 0.35)",
                 transform: "translateY(-1px)",
                 "& .role-arrow": {
                   transform: "translateX(3px)",
-                  color: "#111111",
+                  color: "#00DCE5",
                 },
               },
             }}
@@ -92,7 +92,7 @@ export default function RoleSelectionPage() {
                 height: 44,
                 borderRadius: "12px",
                 bgcolor: "#f5f5f5",
-                color: "#111111",
+                color: "#00DCE5",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -147,7 +147,7 @@ export default function RoleSelectionPage() {
           sx={{
             fontSize: 14,
             fontWeight: 600,
-            color: "#111111",
+            color: "#00DCE5",
             textDecoration: "none",
             "&:hover": { textDecoration: "underline" },
           }}

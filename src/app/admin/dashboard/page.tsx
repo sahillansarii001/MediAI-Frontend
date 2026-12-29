@@ -59,7 +59,7 @@ export default function AdminDashboard() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/admin/doctor-verification">
-              <Button className="bg-white hover:bg-[#f5f5f5] text-[#111111] font-bold px-5 h-11 rounded-xl shadow-lg shadow-black/15 transition-all">
+              <Button className="bg-white hover:bg-[#f5f5f5] text-[#00B8C4] font-bold px-5 h-11 rounded-xl shadow-lg shadow-black/15 transition-all">
                 <ShieldCheck className="w-4 h-4 mr-2" /> Verify Physicians
               </Button>
             </Link>

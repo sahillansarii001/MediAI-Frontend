@@ -69,7 +69,7 @@ export default function HealthReports() {
       return { label: status || "Under review", dot: "#F59E0B", text: "#B45309", bg: "#FFFBEB", border: "#FDE68A" };
     }
     if (s === "draft by ai") {
-      return { label: "AI draft", dot: "#111111", text: "#262626", bg: "#f5f5f5", border: "#D4D4D4" };
+      return { label: "AI draft", dot: "#00DCE5", text: "#00C4CC", bg: "#f5f5f5", border: "#D4D4D4" };
     }
     return { label: status || "Draft", dot: "#64748B", text: "#475569", bg: "#F8FAFC", border: "#E2E8F0" };
   }
@@ -249,7 +249,7 @@ export default function HealthReports() {
                 color: "#0a0a0a",
                 "& fieldset": { borderColor: "#E2E8F0" },
                 "&:hover fieldset": { borderColor: "#CBD5E1" },
-                "&.Mui-focused fieldset": { borderColor: "#111111", borderWidth: "1.5px" },
+                "&.Mui-focused fieldset": { borderColor: "#00DCE5", borderWidth: "1.5px" },
                 "&.Mui-focused": { bgcolor: "#FFFFFF" },
               },
             }}
@@ -267,7 +267,7 @@ export default function HealthReports() {
               color: "#0a0a0a",
               "& .MuiOutlinedInput-notchedOutline": { borderColor: "#E2E8F0" },
               "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
-              "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#111111", borderWidth: "1.5px" },
+              "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#00DCE5", borderWidth: "1.5px" },
             }}
           >
             <MenuItem value="all" sx={{ fontSize: 14 }}>All reports</MenuItem>
@@ -281,7 +281,7 @@ export default function HealthReports() {
       <Stack spacing={2}>
         {isLoading ? (
           <Box sx={{ py: 8, textAlign: "center" }}>
-            <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#111111] border-t-transparent mb-3" />
+            <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#00DCE5] border-t-transparent mb-3" />
             <Typography sx={{ fontSize: 14, color: "#6b6b6b" }}>Loading reports...</Typography>
           </Box>
         ) : filteredReports.length === 0 ? (
@@ -356,7 +356,7 @@ export default function HealthReports() {
                           borderRadius: "12px",
                           bgcolor: "#f5f5f5",
                           border: "1px solid #D4D4D4",
-                          color: "#111111",
+                          color: "#00DCE5",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -402,7 +402,7 @@ export default function HealthReports() {
                                 borderRadius: "6px",
                                 bgcolor: "#FFFFFF",
                                 border: "1px solid #E5E5E5",
-                                color: "#111111",
+                                color: "#00DCE5",
                               }}
                             >
                               <Activity size={12} strokeWidth={2} />
@@ -433,8 +433,8 @@ export default function HealthReports() {
                           </Stack>
 
                           <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                            <Stethoscope size={14} strokeWidth={1.75} color="#111111" />
-                            <Typography sx={{ fontSize: 13, fontWeight: 500, color: "#111111" }}>
+                            <Stethoscope size={14} strokeWidth={1.75} color="#00DCE5" />
+                            <Typography sx={{ fontSize: 13, fontWeight: 500, color: "#00DCE5" }}>
                               {report.reportType || "Clinical Note"}
                             </Typography>
                           </Stack>
@@ -471,7 +471,7 @@ export default function HealthReports() {
                           fontSize: 13,
                           fontWeight: 500,
                           textTransform: "none",
-                          "&:hover": { borderColor: "#111111", color: "#111111", bgcolor: "#FFFFFF" },
+                          "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
                         }}
                       >
                         View
@@ -488,12 +488,12 @@ export default function HealthReports() {
                           height: 38,
                           px: 2,
                           borderRadius: "10px",
-                          bgcolor: "#111111",
+                          bgcolor: "#00DCE5",
                           color: "#FFFFFF",
                           fontSize: 13,
                           fontWeight: 500,
                           textTransform: "none",
-                          "&:hover": { bgcolor: "#262626" },
+                          "&:hover": { bgcolor: "#00C4CC" },
                         }}
                       >
                         Download PDF
@@ -534,7 +534,7 @@ export default function HealthReports() {
                     borderRadius: "11px",
                     bgcolor: "#f5f5f5",
                     border: "1px solid #D4D4D4",
-                    color: "#111111",
+                    color: "#00DCE5",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -683,7 +683,7 @@ export default function HealthReports() {
                               borderRadius: "9999px",
                               bgcolor: "#f5f5f5",
                               border: "1px solid #D4D4D4",
-                              color: "#111111",
+                              color: "#00DCE5",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
@@ -726,7 +726,7 @@ export default function HealthReports() {
 
             {selectedReport.prescription && (
               <Box>
-                <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#262626", mb: 0.75 }}>
+                <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#00C4CC", mb: 0.75 }}>
                   Prescribed medicine &amp; instructions
                 </Typography>
                 <Paper
@@ -776,7 +776,7 @@ export default function HealthReports() {
                         fontSize: 12.5,
                         fontWeight: 500,
                         textTransform: "none",
-                        "&:hover": { borderColor: "#111111", color: "#111111", bgcolor: "#FFFFFF" },
+                        "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
                       }}
                     >
                       Attachment {index + 1}
@@ -820,12 +820,12 @@ export default function HealthReports() {
                   height: 38,
                   px: 2.25,
                   borderRadius: "10px",
-                  bgcolor: "#111111",
+                  bgcolor: "#00DCE5",
                   color: "#FFFFFF",
                   fontSize: 13.5,
                   fontWeight: 500,
                   textTransform: "none",
-                  "&:hover": { bgcolor: "#262626" },
+                  "&:hover": { bgcolor: "#00C4CC" },
                 }}
               >
                 Download PDF / Print

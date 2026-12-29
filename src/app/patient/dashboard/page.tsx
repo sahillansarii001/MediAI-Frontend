@@ -214,14 +214,14 @@ export default function PatientDashboard() {
             <button
               type="button"
               onClick={() => setIsManualModalOpen(true)}
-              className="dash-btn inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-white border border-[#E5E5E5] text-xs font-medium text-[#0a0a0a] hover:border-[#111111] hover:text-[#111111] cursor-pointer whitespace-nowrap"
+              className="dash-btn inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-white border border-[#E5E5E5] text-xs font-medium text-[#0a0a0a] hover:border-[#00DCE5] hover:text-[#00B8C4] cursor-pointer whitespace-nowrap"
             >
-              <Plus className="w-3.5 h-3.5 text-[#111111]" />
+              <Plus className="w-3.5 h-3.5 text-[#00B8C4]" />
               Log vitals
             </button>
             <Link
               href="/patient/symptom-checker"
-              className="dash-btn inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#111111] hover:bg-[#262626] text-white text-xs font-medium whitespace-nowrap"
+              className="dash-btn inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] text-xs font-medium whitespace-nowrap"
             >
               <Activity className="w-3.5 h-3.5 text-white" />
               Symptom checker
@@ -281,7 +281,7 @@ export default function PatientDashboard() {
                   width: 6,
                   height: 6,
                   borderRadius: "999px",
-                  bgcolor: latestVitals?.heartRate && (latestVitals.heartRate < 60 || latestVitals.heartRate > 100) ? "#D97706" : "#111111",
+                  bgcolor: latestVitals?.heartRate && (latestVitals.heartRate < 60 || latestVitals.heartRate > 100) ? "#D97706" : "#00DCE5",
                 }}
               />
               <Typography sx={{ fontSize: "12px", color: "#64748B" }}>
@@ -327,7 +327,7 @@ export default function PatientDashboard() {
                   width: 6,
                   height: 6,
                   borderRadius: "999px",
-                  bgcolor: latestVitals?.systolicBP && latestVitals.systolicBP > 125 ? "#D97706" : "#111111",
+                  bgcolor: latestVitals?.systolicBP && latestVitals.systolicBP > 125 ? "#D97706" : "#00DCE5",
                 }}
               />
               <Typography sx={{ fontSize: "12px", color: "#64748B" }}>
@@ -371,7 +371,7 @@ export default function PatientDashboard() {
                   width: 6,
                   height: 6,
                   borderRadius: "999px",
-                  bgcolor: latestVitals?.oxygenLevel && latestVitals.oxygenLevel < 95 ? "#D97706" : "#111111",
+                  bgcolor: latestVitals?.oxygenLevel && latestVitals.oxygenLevel < 95 ? "#D97706" : "#00DCE5",
                 }}
               />
               <Typography sx={{ fontSize: "12px", color: "#64748B" }}>
@@ -408,7 +408,7 @@ export default function PatientDashboard() {
               >
                 {upcomingAppointments.length}
               </Typography>
-              <Typography sx={{ fontSize: "12px", fontWeight: 500, color: "#111111", mt: 1 }}>
+              <Typography sx={{ fontSize: "12px", fontWeight: 500, color: "#00DCE5", mt: 1 }}>
                 {upcomingAppointments.length > 0
                   ? `Next: ${new Date(upcomingAppointments[0].date).toLocaleDateString("en-US", {
                       month: "short",
@@ -456,7 +456,7 @@ export default function PatientDashboard() {
               </Typography>
               <Link
                 href="/patient/appointments"
-                className="text-xs font-medium text-[#111111] hover:underline inline-flex items-center gap-0.5"
+                className="text-xs font-medium text-[#00B8C4] hover:underline inline-flex items-center gap-0.5"
               >
                 View all <ChevronRight className="w-3.5 h-3.5" />
               </Link>
@@ -510,7 +510,7 @@ export default function PatientDashboard() {
                           height: 34,
                           borderRadius: "8px",
                           bgcolor: "#ececec",
-                          color: "#111111",
+                          color: "#00DCE5",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -534,7 +534,7 @@ export default function PatientDashboard() {
                       sx={{
                         fontSize: "12px",
                         fontWeight: 500,
-                        color: "#111111",
+                        color: "#00DCE5",
                         fontVariantNumeric: "tabular-nums",
                         flexShrink: 0,
                       }}
@@ -574,7 +574,7 @@ export default function PatientDashboard() {
               </Typography>
               <Link
                 href="/patient/reports"
-                className="text-xs font-medium text-[#111111] hover:underline inline-flex items-center gap-0.5"
+                className="text-xs font-medium text-[#00B8C4] hover:underline inline-flex items-center gap-0.5"
               >
                 View all <ChevronRight className="w-3.5 h-3.5" />
               </Link>
@@ -600,7 +600,7 @@ export default function PatientDashboard() {
                   <Link
                     key={report._id}
                     href="/patient/reports"
-                    className="dash-row block p-3 rounded-[10px] bg-[#FFFFFF] border border-[#EEF3FA] hover:border-[#111111]"
+                    className="dash-row block p-3 rounded-[10px] bg-[#FFFFFF] border border-[#EEF3FA] hover:border-[#00DCE5]"
                   >
                     <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 1 }}>
                       <Typography sx={{ fontSize: "13.5px", fontWeight: 500, color: "#0a0a0a" }} noWrap>
@@ -647,7 +647,7 @@ export default function PatientDashboard() {
               </Typography>
               <Link
                 href="/patient/reminders"
-                className="text-xs font-medium text-[#111111] hover:underline"
+                className="text-xs font-medium text-[#00B8C4] hover:underline"
               >
                 Manage
               </Link>
@@ -714,7 +714,7 @@ export default function PatientDashboard() {
                         sx={{
                           fontSize: "12px",
                           fontWeight: 600,
-                          color: "#111111",
+                          color: "#00DCE5",
                           fontVariantNumeric: "tabular-nums",
                           flexShrink: 0,
                         }}
@@ -822,7 +822,7 @@ export default function PatientDashboard() {
               </Typography>
               <Link
                 href="/patient/notifications"
-                className="text-xs font-medium text-[#111111] hover:underline"
+                className="text-xs font-medium text-[#00B8C4] hover:underline"
               >
                 View all
               </Link>
@@ -937,7 +937,7 @@ export default function PatientDashboard() {
                       "& fieldset": { borderColor: "#E5E5E5" },
                       "&:hover fieldset": { borderColor: "#94B3E8" },
                       "&.Mui-focused": { bgcolor: "#FFFFFF" },
-                      "&.Mui-focused fieldset": { borderColor: "#111111", borderWidth: "1.5px" },
+                      "&.Mui-focused fieldset": { borderColor: "#00DCE5", borderWidth: "1.5px" },
                     },
                   }}
                 />
@@ -1003,7 +1003,7 @@ export default function PatientDashboard() {
                       "& fieldset": { borderColor: "#E5E5E5" },
                       "&:hover fieldset": { borderColor: "#94B3E8" },
                       "&.Mui-focused": { bgcolor: "#FFFFFF" },
-                      "&.Mui-focused fieldset": { borderColor: "#111111", borderWidth: "1.5px" },
+                      "&.Mui-focused fieldset": { borderColor: "#00DCE5", borderWidth: "1.5px" },
                     },
                   }}
                 />
@@ -1027,7 +1027,7 @@ export default function PatientDashboard() {
                 textTransform: "none",
                 color: "#0a0a0a",
                 borderColor: "#E5E5E5",
-                "&:hover": { borderColor: "#111111", bgcolor: "#FFFFFF" },
+                "&:hover": { borderColor: "#00DCE5", bgcolor: "#FFFFFF" },
               }}
             >
               Cancel
@@ -1044,8 +1044,8 @@ export default function PatientDashboard() {
                 fontSize: "13px",
                 fontWeight: 500,
                 textTransform: "none",
-                bgcolor: "#111111",
-                "&:hover": { bgcolor: "#262626" },
+                bgcolor: "#00DCE5",
+                "&:hover": { bgcolor: "#00C4CC" },
               }}
             >
               {isSubmittingManual ? "Saving..." : "Save vitals"}

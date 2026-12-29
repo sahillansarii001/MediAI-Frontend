@@ -157,7 +157,7 @@ export default function AIDiagnosisAssistant() {
               </div>
 
               <Button
-                className="w-full gap-2 bg-[#111111] hover:bg-[#262626] text-white"
+                className="w-full gap-2 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a]"
                 onClick={handleAnalyze}
                 disabled={isAnalyzing}
               >
@@ -258,8 +258,8 @@ export default function AIDiagnosisAssistant() {
                               size="sm"
                               onClick={() => setSelectedIndex(index)}
                               className={isSelected
-                                ? "bg-[#262626] hover:bg-[#262626] text-white"
-                                : "bg-[#111111] hover:bg-[#262626] text-white"}
+                                ? "bg-[#262626] hover:bg-[#00C4CC] text-white"
+                                : "bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a]"}
                             >
                               {isSelected ? "Selected as Primary Diagnosis" : "Select as Primary Diagnosis"}
                             </Button>
@@ -289,7 +289,7 @@ export default function AIDiagnosisAssistant() {
                   ></textarea>
                   <div className="mt-4 flex justify-end">
                     <Button
-                      className="gap-2 bg-[#111111] hover:bg-[#262626] text-white"
+                      className="gap-2 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a]"
                       onClick={handleCopyToClinicalNotes}
                     >
                       {copied ? <Check className="h-4 w-4" /> : <FileText className="h-4 w-4" />}

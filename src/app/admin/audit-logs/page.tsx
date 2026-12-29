@@ -294,7 +294,7 @@ export default function AdminAuditLogs() {
           <Button variant="outline" onClick={handleRefresh} disabled={isRefreshing} className="h-9 w-9 p-0 border-slate-200">
             <RefreshCw className={`h-4 w-4 text-slate-600 ${isRefreshing ? "animate-spin" : ""}`} />
           </Button>
-          <Button onClick={() => setIsExportOpen(true)} className="h-9 gap-2 bg-[#111111] hover:bg-[#262626] text-white">
+          <Button onClick={() => setIsExportOpen(true)} className="h-9 gap-2 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a]">
             <Download className="h-4 w-4" /> Export Logs
           </Button>
         </div>
@@ -504,7 +504,7 @@ export default function AdminAuditLogs() {
                 <ChevronLeft className="h-4 w-4 text-slate-500 mr-1" /> Previous
               </Button>
               <div className="flex items-center gap-1 hidden sm:flex">
-                <Button variant="default" size="sm" className="h-8 min-w-[2rem] px-2 bg-[#111111] hover:bg-[#262626] text-white shadow-none">
+                <Button variant="default" size="sm" className="h-8 min-w-[2rem] px-2 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] shadow-none">
                   {currentPage}
                 </Button>
               </div>
@@ -682,7 +682,7 @@ export default function AdminAuditLogs() {
 
           <div className="pt-4 flex justify-end gap-3 border-t border-slate-100">
             <Button variant="outline" onClick={() => setIsExportOpen(false)} className="border-slate-200">Cancel</Button>
-            <Button onClick={handleExport} className="bg-[#111111] hover:bg-[#262626] text-white gap-2 shadow-sm">
+            <Button onClick={handleExport} className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] gap-2 shadow-sm">
               <Download className="h-4 w-4" /> Export {exportFormat}
             </Button>
           </div>

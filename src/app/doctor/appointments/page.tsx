@@ -184,7 +184,7 @@ export default function DoctorAppointments() {
                         <Button 
                           onClick={() => handleStatusChange(apt._id, 'approved_pending_payment')} 
                           size="sm" 
-                          className="bg-[#111111] hover:bg-[#262626] text-white font-medium shadow-sm"
+                          className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-medium shadow-sm"
                         >
                           Approve
                         </Button>
@@ -205,7 +205,7 @@ export default function DoctorAppointments() {
                         <Button
                           onClick={() => handleStatusChange(apt._id, 'completed')}
                           size="sm"
-                          className="bg-[#111111] hover:bg-[#262626] text-white"
+                          className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a]"
                         >
                           Complete
                         </Button>
@@ -290,7 +290,7 @@ export default function DoctorAppointments() {
           </div>
           <div className="flex justify-end gap-2 pt-4 border-t">
             <Button type="button" variant="outline" onClick={() => setIsRescheduleModalOpen(false)}>Cancel</Button>
-            <Button type="submit" className="bg-[#111111] hover:bg-[#262626] text-white">Update & Notify Patient</Button>
+            <Button type="submit" className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a]">Update & Notify Patient</Button>
           </div>
         </form>
       </Modal>

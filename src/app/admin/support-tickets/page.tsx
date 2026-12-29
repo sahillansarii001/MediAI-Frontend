@@ -218,7 +218,7 @@ export default function AdminSupportTickets() {
               {isLoading ? (
                 <TableRow>
                   <TableCell colSpan={6} className="text-center py-12">
-                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#111111] border-t-transparent mx-auto"></div>
+                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#00DCE5] border-t-transparent mx-auto"></div>
                     <p className="mt-2 text-sm text-slate-500">Loading support tickets...</p>
                   </TableCell>
                 </TableRow>
@@ -238,7 +238,7 @@ export default function AdminSupportTickets() {
                       <div className="flex items-center gap-2">
                         <div className={cn(
                           "h-8 w-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white uppercase",
-                          ticket.role === 'doctor' ? "bg-[#111111]" : "bg-[#111111]"
+                          ticket.role === 'doctor' ? "bg-[#00DCE5]" : "bg-[#00DCE5]"
                         )}>
                           {ticket.role.charAt(0)}
                         </div>
@@ -337,7 +337,7 @@ export default function AdminSupportTickets() {
 
             <div className="pt-4 border-t border-slate-100 flex justify-end gap-3">
               <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>Cancel</Button>
-              <Button type="submit" className="bg-[#111111] hover:bg-[#262626] gap-2">
+              <Button type="submit" className="bg-[#00DCE5] hover:bg-[#00C4CC] gap-2">
                 <Send className="h-4 w-4" /> Save Changes & Update
               </Button>
             </div>

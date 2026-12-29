@@ -141,7 +141,7 @@ export default function PatientLayout({ children }) {
             <span className="text-xs">{formatDoctorName(data.doctorName)} scheduled call around {data.timeStr}.</span>
             <Button
               size="sm"
-              className="bg-[#111111] hover:bg-[#262626] text-white font-bold text-xs mt-1"
+              className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-bold text-xs mt-1"
               onClick={() => {
                 toast.dismiss(t.id);
                 router.push(`/patient/video-call?chatId=${data.chatId}&isVideo=true`);
@@ -326,7 +326,7 @@ export default function PatientLayout({ children }) {
   };
 
   return (
-    <div className="flex h-screen bg-[#111111] overflow-hidden">
+    <div className="flex h-screen bg-[#00DCE5] overflow-hidden">
       <Sidebar role="patient" />
       <div className="flex flex-col flex-1 overflow-hidden bg-[#FFFFFF] sm:rounded-l-[28px] shadow-[-12px_0_32px_-14px_rgba(8,20,40,0.4)]">
         <Topbar role="patient" />
@@ -392,7 +392,7 @@ export default function PatientLayout({ children }) {
                     Decline
                   </Button>
                   <Button
-                    className="h-14 rounded-xl bg-[#111111] hover:bg-[#262626] text-white font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2"
+                    className="h-14 rounded-xl bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2"
                     onClick={handleAcceptDoctorRequest}
                   >
                     Accept Consultation
@@ -462,7 +462,7 @@ export default function PatientLayout({ children }) {
                   Dismiss
                 </Button>
                 <Button
-                  className="h-14 rounded-xl bg-[#111111] hover:bg-[#262626] text-white font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2"
+                  className="h-14 rounded-xl bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2"
                   onClick={() => {
                     notifTimers.current.forEach((t) => clearTimeout(t));
                     notifTimers.current = [];

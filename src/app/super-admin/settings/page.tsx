@@ -12,7 +12,7 @@ const Toggle = ({ enabled, onChange }) => (
     <button
       type="button"
       onClick={() => onChange(!enabled)}
-      className={`relative shrink-0 flex items-center rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 ${enabled ? 'bg-[#111111]' : 'bg-slate-200'}`}
+      className={`relative shrink-0 flex items-center rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 ${enabled ? 'bg-[#00DCE5]' : 'bg-slate-200'}`}
       style={{
         width: '52px',
         height: '28px',
@@ -133,7 +133,7 @@ export default function SuperAdminSettings() {
         <Button
           onClick={handleSave}
           disabled={isSaving}
-          className="bg-[#111111] hover:bg-[#262626] rounded-lg text-sm font-medium shadow-md hover:shadow-lg transition-all text-white w-auto shrink-0"
+          className="bg-[#00DCE5] hover:bg-[#00C4CC] rounded-lg text-sm font-medium shadow-md hover:shadow-lg transition-all text-white w-auto shrink-0"
           style={{ padding: '10px 20px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
         >
           <Save className="h-4 w-4 shrink-0" />
@@ -346,7 +346,7 @@ export default function SuperAdminSettings() {
         <Button
           onClick={handleSave}
           disabled={isSaving}
-          className="bg-[#111111] hover:bg-[#262626] rounded-xl text-base font-medium shadow-md hover:shadow-lg transition-all text-white w-auto shrink-0"
+          className="bg-[#00DCE5] hover:bg-[#00C4CC] rounded-xl text-base font-medium shadow-md hover:shadow-lg transition-all text-white w-auto shrink-0"
           style={{ padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
         >
           <Save className="h-5 w-5 shrink-0" />

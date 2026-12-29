@@ -523,7 +523,7 @@ export default function DoctorChat() {
     return (
       <div className="space-y-6 max-w-5xl mx-auto p-4 sm:p-6 animate-in fade-in duration-300">
         {/* Header Section */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#111111] text-white p-6 sm:p-8 rounded-2xl shadow-lg relative overflow-hidden">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#00DCE5] text-[#0a0a0a] p-6 sm:p-8 rounded-2xl shadow-lg relative overflow-hidden">
           <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
           <div className="space-y-2">
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Your Consultations</h1>
@@ -546,7 +546,7 @@ export default function DoctorChat() {
               key={tab}
               onClick={() => setFilterStatus(tab)}
               className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-all capitalize ${filterStatus === tab
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#00DCE5] text-[#0a0a0a] shadow-sm"
                   : "text-slate-600 hover:bg-slate-100"
                 }`}
             >
@@ -573,7 +573,7 @@ export default function DoctorChat() {
               {filterStatus === "all" && (
                 <Button
                   onClick={() => router.push('/patient/doctor-recommendation')}
-                  className="bg-[#111111] hover:bg-[#262626] font-bold px-6 rounded-xl"
+                  className="bg-[#00DCE5] hover:bg-[#00C4CC] font-bold px-6 rounded-xl"
                 >
                   Find a Doctor
                 </Button>
@@ -719,7 +719,7 @@ export default function DoctorChat() {
                             <Button
                               size="sm"
                               onClick={() => router.push(`/patient/chat?doctorId=${c.doctor?._id || c.doctor}`)}
-                              className="bg-[#111111] hover:bg-[#262626] text-white font-bold text-xs px-4 py-2 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center min-w-32.5 shrink-0"
+                              className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-bold text-xs px-4 py-2 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center min-w-32.5 shrink-0"
                             >
                               Consult Again
                             </Button>
@@ -737,7 +737,7 @@ export default function DoctorChat() {
                         ) : (
                           <Button
                             onClick={() => router.push(`/patient/chat?doctorId=${c.doctor?._id || c.doctor}&resume=true`)}
-                            className="bg-[#111111] hover:bg-[#262626] font-bold text-white text-xs shadow-md shadow-blue-100/50 px-5 py-2 rounded-xl transition-all duration-200 h-9 flex items-center justify-center min-w-37.5 shrink-0"
+                            className="bg-[#00DCE5] hover:bg-[#00C4CC] font-bold text-white text-xs shadow-md shadow-blue-100/50 px-5 py-2 rounded-xl transition-all duration-200 h-9 flex items-center justify-center min-w-37.5 shrink-0"
                           >
                             <MessageSquare className="h-3.5 w-3.5 mr-1" /> Resume Chat
                           </Button>
@@ -755,7 +755,7 @@ export default function DoctorChat() {
         {isHistoryModalOpen && selectedHistoryChat && (
           <div className="fixed inset-0 z-100 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col max-h-[80vh]">
-              <div className="bg-[#111111] p-5 text-white flex justify-between items-center shrink-0">
+              <div className="bg-[#00DCE5] p-5 text-white flex justify-between items-center shrink-0">
                 <div>
                   <h3 className="text-lg font-bold">Past Consultation</h3>
                   <p className="text-blue-100 text-xs mt-0.5">
@@ -793,7 +793,7 @@ export default function DoctorChat() {
                             <div
                               className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm relative ${isDoctor
                                   ? 'bg-white text-slate-800 border border-slate-100 rounded-tl-none'
-                                  : 'bg-[#111111] text-white rounded-tr-none'
+                                  : 'bg-[#00DCE5] text-[#0a0a0a] rounded-tr-none'
                                 }`}
                             >
                               <div>{m.content}</div>
@@ -911,7 +911,7 @@ export default function DoctorChat() {
             </div>
           </div>
           <p className="text-sm text-slate-500">Please try again later or book a scheduled appointment.</p>
-          <Button className="w-full bg-[#111111] hover:bg-[#262626]" onClick={() => router.push('/patient/appointments')}>View Appointments</Button>
+          <Button className="w-full bg-[#00DCE5] hover:bg-[#00C4CC]" onClick={() => router.push('/patient/appointments')}>View Appointments</Button>
         </Card>
       </div>
     )
@@ -1051,7 +1051,7 @@ export default function DoctorChat() {
           </div>
           <div className="space-y-3">
             <Button
-              className="w-full bg-[#111111] hover:bg-[#262626] text-white font-semibold"
+              className="w-full bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-semibold"
               onClick={handlePayForChat}
               disabled={isPaying}
             >
@@ -1261,7 +1261,7 @@ export default function DoctorChat() {
       {isHistoryModalOpen && selectedHistoryChat && (
         <div className="fixed inset-0 z-100 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col max-h-[80vh]">
-            <div className="bg-[#111111] p-5 text-white flex justify-between items-center shrink-0">
+            <div className="bg-[#00DCE5] p-5 text-white flex justify-between items-center shrink-0">
               <div>
                 <h3 className="text-lg font-bold">Past Consultation</h3>
                 <p className="text-blue-100 text-xs mt-0.5">
@@ -1297,7 +1297,7 @@ export default function DoctorChat() {
                           <div
                             className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm relative ${isDoctor
                                 ? 'bg-white text-slate-800 border border-slate-100 rounded-tl-none'
-                                : 'bg-[#111111] text-white rounded-tr-none'
+                                : 'bg-[#00DCE5] text-[#0a0a0a] rounded-tr-none'
                               }`}
                           >
                             <div>{m.content}</div>

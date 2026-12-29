@@ -313,7 +313,7 @@ export default function SymptomChecker() {
                 initial={prefersReducedMotion ? false : { opacity: 0, x: 26 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.42, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ececec] border border-[#D4D4D4] text-[#111111] text-[11.5px] font-medium mb-3"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ececec] border border-[#D4D4D4] text-[#00B8C4] text-[11.5px] font-medium mb-3"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 MediAI Clinical Assistant
@@ -346,10 +346,10 @@ export default function SymptomChecker() {
                     transition={{ duration: 0.42, delay: 0.28 + idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
                     onClick={() => handleSendMessage(opt, null)}
                     disabled={isTyping}
-                    className="group flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white border border-[#E5E5E5] text-left text-[13px] font-medium text-[#0a0a0a] shadow-[0_2px_8px_rgba(11,29,58,0.03)] hover:border-[#111111] hover:bg-[#f5f5f5] hover:text-[#111111] hover:-translate-y-0.5 transition-all duration-150 cursor-pointer disabled:opacity-50"
+                    className="group flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white border border-[#E5E5E5] text-left text-[13px] font-medium text-[#0a0a0a] shadow-[0_2px_8px_rgba(11,29,58,0.03)] hover:border-[#00DCE5] hover:bg-[#f5f5f5] hover:text-[#00B8C4] hover:-translate-y-0.5 transition-all duration-150 cursor-pointer disabled:opacity-50"
                   >
                     <span className="leading-snug">{opt}</span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:text-[#111111] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:text-[#00B8C4] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </motion.button>
                 ))}
               </div>
@@ -376,7 +376,7 @@ export default function SymptomChecker() {
                   textTransform: "none",
                   color: "#0a0a0a",
                   borderColor: "#E5E5E5",
-                  "&:hover": { borderColor: "#111111", color: "#111111", bgcolor: "#FFFFFF" },
+                  "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
                 }}
               >
                 History
@@ -395,8 +395,8 @@ export default function SymptomChecker() {
                   fontSize: "12.5px",
                   fontWeight: 500,
                   textTransform: "none",
-                  bgcolor: "#111111",
-                  "&:hover": { bgcolor: "#262626" },
+                  bgcolor: "#00DCE5",
+                  "&:hover": { bgcolor: "#00C4CC" },
                 }}
               >
                 New chat
@@ -408,13 +408,13 @@ export default function SymptomChecker() {
         {showChoiceButtons && (
           <div className="flex gap-2 mt-3 px-4 animate-in slide-in-from-bottom-2 duration-300 flex-wrap">
             <Button
-              className="flex-1 h-12 bg-[#111111] hover:bg-[#262626] text-white font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
+              className="flex-1 h-12 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
               onClick={() => handleConsultDoctor("Find Doctors")}
             >
               <Stethoscope className="h-5 w-5" /> Find Doctors
             </Button>
             <Button
-              className="flex-1 h-12 bg-[#111111] hover:bg-[#262626] text-white font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
+              className="flex-1 h-12 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
               onClick={() => handleConsultDoctor("Book Appointment")}
             >
               <Calendar className="h-5 w-5" /> Book Appointment
@@ -564,7 +564,7 @@ export default function SymptomChecker() {
                       <Button asChild variant="outline" className="flex-1 h-9 text-xs border-[rgba(10,10,10,0.12)] text-[#0a0a0a] hover:bg-[#f5f5f5] hover:text-blue-800">
                         <Link href={`/patient/doctor-recommendation?doctorId=${doctor._id}`}>View Profile</Link>
                       </Button>
-                      <Button asChild className="flex-1 h-9 text-xs bg-[#111111] hover:bg-[#262626] text-white shadow-sm">
+                      <Button asChild className="flex-1 h-9 text-xs bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] shadow-sm">
                         <Link href={`/patient/chat?doctorId=${doctor._id}`}>Message</Link>
                       </Button>
                     </div>

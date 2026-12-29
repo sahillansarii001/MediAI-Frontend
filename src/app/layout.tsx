@@ -37,7 +37,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#0a0a0a",
+  themeColor: "#00DCE5",
 };
 
 export const metadata: Metadata = {
@@ -58,7 +58,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased selection:bg-[#ececec] selection:text-[#0a0a0a]`}
+      className={`${manrope.variable} ${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased selection:bg-[#00DCE5]/25 selection:text-[#0a0a0a]`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#0a0a0a] font-sans">
         <AuthProvider>

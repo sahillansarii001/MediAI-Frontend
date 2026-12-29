@@ -219,7 +219,7 @@ export default function DoctorReports() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#111111] border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#00DCE5] border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Loading reports archive...</p>
       </div>
     )
@@ -407,7 +407,7 @@ export default function DoctorReports() {
             {(selectedReport.status !== 'Approved' && selectedReport.status !== 'Sent to Patient') ? (
               <div className="pt-4 flex justify-end gap-3 border-t border-slate-100">
                 <Button variant="outline" onClick={() => handleSaveEdits()}>Save Draft</Button>
-                <Button className="bg-[#111111] hover:bg-[#262626]" onClick={() => handleApproveReport()}>
+                <Button className="bg-[#00DCE5] hover:bg-[#00C4CC]" onClick={() => handleApproveReport()}>
                   <CheckCircle2 className="h-4 w-4 mr-2" /> Approve & Send to Patient
                 </Button>
               </div>

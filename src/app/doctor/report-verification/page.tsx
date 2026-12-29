@@ -141,7 +141,7 @@ export default function ReportVerification() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#111111] border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#00DCE5] border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Loading pending verifications...</p>
       </div>
     )
@@ -170,11 +170,11 @@ export default function ReportVerification() {
                 key={report._id}
                 onClick={() => handleSelectReport(report)}
                 className={`group p-4 rounded-xl cursor-pointer transition-all border-2 relative overflow-hidden ${selectedReport?._id === report._id
-                    ? 'bg-white border-[#111111] shadow-md'
+                    ? 'bg-white border-[#00DCE5] shadow-md'
                     : 'bg-slate-50 border-slate-200 hover:border-slate-300'
                   }`}
               >
-                {selectedReport?._id === report._id && <div className="absolute top-0 left-0 w-1 h-full bg-[#111111]"></div>}
+                {selectedReport?._id === report._id && <div className="absolute top-0 left-0 w-1 h-full bg-[#00DCE5]"></div>}
 
                 <button
                   onClick={(e) => handleDeleteReport(report._id, e)}
@@ -302,7 +302,7 @@ export default function ReportVerification() {
                 <Button
                   disabled={isSubmitting}
                   onClick={() => handleAction('approve')}
-                  className="bg-[#111111] hover:bg-[#262626] gap-2 px-8 flex-1 sm:flex-none text-white"
+                  className="bg-[#00DCE5] hover:bg-[#00C4CC] gap-2 px-8 flex-1 sm:flex-none text-white"
                 >
                   <CheckCircle2 className="h-4 w-4" /> {isSubmitting ? "Processing..." : "Approve & Send"}
                 </Button>

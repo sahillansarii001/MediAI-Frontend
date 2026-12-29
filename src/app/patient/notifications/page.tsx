@@ -104,15 +104,15 @@ export default function NotificationsPage() {
       return { icon: <CalendarCheck size={18} strokeWidth={1.75} />, color: "#B45309", bg: "#FFFBEB", border: "#FDE68A" }
     }
     if (type === "appointment_confirm" || type.includes("appointment")) {
-      return { icon: <CheckCircle size={18} strokeWidth={1.75} />, color: "#111111", bg: "#f5f5f5", border: "#D4D4D4" }
+      return { icon: <CheckCircle size={18} strokeWidth={1.75} />, color: "#00DCE5", bg: "#f5f5f5", border: "#D4D4D4" }
     }
     if (title.includes("payment") || type.includes("payment")) {
       return { icon: <CreditCard size={18} strokeWidth={1.75} />, color: "#047857", bg: "#ECFDF5", border: "#A7F3D0" }
     }
     if (title.includes("report") || type.includes("report")) {
-      return { icon: <FileText size={18} strokeWidth={1.75} />, color: "#111111", bg: "#f5f5f5", border: "#D4D4D4" }
+      return { icon: <FileText size={18} strokeWidth={1.75} />, color: "#00DCE5", bg: "#f5f5f5", border: "#D4D4D4" }
     }
-    return { icon: <Bell size={18} strokeWidth={1.75} />, color: "#111111", bg: "#f5f5f5", border: "#D4D4D4" }
+    return { icon: <Bell size={18} strokeWidth={1.75} />, color: "#00DCE5", bg: "#f5f5f5", border: "#D4D4D4" }
   }
 
   return (
@@ -159,7 +159,7 @@ export default function NotificationsPage() {
               fontWeight: 500,
               textTransform: "none",
               alignSelf: { xs: "flex-start", sm: "auto" },
-              "&:hover": { borderColor: "#111111", color: "#111111", bgcolor: "#FFFFFF" },
+              "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
             }}
           >
             Mark all as read
@@ -214,7 +214,7 @@ export default function NotificationsPage() {
                   ml: 0.75,
                   fontSize: 12,
                   fontWeight: 500,
-                  color: isSelected ? "#111111" : "#898D94",
+                  color: isSelected ? "#00DCE5" : "#898D94",
                   fontVariantNumeric: "tabular-nums",
                 }}
               >
@@ -228,7 +228,7 @@ export default function NotificationsPage() {
       {/* Notifications Feed */}
       {isLoading ? (
         <Box sx={{ py: 8, textAlign: "center" }}>
-          <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#111111] border-t-transparent mb-3" />
+          <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#00DCE5] border-t-transparent mb-3" />
           <Typography sx={{ fontSize: 14, color: "#6b6b6b" }}>Loading notifications...</Typography>
         </Box>
       ) : filteredNotifications.length > 0 ? (
@@ -292,7 +292,7 @@ export default function NotificationsPage() {
                                 width: 7,
                                 height: 7,
                                 borderRadius: "9999px",
-                                bgcolor: "#111111",
+                                bgcolor: "#00DCE5",
                                 flexShrink: 0,
                               }}
                             />
@@ -320,7 +320,7 @@ export default function NotificationsPage() {
                           {notif.type?.includes("appointment") && (
                             <Link
                               href="/patient/appointments"
-                              className="inline-flex items-center gap-1 text-xs font-medium text-[#111111] hover:underline"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[#00B8C4] hover:underline"
                             >
                               View appointments
                               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -340,9 +340,9 @@ export default function NotificationsPage() {
                                 width: 32,
                                 height: 32,
                                 borderRadius: "8px",
-                                color: "#111111",
+                                color: "#00DCE5",
                                 bgcolor: "#f5f5f5",
-                                "&:hover": { bgcolor: "#111111", color: "#FFFFFF" },
+                                "&:hover": { bgcolor: "#00DCE5", color: "#FFFFFF" },
                               }}
                             >
                               <Check size={15} strokeWidth={2} />
