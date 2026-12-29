@@ -192,6 +192,9 @@ export default function PatientDashboard() {
           sx={{ alignItems: { lg: "center" }, justifyContent: "space-between" }}
         >
           <Box>
+            <Typography sx={{ fontSize: "13px", fontWeight: 600, color: "#2855FF", mb: 0.4 }}>
+              Welcome back, {String(patientDisplayName || "Patient")}
+            </Typography>
             <Typography
               component="h1"
               sx={{
@@ -206,7 +209,7 @@ export default function PatientDashboard() {
               Health overview
             </Typography>
             <Typography sx={{ fontSize: "13.5px", color: "#6b6b6b", mt: 0.5 }}>
-              {String(patientDisplayName || "Patient")} — vitals, consultations, medicine schedule, and clinical reports
+              Your vitals, consultations, medicine schedule, and clinical reports
             </Typography>
           </Box>
 
@@ -221,7 +224,7 @@ export default function PatientDashboard() {
             </button>
             <Link
               href="/patient/symptom-checker"
-              className="dash-btn inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] text-xs font-medium whitespace-nowrap"
+              className="dash-btn inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#2855FF] hover:bg-[#1E44D9] text-white text-xs font-medium whitespace-nowrap"
             >
               <Activity className="w-3.5 h-3.5 text-white" />
               Symptom checker
