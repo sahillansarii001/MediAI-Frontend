@@ -68,6 +68,37 @@ export default function FaceScanner({
     setIsCameraActive(false);
   };
 
+  const downscaleImageFile = (file: File, maxDim = 400): Promise<File> =>
+    new Promise((resolve) => {
+      const img = new window.Image();
+      const objectUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const width = Math.max(1, Math.round(img.width * scale));
+        const height = Math.max(1, Math.round(img.height * scale));
+        const offscreen = document.createElement("canvas");
+        offscreen.width = width;
+        offscreen.height = height;
+        const ctx = offscreen.getContext("2d");
+        if (!ctx) return resolve(file);
+        ctx.drawImage(img, 0, 0, width, height);
+        offscreen.toBlob(
+          (blob) => {
+            if (!blob) return resolve(file);
+            resolve(new File([blob], "scan.jpg", { type: "image/jpeg" }));
+          },
+          "image/jpeg",
+          0.85,
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        resolve(file);
+      };
+      img.src = objectUrl;
+    });
+
   const capturePhoto = () => {
     if (videoRef.current && canvasRef.current) {
       setIsScanning(true);
@@ -78,33 +109,39 @@ export default function FaceScanner({
           setIsScanning(false);
           return;
         }
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
+        const scale = Math.min(1, 400 / Math.max(video.videoWidth || 400, video.videoHeight || 400));
+        canvas.width = Math.max(1, Math.round((video.videoWidth || 400) * scale));
+        canvas.height = Math.max(1, Math.round((video.videoHeight || 400) * scale));
         const context = canvas.getContext("2d");
         context?.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-        canvas.toBlob((blob) => {
-          if (!blob) {
-            toast.error("Failed to capture image. Please try again.");
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              toast.error("Failed to capture image. Please try again.");
+              setIsScanning(false);
+              return;
+            }
+            const file = new File([blob], "capture.jpg", { type: "image/jpeg" });
+            setCapturedImage(URL.createObjectURL(blob));
+            stopCamera();
             setIsScanning(false);
-            return;
-          }
-          const file = new File([blob], "capture.jpg", { type: "image/jpeg" });
-          setCapturedImage(URL.createObjectURL(blob));
-          stopCamera();
-          setIsScanning(false);
-          onCapture?.(file);
-        }, "image/jpeg");
-      }, 900);
+            onCapture?.(file);
+          },
+          "image/jpeg",
+          0.85,
+        );
+      }, 200);
     }
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       setCapturedImage(URL.createObjectURL(file));
       stopCamera();
-      onUpload?.(file);
+      const optimizedFile = await downscaleImageFile(file, 400);
+      onUpload?.(optimizedFile);
     }
   };
 
