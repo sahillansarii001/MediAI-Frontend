@@ -243,7 +243,7 @@ export default function DoctorAppointments() {
             </CardContent>
           </Card>
 
-          <Card className="bg-linear-to-br from-[#111111] to-[#111111] text-white border-transparent shadow-md">
+          <Card className="bg-linear-to-br from-[#14B8A6] to-[#14B8A6] text-white border-transparent shadow-md">
             <CardContent className="p-6">
               <div className="flex items-center gap-3 mb-4">
                 <AlertCircle className="h-5 w-5 text-blue-200" />

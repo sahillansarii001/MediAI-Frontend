@@ -608,7 +608,7 @@ export default function PatientSupportTickets() {
                           borderRadius: "10px",
                           bgcolor: "#f5f5f5",
                           border: "1px solid #D4D4D4",
-                          borderLeft: "3px solid #111111",
+                          borderLeft: "3px solid #14B8A6",
                         }}
                       >
                         <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#00C4CC", mb: 0.5 }}>

@@ -258,7 +258,7 @@ export default function AIDiagnosisAssistant() {
                               size="sm"
                               onClick={() => setSelectedIndex(index)}
                               className={isSelected
-                                ? "bg-[#262626] hover:bg-[#00C4CC] text-white"
+                                ? "bg-[#0D9488] hover:bg-[#00C4CC] text-white"
                                 : "bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a]"}
                             >
                               {isSelected ? "Selected as Primary Diagnosis" : "Select as Primary Diagnosis"}

@@ -106,10 +106,10 @@ const FileDropzone = ({
 );
 
 const selectClassName =
-  "flex h-[50px] w-full rounded-[10px] border border-[#E2E4E7] bg-white px-3.5 py-2 text-[15px] text-[#0a0a0a] focus-visible:outline-none focus-visible:border-[#00DCE5] focus-visible:ring-2 focus-visible:ring-[#111111]/15";
+  "flex h-[50px] w-full rounded-[10px] border border-[#E2E4E7] bg-white px-3.5 py-2 text-[15px] text-[#0a0a0a] focus-visible:outline-none focus-visible:border-[#00DCE5] focus-visible:ring-2 focus-visible:ring-[#14B8A6]/15";
 
 const inputOverrideClassName =
-  "h-[50px] rounded-[10px] border-[#E2E4E7] text-[15px] text-[#0a0a0a] focus-visible:ring-[#111111]/20 focus-visible:border-[#00DCE5]";
+  "h-[50px] rounded-[10px] border-[#E2E4E7] text-[15px] text-[#0a0a0a] focus-visible:ring-[#14B8A6]/20 focus-visible:border-[#00DCE5]";
 
 function RegisterContent() {
   const router = useRouter();

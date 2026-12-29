@@ -14,19 +14,19 @@
   --color-paper: #FFFFFF;
   --color-paper-2: #f5f5f5;
   --color-paper-3: #ececec;
-  --color-coal: #00DCE5;
-  --color-coal-2: #00C4CC;
+  --color-coal: #14B8A6;
+  --color-coal-2: #0D9488;
   --color-line: rgba(10, 10, 10, 0.1);
   --color-line-2: rgba(10, 10, 10, 0.06);
-  --color-line-inverse: rgba(10, 10, 10, 0.16);
+  --color-line-inverse: rgba(255, 255, 255, 0.14);
   --color-surface: #FFFFFF;
   --color-surface-subtle: #f5f5f5;
-  --color-surface-tint: #E0FCFD;
+  --color-surface-tint: #ececec;
   --color-border-hairline: rgba(10, 10, 10, 0.1);
-  --color-cobalt: #00DCE5;
-  --color-cobalt-hover: #00C4CC;
-  --color-indigo-deep: #00DCE5;
-  --color-cyan-signal: #00DCE5;
+  --color-cobalt: #14B8A6;
+  --color-cobalt-hover: #0D9488;
+  --color-indigo-deep: #14B8A6;
+  --color-cyan-signal: #a1a1a1;
   --color-success: #16865D;
   --color-success-soft: #E7F5EF;
   --color-emergency: #DC2626;
@@ -46,9 +46,9 @@
   --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
   --hal-ink: #0a0a0a;
   --hal-ink-2: #6b6b6b;
-  --hal-accent: #00DCE5;
-  --hal-dot: #0a0a0a;
-  --hal-panel: #00DCE5;
+  --hal-accent: #14B8A6;
+  --hal-dot: #FFFFFF;
+  --hal-panel: #14B8A6;
   --hal-panel-line: rgba(255, 255, 255, 0.14);
   --hal-gut: clamp(20px, 5.7vw, 82px);
   --hal-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -134,9 +134,9 @@ body {
   padding: 0 46px 0 18px;
   border-radius: 999px;
   background: var(--color-cobalt);
-  color: #0a0a0a;
+  color: #fff;
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
@@ -146,7 +146,7 @@ body {
 .hal-btn:hover {
   background: var(--color-cobalt-hover);
   transform: translateY(-1.5px);
-  box-shadow: 0 14px 28px -12px rgba(0, 220, 229, 0.45);
+  box-shadow: 0 14px 28px -12px rgba(10, 10, 10, 0.28);
 }
 
 .hal-btn:active {
@@ -419,12 +419,12 @@ body {
   transform: translateY(-100%);
   background: linear-gradient(
     180deg,
-    rgba(0, 220, 229, 0) 0%,
-    rgba(0, 220, 229, 0.18) 72%,
-    rgba(0, 220, 229, 0.38) 100%
+    rgba(10, 10, 10, 0) 0%,
+    rgba(10, 10, 10, 0.08) 72%,
+    rgba(10, 10, 10, 0.22) 100%
   );
-  border-bottom: 2px solid #00DCE5;
-  box-shadow: 0 4px 18px -2px rgba(0, 220, 229, 0.5);
+  border-bottom: 2px solid #0a0a0a;
+  box-shadow: 0 4px 18px -2px rgba(10, 10, 10, 0.25);
   animation: scanBeamSweep 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
   pointer-events: none;
 }
@@ -521,5 +521,5 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00DCE5;
+  background: #0a0a0a;
 }

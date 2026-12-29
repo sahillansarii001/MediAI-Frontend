@@ -13,9 +13,9 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "default", size = "default", asChild: _asChild, ...props }, ref) => {
     const variants: Record<ButtonVariant, string> = {
-      default: "bg-[#00DCE5] text-[#0a0a0a] font-semibold hover:bg-[#00C4CC] shadow-xs active:translate-y-px",
-      teal: "bg-[#00DCE5] text-[#0a0a0a] font-semibold hover:bg-[#00C4CC] shadow-xs active:translate-y-px",
-      cobalt: "bg-[#00DCE5] text-[#0a0a0a] font-semibold hover:bg-[#00C4CC] shadow-xs active:translate-y-px",
+      default: "bg-[#14B8A6] text-white hover:bg-[#0D9488] shadow-xs active:translate-y-px",
+      teal: "bg-[#14B8A6] text-white hover:bg-[#0D9488] shadow-xs active:translate-y-px",
+      cobalt: "bg-[#14B8A6] text-white hover:bg-[#0D9488] shadow-xs active:translate-y-px",
       outline: "border border-[rgba(10,10,10,0.12)] bg-white hover:bg-[#f5f5f5] text-[#0a0a0a]",
       ghost: "hover:bg-[#f5f5f5] hover:text-[#0a0a0a] text-[#6b6b6b]",
       link: "text-[#0a0a0a] underline-offset-4 hover:underline",

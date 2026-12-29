@@ -324,7 +324,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(circle at 62% 38%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 38%, rgba(17,17,17,0) 68%)",
+                    "radial-gradient(circle at 62% 38%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 38%, rgba(20,184,166,0) 68%)",
                 }}
               />
 
@@ -354,7 +354,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                   <div className="flex flex-wrap items-center gap-3">
                     <Link
                       href="/register"
-                      className="min-h-[46px] px-6 inline-flex items-center justify-center rounded-full bg-[#0a0a0a] text-white text-[14.5px] font-medium hover:bg-[#262626] transition-colors"
+                      className="min-h-[46px] px-6 inline-flex items-center justify-center rounded-full bg-[#0a0a0a] text-white text-[14.5px] font-medium hover:bg-[#0D9488] transition-colors"
                     >
                       Start triage
                     </Link>
@@ -1046,7 +1046,7 @@ export function NormaLanding({ onOpenSos }: { onOpenSos: () => void }) {
                 <div className="pt-1">
                   <Link
                     href="/register"
-                    className="min-h-[46px] px-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#0a0a0a] text-white text-[14.5px] font-medium hover:bg-[#262626] transition-colors"
+                    className="min-h-[46px] px-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#0a0a0a] text-white text-[14.5px] font-medium hover:bg-[#0D9488] transition-colors"
                   >
                     <span>Get started with MediAI</span>
                     <ArrowRight className="w-4 h-4" />

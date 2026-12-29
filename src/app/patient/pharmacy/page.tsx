@@ -66,7 +66,7 @@ const SearchableMedicineSelect = ({
           px: 1.5,
           borderRadius: "10px",
           bgcolor: "#FFFFFF",
-          border: isOpen ? "1.5px solid #111111" : "1px solid #E5E5E5",
+          border: isOpen ? "1.5px solid #14B8A6" : "1px solid #E5E5E5",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",

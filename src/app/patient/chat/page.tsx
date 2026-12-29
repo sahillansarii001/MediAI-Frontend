@@ -997,7 +997,7 @@ export default function DoctorChat() {
             }
           },
           modal: { ondismiss: () => setIsPaying(false) },
-          theme: { color: '#111111' }
+          theme: { color: '#14B8A6' }
         })
         rzp.on('payment.failed', (resp: any) => {
           toast.error(resp?.error?.description || 'Payment connection failed. Please try again.')

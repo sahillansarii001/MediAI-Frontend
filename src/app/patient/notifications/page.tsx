@@ -257,7 +257,7 @@ export default function NotificationsPage() {
                       px: { xs: 2, sm: 3 },
                       py: { xs: 2, sm: 2.25 },
                       bgcolor: isUnread ? "#FFFFFF" : "#FFFFFF",
-                      borderLeft: isUnread ? "3px solid #111111" : "3px solid transparent",
+                      borderLeft: isUnread ? "3px solid #14B8A6" : "3px solid transparent",
                       transition: "background-color 160ms ease",
                       "&:hover": {
                         bgcolor: isUnread ? "#F2F6FF" : "#FAFCFF",

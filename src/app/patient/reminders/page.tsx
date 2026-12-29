@@ -85,7 +85,7 @@ export default function MedicineReminders() {
               duration: 10000,
               icon: '🔔',
               style: {
-                border: '1px solid #111111',
+                border: '1px solid #14B8A6',
                 padding: '16px',
                 color: '#0a0a0a',
                 fontWeight: '600'
@@ -328,7 +328,7 @@ export default function MedicineReminders() {
               borderRadius: "14px",
               bgcolor: "#f5f5f5",
               border: "1px solid #D4D4D4",
-              borderLeft: "3px solid #111111",
+              borderLeft: "3px solid #14B8A6",
             }}
           >
             <Stack

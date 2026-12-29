@@ -437,7 +437,7 @@ return (
             }
           }}
           placeholder="Search records, appointments, or doctors..."
-          className="pl-10 h-10 rounded-full bg-white border-[#E5E5E5] text-sm text-[#0a0a0a] placeholder:text-[#898D94] focus-visible:ring-[#111111]/25 focus-visible:border-[#00DCE5]"
+          className="pl-10 h-10 rounded-full bg-white border-[#E5E5E5] text-sm text-[#0a0a0a] placeholder:text-[#898D94] focus-visible:ring-[#14B8A6]/25 focus-visible:border-[#00DCE5]"
         />
 
         <Fade in={searchFocused} timeout={160} unmountOnExit>
@@ -854,7 +854,7 @@ return (
             <div
               className="text-xs font-bold rounded-full px-3 py-1.5 border select-none transition-all duration-300 inline-flex items-center gap-1.5"
               style={{
-                color: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#111111' : user?.onlineStatus === 'busy' ? '#b91c1c' : '#c2410c',
+                color: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#14B8A6' : user?.onlineStatus === 'busy' ? '#b91c1c' : '#c2410c',
                 borderColor: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#BFDBFE' : user?.onlineStatus === 'busy' ? '#fecaca' : '#fed7aa',
                 backgroundColor: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#EFF6FF' : user?.onlineStatus === 'busy' ? '#fef2f2' : '#fff7ed'
               }}

@@ -53,7 +53,7 @@ export default function SuperAdminDashboard() {
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Executive Command Banner */}
       <DashboardReveal delay={0}>
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#111111] via-[#1E40AF] to-[#111111] p-6 sm:p-8 text-white shadow-xl border border-blue-400/30">
+      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#14B8A6] via-[#1E40AF] to-[#14B8A6] p-6 sm:p-8 text-white shadow-xl border border-blue-400/30">
         <div className="absolute right-0 top-0 -mt-10 -mr-10 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">

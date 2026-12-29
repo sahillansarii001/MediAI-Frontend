@@ -406,7 +406,7 @@ export default function EmergencySOS() {
               p: 3,
               borderRadius: "16px",
               border: "1px solid #E5E5E5",
-              borderTop: "3px solid #111111",
+              borderTop: "3px solid #14B8A6",
               bgcolor: "#FFFFFF",
               display: "flex",
               flexDirection: "column",
