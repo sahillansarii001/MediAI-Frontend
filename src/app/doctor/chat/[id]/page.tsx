@@ -199,7 +199,18 @@ export default function DoctorChatSession() {
 
     const handleChatPaid = (data) => {
       if (data._id === chatId) {
-        toast.success("Patient has paid. Chat is now active!");
+        toast.success("Patient has paid. Consultation is now active!");
+        const features = data.features || ['chat'];
+        const isVideoOnly = features.includes('video') && !features.includes('chat');
+        const isVoiceOnly = features.includes('voice') && !features.includes('chat');
+        if (isVideoOnly) {
+          router.push(`/doctor/video-call?chatId=${chatId}&isVideo=true`);
+          return;
+        }
+        if (isVoiceOnly) {
+          router.push(`/doctor/video-call?chatId=${chatId}&isVideo=false`);
+          return;
+        }
         api.get(`/chats/${chatId}`).then(res => {
           setChat(res.data.data);
           fetchAllChats();
@@ -464,7 +475,9 @@ export default function DoctorChatSession() {
     )
   }
 
-  if (chat?.status === 'accepted') {
+  const isChatPaid = Boolean(chat?.isPaid || chat?.paymentStatus === 'paid')
+
+  if (chat && !['ended', 'declined', 'doctor-requested'].includes(chat.status) && (chat.status === 'accepted' || !isChatPaid)) {
     return (
       <div className="h-[calc(100vh-8rem)] flex items-center justify-center p-4">
         <Card className="max-w-md w-full text-center p-8 space-y-6 shadow-xl border-blue-100">
@@ -638,16 +651,16 @@ export default function DoctorChatSession() {
           onTyping={handleDoctorTyping}
           isTyping={isPatientTyping}
           typingText={`${chat.patient?.fullName || "Patient"} is typing...`}
-          disabled={chat.status === 'ended'}
+          disabled={chat.status === 'ended' || !isChatPaid}
           headerRight={
             <div className="flex items-center gap-2">
               {(chat?.features || []).includes('voice') && (
-                <Button variant="ghost" size="icon" className="text-slate-600" onClick={() => router.push(`/doctor/video-call?chatId=${chat._id}&isVideo=false`)}>
+                <Button variant="ghost" size="icon" className="text-slate-600" disabled={!isChatPaid} onClick={() => router.push(`/doctor/video-call?chatId=${chat._id}&isVideo=false`)}>
                   <Phone className="h-5 w-5" />
                 </Button>
               )}
               {(chat?.features || []).includes('video') && (
-                <Button variant="ghost" size="icon" className="text-slate-600 bg-slate-100" onClick={() => router.push(`/doctor/video-call?chatId=${chat._id}&isVideo=true`)}>
+                <Button variant="ghost" size="icon" className="text-slate-600 bg-slate-100" disabled={!isChatPaid} onClick={() => router.push(`/doctor/video-call?chatId=${chat._id}&isVideo=true`)}>
                   <Video className="h-5 w-5" />
                 </Button>
               )}

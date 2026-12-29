@@ -30,13 +30,10 @@ const getDoctorInitials = (fullName?: string) => {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 };
 
-const CONSULTATION_PRICES = { chat: 99, voice: 199, video: 299 };
-// Utility to calculate total price with discount
+const CONSULTATION_PRICES = { chat: 100, voice: 200, video: 300 };
 const calculateTotal = (features) => {
-  const sum = features.reduce((total, f) => total + CONSULTATION_PRICES[f], 0);
-  const allFeatures = ['chat', 'voice', 'video'];
-  const hasAll = allFeatures.every((f) => features.includes(f));
-  return hasAll ? Math.round(sum * 0.9) : sum;
+  if (!features || features.length === 0) return 0;
+  return CONSULTATION_PRICES[features[0]] || 100;
 };
 export default function DoctorRecommendation() {
   const prefersReducedMotion = useReducedMotion();
@@ -56,17 +53,21 @@ export default function DoctorRecommendation() {
   // Step 2 modal – simulated checkout
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
   const [pendingFeatures, setPendingFeatures] = useState([]);
-  const [selectedFeaturesModal1, setSelectedFeaturesModal1] = useState([]);
+  const [selectedMode, setSelectedMode] = useState<'chat' | 'voice' | 'video'>('chat');
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
 
-  // Video Call Timing Selection
+  // Consultation Timing Selection
   const [callScheduleType, setCallScheduleType] = useState('now'); // 'now' or 'scheduled'
   const [scheduledCallTime, setScheduledCallTime] = useState('');
 
+  const pendingDoctor = doctors.find(d => d._id === pendingDoctorId);
+  const isPendingDoctorBusy = pendingDoctor?.onlineStatus === 'busy';
+
   const openConsultationModal = (doctorId) => {
+    const doc = doctors.find(d => d._id === doctorId);
     setPendingDoctorId(doctorId);
-    setSelectedFeaturesModal1(['chat']);
-    setCallScheduleType('now');
+    setSelectedMode('chat');
+    setCallScheduleType(doc?.onlineStatus === 'busy' ? 'scheduled' : 'now');
     setScheduledCallTime('');
     setConsultationModalOpen(true);
   };
@@ -86,36 +87,47 @@ export default function DoctorRecommendation() {
 
   const openRazorpayCheckout = (orderData: any) =>
     new Promise<any>((resolve) => {
+      const razorpayKey = orderData.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID
+      if (!razorpayKey) {
+        resolve({ error: 'Payment gateway key is missing. Please try again later.' })
+        return
+      }
       const options: any = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        key: razorpayKey,
         amount: Math.round(Number(orderData.amount || 0) * 100),
         currency: orderData.currency || 'INR',
         name: 'MediAI',
         description: 'Consultation Payment',
         order_id: orderData.razorpayOrderId,
         handler: (response: any) => resolve(response),
-        modal: { ondismiss: () => resolve(null) },
+        modal: { ondismiss: () => resolve({ cancelled: true }) },
         theme: { color: '#0d9488' }
       }
       const rzp = new (window as any).Razorpay(options)
+      rzp.on('payment.failed', (resp: any) => {
+        resolve({ error: resp?.error?.description || 'Payment failed in Razorpay checkout.' })
+      })
       rzp.open()
     })
 
-  const ensurePayment = async (featuresArray, doctorId, chatId) => {
+  const ensurePayment = async (featuresArray, doctorId, chatId): Promise<{ paid: boolean; error?: string }> => {
     try {
       const { data } = await api.post("/payment/consultation", { features: featuresArray, doctorId, chatId });
       if (data.success && !data.requiresPayment) {
-        console.log(`✅ Payment successful – ₹${data.data?.amount || data.amount}`);
-        return true;
+        return { paid: true };
       }
       if (data.requiresPayment) {
         const loaded = await loadRazorpayScript()
         if (!loaded) {
-          alert('Failed to load Razorpay checkout')
-          return false
+          return { paid: false, error: 'Failed to connect to Razorpay checkout. Check your internet connection or ad blocker.' }
         }
         const response = await openRazorpayCheckout(data.data)
-        if (!response) return false
+        if (!response || response.cancelled) {
+          return { paid: false, error: 'Payment was cancelled.' }
+        }
+        if (response.error) {
+          return { paid: false, error: response.error }
+        }
         const verifyRes = await api.post("/payment/consultation", {
           features: featuresArray,
           doctorId,
@@ -125,14 +137,16 @@ export default function DoctorRecommendation() {
           razorpay_signature: response.razorpay_signature
         });
         if (verifyRes.data.success) {
-          console.log(`✅ Payment successful – ₹${verifyRes.data.data?.amount}`);
-          return true;
+          return { paid: true };
         }
+        return { paid: false, error: verifyRes.data?.message || 'Payment verification failed.' };
       }
-    } catch (err) {
+      return { paid: false, error: data?.message || 'Failed to start payment.' };
+    } catch (err: any) {
       console.error("Payment error:", err);
+      const message = err?.response?.data?.message || err?.message || 'Payment connection failed. Please try again.';
+      return { paid: false, error: message };
     }
-    return false;
   };
 
   const fileInputRef = useRef(null);
@@ -151,53 +165,62 @@ export default function DoctorRecommendation() {
     // TODO: send image as a chat message
   };
 
-  // User picks features → Send request to Doctor
+  // User picks one mode (chat, voice, or video) → send request to doctor
   const handleRequestConsultation = async () => {
-    if (selectedFeaturesModal1.includes('video') && callScheduleType === 'scheduled' && !scheduledCallTime) {
-      alert("Please select your preferred scheduled time for the video call.");
+    const effectiveSchedule = isPendingDoctorBusy ? 'scheduled' : callScheduleType;
+    if (effectiveSchedule === 'scheduled' && !scheduledCallTime) {
+      alert("Please select your preferred date and time for the consultation.");
       return;
     }
 
-    setPendingFeatures(selectedFeaturesModal1);
+    const featuresPayload = [selectedMode];
+    setPendingFeatures(featuresPayload);
     setIsWaitingForDoctor(true);
     try {
       const res = await api.post("/chats/request", {
         doctorId: pendingDoctorId,
-        features: selectedFeaturesModal1,
-        callScheduleType,
-        scheduledTime: callScheduleType === 'scheduled' ? scheduledCallTime : undefined
+        mode: selectedMode,
+        features: featuresPayload,
+        callScheduleType: effectiveSchedule,
+        scheduledTime: effectiveSchedule === 'scheduled' ? scheduledCallTime : undefined
       });
       if (res.data.success) {
-        setPendingChatId(res.data.data._id);
+        const createdChat = res.data.data;
+        setPendingChatId(createdChat._id);
+        if (effectiveSchedule === 'scheduled') {
+          setIsWaitingForDoctor(false);
+          setConsultationModalOpen(false);
+          alert(
+            `Consultation requested for ${new Date(scheduledCallTime).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}. You will pay when the scheduled time arrives.`
+          );
+          router.push(`/patient/chat?chatId=${createdChat._id}`);
+        }
       }
-    } catch (err) {
-      console.error("Failed to request chat", err);
+    } catch (err: any) {
+      console.error("Failed to request consultation", err);
       setIsWaitingForDoctor(false);
+      alert(err?.response?.data?.message || "Failed to send consultation request.");
     }
   };
 
   // User confirms payment in checkout modal
   const handleConfirmPayment = async () => {
     setIsProcessingPayment(true);
-    const paid = await ensurePayment(pendingFeatures, pendingDoctorId, pendingChatId);
+    const result = await ensurePayment(pendingFeatures, pendingDoctorId, pendingChatId);
     
     setIsProcessingPayment(false);
     
-    if (paid) {
-      // If patient booked video call:
-      // If "Now", connect directly to the Video Call page without entering the chat screen!
-      if (pendingFeatures.includes('video')) {
-        if (callScheduleType === 'scheduled') {
-          alert(`Your video call consultation has been scheduled with ${formatDoctorName(doctors.find(d => d._id === pendingDoctorId)?.fullName)}! You will receive a reminder when the call is due.`);
-          router.push(`/patient/appointments`);
-        } else {
-          router.push(`/patient/video-call?chatId=${pendingChatId}&isVideo=true`);
-        }
+    if (result.paid) {
+      const chosenMode = pendingFeatures[0] || 'chat';
+      if (chosenMode === 'video') {
+        router.push(`/patient/video-call?chatId=${pendingChatId}&isVideo=true`);
+      } else if (chosenMode === 'voice') {
+        router.push(`/patient/video-call?chatId=${pendingChatId}&isVideo=false`);
       } else {
         router.push(`/patient/chat?chatId=${pendingChatId}`);
       }
     } else {
-      alert("Payment failed. Please try again.");
+      alert(result.error || "Payment failed. Please try again.");
     }
   };
 
@@ -238,11 +261,30 @@ export default function DoctorRecommendation() {
     };
 
     const handleConsultationResponded = (chat) => {
-      if (chat.status === 'active' || chat.status === 'accepted') {
+      const mode = chat.features?.[0] || 'chat';
+      if (chat.status === 'accepted' || (chat.status === 'active' && chat.paymentStatus !== 'paid' && !chat.isPaid)) {
+        setPendingFeatures([mode]);
+        setPendingChatId(chat._id);
         setConsultationModalOpen(false);
         setIsWaitingForDoctor(false);
         setPaymentModalOpen(true);
-      } else if (chat.status === 'ended' || chat.status === 'rescheduled') {
+      } else if (chat.status === 'active' && (chat.paymentStatus === 'paid' || chat.isPaid)) {
+        setConsultationModalOpen(false);
+        setIsWaitingForDoctor(false);
+        if (mode === 'video') {
+          router.push(`/patient/video-call?chatId=${chat._id}&isVideo=true`);
+        } else if (mode === 'voice') {
+          router.push(`/patient/video-call?chatId=${chat._id}&isVideo=false`);
+        } else {
+          router.push(`/patient/chat?chatId=${chat._id}`);
+        }
+      } else if (chat.status === 'rescheduled') {
+        setIsWaitingForDoctor(false);
+        setConsultationModalOpen(false);
+        const when = chat.scheduledTime || (chat.doctorCallTime ? new Date(chat.doctorCallTime).toLocaleString() : 'a later time');
+        alert(`The doctor is currently busy and scheduled your consultation for ${when}. You will pay at the scheduled time.`);
+        router.push(`/patient/chat?chatId=${chat._id}`);
+      } else if (chat.status === 'ended') {
         setIsWaitingForDoctor(false);
         setConsultationModalOpen(false);
         alert("The doctor could not accept your request at this time.");
@@ -312,7 +354,7 @@ export default function DoctorRecommendation() {
   if (isLoading) {
     return (
       <Box sx={{ display: "flex", flexDirection: "column", height: "60vh", alignItems: "center", justifyContent: "center", gap: 2 }}>
-        <div className="h-10 w-10 animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent" />
+        <div className="h-10 w-10 animate-spin rounded-full border-3 border-cobalt border-t-transparent" />
         <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#5B6B8A" }}>
           Finding recommended specialists...
         </Typography>
@@ -705,99 +747,100 @@ export default function DoctorRecommendation() {
             </div>
           ) : (
             <div className="flex flex-col space-y-4 p-4">
+              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Choose one consultation option</p>
               <div className="space-y-3">
-                <div 
-                  className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 cursor-pointer hover:bg-slate-50 transition-colors"
-                  onClick={() => setSelectedFeaturesModal1(prev => prev.includes('chat') ? prev.filter(f => f !== 'chat') : [...prev, 'chat'])}
-                >
-                  <input type="checkbox" checked={selectedFeaturesModal1.includes('chat')} readOnly className="h-5 w-5 text-blue-600 rounded pointer-events-none" />
+                {[
+                  { id: 'chat' as const, label: 'Chat', desc: 'Instant text consultation', price: CONSULTATION_PRICES.chat },
+                  { id: 'voice' as const, label: 'Voice Call', desc: 'Audio consultation', price: CONSULTATION_PRICES.voice },
+                  { id: 'video' as const, label: 'Video Call', desc: 'Face-to-face HD video', price: CONSULTATION_PRICES.video },
+                ].map((opt) => {
+                  const selected = selectedMode === opt.id;
+                  return (
+                    <label
+                      key={opt.id}
+                      onClick={() => setSelectedMode(opt.id)}
+                      className={`flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition-colors ${
+                        selected
+                          ? 'bg-blue-50/70 border-blue-500 shadow-sm'
+                          : 'bg-white border-slate-200 hover:bg-slate-50'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="consultationMode"
+                        checked={selected}
+                        onChange={() => setSelectedMode(opt.id)}
+                        className="h-4 w-4 text-blue-600"
+                      />
                       <div className="flex-1">
-                        <span className="font-bold text-slate-800 block">Chat</span>
-                        <span className="text-[11px] text-slate-500 uppercase tracking-wider font-bold">Add Chat Consultation</span>
+                        <span className="font-bold text-slate-800 block">{opt.label}</span>
+                        <span className="text-[11px] text-slate-500 uppercase tracking-wider font-bold">{opt.desc}</span>
                       </div>
-                      <span className="font-extrabold text-blue-700">₹{CONSULTATION_PRICES.chat}</span>
-                </div>
+                      <span className="font-extrabold text-blue-700">₹{opt.price}</span>
+                    </label>
+                  );
+                })}
 
-                <div 
-                  className="flex items-center gap-3 p-4 rounded-xl border border-slate-100 cursor-pointer hover:bg-slate-50 transition-colors shadow-sm"
-                  onClick={() => setSelectedFeaturesModal1(prev => prev.includes('voice') ? prev.filter(f => f !== 'voice') : [...prev, 'voice'])}
-                >
-                  <input type="checkbox" checked={selectedFeaturesModal1.includes('voice')} readOnly className="h-5 w-5 text-blue-600 rounded pointer-events-none" />
-                  <div className="flex-1">
-                    <span className="font-bold text-slate-800 block">Voice Call</span>
-                    <span className="text-[11px] text-slate-500 uppercase tracking-wider font-bold">Add Voice Consultation</span>
+                <div className="bg-blue-50/60 p-4 rounded-xl border border-blue-200/60 space-y-3">
+                  <p className="text-xs font-bold text-blue-900 uppercase tracking-wider">
+                    When would you like to consult?
+                  </p>
+                  {isPendingDoctorBusy && (
+                    <p className="text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                      This doctor is currently busy. Please schedule a time—you will only pay when the scheduled consultation starts.
+                    </p>
+                  )}
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      disabled={isPendingDoctorBusy}
+                      onClick={() => setCallScheduleType('now')}
+                      className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
+                        !isPendingDoctorBusy && callScheduleType === 'now'
+                          ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                      }`}
+                    >
+                      Start Now (Instant)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCallScheduleType('scheduled')}
+                      className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all ${
+                        isPendingDoctorBusy || callScheduleType === 'scheduled'
+                          ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                      }`}
+                    >
+                      Schedule for Later
+                    </button>
                   </div>
-                  <span className="font-extrabold text-blue-700">+₹{CONSULTATION_PRICES.voice}</span>
-                </div>
 
-                <div 
-                  className="flex items-center gap-3 p-4 rounded-xl border border-slate-100 cursor-pointer hover:bg-slate-50 transition-colors shadow-sm"
-                  onClick={() => setSelectedFeaturesModal1(prev => prev.includes('video') ? prev.filter(f => f !== 'video') : [...prev, 'video'])}
-                >
-                  <input type="checkbox" checked={selectedFeaturesModal1.includes('video')} readOnly className="h-5 w-5 text-blue-600 rounded pointer-events-none" />
-                  <div className="flex-1">
-                    <span className="font-bold text-slate-800 block">Video Call</span>
-                    <span className="text-[11px] text-slate-500 uppercase tracking-wider font-bold">Add Video Consultation</span>
-                  </div>
-                  <span className="font-extrabold text-blue-700">+₹{CONSULTATION_PRICES.video}</span>
-                </div>
-
-                {/* Timing Options when Video Call is selected */}
-                {selectedFeaturesModal1.includes('video') && (
-                  <div className="bg-blue-50/60 p-4 rounded-xl border border-blue-200/60 space-y-3 animate-in fade-in duration-200">
-                    <p className="text-xs font-bold text-blue-900 uppercase tracking-wider">When would you like the Video Call?</p>
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setCallScheduleType('now')}
-                        className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all ${
-                          callScheduleType === 'now'
-                            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                        }`}
-                      >
-                        ⚡ Call Now (Instant)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setCallScheduleType('scheduled')}
-                        className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all ${
-                          callScheduleType === 'scheduled'
-                            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                        }`}
-                      >
-                        📅 Schedule for Later
-                      </button>
+                  {(isPendingDoctorBusy || callScheduleType === 'scheduled') && (
+                    <div className="space-y-1.5 pt-1">
+                      <label className="text-[11px] font-semibold text-slate-600 block">Select Date & Time:</label>
+                      <input
+                        type="datetime-local"
+                        value={scheduledCallTime}
+                        onChange={(e) => setScheduledCallTime(e.target.value)}
+                        className="w-full h-10 px-3 rounded-lg border border-blue-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        min={new Date().toISOString().slice(0, 16)}
+                      />
+                      <p className="text-[10px] text-blue-700 font-medium">
+                        No payment is taken now. You will receive a reminder to pay at the scheduled time.
+                      </p>
                     </div>
-
-                    {callScheduleType === 'scheduled' && (
-                      <div className="space-y-1.5 pt-1 animate-in slide-in-from-top-1">
-                        <label className="text-[11px] font-semibold text-slate-600 block">Select Date & Time:</label>
-                        <input
-                          type="datetime-local"
-                          value={scheduledCallTime}
-                          onChange={(e) => setScheduledCallTime(e.target.value)}
-                          className="w-full h-10 px-3 rounded-lg border border-blue-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                          min={new Date().toISOString().slice(0, 16)}
-                        />
-                        <p className="text-[10px] text-blue-700 font-medium italic">Both you and the doctor will receive a reminder when the time arrives.</p>
-                      </div>
-                    )}
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
 
-              {/* Note about discount */}
-<p className="text-sm text-slate-600 mb-2 bg-amber-100 font-medium rounded-sm p-1">Select all three features (Chat, Voice Call, Video Call) to receive a 10% discount.</p>
-<div className="pt-4 border-t border-slate-100 flex flex-col items-start space-y-2">
+              <div className="pt-4 border-t border-slate-100 flex flex-col items-start space-y-2">
                 <div className="flex justify-between items-center w-full">
-                  <span className="font-bold text-slate-600">Total Selection:</span>
-                  <span className="text-2xl font-black text-slate-900">₹{calculateTotal(selectedFeaturesModal1)}</span>
+                  <span className="font-bold text-slate-600">
+                    {isPendingDoctorBusy || callScheduleType === 'scheduled' ? 'Fee Due at Scheduled Time:' : 'Fee Due After Approval:'}
+                  </span>
+                  <span className="text-2xl font-black text-slate-900">₹{CONSULTATION_PRICES[selectedMode]}</span>
                 </div>
-                {selectedFeaturesModal1.length===3 && (
-                  <p className="text-sm text-blue-600">🎉 You get a 10% discount!</p>
-                )}
               </div>
 
               <MuiButton
@@ -833,7 +876,7 @@ export default function DoctorRecommendation() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
               </div>
-              <h2 className="text-2xl font-bold text-white mb-1">Simulated Checkout</h2>
+              <h2 className="text-2xl font-bold text-white mb-1">Consultation Checkout</h2>
               <p className="text-slate-400 text-sm flex items-center gap-1.5">
                 <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -894,7 +937,7 @@ export default function DoctorRecommendation() {
               </button>
 
               <p className="text-center text-[11px] text-slate-400">
-                This is a simulated payment gateway. No real money will be charged.
+                Payments are processed securely via Razorpay.
               </p>
             </div>
           </div>

@@ -21,6 +21,8 @@ export function VideoCallRoom({ role }) {
   const [isMuted, setIsMuted] = useState(false)
   const [isVideoOff, setIsVideoOff] = useState(!isVideo)
   const [callStatus, setCallStatus] = useState('Connecting...')
+  const [paymentBlocked, setPaymentBlocked] = useState(false)
+  const [paymentMessage, setPaymentMessage] = useState('Please complete the consultation fee payment before starting the call.')
   const [remoteName, setRemoteName] = useState(searchParams.get('callerName') || (role === 'doctor' ? 'Patient' : 'Doctor'))
 
   const localVideoRef = useRef(null)
@@ -52,10 +54,47 @@ export function VideoCallRoom({ role }) {
     if (socket.connected) handleConnect()
     socket.on('connect', handleConnect)
 
-    const pc = new RTCPeerConnection({
-      iceServers: [{ urls: ['stun:stun1.l.google.com:19302', 'stun:stun2.l.google.com:19302'] }]
-    })
-    peerConnectionRef.current = pc
+    const handlePaymentRequired = (payload) => {
+      if (!payload?.chatId || payload.chatId === chatId) {
+        setPaymentMessage(payload?.message || 'Please complete the consultation fee payment before starting the call.')
+        setPaymentBlocked(true)
+        setCallStatus('Payment required')
+      }
+    }
+    socket.on('paymentRequired', handlePaymentRequired)
+
+    let pc = null;
+    let cleanupCallListeners: (() => void) | null = null;
+    const startCallIfPaid = async () => {
+      try {
+        const res = await api.get(`/chats/${chatId}`)
+        const chatData = res.data?.data
+        const paid = Boolean(chatData?.isPaid || chatData?.paymentStatus === 'paid')
+        if (!paid || chatData?.status === 'ended') {
+          if (!isMounted) return
+          setPaymentMessage(
+            chatData?.status === 'ended'
+              ? 'This consultation has ended.'
+              : 'Please complete the consultation fee payment before starting the call.'
+          )
+          setPaymentBlocked(true)
+          setCallStatus('Payment required')
+          return
+        }
+      } catch {
+        if (!isMounted) return
+        setPaymentMessage('Unable to verify consultation payment status.')
+        setPaymentBlocked(true)
+        setCallStatus('Payment required')
+        return
+      }
+
+      if (!isMounted) return
+
+      pc = new RTCPeerConnection({
+        iceServers: [{ urls: ['stun:stun1.l.google.com:19302', 'stun:stun2.l.google.com:19302'] }]
+      })
+      peerConnectionRef.current = pc
 
 
     // Setup local media with strict audio constraints for professional voice quality and echo cancellation
@@ -369,16 +408,25 @@ export function VideoCallRoom({ role }) {
       }
     }
 
+    cleanupCallListeners = () => {
+      socket.off('callAccepted', handleCallAccepted)
+      socket.off('callRejected', handleCallRejected)
+      socket.off('iceCandidate', handleIceCandidate)
+      socket.off('callEnded', handleCallEnded)
+      if (pc) pc.close()
+    }
+    }
+
+    startCallIfPaid()
+
     return () => {
       isMounted = false;
       if (ringTimeoutRef.current) clearTimeout(ringTimeoutRef.current);
       if (typeof incomingCallTimeout !== 'undefined') clearTimeout(incomingCallTimeout);
       socket.off('connect', handleConnect)
-      socket.off('callAccepted', handleCallAccepted)
-      socket.off('callRejected', handleCallRejected)
-      socket.off('iceCandidate', handleIceCandidate)
-      socket.off('callEnded', handleCallEnded)
-      pc.close()
+      socket.off('paymentRequired', handlePaymentRequired)
+      cleanupCallListeners?.()
+      if (peerConnectionRef.current) peerConnectionRef.current.close()
       if (localStreamRef.current) {
         localStreamRef.current.getTracks().forEach(track => track.stop())
       }
@@ -467,6 +515,28 @@ export function VideoCallRoom({ role }) {
       } else {
         router.push(`/patient/appointments`)
       }
+  }
+
+  if (paymentBlocked) {
+    return (
+      <div className="h-[calc(100vh-8rem)] flex items-center justify-center p-4">
+        <div className="max-w-md w-full rounded-2xl border border-amber-200 bg-white p-8 text-center shadow-lg space-y-5">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-50 text-amber-600 text-2xl font-bold">
+            ₹
+          </div>
+          <div className="space-y-2">
+            <h2 className="text-xl font-bold text-slate-900">Payment Required</h2>
+            <p className="text-sm text-slate-600">{paymentMessage}</p>
+          </div>
+          <Button
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+            onClick={() => router.push(role === 'doctor' ? `/doctor/chat/${chatId}` : `/patient/chat?chatId=${chatId}`)}
+          >
+            {role === 'doctor' ? 'Back to Waiting Screen' : 'Go to Payment'}
+          </Button>
+        </div>
+      </div>
+    )
   }
 
   // Render a dedicated professional voice call UI if isVideo is false

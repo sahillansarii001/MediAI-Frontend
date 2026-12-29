@@ -30,6 +30,7 @@ export default function DoctorChat() {
   const [isHistoryModalOpen, setIsHistoryModalOpen] = useState(false)
   const [chatSocket, setChatSocket] = useState(null)
   const [isDoctorTyping, setIsDoctorTyping] = useState(false)
+  const [isPaying, setIsPaying] = useState(false)
   const doctorTypingTimerRef = useRef(null)
   const emitTypingTimerRef = useRef(null)
 
@@ -78,10 +79,18 @@ export default function DoctorChat() {
 
         if (!chatData) return;
 
-        // If the consultation requested is pure video call and is active, redirect directly to the Video Call page without showing chat section
-        if (chatData.status === 'active' && chatData.features?.includes('video') && !chatData.features?.includes('chat')) {
-          router.replace(`/patient/video-call?chatId=${chatData._id}&isVideo=true`);
-          return;
+        // Open call screen directly once the consultation is active and paid
+        const chatIsPaid = Boolean(chatData.isPaid || chatData.paymentStatus === 'paid');
+        const chatFeatures = chatData.features || ['chat'];
+        if (chatIsPaid && chatData.status === 'active' && !chatFeatures.includes('chat')) {
+          if (chatFeatures.includes('video')) {
+            router.replace(`/patient/video-call?chatId=${chatData._id}&isVideo=true`);
+            return;
+          }
+          if (chatFeatures.includes('voice')) {
+            router.replace(`/patient/video-call?chatId=${chatData._id}&isVideo=false`);
+            return;
+          }
         }
 
         setChat(chatData)
@@ -285,6 +294,27 @@ export default function DoctorChat() {
       }
     };
 
+    const handleChatPaid = (updatedChat) => {
+      if (updatedChat?._id === chat._id) {
+        setChat({ ...updatedChat, isPaid: true, paymentStatus: 'paid' });
+        toast.success("Payment confirmed! Your consultation is now active.");
+        const paidFeatures = updatedChat.features || ['chat'];
+        if (!paidFeatures.includes('chat')) {
+          if (paidFeatures.includes('video')) {
+            router.push(`/patient/video-call?chatId=${updatedChat._id}&isVideo=true`);
+          } else if (paidFeatures.includes('voice')) {
+            router.push(`/patient/video-call?chatId=${updatedChat._id}&isVideo=false`);
+          }
+        }
+      }
+    };
+
+    const handlePaymentRequired = (payload) => {
+      if (!payload?.chatId || payload.chatId === chat._id) {
+        toast.error(payload?.message || "Please pay the consultation fee before starting.");
+      }
+    };
+
     socket.on('connect', handleConnect);
     socket.on('messageReceived', handleMessageReceived);
     socket.on('messagesSeen', handleMessagesSeen);
@@ -293,19 +323,22 @@ export default function DoctorChat() {
     socket.on('messageDeleted', handleMessageDeleted);
     socket.on('consultationEnded', handleConsultationEnded);
     socket.on('reportReady', handleReportReady);
+    socket.on('chat_paid', handleChatPaid);
+    socket.on('paymentRequired', handlePaymentRequired);
 
     if (socket.connected) {
       socket.emit('joinRoom', `chat_${chat._id}`);
     }
 
-    socket.on('consultationResponded', (updatedChat) => {
+    const handleConsultationResponded = (updatedChat) => {
       if (updatedChat._id === chat._id) {
         setChat(updatedChat);
         if (updatedChat.status === 'ended') {
           setConsultationEnded(true);
         }
       }
-    });
+    };
+    socket.on('consultationResponded', handleConsultationResponded);
 
     return () => {
       socket.off('connect', handleConnect);
@@ -316,6 +349,9 @@ export default function DoctorChat() {
       socket.off('messageDeleted', handleMessageDeleted);
       socket.off('consultationEnded', handleConsultationEnded);
       socket.off('reportReady', handleReportReady);
+      socket.off('chat_paid', handleChatPaid);
+      socket.off('paymentRequired', handlePaymentRequired);
+      socket.off('consultationResponded', handleConsultationResponded);
     };
   }, [chat?._id]);
 
@@ -337,7 +373,11 @@ export default function DoctorChat() {
           const updatedChat = res.data.data
           // Only update if status actually changed to avoid unnecessary re-renders
           setChat(prev => {
-            if (prev?.status === updatedChat.status) return prev;
+            if (
+              prev?.status === updatedChat.status &&
+              prev?.paymentStatus === updatedChat.paymentStatus &&
+              prev?.isPaid === updatedChat.isPaid
+            ) return prev;
             return updatedChat;
           })
 
@@ -877,6 +917,155 @@ export default function DoctorChat() {
     )
   }
 
+  const loadRazorpayScript = () =>
+    new Promise((resolve) => {
+      if (typeof window !== 'undefined' && (window as any).Razorpay) {
+        resolve(true)
+        return
+      }
+      const script = document.createElement('script')
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js'
+      script.onload = () => resolve(true)
+      script.onerror = () => resolve(false)
+      document.body.appendChild(script)
+    })
+
+  const handlePayForChat = async () => {
+    if (!chat?._id) return
+    const featuresToPay = (chat.features && chat.features.length > 0) ? [chat.features[0]] : ['chat']
+    const selectedMode = featuresToPay[0]
+    const targetDoctorId = doctor?._id || chat.doctor?._id || chat.doctor
+    const redirectAfterPay = () => {
+      if (selectedMode === 'video') {
+        router.push(`/patient/video-call?chatId=${chat._id}&isVideo=true`)
+      } else if (selectedMode === 'voice') {
+        router.push(`/patient/video-call?chatId=${chat._id}&isVideo=false`)
+      }
+    }
+    setIsPaying(true)
+    try {
+      const { data } = await api.post('/payment/consultation', {
+        features: featuresToPay,
+        doctorId: targetDoctorId,
+        chatId: chat._id
+      })
+      if (data.success && !data.requiresPayment) {
+        setChat(prev => prev ? { ...prev, paymentStatus: 'paid', isPaid: true, status: 'active' } : prev)
+        toast.success('Payment successful! Consultation started.')
+        redirectAfterPay()
+        return
+      }
+      if (data.requiresPayment) {
+        const loaded = await loadRazorpayScript()
+        if (!loaded) {
+          toast.error('Failed to connect to Razorpay checkout. Check your internet connection or ad blocker.')
+          return
+        }
+        const razorpayKey = data.data?.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID
+        if (!razorpayKey) {
+          toast.error('Payment gateway key is missing. Please try again later.')
+          return
+        }
+        const rzp = new (window as any).Razorpay({
+          key: razorpayKey,
+          amount: Math.round(Number(data.data?.amount || 0) * 100),
+          currency: data.data?.currency || 'INR',
+          name: 'MediAI',
+          description: 'Consultation Payment',
+          order_id: data.data?.razorpayOrderId,
+          handler: async (response: any) => {
+            try {
+              const verifyRes = await api.post('/payment/consultation', {
+                features: featuresToPay,
+                doctorId: targetDoctorId,
+                chatId: chat._id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature
+              })
+              if (verifyRes.data?.success) {
+                setChat(prev => prev ? { ...prev, paymentStatus: 'paid', isPaid: true, status: 'active' } : prev)
+                toast.success('Payment successful! Consultation started.')
+                redirectAfterPay()
+              } else {
+                toast.error(verifyRes.data?.message || 'Payment verification failed.')
+              }
+            } catch (verifyErr: any) {
+              toast.error(verifyErr?.response?.data?.message || 'Payment verification failed.')
+            } finally {
+              setIsPaying(false)
+            }
+          },
+          modal: { ondismiss: () => setIsPaying(false) },
+          theme: { color: '#2855FF' }
+        })
+        rzp.on('payment.failed', (resp: any) => {
+          toast.error(resp?.error?.description || 'Payment connection failed. Please try again.')
+          setIsPaying(false)
+        })
+        rzp.open()
+        return
+      }
+      toast.error(data?.message || 'Failed to initiate payment.')
+    } catch (err: any) {
+      toast.error(err?.response?.data?.message || 'Payment connection failed. Please try again.')
+    } finally {
+      setIsPaying(false)
+    }
+  }
+
+  // Block chatting/calling until the consultation fee is paid (including doctor-scheduled consultations)
+  const isChatPaid = Boolean(chat?.isPaid || chat?.paymentStatus === 'paid')
+  const isScheduledUnpaid = Boolean(
+    chat &&
+    chat.status === 'rescheduled' &&
+    !isChatPaid &&
+    (chat.doctorCallTime || chat.patientScheduledTime)
+  )
+  if (chat && !isChatPaid && ((!['ended', 'requested', 'rescheduled', 'declined'].includes(chat.status)) || isScheduledUnpaid)) {
+    const modePricing = { chat: 100, voice: 200, video: 300 }
+    const selectedMode = (chat.features && chat.features.length > 0) ? chat.features[0] : 'chat'
+    const fee = chat.amount > 0 ? chat.amount : (modePricing[selectedMode] || 100)
+    const scheduledWhen = chat.doctorCallTime || chat.patientScheduledTime
+    return (
+      <div className="h-[calc(100vh-8rem)] flex items-center justify-center p-4">
+        <Card className="max-w-md w-full text-center p-8 space-y-6 shadow-xl border-blue-100">
+          <div className="h-16 w-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto text-blue-600 font-bold text-2xl">
+            ₹
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900">
+              {isScheduledUnpaid ? 'Scheduled Consultation' : 'Complete Payment to Start'}
+            </h2>
+            <p className="text-slate-500 mt-2">
+              {isScheduledUnpaid
+                ? `${formatDoctorName(doctor.fullName)} scheduled your consultation for ${new Date(scheduledWhen).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}. Pay when the scheduled time arrives to start.`
+                : `${formatDoctorName(doctor.fullName)} accepted your consultation. Please pay the fee to start your ${selectedMode === 'video' ? 'video call' : selectedMode === 'voice' ? 'voice call' : 'chat'}.`}
+            </p>
+          </div>
+          <div className="p-4 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between text-sm">
+            <span className="font-medium text-slate-600 capitalize">
+              {selectedMode === 'video' ? 'Video Call' : selectedMode === 'voice' ? 'Voice Call' : 'Chat'} Consultation
+            </span>
+            <span className="font-bold text-slate-900 text-lg">₹{fee}</span>
+          </div>
+          <div className="space-y-3">
+            <Button
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold"
+              onClick={handlePayForChat}
+              disabled={isPaying}
+            >
+              {isPaying ? 'Connecting to payment...' : `Pay ₹${fee} to Start`}
+            </Button>
+            <Button variant="outline" className="w-full" onClick={() => router.push('/patient/doctor-recommendation')}>
+              Back to Doctors
+            </Button>
+          </div>
+        </Card>
+      </div>
+    )
+  }
+
   return (
     <div className="min-h-[calc(100vh-8rem)] md:h-[calc(100vh-8rem)] flex flex-col md:flex-row gap-6">
       {/* Main Chat Area */}
@@ -921,16 +1110,16 @@ export default function DoctorChat() {
           onTyping={handlePatientTyping}
           isTyping={isDoctorTyping}
           typingText={`${formatDoctorName(doctor.fullName)} is typing...`}
-          disabled={consultationEnded || chat?.status !== 'active'}
+          disabled={consultationEnded || chat?.status !== 'active' || !isChatPaid}
           headerRight={
             <div className="flex items-center gap-2">
               {(chat?.features || []).includes('voice') && (
-                <Button variant="ghost" size="icon" className="text-slate-600" onClick={() => router.push(`/patient/video-call?chatId=${chat._id}&isVideo=false`)}>
+                <Button variant="ghost" size="icon" className="text-slate-600" disabled={!isChatPaid} onClick={() => router.push(`/patient/video-call?chatId=${chat._id}&isVideo=false`)}>
                   <Phone className="h-5 w-5" />
                 </Button>
               )}
               {(chat?.features || []).includes('video') && (
-                <Button variant="ghost" size="icon" className="text-slate-600 bg-slate-100" onClick={() => router.push(`/patient/video-call?chatId=${chat._id}&isVideo=true`)}>
+                <Button variant="ghost" size="icon" className="text-slate-600 bg-slate-100" disabled={!isChatPaid} onClick={() => router.push(`/patient/video-call?chatId=${chat._id}&isVideo=true`)}>
                   <Video className="h-5 w-5" />
                 </Button>
               )}

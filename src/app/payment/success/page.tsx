@@ -10,8 +10,16 @@ function SuccessContent() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const type = searchParams.get('type')
+  const id = searchParams.get('id')
 
-  const returnUrl = type === 'appointment' ? '/patient/appointments' : '/patient/pharmacy'
+  const returnUrl =
+    type === 'appointment'
+      ? '/patient/appointments'
+      : type === 'chat' && id
+        ? `/patient/chat?chatId=${encodeURIComponent(id)}`
+        : type === 'chat'
+          ? '/patient/chat'
+          : '/patient/pharmacy'
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">

@@ -17,8 +17,10 @@ function CheckoutContent() {
   const amount = searchParams.get('amount')
   const itemName = searchParams.get('name')
   const razorpayOrderId = searchParams.get('razorpayOrderId')
+  const keyIdParam = searchParams.get('keyId')
 
   const [isProcessing, setIsProcessing] = useState(false)
+  const [paymentError, setPaymentError] = useState('')
 
   const loadRazorpayScript = () =>
     new Promise((resolve) => {
@@ -35,24 +37,35 @@ function CheckoutContent() {
 
   const handleSimulatePayment = async () => {
     setIsProcessing(true)
+    setPaymentError('')
     try {
       if (!razorpayOrderId) {
         const res = await api.post('/payment/simulate-webhook', { itemId: id, type: type })
         if (res.data.success) {
           toast.success('Payment successful!')
-          setTimeout(() => router.push(`/payment/success?type=${type}`), 1500)
+          setTimeout(() => router.push(`/payment/success?type=${encodeURIComponent(type || '')}&id=${encodeURIComponent(id || '')}`), 1500)
         }
+        return
+      }
+      const razorpayKey = keyIdParam || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID
+      if (!razorpayKey) {
+        const msg = 'Payment gateway key is missing. Please try again shortly.'
+        setPaymentError(msg)
+        toast.error(msg)
+        setIsProcessing(false)
         return
       }
       const loaded = await loadRazorpayScript()
       if (!loaded) {
-        toast.error('Failed to load Razorpay checkout')
+        const msg = 'Failed to connect to Razorpay checkout. Check your internet connection or ad blocker.'
+        setPaymentError(msg)
+        toast.error(msg)
         setIsProcessing(false)
         return
       }
 
       const options: any = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        key: razorpayKey,
         amount: Math.round(Number(amount || 0) * 100),
         currency: 'INR',
         name: 'MediAI',
@@ -70,15 +83,19 @@ function CheckoutContent() {
             if (res.data.success) {
               toast.success('Payment successful!')
               setTimeout(() => {
-                router.push(`/payment/success?type=${type}`)
+                router.push(`/payment/success?type=${encodeURIComponent(type || '')}&id=${encodeURIComponent(id || '')}`)
               }, 1500)
             } else {
-              toast.error('Payment verification failed')
+              const msg = res.data?.message || 'Payment verification failed'
+              setPaymentError(msg)
+              toast.error(msg)
               setIsProcessing(false)
             }
-          } catch (err) {
+          } catch (err: any) {
             console.error(err)
-            toast.error('Payment verification failed')
+            const msg = err?.response?.data?.message || 'Payment verification failed'
+            setPaymentError(msg)
+            toast.error(msg)
             setIsProcessing(false)
           }
         },
@@ -89,10 +106,18 @@ function CheckoutContent() {
       }
 
       const rzp = new (window as any).Razorpay(options)
+      rzp.on('payment.failed', (resp: any) => {
+        const msg = resp?.error?.description || 'Payment connection failed. Please try again.'
+        setPaymentError(msg)
+        toast.error(msg)
+        setIsProcessing(false)
+      })
       rzp.open()
-    } catch (err) {
+    } catch (err: any) {
       console.error(err)
-      toast.error('Payment failed to process')
+      const msg = err?.response?.data?.message || 'Payment failed to process'
+      setPaymentError(msg)
+      toast.error(msg)
       setIsProcessing(false)
     }
   }
@@ -121,6 +146,12 @@ function CheckoutContent() {
               <span className="text-xl font-bold text-slate-900">₹{amount || '0'}</span>
             </div>
           </div>
+
+          {paymentError && (
+            <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+              {paymentError}
+            </div>
+          )}
 
           <div className="space-y-3">
             <Button 
