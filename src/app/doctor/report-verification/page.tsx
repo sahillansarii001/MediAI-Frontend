@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { FileText, CheckCircle2, XCircle, PenTool, AlertCircle, Clock, Trash2 } from "lucide-react"
 import api from "@/lib/apiClient"
+import { getSocket } from "@/lib/socketClient"
 import { toast } from "react-hot-toast"
 
 export default function ReportVerification() {
@@ -40,7 +41,23 @@ export default function ReportVerification() {
     }
     fetchPendingReports()
     const interval = setInterval(fetchPendingReports, 10000)
-    return () => clearInterval(interval)
+
+    const socket = getSocket()
+    const handleRealtimeReport = () => {
+      fetchPendingReports()
+    }
+    if (socket) {
+      socket.on("consultationEnded", handleRealtimeReport)
+      socket.on("reportUpdated", handleRealtimeReport)
+    }
+
+    return () => {
+      clearInterval(interval)
+      if (socket) {
+        socket.off("consultationEnded", handleRealtimeReport)
+        socket.off("reportUpdated", handleRealtimeReport)
+      }
+    }
   }, [selectedReport])
 
   const handleSelectReport = (report) => {
@@ -239,10 +256,26 @@ export default function ReportVerification() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Prescribed Medicines & Nearby Medical Shops</label>
+                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Negative Findings</label>
+                  <div className="p-3 rounded-md border border-slate-200 bg-slate-50/70 space-y-2">
+                    {(selectedReport.negativeFindings || [
+                      "No chest pain reported",
+                      "No breathing difficulty reported",
+                      "No severe emergency symptoms observed",
+                    ]).map((item, idx) => (
+                      <div key={idx} className="flex items-center gap-2 text-sm text-slate-700">
+                        <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-blue-700 uppercase tracking-wider">Prescribed Medicine &amp; Instructions (Doctor Only)</label>
                   <textarea
-                    className="w-full p-3 rounded-md border border-slate-200 text-sm focus:ring-2 focus:ring-blue-600 outline-none h-28 text-slate-800 font-medium"
-                    placeholder="List required medicines, dosages, and nearby shops where they can buy them..."
+                    className="w-full p-3 rounded-md border border-blue-200 bg-blue-50/20 text-sm focus:ring-2 focus:ring-blue-600 outline-none h-28 text-slate-800 font-medium"
+                    placeholder="Enter prescribed medicines, dosages, and instructions if needed (AI does not auto-recommend medicines)..."
                     value={formData.prescription}
                     onChange={(e) => setFormData({ ...formData, prescription: e.target.value })}
                   />

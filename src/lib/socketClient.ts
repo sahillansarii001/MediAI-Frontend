@@ -1,6 +1,8 @@
 import { io } from "socket.io-client";
+import { refreshAccessToken } from "./apiClient";
 
 let socketInstance = null;
+let isRefreshingSocketToken = false;
 
 export function getSocket() {
   if (typeof window === "undefined") return null;
@@ -30,7 +32,23 @@ export function getSocket() {
     });
 
     socketInstance.on("connect_error", (error) => {
-      if (process.env.NODE_ENV !== "production") {
+      const msg = String(error?.message || "").toLowerCase();
+      if ((msg.includes("token") || msg.includes("authorized")) && !isRefreshingSocketToken) {
+        isRefreshingSocketToken = true;
+        refreshAccessToken()
+          .then((newToken) => {
+            if (socketInstance && newToken) {
+              socketInstance.auth = { token: newToken };
+              if (!socketInstance.connected) {
+                socketInstance.connect();
+              }
+            }
+          })
+          .catch(() => {})
+          .finally(() => {
+            isRefreshingSocketToken = false;
+          });
+      } else if (process.env.NODE_ENV !== "production") {
         console.warn("[Socket] Connection deferred:", error.message);
       }
     });
@@ -39,6 +57,9 @@ export function getSocket() {
       const nextToken = (e as CustomEvent<{ token?: string }>)?.detail?.token;
       if (socketInstance && nextToken) {
         socketInstance.auth = { token: nextToken };
+        if (!socketInstance.connected && !socketInstance.connecting) {
+          socketInstance.connect();
+        }
       }
     });
   }

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Modal } from "@/components/ui/modal"
 import { FileText, Eye, Download, Search, CheckCircle2, Trash2 } from "lucide-react"
 import api from "@/lib/apiClient"
+import { getSocket } from "@/lib/socketClient"
 import { toast } from "react-hot-toast"
 import { jsPDF } from "jspdf"
 import { formatDoctorName } from "@/lib/utils"
@@ -19,7 +20,14 @@ export default function DoctorReports() {
   // Report Edit Modal State
   const [isReportModalOpen, setIsReportModalOpen] = useState(false)
   const [selectedReport, setSelectedReport] = useState(null)
-  const [editForm, setEditForm] = useState({ summary: "", prescription: "" })
+  const [editForm, setEditForm] = useState({
+    title: "",
+    content: "",
+    assessment: "",
+    plan: "",
+    summary: "",
+    prescription: ""
+  })
 
   const fetchReports = async () => {
     try {
@@ -36,11 +44,29 @@ export default function DoctorReports() {
 
   useEffect(() => {
     fetchReports()
+    const socket = getSocket()
+    const handleRealtimeReport = () => {
+      fetchReports()
+    }
+    if (socket) {
+      socket.on("consultationEnded", handleRealtimeReport)
+      socket.on("reportUpdated", handleRealtimeReport)
+    }
+    return () => {
+      if (socket) {
+        socket.off("consultationEnded", handleRealtimeReport)
+        socket.off("reportUpdated", handleRealtimeReport)
+      }
+    }
   }, [])
 
   const handleViewReport = (report) => {
     setSelectedReport(report)
     setEditForm({
+      title: report.title || "Consultation Report",
+      content: report.content || "",
+      assessment: report.assessment || "",
+      plan: report.plan || "",
       summary: report.summary || "",
       prescription: report.prescription || ""
     })
@@ -138,9 +164,19 @@ export default function DoctorReports() {
     }
   }
 
+  const buildUpdatePayload = () => {
+    const summaryText = editForm.assessment
+      ? `${editForm.assessment}\n\n${editForm.content || editForm.summary}`
+      : editForm.summary || editForm.content || "Clinical Consultation Notes"
+    return {
+      ...editForm,
+      summary: summaryText,
+    }
+  }
+
   const handleSaveEdits = async () => {
     try {
-      await api.put(`/reports/${selectedReport._id}`, editForm)
+      await api.put(`/reports/${selectedReport._id}`, buildUpdatePayload())
       toast.success("Draft saved successfully")
       fetchReports()
       setIsReportModalOpen(false)
@@ -152,7 +188,7 @@ export default function DoctorReports() {
   const handleApproveReport = async () => {
     try {
       // First save any pending edits
-      await api.put(`/reports/${selectedReport._id}`, editForm)
+      await api.put(`/reports/${selectedReport._id}`, buildUpdatePayload())
       // Then approve and send to patient
       await api.put(`/reports/${selectedReport._id}/status`, { status: 'Sent to Patient' })
       toast.success("Report approved and sent to patient!")
@@ -262,33 +298,111 @@ export default function DoctorReports() {
         )}
       </div>
 
-      <Modal isOpen={isReportModalOpen} onClose={() => setIsReportModalOpen(false)} title={selectedReport?.status === 'Draft by AI' ? "Review AI Draft Report" : "Report Details"}>
+      <Modal isOpen={isReportModalOpen} onClose={() => setIsReportModalOpen(false)} title={selectedReport?.status === 'Draft by AI' ? "Review AI Draft Report" : "Clinical Medical Report"} className="max-w-2xl">
         {selectedReport && (
           <div className="space-y-4">
-            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 mb-4">
-              <p className="text-sm text-slate-500 font-medium uppercase mb-1">Patient</p>
-              <p className="text-lg font-bold text-slate-900">{selectedReport.patient?.fullName}</p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-0.5">Patient</p>
+                <p className="text-base font-bold text-slate-900">{selectedReport.patient?.fullName || "Patient"}</p>
+                <p className="text-xs text-slate-500 mt-0.5">{new Date(selectedReport.createdAt).toLocaleString()}</p>
+              </div>
+              <Badge variant={
+                selectedReport.status === 'Approved' || selectedReport.status === 'Sent to Patient' ? 'success' :
+                  selectedReport.status === 'Draft by AI' ? 'warning' : 'secondary'
+              }>
+                {selectedReport.status}
+              </Badge>
             </div>
 
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-slate-700">Clinical Summary & Diagnosis</label>
-              <textarea
-                className="w-full min-h-[100px] p-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 text-slate-900"
-                value={editForm.summary}
-                onChange={(e) => setEditForm({ ...editForm, summary: e.target.value })}
-                disabled={selectedReport.status === 'Approved' || selectedReport.status === 'Sent to Patient'}
-              />
-            </div>
+            {(() => {
+              const isLocked = selectedReport.status === 'Approved' || selectedReport.status === 'Sent to Patient';
+              return (
+                <>
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">Report Title</label>
+                    <input
+                      className="w-full p-2.5 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 text-slate-900 disabled:bg-slate-50"
+                      value={editForm.title}
+                      onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
+                      disabled={isLocked}
+                    />
+                  </div>
 
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-slate-700">Recommended Prescription / Actions</label>
-              <textarea
-                className="w-full min-h-[80px] p-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 text-slate-900"
-                value={editForm.prescription}
-                onChange={(e) => setEditForm({ ...editForm, prescription: e.target.value })}
-                disabled={selectedReport.status === 'Approved' || selectedReport.status === 'Sent to Patient'}
-              />
-            </div>
+                  {(editForm.content || !isLocked) && (
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">Observations &amp; Findings</label>
+                      <textarea
+                        className="w-full min-h-[96px] p-3 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 text-slate-900 disabled:bg-slate-50"
+                        value={editForm.content}
+                        onChange={(e) => setEditForm({ ...editForm, content: e.target.value })}
+                        disabled={isLocked}
+                      />
+                    </div>
+                  )}
+
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">Clinical Assessment</label>
+                      <textarea
+                        className="w-full min-h-[84px] p-3 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 text-slate-900 disabled:bg-slate-50"
+                        value={editForm.assessment}
+                        onChange={(e) => setEditForm({ ...editForm, assessment: e.target.value })}
+                        disabled={isLocked}
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">Plan &amp; Treatment</label>
+                      <textarea
+                        className="w-full min-h-[84px] p-3 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 text-slate-900 disabled:bg-slate-50"
+                        value={editForm.plan}
+                        onChange={(e) => setEditForm({ ...editForm, plan: e.target.value })}
+                        disabled={isLocked}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">Negative Findings</label>
+                    <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/70 space-y-2">
+                      {(selectedReport.negativeFindings || [
+                        "No chest pain reported",
+                        "No breathing difficulty reported",
+                        "No severe emergency symptoms observed",
+                      ]).map((item, idx) => (
+                        <div key={idx} className="flex items-center gap-2 text-sm text-slate-700">
+                          <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {!editForm.content && !editForm.assessment && !editForm.plan && (
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">Clinical Summary &amp; Diagnosis</label>
+                      <textarea
+                        className="w-full min-h-[90px] p-3 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 text-slate-900 disabled:bg-slate-50"
+                        value={editForm.summary}
+                        onChange={(e) => setEditForm({ ...editForm, summary: e.target.value })}
+                        disabled={isLocked}
+                      />
+                    </div>
+                  )}
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold text-blue-700 uppercase tracking-wider">Prescribed Medicine &amp; Instructions (Doctor Only)</label>
+                    <textarea
+                      className="w-full min-h-[90px] p-3 rounded-lg border border-blue-200 bg-blue-50/30 text-sm focus:ring-2 focus:ring-blue-500 text-slate-900 disabled:bg-slate-50"
+                      placeholder="Enter prescribed medicines, dosages, and instructions if needed (AI does not auto-recommend medicines)..."
+                      value={editForm.prescription}
+                      onChange={(e) => setEditForm({ ...editForm, prescription: e.target.value })}
+                      disabled={isLocked}
+                    />
+                  </div>
+                </>
+              );
+            })()}
 
             {(selectedReport.status !== 'Approved' && selectedReport.status !== 'Sent to Patient') ? (
               <div className="pt-4 flex justify-end gap-3 border-t border-slate-100">

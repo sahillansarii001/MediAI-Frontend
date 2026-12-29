@@ -14,6 +14,7 @@ import Stack from "@mui/material/Stack"
 import TextField from "@mui/material/TextField"
 import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
+import { getSocket } from "@/lib/socketClient"
 import { jsPDF } from "jspdf"
 import { formatDoctorName } from "@/lib/utils"
 
@@ -42,7 +43,21 @@ export default function HealthReports() {
   useEffect(() => {
     fetchReports()
     const interval = setInterval(() => fetchReports(true), 15000) // Poll every 15s
-    return () => clearInterval(interval)
+
+    const socket = getSocket()
+    const handleReportReady = () => {
+      fetchReports(true)
+    }
+    if (socket) {
+      socket.on("reportReady", handleReportReady)
+    }
+
+    return () => {
+      clearInterval(interval)
+      if (socket) {
+        socket.off("reportReady", handleReportReady)
+      }
+    }
   }, [])
 
   const getStatusMeta = (status?: string) => {
