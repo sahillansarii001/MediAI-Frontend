@@ -184,60 +184,44 @@ export default function PatientDashboard() {
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
-      {/* Clean Header Bar */}
+      {/* Hero Welcome Banner */}
       <DashboardReveal delay={0}>
-        <Stack
-          direction={{ xs: "column", lg: "row" }}
-          spacing={2}
-          sx={{ alignItems: { lg: "center" }, justifyContent: "space-between" }}
-        >
-          <Box>
-            <Typography sx={{ fontSize: "13px", fontWeight: 600, color: "#2855FF", mb: 0.4 }}>
-              Welcome back, {String(patientDisplayName || "Patient")}
-            </Typography>
-            <Typography
-              component="h1"
-              sx={{
-                fontFamily: "var(--font-display), sans-serif",
-                fontSize: { xs: "24px", sm: "28px" },
-                fontWeight: 600,
-                letterSpacing: "-0.02em",
-                color: "#0B1D3A",
-                lineHeight: 1.2,
-              }}
-            >
-              Health overview
-            </Typography>
-            <Typography sx={{ fontSize: "13.5px", color: "#6b6b6b", mt: 0.5 }}>
-              Your vitals, consultations, medicine schedule, and clinical reports
-            </Typography>
-          </Box>
-
-          <Stack direction="row" spacing={1} sx={{ flexWrap: { xs: "wrap", sm: "nowrap" }, alignItems: "center", flexShrink: 0 }}>
-            <button
-              type="button"
-              onClick={() => setIsManualModalOpen(true)}
-              className="dash-btn inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-white border border-[#E5E5E5] text-xs font-medium text-[#0B1D3A] hover:border-[#2855FF] hover:text-[#1E44D9] cursor-pointer whitespace-nowrap"
-            >
-              <Plus className="w-3.5 h-3.5 text-[#1E44D9]" />
-              Log vitals
-            </button>
-            <Link
-              href="/patient/symptom-checker"
-              className="dash-btn inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#2855FF] hover:bg-[#1E44D9] text-white text-xs font-medium whitespace-nowrap"
-            >
-              <Activity className="w-3.5 h-3.5 text-white" />
-              Symptom checker
-            </Link>
-            <Link
-              href="/patient/emergency"
-              className="dash-btn inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#FFF5F5] border border-[#F7CACA] text-xs font-medium text-[#B81D1D] hover:bg-[#FFE3E3] whitespace-nowrap"
-            >
-              <AlertTriangle className="w-3.5 h-3.5" />
-              Emergency SOS
-            </Link>
-          </Stack>
-        </Stack>
+        <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#2855FF] via-[#1E40AF] to-[#2855FF] p-6 sm:p-8 text-white shadow-xl border border-blue-400/30">
+          <div className="absolute right-0 top-0 -mt-12 -mr-12 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold uppercase tracking-wider">
+                <Activity className="w-3.5 h-3.5 text-white" />
+                Patient Health Portal
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                Welcome back, {String(patientDisplayName || "Patient")}
+              </h1>
+              <p className="text-blue-100 text-sm max-w-xl">
+                Health Overview: <span className="text-white font-semibold">Vitals &amp; Checkups</span> • Consultations, medicine schedule, and clinical reports
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                type="button"
+                onClick={() => setIsManualModalOpen(true)}
+                className="bg-white hover:bg-[#f5f5f5] text-[#1E44D9] font-bold px-5 h-11 rounded-xl shadow-lg shadow-black/15 transition-all"
+              >
+                <Plus className="w-4 h-4 mr-2" /> Log vitals
+              </Button>
+              <Link href="/patient/symptom-checker">
+                <Button variant="outline" className="border-white/30 bg-white/10 hover:bg-white/20 text-white font-medium px-4 h-11 rounded-xl transition-all">
+                  <Activity className="w-4 h-4 mr-2" /> Symptom checker
+                </Button>
+              </Link>
+              <Link href="/patient/emergency">
+                <Button variant="outline" className="border-red-300/40 bg-red-500/20 hover:bg-red-500/30 text-white font-medium px-4 h-11 rounded-xl transition-all">
+                  <AlertTriangle className="w-4 h-4 mr-2" /> Emergency SOS
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
       </DashboardReveal>
 
       {/* Unified 4-Column Vitals & Visits Strip */}
