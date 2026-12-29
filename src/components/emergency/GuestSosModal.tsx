@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { AlertTriangle, MapPin, X, Phone, User, Activity, Loader2 } from "lucide-react"
 import { toast } from "react-hot-toast"
+import { SendButton } from "@/components/motion/send-button"
 import { motion, AnimatePresence } from "framer-motion"
 
 export function GuestSosModal() {
@@ -39,80 +40,84 @@ export function GuestSosModal() {
     setIsOpen(false)
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    
+  const submitGuestSos = async () => {
     if (!formData.guestName) {
       toast.error("Full name is required")
-      return
+      return false
     }
 
     if (!formData.guestPhone) {
       toast.error("Phone number is required")
-      return
+      return false
+    }
+
+    if (!navigator.geolocation) {
+      toast.error("Geolocation is not supported by your browser")
+      return false
     }
 
     setLoading(true)
     setStatus("requesting_location")
 
-    // Get location
-    if (!navigator.geolocation) {
-      toast.error("Geolocation is not supported by your browser")
-      setLoading(false)
-      setStatus("idle")
-      return
-    }
+    try {
+      const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 0,
+        })
+      })
 
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        const payload = {
-          ...formData,
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-          accuracy: position.coords.accuracy
-        }
-        
-        setStatus("submitting")
+      const payload = {
+        ...formData,
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+        accuracy: position.coords.accuracy
+      }
 
-        try {
-          const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'
-          const res = await fetch(`${apiBase}/emergency/guest-sos`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
+      setStatus("submitting")
+
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'
+      const res = await fetch(`${apiBase}/emergency/guest-sos`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+
+      const data = await res.json()
+
+      if (data.success) {
+        setStatus("success")
+        toast.success("Emergency SOS sent successfully! Help is on the way.")
+        setTimeout(() => {
+          setIsOpen(false)
+          setFormData({
+            guestName: "", guestPhone: "", emergencyType: "other", description: "", latitude: null, longitude: null, accuracy: null
           })
-          
-          const data = await res.json()
-          
-          if (data.success) {
-            setStatus("success")
-            toast.success("Emergency SOS sent successfully! Help is on the way.")
-            setTimeout(() => {
-              setIsOpen(false)
-              setFormData({
-                guestName: "", guestPhone: "", emergencyType: "other", description: "", latitude: null, longitude: null, accuracy: null
-              })
-            }, 3000)
-          } else {
-            toast.error(data.message || "Failed to send SOS")
-            setStatus("idle")
-          }
-        } catch (error) {
-          console.error(error)
-          toast.error("Network error. Please try calling emergency services directly (911).")
-          setStatus("idle")
-        } finally {
-          setLoading(false)
-        }
-      },
-      (error) => {
+        }, 3000)
+        return true
+      } else {
+        toast.error(data.message || "Failed to send SOS")
+        setStatus("idle")
+        return false
+      }
+    } catch (error: any) {
+      if (error?.code === 1 || error?.code === 2 || error?.code === 3) {
         console.error("Location error:", error)
         toast.error("Please allow location access to send an SOS")
-        setLoading(false)
-        setStatus("idle")
-      },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-    )
+      } else {
+        console.error(error)
+        toast.error("Network error. Please try calling emergency services directly (911).")
+      }
+      setStatus("idle")
+      return false
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
   }
 
   return (
@@ -242,23 +247,16 @@ export function GuestSosModal() {
                     >
                       Cancel
                     </button>
-                    <button 
-                      type="submit" 
+                    <SendButton
+                      onSend={submitGuestSos}
                       disabled={loading}
-                      className="flex-1 rounded-lg bg-red-600 py-2.5 font-bold text-white shadow-lg shadow-red-600/30 hover:bg-red-700 disabled:opacity-70 flex items-center justify-center"
-                    >
-                      {loading ? (
-                        <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          {status === 'requesting_location' ? 'Locating...' : 'Sending...'}
-                        </>
-                      ) : (
-                        <>
-                          <MapPin className="mr-2 h-4 w-4" />
-                          Send SOS
-                        </>
-                      )}
-                    </button>
+                      labels={{
+                        send: "Send SOS",
+                        sending: status === 'requesting_location' ? 'Locating' : 'Sending',
+                        sent: "SOS Sent"
+                      }}
+                      className="flex-1 h-11 rounded-lg border-red-600 bg-red-600 hover:bg-red-700 font-bold text-white shadow-lg shadow-red-600/30"
+                    />
                   </div>
                 </form>
               )}

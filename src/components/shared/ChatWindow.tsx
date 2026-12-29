@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import { Send, Mic, Trash2, Image, CheckCheck } from "lucide-react"
+import { SendButton } from "@/components/motion/send-button"
 import Box from "@mui/material/Box"
 import IconButton from "@mui/material/IconButton"
 import Paper from "@mui/material/Paper"
@@ -154,9 +155,8 @@ export function ChatWindow({
     scrollToBottom("smooth")
   }, [messages?.length, isTyping])
 
-  const handleSend = (e) => {
-    e.preventDefault()
-    if (disabled) return
+  const triggerSend = async () => {
+    if (disabled) return false
     if (isListening && recognitionRef.current) {
       try {
         recognitionRef.current.onresult = null; // Prevent delayed updates
@@ -164,12 +164,24 @@ export function ChatWindow({
       } catch (err) { }
       setIsListening(false);
     }
-    if (input.trim() || selectedImage) {
-      onSendMessage(input.trim(), selectedImage)
-      setInput("")
-      setSelectedImage(null)
-      setImagePreview(null)
+    const trimmed = input.trim()
+    if (!trimmed && !selectedImage) return false
+    const imgToSend = selectedImage
+    setInput("")
+    setSelectedImage(null)
+    setImagePreview(null)
+    try {
+      const res: unknown = await onSendMessage(trimmed, imgToSend)
+      if (res === false) return false
+      return true
+    } catch {
+      return false
     }
+  }
+
+  const handleSend = (e) => {
+    e.preventDefault()
+    void triggerSend()
   }
 
   return (
@@ -491,30 +503,13 @@ export function ChatWindow({
             {(input.trim() || selectedImage) && (
               <Tooltip title="Send message">
                 <span>
-                  <IconButton
-                    type="submit"
-                    size="small"
+                  <SendButton
+                    iconOnly
+                    onSend={triggerSend}
                     disabled={disabled}
                     aria-label="Send message"
-                    sx={{
-                      width: 36,
-                      height: 36,
-                      borderRadius: "10px",
-                      bgcolor: "#2855FF",
-                      color: "#FFFFFF",
-                      boxShadow: "0 4px 12px -3px rgba(40, 85, 255, 0.45)",
-                      transition: "all 180ms cubic-bezier(0.22, 0.7, 0.2, 1)",
-                      "&:hover": {
-                        bgcolor: "#1E44D9",
-                        transform: "translateY(-1px)",
-                        boxShadow: "0 6px 16px -3px rgba(40, 85, 255, 0.55)",
-                      },
-                      "&:active": { transform: "scale(0.95)" },
-                      "&.Mui-disabled": { bgcolor: "#DCE7F5", color: "#898D94", boxShadow: "none" },
-                    }}
-                  >
-                    <Send className="h-4 w-4" strokeWidth={2} />
-                  </IconButton>
+                    className="h-9 w-9 rounded-[10px] shadow-[0_4px_12px_-3px_rgba(40,85,255,0.45)]"
+                  />
                 </span>
               </Tooltip>
             )}

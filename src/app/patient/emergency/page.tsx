@@ -12,7 +12,7 @@ import Switch from "@mui/material/Switch"
 import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
-import { useFlyingLaunch, FlyingPlaneOverlay } from "@/components/ui/FlyingLaunchPlane"
+import { SendButton } from "@/components/motion/send-button"
 
 const formatClinicalList = (value: unknown, fallback = "None reported") => {
   if (Array.isArray(value)) {
@@ -27,7 +27,6 @@ const formatClinicalList = (value: unknown, fallback = "None reported") => {
 
 export default function EmergencySOS() {
   const prefersReducedMotion = useReducedMotion()
-  const { iconRef: sosIconRef, flights: sosFlights, triggerLaunch: triggerSosLaunch } = useFlyingLaunch()
   const [user, setUser] = useState<any>(null)
   const [isAlerting, setIsAlerting] = useState(false)
   const [hospitals, setHospitals] = useState<any[]>([])
@@ -158,10 +157,9 @@ export default function EmergencySOS() {
   }
 
   const handleEmergencyAlert = async () => {
-    triggerSosLaunch()
     if (!locationEnabled) {
       toast.error("Please enable Emergency Location Sharing first to send your live location.")
-      return
+      return false
     }
 
     setIsAlerting(true)
@@ -202,10 +200,13 @@ export default function EmergencySOS() {
         if (res.data.mockHospitals) {
           setHospitals(res.data.mockHospitals)
         }
+        return true
       }
+      return false
     } catch (err) {
       console.error("Failed to send emergency alert:", err)
       toast.error("Failed to send emergency alert. Please call 112 directly.")
+      return false
     } finally {
       setIsAlerting(false)
     }
@@ -522,52 +523,12 @@ export default function EmergencySOS() {
                 </Box>
               )}
 
-              <MuiButton
-                type="button"
-                fullWidth
-                variant="contained"
-                disableElevation
-                onClick={handleEmergencyAlert}
+              <SendButton
+                onSend={handleEmergencyAlert}
                 disabled={isAlerting || isToggling}
-                startIcon={
-                  <span ref={sosIconRef} className="inline-flex items-center">
-                    {isAlerting ? <Loader2 size={17} className="animate-spin" /> : <Navigation size={17} strokeWidth={2} />}
-                  </span>
-                }
-                sx={{
-                  height: 46,
-                  borderRadius: "11px",
-                  bgcolor: "#00DCE5",
-                  color: "#FFFFFF",
-                  fontSize: 14.5,
-                  fontWeight: 600,
-                  textTransform: "none",
-                  transition: "background-color 180ms ease, box-shadow 220ms ease, transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1)",
-                  "@keyframes sosWindup": {
-                    "0%": { transform: "translate(0, 0) rotate(0deg) scale(1)" },
-                    "30%": { transform: "translate(-3px, 2.5px) rotate(-14deg) scale(0.9)" },
-                    "70%": { transform: "translate(3px, -2.5px) rotate(10deg) scale(1.1)" },
-                    "100%": { transform: "translate(1.5px, -1.5px) rotate(4deg) scale(1.04)" },
-                  },
-                  "& .MuiButton-startIcon": {
-                    transition: "transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1)",
-                  },
-                  "&:hover": {
-                    bgcolor: "#00C4CC",
-                    transform: "translateY(-1.5px)",
-                    boxShadow: "0 12px 24px -10px rgba(40, 85, 255, 0.55)",
-                    "& .MuiButton-startIcon": {
-                      animation: "sosWindup 460ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
-                    },
-                  },
-                  "&:active": {
-                    transform: "scale(0.97) translateY(0.5px)",
-                    transitionDuration: "90ms",
-                  },
-                }}
-              >
-                {isAlerting ? "Alerting..." : "Send SOS & Locate"}
-              </MuiButton>
+                labels={{ send: "Send SOS & Locate", sending: "Alerting", sent: "SOS Sent" }}
+                className="w-full h-[46px] rounded-[11px] text-[14.5px] font-semibold"
+              />
             </Stack>
           </Paper>
         </motion.div>
@@ -889,7 +850,6 @@ export default function EmergencySOS() {
           </Box>
         </Paper>
       </motion.div>
-      <FlyingPlaneOverlay flights={sosFlights} />
     </Box>
   )
 }

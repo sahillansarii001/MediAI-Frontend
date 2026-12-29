@@ -15,7 +15,7 @@ import Tooltip from "@mui/material/Tooltip"
 import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
-import { useFlyingLaunch, FlyingPlaneOverlay } from "@/components/ui/FlyingLaunchPlane"
+import { SendButton } from "@/components/motion/send-button"
 
 const inputSx = {
   "& .MuiOutlinedInput-root": {
@@ -32,7 +32,6 @@ const inputSx = {
 
 export default function PatientSupportTickets() {
   const prefersReducedMotion = useReducedMotion()
-  const { iconRef: submitIconRef, flights: submitFlights, triggerLaunch: triggerSubmitLaunch } = useFlyingLaunch()
   const [tickets, setTickets] = useState<any[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -68,23 +67,32 @@ export default function PatientSupportTickets() {
     }
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    triggerSubmitLaunch()
+  const submitTicket = async () => {
+    if (!formData.title.trim() || !formData.message.trim()) {
+      toast.error("Please fill in the issue title and detailed message")
+      return false
+    }
     setIsSubmitting(true)
     try {
       const res = await api.post("/support-tickets", formData)
       if (res.data.success) {
         toast.success("Ticket submitted successfully")
         setFormData({ title: "", category: "Technical", priority: "low", message: "" })
-        setShowForm(false)
         fetchTickets()
+        setTimeout(() => setShowForm(false), 900)
+        return true
       }
+      return false
     } catch (err: any) {
       toast.error(err.response?.data?.message || "Failed to submit ticket")
+      return false
     } finally {
       setIsSubmitting(false)
     }
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
   }
 
   const handleDelete = async (id: string) => {
@@ -372,51 +380,12 @@ export default function PatientSupportTickets() {
                     >
                       Cancel
                     </MuiButton>
-                    <MuiButton
-                      type="submit"
-                      variant="contained"
-                      disableElevation
+                    <SendButton
+                      onSend={submitTicket}
                       disabled={isSubmitting}
-                      startIcon={
-                        <span ref={submitIconRef} className="inline-flex items-center">
-                          <Send size={14.5} strokeWidth={2} />
-                        </span>
-                      }
-                      sx={{
-                        height: 38,
-                        px: 2.5,
-                        borderRadius: "10px",
-                        bgcolor: "#00DCE5",
-                        color: "#FFFFFF",
-                        fontSize: 13.5,
-                        fontWeight: 500,
-                        textTransform: "none",
-                        transition: "background-color 180ms ease, box-shadow 220ms ease, transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1)",
-                        "@keyframes sendWindup": {
-                          "0%": { transform: "translate(0, 0) rotate(0deg) scale(1)" },
-                          "30%": { transform: "translate(-3px, 2.5px) rotate(-14deg) scale(0.9)" },
-                          "70%": { transform: "translate(3px, -2.5px) rotate(10deg) scale(1.1)" },
-                          "100%": { transform: "translate(1.5px, -1.5px) rotate(4deg) scale(1.04)" },
-                        },
-                        "& .MuiButton-startIcon": {
-                          transition: "transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1)",
-                        },
-                        "&:hover": {
-                          bgcolor: "#00C4CC",
-                          transform: "translateY(-1.5px)",
-                          boxShadow: "0 10px 22px -10px rgba(40, 85, 255, 0.55)",
-                          "& .MuiButton-startIcon": {
-                            animation: "sendWindup 460ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
-                          },
-                        },
-                        "&:active": {
-                          transform: "scale(0.97) translateY(0.5px)",
-                          transitionDuration: "90ms",
-                        },
-                      }}
-                    >
-                      {isSubmitting ? "Submitting..." : "Submit Ticket"}
-                    </MuiButton>
+                      labels={{ send: "Submit Ticket", sending: "Submitting", sent: "Submitted" }}
+                      className="h-[38px] px-5 rounded-[10px] text-[13.5px] font-medium"
+                    />
                   </Stack>
                 </Stack>
               </Box>
@@ -626,7 +595,6 @@ export default function PatientSupportTickets() {
           })}
         </Stack>
       )}
-      <FlyingPlaneOverlay flights={submitFlights} />
     </Box>
   )
 }

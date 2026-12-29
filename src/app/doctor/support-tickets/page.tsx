@@ -9,6 +9,7 @@ import { Plus, MessageCircle, Clock, CheckCircle2, AlertCircle, Trash2, Send, Li
 import { Modal } from "@/components/ui/modal"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
+import { SendButton } from "@/components/motion/send-button"
 
 export default function DoctorSupportTickets() {
   const [tickets, setTickets] = useState([])
@@ -44,22 +45,32 @@ export default function DoctorSupportTickets() {
     }
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
+  const submitTicket = async () => {
+    if (!formData.title.trim() || !formData.message.trim()) {
+      toast.error("Please fill in the issue summary and details")
+      return false
+    }
     setIsSubmitting(true)
     try {
       const res = await api.post('/support-tickets', formData)
       if (res.data.success) {
         toast.success("Support ticket submitted")
         setFormData({ title: "", category: "Technical", priority: "low", message: "" })
-        setShowForm(false)
         fetchTickets()
+        setTimeout(() => setShowForm(false), 900)
+        return true
       }
+      return false
     } catch (err) {
       toast.error(err.response?.data?.message || "Failed to submit ticket")
+      return false
     } finally {
       setIsSubmitting(false)
     }
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
   }
 
   const handleDelete = async (id) => {
@@ -170,9 +181,12 @@ export default function DoctorSupportTickets() {
                 />
               </div>
               <div className="pt-2 flex justify-end">
-                <Button type="submit" disabled={isSubmitting} className="bg-[#00DCE5] hover:bg-[#00C4CC]">
-                  {isSubmitting ? "Submitting..." : <><Send className="h-4 w-4 mr-2" /> Send Request</>}
-                </Button>
+                <SendButton
+                  onSend={submitTicket}
+                  disabled={isSubmitting}
+                  labels={{ send: "Send Request", sending: "Submitting", sent: "Submitted" }}
+                  className="h-10 px-5 rounded-lg text-sm font-medium"
+                />
               </div>
             </form>
           </CardContent>

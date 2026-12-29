@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { Video, Phone, Mic, Activity, FileText, FileClock, History, MessageSquare, Clock, Calendar, Folder, Send, Edit2, CheckCircle, Heart, Thermometer, Weight, Watch, Trash2 } from "lucide-react";
 import { ChatWindow } from "@/components/shared/ChatWindow";
+import { SendButton } from "@/components/motion/send-button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -396,7 +397,7 @@ export default function DoctorChatSession() {
   };
 
   const handleSendFollowUp = async () => {
-    if (!followUpText.trim()) return
+    if (!followUpText.trim()) return false
     setIsSendingFollowUp(true)
     try {
       const res = await api.post(`/chats/${chatId}/followup`, { content: followUpText.trim() })
@@ -409,8 +410,10 @@ export default function DoctorChatSession() {
       setMessages(formatted)
       setFollowUpText('')
       toast.success('Follow-up message sent to patient')
+      return true
     } catch (err) {
       toast.error('Failed to send follow-up message')
+      return false
     } finally {
       setIsSendingFollowUp(false)
     }
@@ -492,13 +495,15 @@ export default function DoctorChatSession() {
   }
 
   const handleSendToPatient = async () => {
-    if (!report) return
+    if (!report) return false
     try {
       const res = await api.put(`/reports/${report._id}/status`, { status: 'Sent to Patient' })
       setReport(res.data.data)
       toast.success("Report approved and sent to patient")
+      return true
     } catch (err) {
       toast.error("Failed to send report")
+      return false
     }
   }
 
@@ -750,16 +755,13 @@ export default function DoctorChatSession() {
                 rows={2}
                 className="flex-1 resize-none text-sm rounded-xl border border-[rgba(10,10,10,0.12)] bg-white px-3 py-2 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-sm"
               />
-              <button
-                onClick={handleSendFollowUp}
+              <SendButton
+                iconOnly
+                onSend={handleSendFollowUp}
                 disabled={isSendingFollowUp || !followUpText.trim()}
-                className="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl bg-[#00DCE5] hover:bg-[#f5f5f5]0 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-md transition-all"
+                className="h-10 w-10 shrink-0 rounded-xl shadow-md"
                 title="Send follow-up"
-              >
-                {isSendingFollowUp
-                  ? <div className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  : <Send className="h-4 w-4" />}
-              </button>
+              />
             </div>
           </div>
         )}
@@ -1001,13 +1003,12 @@ export default function DoctorChatSession() {
                         <Edit2 className="h-3.5 w-3.5" /> Edit Report
                       </Button>
                     )}
-                    <Button
-                      className="w-full text-xs py-1 h-8 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] gap-1 font-bold shadow-sm"
-                      onClick={handleSendToPatient}
+                    <SendButton
+                      onSend={handleSendToPatient}
                       disabled={isEditingReport}
-                    >
-                      <Send className="h-3.5 w-3.5" /> Send to Patient
-                    </Button>
+                      labels={{ send: "Send to Patient", sending: "Sending", sent: "Sent" }}
+                      className="w-full h-9 rounded-lg text-xs font-semibold shadow-sm"
+                    />
                   </>
                 ) : (
                   <div className="flex items-center justify-center gap-2 text-sm font-semibold text-[#0a0a0a] py-4 w-full">

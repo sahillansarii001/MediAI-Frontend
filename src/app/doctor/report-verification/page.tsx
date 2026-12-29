@@ -8,6 +8,7 @@ import { FileText, CheckCircle2, XCircle, PenTool, AlertCircle, Clock, Trash2 } 
 import api from "@/lib/apiClient"
 import { getSocket } from "@/lib/socketClient"
 import { toast } from "react-hot-toast"
+import { SendButton } from "@/components/motion/send-button"
 
 export default function ReportVerification() {
   const [reports, setReports] = useState([])
@@ -102,7 +103,7 @@ export default function ReportVerification() {
   }
 
   const handleAction = async (actionType) => {
-    if (!selectedReport) return
+    if (!selectedReport) return false
 
     try {
       setIsSubmitting(true)
@@ -123,16 +124,21 @@ export default function ReportVerification() {
       if (res.data.success) {
         toast.success(`Report ${actionType === 'approve' ? 'approved & sent to patient' : 'returned to draft'} successfully`)
         const updatedReports = reports.filter(r => r._id !== selectedReport._id)
-        setReports(updatedReports)
-        if (updatedReports.length > 0) {
-          handleSelectReport(updatedReports[0])
-        } else {
-          setSelectedReport(null)
-        }
+        setTimeout(() => {
+          setReports(updatedReports)
+          if (updatedReports.length > 0) {
+            handleSelectReport(updatedReports[0])
+          } else {
+            setSelectedReport(null)
+          }
+        }, actionType === 'approve' ? 900 : 0)
+        return true
       }
+      return false
     } catch (err) {
       console.error("Failed to update report status:", err)
       toast.error("Failed to update report")
+      return false
     } finally {
       setIsSubmitting(false)
     }
@@ -299,13 +305,12 @@ export default function ReportVerification() {
                 >
                   <XCircle className="h-4 w-4" /> Reject Draft
                 </Button>
-                <Button
+                <SendButton
                   disabled={isSubmitting}
-                  onClick={() => handleAction('approve')}
-                  className="bg-[#00DCE5] hover:bg-[#00C4CC] gap-2 px-8 flex-1 sm:flex-none text-white"
-                >
-                  <CheckCircle2 className="h-4 w-4" /> {isSubmitting ? "Processing..." : "Approve & Send"}
-                </Button>
+                  onSend={() => handleAction('approve')}
+                  labels={{ send: "Approve & Send", sending: "Sending", sent: "Sent" }}
+                  className="h-10 px-6 rounded-lg flex-1 sm:flex-none font-medium"
+                />
               </CardFooter>
             </Card>
           </div>

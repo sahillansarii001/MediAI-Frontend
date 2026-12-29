@@ -11,6 +11,7 @@ import { getSocket } from "@/lib/socketClient"
 import { toast } from "react-hot-toast"
 import { jsPDF } from "jspdf"
 import { formatDoctorName } from "@/lib/utils"
+import { SendButton } from "@/components/motion/send-button"
 
 export default function DoctorReports() {
   const [reports, setReports] = useState([])
@@ -193,9 +194,11 @@ export default function DoctorReports() {
       await api.put(`/reports/${selectedReport._id}/status`, { status: 'Sent to Patient' })
       toast.success("Report approved and sent to patient!")
       fetchReports()
-      setIsReportModalOpen(false)
+      setTimeout(() => setIsReportModalOpen(false), 900)
+      return true
     } catch (err) {
       toast.error("Failed to approve report")
+      return false
     }
   }
 
@@ -407,9 +410,11 @@ export default function DoctorReports() {
             {(selectedReport.status !== 'Approved' && selectedReport.status !== 'Sent to Patient') ? (
               <div className="pt-4 flex justify-end gap-3 border-t border-slate-100">
                 <Button variant="outline" onClick={() => handleSaveEdits()}>Save Draft</Button>
-                <Button className="bg-[#00DCE5] hover:bg-[#00C4CC]" onClick={() => handleApproveReport()}>
-                  <CheckCircle2 className="h-4 w-4 mr-2" /> Approve & Send to Patient
-                </Button>
+                <SendButton
+                  onSend={handleApproveReport}
+                  labels={{ send: "Approve & Send to Patient", sending: "Sending", sent: "Sent" }}
+                  className="h-10 px-5 rounded-lg text-sm font-medium"
+                />
               </div>
             ) : (
               <div className="pt-4 flex justify-end border-t border-slate-100">

@@ -10,6 +10,7 @@ import { Search, Filter, MessageSquare, Clock, CheckCircle2, AlertCircle, Trash2
 import { Input, Label } from "@/components/ui/input"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
+import { SendButton } from "@/components/motion/send-button"
 
 export default function AdminSupportTickets() {
   const [tickets, setTickets] = useState([])
@@ -64,8 +65,8 @@ export default function AdminSupportTickets() {
     setIsModalOpen(true)
   }
 
-  const handleUpdateTicket = async (e) => {
-    e.preventDefault()
+  const submitTicketUpdate = async () => {
+    if (!selectedTicket) return false
     try {
       const res = await api.patch(`/admin/support-tickets/${selectedTicket._id}`, {
         status: ticketStatus,
@@ -74,11 +75,18 @@ export default function AdminSupportTickets() {
       if (res.data.success) {
         toast.success("Ticket updated successfully")
         fetchTickets()
-        setIsModalOpen(false)
+        setTimeout(() => setIsModalOpen(false), 900)
+        return true
       }
+      return false
     } catch (err) {
       toast.error(err.response?.data?.message || "Failed to update ticket")
+      return false
     }
+  }
+
+  const handleUpdateTicket = (e) => {
+    e.preventDefault()
   }
 
   const handleDeleteTicket = async (id) => {
@@ -337,9 +345,11 @@ export default function AdminSupportTickets() {
 
             <div className="pt-4 border-t border-slate-100 flex justify-end gap-3">
               <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>Cancel</Button>
-              <Button type="submit" className="bg-[#00DCE5] hover:bg-[#00C4CC] gap-2">
-                <Send className="h-4 w-4" /> Save Changes & Update
-              </Button>
+              <SendButton
+                onSend={submitTicketUpdate}
+                labels={{ send: "Save Changes & Update", sending: "Updating", sent: "Updated" }}
+                className="h-10 px-5 rounded-lg text-sm font-medium"
+              />
             </div>
           </form>
         )}
