@@ -19,7 +19,7 @@ function SuccessContent() {
         ? `/patient/chat?chatId=${encodeURIComponent(id)}`
         : type === 'chat'
           ? '/patient/chat'
-          : '/patient/pharmacy'
+          : '/patient/dashboard'
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">

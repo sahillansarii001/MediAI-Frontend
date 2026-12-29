@@ -179,50 +179,6 @@ export default function PatientLayout({ children }) {
         }
       });
 
-      patientSocket.on("orderStatusUpdated", (updatedOrder) => {
-        console.log(
-          `[Socket] Patient received orderStatusUpdated event:`,
-          updatedOrder,
-        );
-        const orderIdShort = updatedOrder._id
-          .substring(updatedOrder._id.length - 8)
-          .toUpperCase();
-        const displayStatus = updatedOrder.status
-          .replace(/_/g, " ")
-          .toUpperCase();
-
-        toast.success(
-          `💊 Order #${orderIdShort} status updated to: ${displayStatus}`,
-          {
-            duration: 6000,
-            position: "top-right",
-            style: {
-              background: "#f0fdf4",
-              color: "#166534",
-              fontWeight: "bold",
-              border: "1px solid #22c55e",
-            },
-          },
-        );
-
-        // Dispatch custom event to let active sub-pages (like pharmacy delivery) hot-reload their list!
-        window.dispatchEvent(
-          new CustomEvent("orderStatusUpdated", { detail: updatedOrder }),
-        );
-      });
-
-      patientSocket.on("orderDeletedPatient", (orderId) => {
-        console.log(
-          `[Socket] Patient received orderDeletedPatient event:`,
-          orderId,
-        );
-        toast.error("An order was deleted or cancelled", {
-          duration: 5000,
-          position: "top-right",
-        });
-        window.dispatchEvent(new CustomEvent("orderStatusUpdated")); // Hot-reloads page orders
-      });
-
       patientSocket.on("medicineStockUpdated", () => {
         console.log(`[Socket] Patient received medicineStockUpdated`);
         window.dispatchEvent(new CustomEvent("medicineStockUpdated"));
@@ -282,8 +238,6 @@ export default function PatientLayout({ children }) {
         socket.off("consultationResponded");
         socket.off("doctorChatRequest");
         socket.off("userProfileUpdated");
-        socket.off("orderStatusUpdated");
-        socket.off("orderDeletedPatient");
         socket.off("medicineStockUpdated");
         socket.off("doctorFollowUp");
       }
