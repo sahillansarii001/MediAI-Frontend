@@ -326,9 +326,9 @@ export default function PatientLayout({ children }) {
   };
 
   return (
-    <div className="flex h-screen bg-[#FFFFFF] overflow-hidden">
+    <div className="flex h-screen bg-[#1B3A8A] overflow-hidden">
       <Sidebar role="patient" />
-      <div className="flex flex-col flex-1 overflow-hidden bg-[#FFFFFF]">
+      <div className="flex flex-col flex-1 overflow-hidden bg-[#FFFFFF] sm:rounded-l-[28px]">
         <Topbar role="patient" />
         <main className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-7">
           <DashboardPageTransition className="mx-auto max-w-7xl">{children}</DashboardPageTransition>
