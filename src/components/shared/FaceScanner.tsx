@@ -242,7 +242,7 @@ export default function FaceScanner({
               alt="Captured face"
               sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
             />
-            {isScanning && <div className="scan-beam" />}
+            <div className="scan-beam" />
             <Box
               sx={{
                 position: "absolute",
