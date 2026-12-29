@@ -4,15 +4,15 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Menu, Play, ShieldCheck, Stethoscope, Video, X } from "lucide-react";
+import { ArrowRight, HelpCircle, Layers, Menu, Play, ScanFace, ShieldCheck, Sparkles, Stethoscope, Video, X } from "lucide-react";
 import Logo from "@/components/shared/Logo";
 
 const NAV_ITEMS = [
-  { label: "How it works", href: "#how-it-works" },
-  { label: "Emergency Scan", href: "#emergency-scan" },
-  { label: "Features", href: "#feature-hub" },
-  { label: "Trust", href: "#trust" },
-  { label: "FAQ", href: "#faq" },
+  { label: "How it works", href: "#how-it-works", icon: Sparkles },
+  { label: "Emergency Scan", href: "#emergency-scan", icon: ScanFace },
+  { label: "Features", href: "#feature-hub", icon: Layers },
+  { label: "Trust", href: "#trust", icon: ShieldCheck },
+  { label: "FAQ", href: "#faq", icon: HelpCircle },
 ] as const;
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -22,49 +22,64 @@ export function NorMaNavbar() {
 
   return (
     <>
-      <header className="hal-nav on fixed z-50 top-3 md:top-5 left-[var(--hal-gut)] right-[var(--hal-gut)] h-[56px] md:h-[60px] rounded-full bg-white/95 backdrop-blur-md border border-[#DCE7F5]/90 flex items-center justify-between pl-4 md:pl-6 pr-2">
-        <Logo href="#hero" imageClassName="h-7 w-7" textClassName="text-[17px] font-semibold tracking-[-0.02em]" />
-
-        <nav
-          aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-7 text-[14px] font-medium tracking-[-0.005em] whitespace-nowrap"
-        >
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="relative py-1.5 text-[#0b1d3a]/85 hover:text-[#2855FF] transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:rounded-full after:bg-[#2855FF] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2 shrink-0">
-          <Link
-            href="/login"
-            className="hidden sm:inline-flex items-center min-h-[44px] px-3.5 text-[14px] font-medium text-[#0b1d3a]/85 hover:text-[#2855FF] transition-colors"
-          >
-            Login
-          </Link>
-          <div className="hal-navcta hidden sm:flex justify-end shrink-0">
-            <Link href="/register" className="hal-btn w-[146px] flex-none justify-start">
-              <span className="hal-lbl">Get started</span>
-              <span className="hal-dot" aria-hidden="true">
-                <ArrowRight className="w-3 h-3 text-[#2855FF]" />
-              </span>
-            </Link>
+      {/* Nor.ma-inspired 3-pill floating navbar */}
+      <header className="fixed z-50 top-6 md:top-8 left-0 right-0 px-6 sm:px-10 lg:px-14 pointer-events-none">
+        <div className="max-w-[1340px] mx-auto flex items-center justify-between gap-3">
+          {/* Left pill: MediAI Brand */}
+          <div className="pointer-events-auto h-[46px] px-4 rounded-full bg-[#0e1f3d]/82 backdrop-blur-xl border border-white/18 shadow-[0_12px_30px_-14px_rgba(11,29,58,0.45)] flex items-center">
+            <Logo
+              href="#hero"
+              variant="light"
+              imageClassName="h-6 w-6"
+              textClassName="text-[16px] font-semibold tracking-[-0.02em]"
+            />
           </div>
 
-          <button
-            type="button"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[#0b1d3a] hover:bg-[#F4F8FF] transition-colors"
+          {/* Center pill: Navigation Links */}
+          <nav
+            aria-label="Primary navigation"
+            className="pointer-events-auto hidden lg:flex items-center gap-1 h-[46px] px-2 rounded-full bg-[#0e1f3d]/82 backdrop-blur-xl border border-white/18 shadow-[0_12px_30px_-14px_rgba(11,29,58,0.45)] text-[13.5px] font-medium whitespace-nowrap"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex items-center gap-1.5 h-[34px] px-3.5 rounded-full text-[#EAF5FF]/90 hover:text-white hover:bg-white/12 transition-colors duration-200"
+                >
+                  <Icon className="w-3.5 h-3.5 text-[#55D8F2]" />
+                  <span>{item.label}</span>
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Right pill: Login + Get started */}
+          <div className="pointer-events-auto flex items-center gap-1.5 h-[46px] pl-4 pr-1.5 rounded-full bg-[#0e1f3d]/82 backdrop-blur-xl border border-white/18 shadow-[0_12px_30px_-14px_rgba(11,29,58,0.45)] shrink-0">
+            <Link
+              href="/login"
+              className="hidden sm:inline-flex items-center h-[34px] px-2.5 text-[13.5px] font-medium text-[#EAF5FF]/90 hover:text-white transition-colors"
+            >
+              Login
+            </Link>
+            <Link
+              href="/register"
+              className="hidden sm:inline-flex items-center gap-1.5 h-[34px] px-4 rounded-full bg-white text-[#0b1d3a] text-[13.5px] font-semibold hover:bg-[#EAF5FF] transition-colors"
+            >
+              <span>Get started</span>
+            </Link>
+
+            <button
+              type="button"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-white hover:bg-white/12 transition-colors"
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -75,7 +90,7 @@ export function NorMaNavbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.24, ease: EASE_OUT }}
-            className="fixed inset-x-4 top-[78px] z-40 rounded-3xl bg-white border border-[#DCE7F5] p-5 shadow-[0_24px_48px_-16px_rgba(11,29,58,0.18)] lg:hidden"
+            className="fixed inset-x-4 top-[82px] z-40 rounded-3xl bg-white border border-[#DCE7F5] p-5 shadow-[0_24px_48px_-16px_rgba(11,29,58,0.18)] lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
@@ -119,10 +134,10 @@ export function NorMaHeroSection() {
   return (
     <section
       id="hero"
-      className="relative w-full px-[var(--hal-gut)] pt-22 sm:pt-26 pb-10 sm:pb-14 bg-white"
+      className="relative w-full px-3 sm:px-5 pt-3 sm:pt-4 pb-10 sm:pb-14 bg-white"
     >
       {/* Nor.ma-inspired full-bleed framed editorial hero in MediAI's brand navy & cobalt */}
-      <div className="relative max-w-[1400px] mx-auto rounded-[28px] overflow-hidden border border-[#DCE7F5] bg-[#0b1d3a] min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] flex flex-col justify-between p-6 sm:p-10 lg:p-14 shadow-[0_32px_72px_-28px_rgba(11,29,58,0.35)]">
+      <div className="relative max-w-[1400px] mx-auto rounded-[28px] overflow-hidden border border-[#DCE7F5] bg-[#0b1d3a] min-h-[600px] sm:min-h-[660px] lg:min-h-[720px] flex flex-col justify-between px-6 sm:px-10 lg:px-14 pt-22 sm:pt-24 pb-8 sm:pb-12 shadow-[0_32px_72px_-28px_rgba(11,29,58,0.35)]">
         {/* Background visual + editorial scrim */}
         <div className="absolute inset-0 pointer-events-none">
           <Image
