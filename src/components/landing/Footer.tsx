@@ -42,28 +42,28 @@ const FOOTER_COLUMNS = [
   {
     title: "Product",
     links: [
-      { label: "Features", href: "#features" },
-      { label: "Solutions", href: "#workflow" },
-      { label: "Trust & Verification", href: "#verified-doctors" },
-      { label: "Updates", href: "#faq" },
+      { label: "Ecosystem", href: "#ecosystem" },
+      { label: "Find a Doctor", href: "#find-doctor" },
+      { label: "Consultations", href: "#consultations" },
+      { label: "Clinical Reports", href: "#workflow" },
     ],
   },
   {
-    title: "Science",
+    title: "Patient Resources",
     links: [
-      { label: "Approach", href: "#benchmarks" },
-      { label: "Clinical Safety", href: "#records-emergency" },
-      { label: "OCR Vault", href: "#records-emergency" },
-      { label: "Metrics", href: "#benchmarks" },
+      { label: "Doctor Recommendation", href: "/patient/doctor-recommendation" },
+      { label: "Prescription OCR", href: "/patient/prescription-ocr" },
+      { label: "Medicine Reminders", href: "/patient/reminders" },
+      { label: "Emergency SOS", href: "/patient/emergency" },
     ],
   },
   {
-    title: "Company",
+    title: "Doctor & Platform",
     links: [
-      { label: "Sign in", href: "/login" },
-      { label: "Create account", href: "/register" },
-      { label: "Emergency Scan", href: "/emergency-scan" },
-      { label: "Testimonials", href: "/testimonials" },
+      { label: "Doctor Portal", href: "/login?role=doctor" },
+      { label: "Emergency Scanner", href: "/emergency-scan" },
+      { label: "Create Account", href: "/register" },
+      { label: "support@mediai.health", href: "mailto:support@mediai.health" },
     ],
   },
 ] as const;
