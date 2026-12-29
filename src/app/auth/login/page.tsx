@@ -255,9 +255,9 @@ function LoginContent() {
                 sx={{
                   fontSize: 13.5,
                   fontWeight: 500,
-                  color: "#00DCE5",
+                  color: "#2855FF",
                   textDecoration: "none",
-                  "&:hover": { textDecoration: "underline" },
+                  "&:hover": { color: "#1E44D9", textDecoration: "underline" },
                 }}
               >
                 Forgot Password?
@@ -279,9 +279,9 @@ function LoginContent() {
           sx={{
             fontSize: 14,
             fontWeight: 600,
-            color: "#00DCE5",
+            color: "#2855FF",
             textDecoration: "none",
-            "&:hover": { textDecoration: "underline" },
+            "&:hover": { color: "#1E44D9", textDecoration: "underline" },
           }}
         >
           Sign up here
