@@ -251,7 +251,7 @@ export default function DoctorDashboard() {
                       <div className="flex items-center gap-3 self-end sm:self-center">
                         <span className="text-xs font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">{apt.time || "09:00 AM"}</span>
                         <Link href="/doctor/chat">
-                          <Button size="sm" className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] text-xs h-8 px-3 rounded-lg font-medium">
+                          <Button size="sm" className="bg-[#2855FF] hover:bg-[#1E44D9] text-white text-xs h-8 px-3 rounded-lg font-medium">
                             Consult
                           </Button>
                         </Link>

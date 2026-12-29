@@ -575,7 +575,7 @@ export default function DoctorChatSession() {
       {/* Sidebar Area: Consultations List */}
       <div className="hidden lg:flex w-full lg:w-3/12 h-full flex-col gap-4 overflow-hidden">
         {/* Active Patient Card */}
-        <Card className="bg-[#2855FF] text-[#0B1D3A] border-transparent shrink-0">
+        <Card className="bg-[#2855FF] text-white border-transparent shrink-0">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-full bg-[#2855FF] flex items-center justify-center font-bold text-base">
@@ -614,7 +614,7 @@ export default function DoctorChatSession() {
                       <div className="flex justify-between items-start">
                         <p className="text-xs font-bold text-slate-800 truncate pr-1">{c.patient?.fullName}</p>
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="bg-[#2855FF] text-[#0B1D3A] text-[9px] px-2.5 py-0.5 rounded-full font-bold capitalize shadow-sm">
+                          <span className="bg-[#2855FF] text-white text-[9px] px-2.5 py-0.5 rounded-full font-bold capitalize shadow-sm">
                             {c.status}
                           </span>
                           <button
@@ -897,7 +897,7 @@ export default function DoctorChatSession() {
         ) : (
           <Card className="border-slate-200 bg-white shadow-lg flex-1 overflow-hidden flex flex-col min-h-0 relative">
             {/* Header */}
-            <div className="bg-[#2855FF] text-[#0B1D3A] px-4 py-3 shrink-0 flex justify-between items-center gap-2 overflow-hidden rounded-t-[inherit]">
+            <div className="bg-[#2855FF] text-white px-4 py-3 shrink-0 flex justify-between items-center gap-2 overflow-hidden rounded-t-[inherit]">
               <h4 className="font-bold text-base flex items-center gap-2 tracking-wide whitespace-nowrap truncate">
                 <FileText className="h-4 w-4 text-blue-200 shrink-0" /> <span className="truncate">Clinical Report</span>
               </h4>
@@ -994,7 +994,7 @@ export default function DoctorChatSession() {
                         <Button variant="outline" className="flex-1 text-xs py-1 h-8" onClick={() => setIsEditingReport(false)}>
                           Cancel
                         </Button>
-                        <Button className="flex-1 text-xs py-1 h-8 bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] gap-1" onClick={handleSaveReport}>
+                        <Button className="flex-1 text-xs py-1 h-8 bg-[#2855FF] hover:bg-[#1E44D9] text-white gap-1" onClick={handleSaveReport}>
                           <CheckCircle className="h-3.5 w-3.5" /> Save Changes
                         </Button>
                       </div>

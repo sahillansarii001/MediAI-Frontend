@@ -797,7 +797,7 @@ export default function DoctorRecommendation() {
                       onClick={() => setCallScheduleType('now')}
                       className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
                         !isPendingDoctorBusy && callScheduleType === 'now'
-                          ? 'bg-[#2855FF] text-[#0B1D3A] border-[#2855FF] shadow-sm'
+                          ? 'bg-[#2855FF] text-white border-[#2855FF] shadow-sm'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                     >
@@ -808,7 +808,7 @@ export default function DoctorRecommendation() {
                       onClick={() => setCallScheduleType('scheduled')}
                       className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all ${
                         isPendingDoctorBusy || callScheduleType === 'scheduled'
-                          ? 'bg-[#2855FF] text-[#0B1D3A] border-[#2855FF] shadow-sm'
+                          ? 'bg-[#2855FF] text-white border-[#2855FF] shadow-sm'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                     >

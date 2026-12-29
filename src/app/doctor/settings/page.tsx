@@ -273,7 +273,7 @@ export default function DoctorSettings() {
                     </Button>
                     <Button
                       onClick={() => setIsEditing(true)}
-                      className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-medium shadow-sm"
+                      className="bg-[#2855FF] hover:bg-[#1E44D9] text-white font-medium shadow-sm"
                     >
                       <Edit3 className="mr-2 h-4 w-4" /> Edit Profile
                     </Button>
@@ -290,7 +290,7 @@ export default function DoctorSettings() {
                     <Button
                       onClick={handleSave}
                       disabled={isLoading}
-                      className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] shadow-sm font-medium"
+                      className="bg-[#2855FF] hover:bg-[#1E44D9] text-white shadow-sm font-medium"
                     >
                       {isLoading ? "Saving..." : "Save Changes"}
                     </Button>

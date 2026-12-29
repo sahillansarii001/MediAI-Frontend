@@ -182,7 +182,7 @@ export default function DoctorSchedule() {
             <Button
               onClick={handleSave}
               disabled={isLoading}
-              className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-medium shadow-sm px-8"
+              className="bg-[#2855FF] hover:bg-[#1E44D9] text-white font-medium shadow-sm px-8"
             >
               {isLoading ? "Saving..." : <><Check className="mr-2 h-4 w-4" /> Save Schedule</>}
             </Button>

@@ -382,7 +382,7 @@ export default function AppointmentsPage() {
                   href={`/patient/chat?doctorId=${chatNowAlert.doctorId}`}
                   onClick={() => setChatNowAlert(null)}
                 >
-                  <Button className="w-full bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] gap-2 h-11 text-base shadow-sm">
+                  <Button className="w-full bg-[#2855FF] hover:bg-[#1E44D9] text-white gap-2 h-11 text-base shadow-sm">
                     <MessageCircle className="h-5 w-5" /> Chat Now!
                   </Button>
                 </Link>
@@ -1141,7 +1141,7 @@ export default function AppointmentsPage() {
           </div>
           <div className="pt-4 flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={() => setIsBookingModalOpen(false)}>Cancel</Button>
-            <Button type="submit" className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-medium">Book Appointment</Button>
+            <Button type="submit" className="bg-[#2855FF] hover:bg-[#1E44D9] text-white font-medium">Book Appointment</Button>
           </div>
         </form>
       </Modal>
@@ -1177,7 +1177,7 @@ export default function AppointmentsPage() {
           </div>
           <div className="flex justify-end gap-2 pt-4 border-t">
             <Button type="button" variant="outline" onClick={() => setIsRescheduleModalOpen(false)}>Cancel</Button>
-            <Button type="submit" className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A]">Suggest to Doctor</Button>
+            <Button type="submit" className="bg-[#2855FF] hover:bg-[#1E44D9] text-white">Suggest to Doctor</Button>
           </div>
         </form>
       </Modal>

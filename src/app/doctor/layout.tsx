@@ -141,7 +141,7 @@ export default function DoctorLayout({ children }) {
             </span>
             <Button
               size="sm"
-              className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-bold text-xs mt-1"
+              className="bg-[#2855FF] hover:bg-[#1E44D9] text-white font-bold text-xs mt-1"
               onClick={() => {
                 toast.dismiss(t.id);
                 if (data.requiresPayment || mode === 'chat') {
@@ -441,7 +441,7 @@ export default function DoctorLayout({ children }) {
                   </div>
                   <div className="flex gap-3">
                     <Button variant="outline" className="flex-1 h-12 rounded-xl border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900" onClick={() => setIsRescheduling(false)}>Back</Button>
-                    <Button className="flex-1 h-12 rounded-xl bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-bold" onClick={handleReschedule}>Confirm Time</Button>
+                    <Button className="flex-1 h-12 rounded-xl bg-[#2855FF] hover:bg-[#1E44D9] text-white font-bold" onClick={handleReschedule}>Confirm Time</Button>
                   </div>
                 </div>
               ) : (
@@ -450,7 +450,7 @@ export default function DoctorLayout({ children }) {
                     <Button variant="outline" className="h-12 rounded-xl border-slate-200 bg-white text-slate-700 font-bold hover:bg-slate-50 hover:text-slate-900 transition-all shadow-sm" onClick={() => setIsRescheduling(true)}>
                       Busy / Schedule
                     </Button>
-                    <Button className="h-12 rounded-xl bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2" onClick={handleAccept}>
+                    <Button className="h-12 rounded-xl bg-[#2855FF] hover:bg-[#1E44D9] text-white font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2" onClick={handleAccept}>
                       Accept & Request Pay
                     </Button>
                   </div>

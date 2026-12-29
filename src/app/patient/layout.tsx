@@ -138,7 +138,7 @@ export default function PatientLayout({ children }) {
             <span className="text-xs">{formatDoctorName(data.doctorName)} scheduled call around {data.timeStr}.</span>
             <Button
               size="sm"
-              className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-bold text-xs mt-1"
+              className="bg-[#2855FF] hover:bg-[#1E44D9] text-white font-bold text-xs mt-1"
               onClick={() => {
                 toast.dismiss(t.id);
                 router.push(`/patient/video-call?chatId=${data.chatId}&isVideo=true`);
@@ -337,7 +337,7 @@ export default function PatientLayout({ children }) {
                     Decline
                   </Button>
                   <Button
-                    className="h-14 rounded-xl bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2"
+                    className="h-14 rounded-xl bg-[#2855FF] hover:bg-[#1E44D9] text-white font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2"
                     onClick={handleAcceptDoctorRequest}
                   >
                     Accept Consultation
@@ -407,7 +407,7 @@ export default function PatientLayout({ children }) {
                   Dismiss
                 </Button>
                 <Button
-                  className="h-14 rounded-xl bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2"
+                  className="h-14 rounded-xl bg-[#2855FF] hover:bg-[#1E44D9] text-white font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2"
                   onClick={() => {
                     notifTimers.current.forEach((t) => clearTimeout(t));
                     notifTimers.current = [];

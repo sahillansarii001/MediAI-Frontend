@@ -408,13 +408,13 @@ export default function SymptomChecker() {
         {showChoiceButtons && (
           <div className="flex gap-2 mt-3 px-4 animate-in slide-in-from-bottom-2 duration-300 flex-wrap">
             <Button
-              className="flex-1 h-12 bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
+              className="flex-1 h-12 bg-[#2855FF] hover:bg-[#1E44D9] text-white font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
               onClick={() => handleConsultDoctor("Find Doctors")}
             >
               <Stethoscope className="h-5 w-5" /> Find Doctors
             </Button>
             <Button
-              className="flex-1 h-12 bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
+              className="flex-1 h-12 bg-[#2855FF] hover:bg-[#1E44D9] text-white font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
               onClick={() => handleConsultDoctor("Book Appointment")}
             >
               <Calendar className="h-5 w-5" /> Book Appointment
@@ -564,7 +564,7 @@ export default function SymptomChecker() {
                       <Button asChild variant="outline" className="flex-1 h-9 text-xs border-[rgba(11, 29, 58,0.12)] text-[#0B1D3A] hover:bg-[#f5f5f5] hover:text-blue-800">
                         <Link href={`/patient/doctor-recommendation?doctorId=${doctor._id}`}>View Profile</Link>
                       </Button>
-                      <Button asChild className="flex-1 h-9 text-xs bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] shadow-sm">
+                      <Button asChild className="flex-1 h-9 text-xs bg-[#2855FF] hover:bg-[#1E44D9] text-white shadow-sm">
                         <Link href={`/patient/chat?doctorId=${doctor._id}`}>Message</Link>
                       </Button>
                     </div>
