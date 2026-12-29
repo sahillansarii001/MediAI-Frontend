@@ -69,7 +69,7 @@ export default function HealthReports() {
       return { label: status || "Under review", dot: "#F59E0B", text: "#B45309", bg: "#FFFBEB", border: "#FDE68A" };
     }
     if (s === "draft by ai") {
-      return { label: "AI draft", dot: "#2855FF", text: "#1E44D9", bg: "#EEF4FF", border: "#D4E2FF" };
+      return { label: "AI draft", dot: "#111111", text: "#262626", bg: "#f5f5f5", border: "#D4D4D4" };
     }
     return { label: status || "Draft", dot: "#64748B", text: "#475569", bg: "#F8FAFC", border: "#E2E8F0" };
   }
@@ -192,13 +192,13 @@ export default function HealthReports() {
               fontSize: { xs: 22, sm: 26 },
               fontWeight: 600,
               letterSpacing: "-0.02em",
-              color: "#0b1d3a",
+              color: "#0a0a0a",
               lineHeight: 1.2,
             }}
           >
             Health Reports
           </Typography>
-          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+          <Typography sx={{ fontSize: 14, color: "#6b6b6b", mt: 0.5 }}>
             View and download your medical records and clinical summaries
           </Typography>
         </Box>
@@ -206,7 +206,7 @@ export default function HealthReports() {
           sx={{
             fontSize: 13,
             fontWeight: 500,
-            color: "#5B6B8A",
+            color: "#6b6b6b",
             fontVariantNumeric: "tabular-nums",
             flexShrink: 0,
           }}
@@ -221,7 +221,7 @@ export default function HealthReports() {
         sx={{
           p: 1.5,
           borderRadius: "14px",
-          border: "1px solid #DCE7F5",
+          border: "1px solid #E5E5E5",
           bgcolor: "#FFFFFF",
         }}
       >
@@ -244,12 +244,12 @@ export default function HealthReports() {
             sx={{
               "& .MuiOutlinedInput-root": {
                 borderRadius: "10px",
-                bgcolor: "#F8FAFF",
+                bgcolor: "#FFFFFF",
                 fontSize: 14,
-                color: "#0b1d3a",
+                color: "#0a0a0a",
                 "& fieldset": { borderColor: "#E2E8F0" },
                 "&:hover fieldset": { borderColor: "#CBD5E1" },
-                "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                "&.Mui-focused fieldset": { borderColor: "#111111", borderWidth: "1.5px" },
                 "&.Mui-focused": { bgcolor: "#FFFFFF" },
               },
             }}
@@ -262,12 +262,12 @@ export default function HealthReports() {
             sx={{
               minWidth: { xs: "100%", sm: 190 },
               borderRadius: "10px",
-              bgcolor: "#F8FAFF",
+              bgcolor: "#FFFFFF",
               fontSize: 14,
-              color: "#0b1d3a",
+              color: "#0a0a0a",
               "& .MuiOutlinedInput-notchedOutline": { borderColor: "#E2E8F0" },
               "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
-              "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
+              "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#111111", borderWidth: "1.5px" },
             }}
           >
             <MenuItem value="all" sx={{ fontSize: 14 }}>All reports</MenuItem>
@@ -281,8 +281,8 @@ export default function HealthReports() {
       <Stack spacing={2}>
         {isLoading ? (
           <Box sx={{ py: 8, textAlign: "center" }}>
-            <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent mb-3" />
-            <Typography sx={{ fontSize: 14, color: "#5B6B8A" }}>Loading reports...</Typography>
+            <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#111111] border-t-transparent mb-3" />
+            <Typography sx={{ fontSize: 14, color: "#6b6b6b" }}>Loading reports...</Typography>
           </Box>
         ) : filteredReports.length === 0 ? (
           <Paper
@@ -292,7 +292,7 @@ export default function HealthReports() {
               py: 8,
               px: 3,
               bgcolor: "#FFFFFF",
-              border: "1px dashed #DCE7F5",
+              border: "1px dashed #E5E5E5",
               borderRadius: "16px",
             }}
           >
@@ -304,17 +304,17 @@ export default function HealthReports() {
                 alignItems: "center",
                 justifyContent: "center",
                 borderRadius: "12px",
-                bgcolor: "#F8FAFF",
+                bgcolor: "#FFFFFF",
                 border: "1px solid #EEF3FA",
                 mb: 1.75,
               }}
             >
               <FileText size={22} strokeWidth={1.75} color="#898D94" />
             </Box>
-            <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0b1d3a" }}>
+            <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0a0a0a" }}>
               No reports found
             </Typography>
-            <Typography sx={{ fontSize: 13.5, color: "#5B6B8A", mt: 0.5 }}>
+            <Typography sx={{ fontSize: 13.5, color: "#6b6b6b", mt: 0.5 }}>
               {reports.length === 0 ? "You don't have any health reports yet" : "Try adjusting your search or filter"}
             </Typography>
           </Paper>
@@ -333,7 +333,7 @@ export default function HealthReports() {
                   sx={{
                     p: { xs: 2.25, sm: 2.75 },
                     borderRadius: "16px",
-                    border: "1px solid #DCE7F5",
+                    border: "1px solid #E5E5E5",
                     bgcolor: "#FFFFFF",
                     transition: "border-color 180ms ease, box-shadow 200ms ease",
                     "&:hover": {
@@ -354,9 +354,9 @@ export default function HealthReports() {
                           width: 46,
                           height: 46,
                           borderRadius: "12px",
-                          bgcolor: "#EEF4FF",
-                          border: "1px solid #D4E2FF",
-                          color: "#2855FF",
+                          bgcolor: "#f5f5f5",
+                          border: "1px solid #D4D4D4",
+                          color: "#111111",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -369,7 +369,7 @@ export default function HealthReports() {
 
                       <Box sx={{ minWidth: 0, flex: 1 }}>
                         <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.75 }}>
-                          <Typography sx={{ fontSize: 16.5, fontWeight: 600, color: "#0b1d3a", letterSpacing: "-0.015em" }}>
+                          <Typography sx={{ fontSize: 16.5, fontWeight: 600, color: "#0a0a0a", letterSpacing: "-0.015em" }}>
                             {report.title || "Medical Report"}
                           </Typography>
 
@@ -400,9 +400,9 @@ export default function HealthReports() {
                                 px: 1,
                                 py: 0.3,
                                 borderRadius: "6px",
-                                bgcolor: "#F8FAFF",
-                                border: "1px solid #DCE7F5",
-                                color: "#2855FF",
+                                bgcolor: "#FFFFFF",
+                                border: "1px solid #E5E5E5",
+                                color: "#111111",
                               }}
                             >
                               <Activity size={12} strokeWidth={2} />
@@ -416,7 +416,7 @@ export default function HealthReports() {
                         <Stack
                           direction="row"
                           spacing={2.5}
-                          sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.75, mt: 1.25, color: "#5B6B8A" }}
+                          sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.75, mt: 1.25, color: "#6b6b6b" }}
                         >
                           <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
                             <User size={14} strokeWidth={1.75} color="#898D94" />
@@ -433,8 +433,8 @@ export default function HealthReports() {
                           </Stack>
 
                           <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                            <Stethoscope size={14} strokeWidth={1.75} color="#2855FF" />
-                            <Typography sx={{ fontSize: 13, fontWeight: 500, color: "#2855FF" }}>
+                            <Stethoscope size={14} strokeWidth={1.75} color="#111111" />
+                            <Typography sx={{ fontSize: 13, fontWeight: 500, color: "#111111" }}>
                               {report.reportType || "Clinical Note"}
                             </Typography>
                           </Stack>
@@ -465,13 +465,13 @@ export default function HealthReports() {
                           height: 38,
                           px: 2,
                           borderRadius: "10px",
-                          borderColor: "#DCE7F5",
-                          color: "#0b1d3a",
+                          borderColor: "#E5E5E5",
+                          color: "#0a0a0a",
                           bgcolor: "#FFFFFF",
                           fontSize: 13,
                           fontWeight: 500,
                           textTransform: "none",
-                          "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
+                          "&:hover": { borderColor: "#111111", color: "#111111", bgcolor: "#FFFFFF" },
                         }}
                       >
                         View
@@ -488,12 +488,12 @@ export default function HealthReports() {
                           height: 38,
                           px: 2,
                           borderRadius: "10px",
-                          bgcolor: "#2855FF",
+                          bgcolor: "#111111",
                           color: "#FFFFFF",
                           fontSize: 13,
                           fontWeight: 500,
                           textTransform: "none",
-                          "&:hover": { bgcolor: "#1E44D9" },
+                          "&:hover": { bgcolor: "#262626" },
                         }}
                       >
                         Download PDF
@@ -522,8 +522,8 @@ export default function HealthReports() {
               sx={{
                 p: 2,
                 borderRadius: "12px",
-                bgcolor: "#F8FAFF",
-                border: "1px solid #DCE7F5",
+                bgcolor: "#FFFFFF",
+                border: "1px solid #E5E5E5",
               }}
             >
               <Stack direction="row" spacing={1.75} sx={{ alignItems: "flex-start" }}>
@@ -532,9 +532,9 @@ export default function HealthReports() {
                     width: 44,
                     height: 44,
                     borderRadius: "11px",
-                    bgcolor: "#EEF4FF",
-                    border: "1px solid #D4E2FF",
-                    color: "#2855FF",
+                    bgcolor: "#f5f5f5",
+                    border: "1px solid #D4D4D4",
+                    color: "#111111",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -545,7 +545,7 @@ export default function HealthReports() {
                 </Box>
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.5 }}>
-                    <Typography sx={{ fontSize: 16.5, fontWeight: 600, color: "#0b1d3a", letterSpacing: "-0.015em" }}>
+                    <Typography sx={{ fontSize: 16.5, fontWeight: 600, color: "#0a0a0a", letterSpacing: "-0.015em" }}>
                       {selectedReport.title || "Consultation Report"}
                     </Typography>
                     {(() => {
@@ -573,7 +573,7 @@ export default function HealthReports() {
                   </Stack>
                   <Typography sx={{ fontSize: 13, color: "#475569", mt: 0.5 }}>
                     Verified by{" "}
-                    <Box component="span" sx={{ fontWeight: 600, color: "#0b1d3a" }}>
+                    <Box component="span" sx={{ fontWeight: 600, color: "#0a0a0a" }}>
                       {formatDoctorName(selectedReport.doctor?.fullName)}
                     </Box>{" "}
                     ({selectedReport.doctor?.specialization || "Clinical Specialist"})
@@ -589,7 +589,7 @@ export default function HealthReports() {
               <Stack spacing={2}>
                 {selectedReport.content && (
                   <Box>
-                    <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#5B6B8A", mb: 0.75 }}>
+                    <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#6b6b6b", mb: 0.75 }}>
                       Observations &amp; findings
                     </Typography>
                     <Paper
@@ -598,7 +598,7 @@ export default function HealthReports() {
                         p: 2,
                         borderRadius: "12px",
                         bgcolor: "#FFFFFF",
-                        border: "1px solid #DCE7F5",
+                        border: "1px solid #E5E5E5",
                         fontSize: 13.5,
                         color: "#1E293B",
                         lineHeight: 1.65,
@@ -612,7 +612,7 @@ export default function HealthReports() {
 
                 {selectedReport.assessment && (
                   <Box>
-                    <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#5B6B8A", mb: 0.75 }}>
+                    <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#6b6b6b", mb: 0.75 }}>
                       Clinical assessment
                     </Typography>
                     <Paper
@@ -621,7 +621,7 @@ export default function HealthReports() {
                         p: 2,
                         borderRadius: "12px",
                         bgcolor: "#FFFFFF",
-                        border: "1px solid #DCE7F5",
+                        border: "1px solid #E5E5E5",
                         fontSize: 13.5,
                         color: "#1E293B",
                         lineHeight: 1.65,
@@ -635,7 +635,7 @@ export default function HealthReports() {
 
                 {selectedReport.plan && (
                   <Box>
-                    <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#5B6B8A", mb: 0.75 }}>
+                    <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#6b6b6b", mb: 0.75 }}>
                       Plan &amp; treatment
                     </Typography>
                     <Paper
@@ -644,7 +644,7 @@ export default function HealthReports() {
                         p: 2,
                         borderRadius: "12px",
                         bgcolor: "#FFFFFF",
-                        border: "1px solid #DCE7F5",
+                        border: "1px solid #E5E5E5",
                         fontSize: 13.5,
                         color: "#1E293B",
                         lineHeight: 1.65,
@@ -657,7 +657,7 @@ export default function HealthReports() {
                 )}
 
                 <Box>
-                  <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#5B6B8A", mb: 0.75 }}>
+                  <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#6b6b6b", mb: 0.75 }}>
                     Negative findings
                   </Typography>
                   <Paper
@@ -666,7 +666,7 @@ export default function HealthReports() {
                       p: 2,
                       borderRadius: "12px",
                       bgcolor: "#FFFFFF",
-                      border: "1px solid #DCE7F5",
+                      border: "1px solid #E5E5E5",
                     }}
                   >
                     <Stack spacing={1.25}>
@@ -681,9 +681,9 @@ export default function HealthReports() {
                               width: 22,
                               height: 22,
                               borderRadius: "9999px",
-                              bgcolor: "#EEF4FF",
-                              border: "1px solid #D4E2FF",
-                              color: "#2855FF",
+                              bgcolor: "#f5f5f5",
+                              border: "1px solid #D4D4D4",
+                              color: "#111111",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
@@ -703,7 +703,7 @@ export default function HealthReports() {
               </Stack>
             ) : (
               <Box>
-                <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#5B6B8A", mb: 0.75 }}>
+                <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#6b6b6b", mb: 0.75 }}>
                   Clinical summary &amp; diagnosis
                 </Typography>
                 <Paper
@@ -712,7 +712,7 @@ export default function HealthReports() {
                     p: 2,
                     borderRadius: "12px",
                     bgcolor: "#FFFFFF",
-                    border: "1px solid #DCE7F5",
+                    border: "1px solid #E5E5E5",
                     fontSize: 13.5,
                     color: "#1E293B",
                     lineHeight: 1.65,
@@ -726,7 +726,7 @@ export default function HealthReports() {
 
             {selectedReport.prescription && (
               <Box>
-                <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#1E44D9", mb: 0.75 }}>
+                <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#262626", mb: 0.75 }}>
                   Prescribed medicine &amp; instructions
                 </Typography>
                 <Paper
@@ -734,12 +734,12 @@ export default function HealthReports() {
                   sx={{
                     p: 2,
                     borderRadius: "12px",
-                    bgcolor: "#F4F8FF",
-                    border: "1px solid #D4E2FF",
-                    borderLeft: "3px solid #2855FF",
+                    bgcolor: "#f5f5f5",
+                    border: "1px solid #D4D4D4",
+                    borderLeft: "3px solid #111111",
                     fontSize: 13.5,
                     fontWeight: 500,
-                    color: "#0b1d3a",
+                    color: "#0a0a0a",
                     lineHeight: 1.65,
                     whiteSpace: "pre-wrap",
                   }}
@@ -751,7 +751,7 @@ export default function HealthReports() {
 
             {selectedReport.reportUploads && selectedReport.reportUploads.length > 0 && (
               <Box>
-                <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#5B6B8A", mb: 0.75 }}>
+                <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#6b6b6b", mb: 0.75 }}>
                   Attachments &amp; laboratory uploads
                 </Typography>
                 <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" }, gap: 1.25 }}>
@@ -770,13 +770,13 @@ export default function HealthReports() {
                         px: 1.5,
                         py: 1,
                         borderRadius: "10px",
-                        borderColor: "#DCE7F5",
-                        color: "#0b1d3a",
+                        borderColor: "#E5E5E5",
+                        color: "#0a0a0a",
                         bgcolor: "#FFFFFF",
                         fontSize: 12.5,
                         fontWeight: 500,
                         textTransform: "none",
-                        "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
+                        "&:hover": { borderColor: "#111111", color: "#111111", bgcolor: "#FFFFFF" },
                       }}
                     >
                       Attachment {index + 1}
@@ -800,7 +800,7 @@ export default function HealthReports() {
                   height: 38,
                   px: 2.25,
                   borderRadius: "10px",
-                  borderColor: "#DCE7F5",
+                  borderColor: "#E5E5E5",
                   color: "#475569",
                   fontSize: 13.5,
                   fontWeight: 500,
@@ -820,12 +820,12 @@ export default function HealthReports() {
                   height: 38,
                   px: 2.25,
                   borderRadius: "10px",
-                  bgcolor: "#2855FF",
+                  bgcolor: "#111111",
                   color: "#FFFFFF",
                   fontSize: 13.5,
                   fontWeight: 500,
                   textTransform: "none",
-                  "&:hover": { bgcolor: "#1E44D9" },
+                  "&:hover": { bgcolor: "#262626" },
                 }}
               >
                 Download PDF / Print

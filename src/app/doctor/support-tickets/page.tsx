@@ -99,7 +99,7 @@ export default function DoctorSupportTickets() {
         </div>
         <Button
           onClick={() => setShowForm(!showForm)}
-          className={showForm ? "bg-slate-100 text-slate-600 hover:bg-slate-200" : "bg-blue-600 hover:bg-blue-700"}
+          className={showForm ? "bg-slate-100 text-slate-600 hover:bg-slate-200" : "bg-[#111111] hover:bg-[#262626]"}
         >
           {showForm ? "Cancel" : <><Plus className="h-4 w-4 mr-2" /> Submit Ticket</>}
         </Button>
@@ -151,9 +151,9 @@ export default function DoctorSupportTickets() {
                         value={p}
                         checked={formData.priority === p}
                         onChange={e => setFormData({ ...formData, priority: e.target.value })}
-                        className="text-blue-600 focus:ring-blue-600"
+                        className="text-[#0a0a0a] focus:ring-blue-600"
                       />
-                      <span className="text-sm capitalize text-slate-700 group-hover:text-blue-600 transition-colors">{p}</span>
+                      <span className="text-sm capitalize text-slate-700 group-hover:text-[#0a0a0a] transition-colors">{p}</span>
                     </label>
                   ))}
                 </div>
@@ -170,7 +170,7 @@ export default function DoctorSupportTickets() {
                 />
               </div>
               <div className="pt-2 flex justify-end">
-                <Button type="submit" disabled={isSubmitting} className="bg-blue-600 hover:bg-blue-700">
+                <Button type="submit" disabled={isSubmitting} className="bg-[#111111] hover:bg-[#262626]">
                   {isSubmitting ? "Submitting..." : <><Send className="h-4 w-4 mr-2" /> Send Request</>}
                 </Button>
               </div>
@@ -182,7 +182,7 @@ export default function DoctorSupportTickets() {
       <div className="space-y-4">
         {isLoading ? (
           <div className="flex justify-center py-12">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#111111] border-t-transparent"></div>
           </div>
         ) : tickets.length === 0 ? (
           <div className="text-center py-20 bg-white border border-slate-200 border-dashed rounded-xl shadow-sm">
@@ -202,7 +202,7 @@ export default function DoctorSupportTickets() {
                         "font-medium",
                         ticket.priority === 'high' ? "border-red-200 text-red-600 bg-red-50" :
                           ticket.priority === 'medium' ? "border-amber-200 text-amber-600 bg-amber-50" :
-                            "border-blue-200 text-blue-600 bg-blue-50"
+                            "border-[rgba(10,10,10,0.12)] text-[#0a0a0a] bg-[#f5f5f5]"
                       )}>
                         {ticket.priority}
                       </Badge>
@@ -219,7 +219,7 @@ export default function DoctorSupportTickets() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-8 w-8 text-slate-400 hover:text-blue-600 transition-colors"
+                      className="h-8 w-8 text-slate-400 hover:text-[#0a0a0a] transition-colors"
                       onClick={() => handleOpenTicket(ticket)}
                       title="View Details"
                     >
@@ -244,12 +244,12 @@ export default function DoctorSupportTickets() {
                 </div>
 
                 {ticket.adminReply && (
-                  <div className="mt-5 p-4 bg-blue-50/30 rounded-lg border border-blue-100">
+                  <div className="mt-5 p-4 bg-[#f5f5f5]/30 rounded-lg border border-blue-100">
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="h-6 w-6 rounded-full bg-blue-600 flex items-center justify-center">
+                      <div className="h-6 w-6 rounded-full bg-[#111111] flex items-center justify-center">
                         <CheckCircle2 className="h-3.5 w-3.5 text-white" />
                       </div>
-                      <span className="text-xs font-bold text-blue-700 uppercase tracking-tighter">Official Response</span>
+                      <span className="text-xs font-bold text-[#0a0a0a] uppercase tracking-tighter">Official Response</span>
                     </div>
                     <p className="text-sm text-slate-800 leading-relaxed">{ticket.adminReply}</p>
                   </div>
@@ -280,7 +280,7 @@ export default function DoctorSupportTickets() {
                     "font-medium py-0 text-[10px] h-5",
                     selectedTicket.priority === 'high' ? "border-red-200 text-red-600 bg-red-50" :
                       selectedTicket.priority === 'medium' ? "border-amber-200 text-amber-600 bg-amber-50" :
-                        "border-blue-200 text-blue-600 bg-blue-50"
+                        "border-[rgba(10,10,10,0.12)] text-[#0a0a0a] bg-[#f5f5f5]"
                   )}>
                     {selectedTicket.priority}
                   </Badge>
@@ -309,12 +309,12 @@ export default function DoctorSupportTickets() {
             {selectedTicket.adminReply ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <div className="h-7 w-7 rounded-full bg-blue-600 flex items-center justify-center shadow-sm">
+                  <div className="h-7 w-7 rounded-full bg-[#111111] flex items-center justify-center shadow-sm">
                     <CheckCircle2 className="h-4 w-4 text-white" />
                   </div>
-                  <span className="text-xs font-bold text-blue-700 uppercase tracking-tighter">Official Admin Response</span>
+                  <span className="text-xs font-bold text-[#0a0a0a] uppercase tracking-tighter">Official Admin Response</span>
                 </div>
-                <div className="p-4 bg-blue-50/50 rounded-lg border border-blue-100 text-sm text-slate-800 leading-relaxed">
+                <div className="p-4 bg-[#f5f5f5]/50 rounded-lg border border-blue-100 text-sm text-slate-800 leading-relaxed">
                   {selectedTicket.adminReply}
                 </div>
               </div>
@@ -327,7 +327,7 @@ export default function DoctorSupportTickets() {
             )}
 
             <div className="pt-4 border-t border-slate-100 flex justify-end">
-              <Button onClick={() => setIsModalOpen(false)} className="bg-[#2855FF] hover:bg-[#1E44D9]">Close Details</Button>
+              <Button onClick={() => setIsModalOpen(false)} className="bg-[#111111] hover:bg-[#262626]">Close Details</Button>
             </div>
           </div>
         )}

@@ -12,7 +12,7 @@ import { toast } from "react-hot-toast"
 import { getSocket } from "@/lib/socketClient"
 
 const STATUS_COLORS = {
-  available: "bg-blue-100 text-blue-700 border-blue-200",
+  available: "bg-blue-100 text-[#0a0a0a] border-[rgba(10,10,10,0.12)]",
   on_duty: "bg-amber-100 text-amber-700 border-amber-200",
   maintenance: "bg-red-100 text-red-700 border-red-200",
 }
@@ -179,7 +179,7 @@ export default function AdminAmbulancesPage() {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">Ambulance Management</h1>
           <p className="text-slate-500 mt-1">Register and manage ambulance fleet — updates in real time.</p>
         </div>
-        <Button onClick={openAdd} className="bg-blue-600 hover:bg-blue-700 flex items-center gap-2">
+        <Button onClick={openAdd} className="bg-[#111111] hover:bg-[#262626] flex items-center gap-2">
           <Plus className="w-4 h-4" /> Add Ambulance
         </Button>
       </div>
@@ -188,7 +188,7 @@ export default function AdminAmbulancesPage() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
           { label: "Total", value: stats.total, color: "bg-slate-100 text-slate-700" },
-          { label: "Available", value: stats.available, color: "bg-blue-100 text-blue-700" },
+          { label: "Available", value: stats.available, color: "bg-blue-100 text-[#0a0a0a]" },
           { label: "On Duty", value: stats.on_duty, color: "bg-amber-100 text-amber-700" },
           { label: "Maintenance", value: stats.maintenance, color: "bg-red-100 text-red-700" },
         ].map(stat => (
@@ -212,8 +212,8 @@ export default function AdminAmbulancesPage() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <CardTitle className="text-base font-semibold text-slate-900 flex items-center gap-2">
               Registered Ambulances
-              <span className="inline-flex items-center gap-1 text-xs font-normal text-blue-600 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
-                <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse" />
+              <span className="inline-flex items-center gap-1 text-xs font-normal text-[#0a0a0a] bg-[#f5f5f5] border border-[rgba(10,10,10,0.12)] px-2 py-0.5 rounded-full">
+                <span className="w-1.5 h-1.5 bg-[#f5f5f5]0 rounded-full animate-pulse" />
                 Live
               </span>
             </CardTitle>
@@ -307,7 +307,7 @@ export default function AdminAmbulancesPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-slate-500 hover:text-blue-600 hover:bg-blue-50"
+                              className="h-8 w-8 text-slate-500 hover:text-[#0a0a0a] hover:bg-[#f5f5f5]"
                               onClick={() => openEdit(amb)}
                               title="Edit"
                             >
@@ -406,7 +406,7 @@ export default function AdminAmbulancesPage() {
                     onClick={() => setForm(f => ({ ...f, shift: key }))}
                     className={`flex flex-col items-center gap-1.5 p-3 rounded-lg border-2 text-xs font-semibold transition-all ${
                       isSelected
-                        ? "border-blue-500 bg-blue-50 text-blue-700"
+                        ? "border-blue-500 bg-[#f5f5f5] text-[#0a0a0a]"
                         : "border-slate-200 bg-white text-slate-500 hover:border-slate-300"
                     }`}
                   >
@@ -438,7 +438,7 @@ export default function AdminAmbulancesPage() {
             <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>
               Cancel
             </Button>
-            <Button type="submit" className="bg-blue-600 hover:bg-blue-700" disabled={submitting}>
+            <Button type="submit" className="bg-[#111111] hover:bg-[#262626]" disabled={submitting}>
               {submitting ? "Saving..." : editTarget ? "Update" : "Add Ambulance"}
             </Button>
           </div>

@@ -39,7 +39,7 @@ export default function SuperAdminAnalytics() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#111111] border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Loading platform overview...</p>
       </div>
     )
@@ -98,11 +98,11 @@ export default function SuperAdminAnalytics() {
             <div className="space-y-4">
                <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
                   <span className="font-medium text-slate-700">API Status</span>
-                  <span className="text-blue-600 font-bold">Operational</span>
+                  <span className="text-[#0a0a0a] font-bold">Operational</span>
                </div>
                <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
                   <span className="font-medium text-slate-700">Database Load</span>
-                  <span className="text-blue-600 font-bold">Normal</span>
+                  <span className="text-[#0a0a0a] font-bold">Normal</span>
                </div>
                <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
                   <span className="font-medium text-slate-700">Active Sessions</span>

@@ -214,8 +214,8 @@ export default function SuperAdminPatients() {
           <p className="text-2xl font-extrabold text-slate-900 mt-1">{stats.total}</p>
         </Card>
         <Card className="p-4 border-slate-200">
-          <p className="text-xs font-semibold text-blue-600 uppercase tracking-wider">Active</p>
-          <p className="text-2xl font-extrabold text-blue-700 mt-1">{stats.active}</p>
+          <p className="text-xs font-semibold text-[#0a0a0a] uppercase tracking-wider">Active</p>
+          <p className="text-2xl font-extrabold text-[#0a0a0a] mt-1">{stats.active}</p>
         </Card>
         <Card className="p-4 border-slate-200">
           <p className="text-xs font-semibold text-red-600 uppercase tracking-wider">Suspended</p>
@@ -281,7 +281,7 @@ export default function SuperAdminPatients() {
                   <TableRow key={user._id}>
                     <TableCell className="font-semibold text-slate-900">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-xs">
+                        <div className="w-8 h-8 rounded-full bg-blue-100 text-[#0a0a0a] font-bold flex items-center justify-center text-xs">
                           {user.fullName ? user.fullName.charAt(0) : "P"}
                         </div>
                         <div>
@@ -322,7 +322,7 @@ export default function SuperAdminPatients() {
                           size="icon"
                           onClick={() => handleToggleStatus(user)}
                           title={user.accountStatus === 'suspended' ? 'Activate' : 'Suspend'}
-                          className={user.accountStatus === 'suspended' ? 'text-blue-600' : 'text-amber-600'}
+                          className={user.accountStatus === 'suspended' ? 'text-[#0a0a0a]' : 'text-amber-600'}
                         >
                           {user.accountStatus === 'suspended' ? <UserCheck className="w-4 h-4" /> : <UserX className="w-4 h-4" />}
                         </Button>
@@ -438,7 +438,7 @@ export default function SuperAdminPatients() {
         {selectedUser && (
           <div className="space-y-6">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-xl font-bold">
+              <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-[#0a0a0a] text-xl font-bold">
                 {selectedUser.fullName?.charAt(0)}
               </div>
               <div>

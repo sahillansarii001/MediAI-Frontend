@@ -219,7 +219,7 @@ export default function DoctorReports() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#111111] border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Loading reports archive...</p>
       </div>
     )
@@ -250,8 +250,8 @@ export default function DoctorReports() {
             <Card key={report._id} className="overflow-hidden hover:shadow-md transition-shadow">
               <CardContent className="p-0 flex flex-col sm:flex-row">
                 <div className="p-6 flex-1 flex items-start gap-4">
-                  <div className="h-12 w-12 rounded-lg bg-blue-50 flex items-center justify-center shrink-0 border border-blue-100">
-                    <FileText className="h-6 w-6 text-blue-600" />
+                  <div className="h-12 w-12 rounded-lg bg-[#f5f5f5] flex items-center justify-center shrink-0 border border-blue-100">
+                    <FileText className="h-6 w-6 text-[#0a0a0a]" />
                   </div>
                   <div>
                     <div className="flex items-center gap-3 mb-1">
@@ -371,7 +371,7 @@ export default function DoctorReports() {
                         "No severe emergency symptoms observed",
                       ]).map((item, idx) => (
                         <div key={idx} className="flex items-center gap-2 text-sm text-slate-700">
-                          <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0" />
+                          <CheckCircle2 className="h-4 w-4 text-[#0a0a0a] shrink-0" />
                           <span>{item}</span>
                         </div>
                       ))}
@@ -391,9 +391,9 @@ export default function DoctorReports() {
                   )}
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-blue-700 uppercase tracking-wider">Prescribed Medicine &amp; Instructions (Doctor Only)</label>
+                    <label className="text-xs font-bold text-[#0a0a0a] uppercase tracking-wider">Prescribed Medicine &amp; Instructions (Doctor Only)</label>
                     <textarea
-                      className="w-full min-h-[90px] p-3 rounded-lg border border-blue-200 bg-blue-50/30 text-sm focus:ring-2 focus:ring-blue-500 text-slate-900 disabled:bg-slate-50"
+                      className="w-full min-h-[90px] p-3 rounded-lg border border-[rgba(10,10,10,0.12)] bg-[#f5f5f5]/30 text-sm focus:ring-2 focus:ring-blue-500 text-slate-900 disabled:bg-slate-50"
                       placeholder="Enter prescribed medicines, dosages, and instructions if needed (AI does not auto-recommend medicines)..."
                       value={editForm.prescription}
                       onChange={(e) => setEditForm({ ...editForm, prescription: e.target.value })}
@@ -407,7 +407,7 @@ export default function DoctorReports() {
             {(selectedReport.status !== 'Approved' && selectedReport.status !== 'Sent to Patient') ? (
               <div className="pt-4 flex justify-end gap-3 border-t border-slate-100">
                 <Button variant="outline" onClick={() => handleSaveEdits()}>Save Draft</Button>
-                <Button className="bg-blue-600 hover:bg-blue-700" onClick={() => handleApproveReport()}>
+                <Button className="bg-[#111111] hover:bg-[#262626]" onClick={() => handleApproveReport()}>
                   <CheckCircle2 className="h-4 w-4 mr-2" /> Approve & Send to Patient
                 </Button>
               </div>

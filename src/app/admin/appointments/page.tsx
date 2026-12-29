@@ -268,7 +268,7 @@ export default function AdminAppointments() {
                       variant={currentPage === page ? "default" : "outline"}
                       size="sm"
                       onClick={() => setCurrentPage(page)}
-                      className={`h-8 min-w-8 px-2 ${currentPage === page ? "bg-blue-600 text-white hover:bg-blue-700" : "text-slate-600"}`}
+                      className={`h-8 min-w-8 px-2 ${currentPage === page ? "bg-[#111111] text-white hover:bg-[#262626]" : "text-slate-600"}`}
                     >
                       {page}
                     </Button>

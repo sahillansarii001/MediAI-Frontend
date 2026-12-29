@@ -91,7 +91,7 @@ export default function DoctorDashboard() {
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Hero Welcome Banner */}
       <DashboardReveal delay={0}>
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#1B3A8A] via-[#1E40AF] to-[#2855FF] p-6 sm:p-8 text-white shadow-xl border border-blue-400/30">
+      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#111111] via-[#1E40AF] to-[#111111] p-6 sm:p-8 text-white shadow-xl border border-blue-400/30">
         <div className="absolute right-0 top-0 -mt-12 -mr-12 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -108,7 +108,7 @@ export default function DoctorDashboard() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/doctor/chat">
-              <Button className="bg-white hover:bg-blue-50 text-[#1B3A8A] font-bold px-5 h-11 rounded-xl shadow-lg shadow-black/15 transition-all">
+              <Button className="bg-white hover:bg-[#f5f5f5] text-[#111111] font-bold px-5 h-11 rounded-xl shadow-lg shadow-black/15 transition-all">
                 <Video className="w-4 h-4 mr-2" /> Start Consultation
               </Button>
             </Link>
@@ -146,13 +146,13 @@ export default function DoctorDashboard() {
           <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Total Patients</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0a0a0a] flex items-center justify-center">
                 <Users className="w-5 h-5" />
               </div>
             </div>
             <div className="text-3xl font-black text-slate-900 mb-1">{uniquePatientsCount}</div>
             <p className="text-xs text-slate-500 flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Active in care registry
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#0a0a0a]" /> Active in care registry
             </p>
           </div>
         </Link>
@@ -163,13 +163,13 @@ export default function DoctorDashboard() {
           <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Today&apos;s Schedule</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0a0a0a] flex items-center justify-center">
                 <Calendar className="w-5 h-5" />
               </div>
             </div>
             <div className="text-3xl font-black text-slate-900 mb-1">{todayAppointments.length}</div>
             <p className="text-xs text-slate-500 flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-blue-600" /> {upcomingAppointments.length} total upcoming
+              <Clock className="w-3.5 h-3.5 text-[#0a0a0a]" /> {upcomingAppointments.length} total upcoming
             </p>
           </div>
         </Link>
@@ -197,7 +197,7 @@ export default function DoctorDashboard() {
           <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Consultation Wallet</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0a0a0a] flex items-center justify-center">
                 <DollarSign className="w-5 h-5" />
               </div>
             </div>
@@ -235,7 +235,7 @@ export default function DoctorDashboard() {
                       className="flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-slate-100 rounded-xl bg-white hover:bg-slate-50/70 transition-colors gap-3"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm shrink-0">
+                        <div className="w-10 h-10 rounded-full bg-blue-100 text-[#0a0a0a] font-bold flex items-center justify-center text-sm shrink-0">
                           {apt.patient?.fullName?.charAt(0) || "P"}
                         </div>
                         <div>
@@ -251,7 +251,7 @@ export default function DoctorDashboard() {
                       <div className="flex items-center gap-3 self-end sm:self-center">
                         <span className="text-xs font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">{apt.time || "09:00 AM"}</span>
                         <Link href="/doctor/chat">
-                          <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white text-xs h-8 px-3 rounded-lg font-medium">
+                          <Button size="sm" className="bg-[#111111] hover:bg-[#262626] text-white text-xs h-8 px-3 rounded-lg font-medium">
                             Consult
                           </Button>
                         </Link>
@@ -276,7 +276,7 @@ export default function DoctorDashboard() {
                 <CardTitle className="text-base font-bold text-slate-900">Consultation Volume</CardTitle>
                 <CardDescription className="text-xs text-slate-500">Weekly patient interaction activity</CardDescription>
               </div>
-              <Badge variant="outline" className="text-xs text-blue-800 border-blue-200 bg-blue-50 inline-flex items-center gap-1">
+              <Badge variant="outline" className="text-xs text-blue-800 border-[rgba(10,10,10,0.12)] bg-[#f5f5f5] inline-flex items-center gap-1">
                 This Week
                 <ChevronDown className="w-3.5 h-3.5" />
               </Badge>
@@ -291,7 +291,7 @@ export default function DoctorDashboard() {
                         const pct = Math.max(Math.round((item.count / maxCount) * 100), item.count > 0 ? 15 : 4);
                         return (
                           <div key={i} className="flex-1 flex flex-col items-center justify-end gap-2 h-full group">
-                            <div className="text-[10px] font-mono text-blue-700 opacity-0 group-hover:opacity-100 transition-opacity font-bold">
+                            <div className="text-[10px] font-mono text-[#0a0a0a] opacity-0 group-hover:opacity-100 transition-opacity font-bold">
                               {item.count}
                             </div>
                             <div
@@ -328,7 +328,7 @@ export default function DoctorDashboard() {
             <CardHeader className="border-b border-slate-100 bg-slate-50/50 py-4 px-6">
               <CardTitle className="text-base font-bold text-slate-900 flex items-center justify-between">
                 <span>Today's Queue</span>
-                <span className="text-xs font-mono font-semibold text-blue-800 bg-blue-50 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-mono font-semibold text-blue-800 bg-[#f5f5f5] px-2 py-0.5 rounded-full">
                   {todayAppointments.length} Booked
                 </span>
               </CardTitle>
@@ -346,7 +346,7 @@ export default function DoctorDashboard() {
                         <p className="font-semibold text-slate-900 text-sm">{apt.patient?.fullName || "Patient"}</p>
                         <p className="text-xs text-slate-500 mb-2">{apt.consultationType || "Video Call"}</p>
                         <Link href="/doctor/chat">
-                          <Button size="sm" variant="outline" className="h-7 text-xs border-blue-300 text-blue-700 hover:bg-blue-50 w-full">
+                          <Button size="sm" variant="outline" className="h-7 text-xs border-blue-300 text-[#0a0a0a] hover:bg-[#f5f5f5] w-full">
                             Open Room
                           </Button>
                         </Link>
@@ -364,7 +364,7 @@ export default function DoctorDashboard() {
           </Card>
 
           {/* Quick Doctor Hub */}
-          <div className="rounded-2xl bg-linear-to-br from-[#1B3A8A] to-[#2855FF] p-6 text-white border border-blue-400/30 shadow-lg">
+          <div className="rounded-2xl bg-linear-to-br from-[#111111] to-[#111111] p-6 text-white border border-blue-400/30 shadow-lg">
             <h3 className="font-bold text-sm text-blue-100 uppercase tracking-wider mb-2">Physician Quick Actions</h3>
             <p className="text-xs text-blue-100/90 mb-4">
               Access telemetry scanner, AI prescription verification, or adjust daily clinic availability.

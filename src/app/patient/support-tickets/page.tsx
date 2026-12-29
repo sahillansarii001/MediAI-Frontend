@@ -20,12 +20,12 @@ import { useFlyingLaunch, FlyingPlaneOverlay } from "@/components/ui/FlyingLaunc
 const inputSx = {
   "& .MuiOutlinedInput-root": {
     borderRadius: "10px",
-    bgcolor: "#F8FAFF",
+    bgcolor: "#FFFFFF",
     fontSize: 14,
-    color: "#0b1d3a",
-    "& fieldset": { borderColor: "#DCE7F5" },
+    color: "#0a0a0a",
+    "& fieldset": { borderColor: "#E5E5E5" },
     "&:hover fieldset": { borderColor: "#B6CCF8" },
-    "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+    "&.Mui-focused fieldset": { borderColor: "#111111", borderWidth: "1.5px" },
     "&.Mui-focused": { bgcolor: "#FFFFFF" },
   },
 } as const
@@ -109,7 +109,7 @@ export default function PatientSupportTickets() {
       case "in-progress":
         return { label: "In progress", icon: <Clock size={13.5} strokeWidth={2} />, text: "#B45309", bg: "#FFFBEB", border: "#FDE68A" }
       case "pending":
-        return { label: "Open", icon: <MessageCircle size={13.5} strokeWidth={2} />, text: "#1E44D9", bg: "#EEF4FF", border: "#D4E2FF" }
+        return { label: "Open", icon: <MessageCircle size={13.5} strokeWidth={2} />, text: "#262626", bg: "#f5f5f5", border: "#D4D4D4" }
       default:
         return { label: status, icon: <AlertCircle size={13.5} strokeWidth={2} />, text: "#475569", bg: "#F8FAFC", border: "#E2E8F0" }
     }
@@ -122,7 +122,7 @@ export default function PatientSupportTickets() {
       case "medium":
         return { label: "Medium priority", dot: "#F59E0B", text: "#B45309", bg: "#FFFBEB", border: "#FDE68A" }
       default:
-        return { label: "Low priority", dot: "#2855FF", text: "#1E44D9", bg: "#EEF4FF", border: "#D4E2FF" }
+        return { label: "Low priority", dot: "#111111", text: "#262626", bg: "#f5f5f5", border: "#D4D4D4" }
     }
   }
 
@@ -142,20 +142,20 @@ export default function PatientSupportTickets() {
               fontSize: { xs: 22, sm: 26 },
               fontWeight: 600,
               letterSpacing: "-0.02em",
-              color: "#0b1d3a",
+              color: "#0a0a0a",
               lineHeight: 1.2,
             }}
           >
             Support Tickets
           </Typography>
-          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+          <Typography sx={{ fontSize: 14, color: "#6b6b6b", mt: 0.5 }}>
             Need help? Submit a ticket and our support team will assist you
           </Typography>
         </Box>
 
         <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
           {tickets.length > 0 && (
-            <Typography sx={{ fontSize: 13, fontWeight: 500, color: "#5B6B8A", fontVariantNumeric: "tabular-nums" }}>
+            <Typography sx={{ fontSize: 13, fontWeight: 500, color: "#6b6b6b", fontVariantNumeric: "tabular-nums" }}>
               {tickets.length} {tickets.length === 1 ? "ticket" : "tickets"}
             </Typography>
           )}
@@ -171,7 +171,7 @@ export default function PatientSupportTickets() {
                     height: 40,
                     px: 2,
                     borderRadius: "10px",
-                    borderColor: "#DCE7F5",
+                    borderColor: "#E5E5E5",
                     bgcolor: "#FFFFFF",
                     color: "#475569",
                     fontSize: 13.5,
@@ -183,12 +183,12 @@ export default function PatientSupportTickets() {
                     height: 40,
                     px: 2.25,
                     borderRadius: "10px",
-                    bgcolor: "#2855FF",
+                    bgcolor: "#111111",
                     color: "#FFFFFF",
                     fontSize: 13.5,
                     fontWeight: 500,
                     textTransform: "none",
-                    "&:hover": { bgcolor: "#1E44D9" },
+                    "&:hover": { bgcolor: "#262626" },
                   }
             }
           >
@@ -210,16 +210,16 @@ export default function PatientSupportTickets() {
               elevation={0}
               sx={{
                 borderRadius: "16px",
-                border: "1px solid #DCE7F5",
+                border: "1px solid #E5E5E5",
                 bgcolor: "#FFFFFF",
                 overflow: "hidden",
               }}
             >
-              <Box sx={{ px: 3, py: 2.25, bgcolor: "#F8FAFF", borderBottom: "1px solid #EEF3FA" }}>
-                <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0b1d3a" }}>
+              <Box sx={{ px: 3, py: 2.25, bgcolor: "#FFFFFF", borderBottom: "1px solid #EEF3FA" }}>
+                <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0a0a0a" }}>
                   Submit new ticket
                 </Typography>
-                <Typography sx={{ fontSize: 13, color: "#5B6B8A", mt: 0.25 }}>
+                <Typography sx={{ fontSize: 13, color: "#6b6b6b", mt: 0.25 }}>
                   Provide details about the issue you&apos;re facing
                 </Typography>
               </Box>
@@ -264,11 +264,11 @@ export default function PatientSupportTickets() {
                         onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                         sx={{
                           borderRadius: "10px",
-                          bgcolor: "#F8FAFF",
+                          bgcolor: "#FFFFFF",
                           fontSize: 14,
-                          "& .MuiOutlinedInput-notchedOutline": { borderColor: "#DCE7F5" },
+                          "& .MuiOutlinedInput-notchedOutline": { borderColor: "#E5E5E5" },
                           "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#B6CCF8" },
-                          "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                          "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#111111", borderWidth: "1.5px" },
                         }}
                       >
                         <MenuItem value="Technical" sx={{ fontSize: 14 }}>Technical Issue</MenuItem>
@@ -296,7 +296,7 @@ export default function PatientSupportTickets() {
                       }}
                     >
                       {[
-                        { value: "low", label: "Low", dot: "#2855FF" },
+                        { value: "low", label: "Low", dot: "#111111" },
                         { value: "medium", label: "Medium", dot: "#F59E0B" },
                         { value: "high", label: "High", dot: "#EF4444" },
                       ].map((opt) => {
@@ -313,13 +313,13 @@ export default function PatientSupportTickets() {
                               fontSize: 13,
                               fontWeight: active ? 600 : 500,
                               textTransform: "none",
-                              color: active ? "#0b1d3a" : "#5B6B8A",
+                              color: active ? "#0a0a0a" : "#6b6b6b",
                               bgcolor: active ? "#FFFFFF" : "transparent",
                               boxShadow: active ? "0 1px 3px rgba(11,29,58,0.08)" : "none",
                               gap: 0.75,
                               "&:hover": {
                                 bgcolor: active ? "#FFFFFF" : "rgba(255,255,255,0.55)",
-                                color: "#0b1d3a",
+                                color: "#0a0a0a",
                               },
                             }}
                           >
@@ -362,7 +362,7 @@ export default function PatientSupportTickets() {
                         height: 38,
                         px: 2.25,
                         borderRadius: "10px",
-                        borderColor: "#DCE7F5",
+                        borderColor: "#E5E5E5",
                         color: "#475569",
                         fontSize: 13.5,
                         fontWeight: 500,
@@ -386,7 +386,7 @@ export default function PatientSupportTickets() {
                         height: 38,
                         px: 2.5,
                         borderRadius: "10px",
-                        bgcolor: "#2855FF",
+                        bgcolor: "#111111",
                         color: "#FFFFFF",
                         fontSize: 13.5,
                         fontWeight: 500,
@@ -402,7 +402,7 @@ export default function PatientSupportTickets() {
                           transition: "transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1)",
                         },
                         "&:hover": {
-                          bgcolor: "#1E44D9",
+                          bgcolor: "#262626",
                           transform: "translateY(-1.5px)",
                           boxShadow: "0 10px 22px -10px rgba(40, 85, 255, 0.55)",
                           "& .MuiButton-startIcon": {
@@ -428,8 +428,8 @@ export default function PatientSupportTickets() {
       {/* Tickets List */}
       {isLoading ? (
         <Box sx={{ py: 8, textAlign: "center" }}>
-          <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent mb-3" />
-          <Typography sx={{ fontSize: 14, color: "#5B6B8A" }}>Loading tickets...</Typography>
+          <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#111111] border-t-transparent mb-3" />
+          <Typography sx={{ fontSize: 14, color: "#6b6b6b" }}>Loading tickets...</Typography>
         </Box>
       ) : tickets.length === 0 ? (
         <Paper
@@ -439,7 +439,7 @@ export default function PatientSupportTickets() {
             py: 8,
             px: 3,
             bgcolor: "#FFFFFF",
-            border: "1px dashed #DCE7F5",
+            border: "1px dashed #E5E5E5",
             borderRadius: "16px",
           }}
         >
@@ -451,17 +451,17 @@ export default function PatientSupportTickets() {
               alignItems: "center",
               justifyContent: "center",
               borderRadius: "12px",
-              bgcolor: "#F8FAFF",
+              bgcolor: "#FFFFFF",
               border: "1px solid #EEF3FA",
               mb: 1.75,
             }}
           >
             <MessageCircle size={22} strokeWidth={1.75} color="#898D94" />
           </Box>
-          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0b1d3a" }}>
+          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0a0a0a" }}>
             No support tickets yet
           </Typography>
-          <Typography sx={{ fontSize: 13.5, color: "#5B6B8A", mt: 0.5, mb: showForm ? 0 : 2.5 }}>
+          <Typography sx={{ fontSize: 13.5, color: "#6b6b6b", mt: 0.5, mb: showForm ? 0 : 2.5 }}>
             Submit a ticket anytime if you need help with appointments, payments, or your account
           </Typography>
           {!showForm && (
@@ -473,11 +473,11 @@ export default function PatientSupportTickets() {
               startIcon={<Plus size={15} strokeWidth={2} />}
               sx={{
                 borderRadius: "10px",
-                bgcolor: "#2855FF",
+                bgcolor: "#111111",
                 textTransform: "none",
                 fontSize: 13.5,
                 fontWeight: 500,
-                "&:hover": { bgcolor: "#1E44D9" },
+                "&:hover": { bgcolor: "#262626" },
               }}
             >
               Submit a ticket
@@ -500,7 +500,7 @@ export default function PatientSupportTickets() {
                   elevation={0}
                   sx={{
                     borderRadius: "16px",
-                    border: "1px solid #DCE7F5",
+                    border: "1px solid #E5E5E5",
                     bgcolor: "#FFFFFF",
                     overflow: "hidden",
                     transition: "border-color 180ms ease, box-shadow 200ms ease",
@@ -514,7 +514,7 @@ export default function PatientSupportTickets() {
                     sx={{
                       px: { xs: 2.25, sm: 3 },
                       py: 2,
-                      bgcolor: "#F8FAFF",
+                      bgcolor: "#FFFFFF",
                       borderBottom: "1px solid #EEF3FA",
                     }}
                   >
@@ -525,7 +525,7 @@ export default function PatientSupportTickets() {
                     >
                       <Box>
                         <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.5 }}>
-                          <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0b1d3a" }}>
+                          <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0a0a0a" }}>
                             {ticket.title}
                           </Typography>
                           <Box
@@ -606,15 +606,15 @@ export default function PatientSupportTickets() {
                           mt: 2,
                           p: 2,
                           borderRadius: "10px",
-                          bgcolor: "#F4F8FF",
-                          border: "1px solid #D4E2FF",
-                          borderLeft: "3px solid #2855FF",
+                          bgcolor: "#f5f5f5",
+                          border: "1px solid #D4D4D4",
+                          borderLeft: "3px solid #111111",
                         }}
                       >
-                        <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#1E44D9", mb: 0.5 }}>
+                        <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#262626", mb: 0.5 }}>
                           Admin response
                         </Typography>
-                        <Typography sx={{ fontSize: 13.5, color: "#0b1d3a", lineHeight: 1.55 }}>
+                        <Typography sx={{ fontSize: 13.5, color: "#0a0a0a", lineHeight: 1.55 }}>
                           {ticket.adminReply}
                         </Typography>
                       </Paper>

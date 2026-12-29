@@ -37,7 +37,7 @@ export default function PatientQueue() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#111111] border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Loading patient queue...</p>
       </div>
     )
@@ -53,7 +53,7 @@ export default function PatientQueue() {
         <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm">
           <span className="relative flex h-3 w-3">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-[#f5f5f5]0"></span>
           </span>
           <span className="text-sm font-medium text-slate-700">Accepting Patients</span>
         </div>
@@ -102,7 +102,7 @@ export default function PatientQueue() {
                     {/* Actions */}
                     <div className="flex flex-row md:flex-col gap-3 justify-center border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6 min-w-[140px]">
                       <Link href="/doctor/chat" className="w-full">
-                        <Button className={`w-full gap-2 bg-blue-600 hover:bg-blue-700 ${isHighRisk ? 'bg-red-600 hover:bg-red-700 text-white' : ''}`}>
+                        <Button className={`w-full gap-2 bg-[#111111] hover:bg-[#262626] ${isHighRisk ? 'bg-red-600 hover:bg-red-700 text-white' : ''}`}>
                           <Video className="h-4 w-4" /> Consult Now
                         </Button>
                       </Link>

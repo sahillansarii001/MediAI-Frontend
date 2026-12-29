@@ -131,7 +131,7 @@ export default function DoctorSchedule() {
       <Card className="border-slate-200 shadow-sm">
         <CardHeader className="border-b border-slate-50">
           <CardTitle className="flex items-center gap-2 text-slate-900">
-            <CalendarDays className="h-5 w-5 text-blue-600" /> Weekly Availability
+            <CalendarDays className="h-5 w-5 text-[#0a0a0a]" /> Weekly Availability
           </CardTitle>
           <CardDescription className="text-slate-500">Set your standard working hours and active days.</CardDescription>
         </CardHeader>
@@ -142,7 +142,7 @@ export default function DoctorSchedule() {
                 <input
                   type="checkbox"
                   id={`day-${i}`}
-                  className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600 cursor-pointer"
+                  className="h-4 w-4 rounded border-slate-300 text-[#0a0a0a] focus:ring-blue-600 cursor-pointer"
                   checked={item.available}
                   onChange={(e) => handleCheckboxChange(i, e.target.checked)}
                 />
@@ -182,7 +182,7 @@ export default function DoctorSchedule() {
             <Button
               onClick={handleSave}
               disabled={isLoading}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-sm px-8"
+              className="bg-[#111111] hover:bg-[#262626] text-white font-medium shadow-sm px-8"
             >
               {isLoading ? "Saving..." : <><Check className="mr-2 h-4 w-4" /> Save Schedule</>}
             </Button>
@@ -209,7 +209,7 @@ export default function DoctorSchedule() {
                 </>
               ) : (
                 <>
-                  <span className="h-2 w-2 rounded-full bg-blue-500" />
+                  <span className="h-2 w-2 rounded-full bg-[#f5f5f5]0" />
                   <span className="text-slate-500">Auto-saved</span>
                 </>
               )}
@@ -268,7 +268,7 @@ export default function DoctorSchedule() {
       <Card className="border-slate-200 shadow-sm">
         <CardHeader className="border-b border-slate-50">
           <CardTitle className="flex items-center gap-2 text-slate-900">
-            <Clock className="h-5 w-5 text-blue-600" /> Slot Settings
+            <Clock className="h-5 w-5 text-[#0a0a0a]" /> Slot Settings
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6 pt-6">

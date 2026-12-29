@@ -101,13 +101,13 @@ export default function DoctorPatients() {
                   onClick={() => setSelected(p)}
                   className={`flex items-center gap-3 w-full p-3 rounded-xl text-left transition-all border ${
                     isSelected
-                      ? 'bg-blue-50/60 border-blue-100 shadow-sm text-blue-900'
+                      ? 'bg-[#f5f5f5]/60 border-blue-100 shadow-sm text-blue-900'
                       : 'bg-transparent border-transparent hover:bg-slate-50 hover:border-slate-100 text-slate-700'
                   }`}
                 >
                   <div className={`flex items-center justify-center w-10 h-10 rounded-full font-bold text-xs shrink-0 ${
                     isSelected
-                      ? 'bg-blue-500 text-white'
+                      ? 'bg-[#f5f5f5]0 text-white'
                       : 'bg-slate-100 text-slate-600'
                   }`}>
                     {initials}
@@ -141,7 +141,7 @@ export default function DoctorPatients() {
               {/* Header Card */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between p-6 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl shadow-md gap-4">
                 <div className="flex items-center gap-4">
-                  <div className="flex items-center justify-center w-14 h-14 rounded-full bg-blue-500 text-white font-bold text-lg shadow-inner">
+                  <div className="flex items-center justify-center w-14 h-14 rounded-full bg-[#f5f5f5]0 text-white font-bold text-lg shadow-inner">
                     {(detail.patient?.fullName || 'P').split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
                   </div>
                   <div>
@@ -168,7 +168,7 @@ export default function DoctorPatients() {
                         toast.error("Failed to start chat with patient");
                       }
                     }}
-                    className="bg-blue-500 hover:bg-blue-400 text-slate-900 font-bold shadow-lg shadow-blue-500/20 rounded-xl px-4 py-2 flex items-center gap-2 transition-all"
+                    className="bg-[#f5f5f5]0 hover:bg-blue-400 text-slate-900 font-bold shadow-lg shadow-blue-500/20 rounded-xl px-4 py-2 flex items-center gap-2 transition-all"
                   >
                     <MessageSquare className="h-4 w-4" />
                     Start Chat

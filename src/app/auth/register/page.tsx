@@ -78,13 +78,13 @@ const FileDropzone = ({
   subText = "Max file size: 5MB",
 }: FileDropzoneProps) => (
   <div className="space-y-1.5">
-    <Label className="text-xs font-medium text-[#0b1d3a]">
+    <Label className="text-xs font-medium text-[#0a0a0a]">
       {label} {required && <span className="text-[#D92D20]">*</span>}
       {recommended && <span className="text-[#5F636B] font-normal ml-1">(Optional)</span>}
     </Label>
     <Label
       htmlFor={id}
-      className="border border-dashed border-[#D0D5DD] bg-[#F8FAFF] rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group"
+      className="border border-dashed border-[#D0D5DD] bg-[#FFFFFF] rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#f5f5f5] hover:border-[#111111] transition-colors group"
     >
       <input
         type="file"
@@ -94,10 +94,10 @@ const FileDropzone = ({
         required={required}
         accept={accept}
       />
-      <div className="p-2 bg-white border border-[#E2E4E7] rounded-lg mb-2 group-hover:border-[#2855FF] transition-colors">
-        <Icon className="h-4 w-4 text-[#5F636B] group-hover:text-[#2855FF]" strokeWidth={1.6} />
+      <div className="p-2 bg-white border border-[#E2E4E7] rounded-lg mb-2 group-hover:border-[#111111] transition-colors">
+        <Icon className="h-4 w-4 text-[#5F636B] group-hover:text-[#111111]" strokeWidth={1.6} />
       </div>
-      <span className="text-xs font-medium text-[#0b1d3a] truncate w-full px-2">
+      <span className="text-xs font-medium text-[#0a0a0a] truncate w-full px-2">
         {fileName || placeholder}
       </span>
       <span className="text-[11px] text-[#898D94] mt-0.5">{subText}</span>
@@ -106,10 +106,10 @@ const FileDropzone = ({
 );
 
 const selectClassName =
-  "flex h-[50px] w-full rounded-[10px] border border-[#E2E4E7] bg-white px-3.5 py-2 text-[15px] text-[#0b1d3a] focus-visible:outline-none focus-visible:border-[#2855FF] focus-visible:ring-2 focus-visible:ring-[#2855FF]/15";
+  "flex h-[50px] w-full rounded-[10px] border border-[#E2E4E7] bg-white px-3.5 py-2 text-[15px] text-[#0a0a0a] focus-visible:outline-none focus-visible:border-[#111111] focus-visible:ring-2 focus-visible:ring-[#111111]/15";
 
 const inputOverrideClassName =
-  "h-[50px] rounded-[10px] border-[#E2E4E7] text-[15px] text-[#0b1d3a] focus-visible:ring-[#2855FF]/20 focus-visible:border-[#2855FF]";
+  "h-[50px] rounded-[10px] border-[#E2E4E7] text-[15px] text-[#0a0a0a] focus-visible:ring-[#111111]/20 focus-visible:border-[#111111]";
 
 function RegisterContent() {
   const router = useRouter();
@@ -526,7 +526,7 @@ function RegisterContent() {
               fontSize: { xs: 24, sm: 30 },
               fontWeight: 600,
               letterSpacing: "-0.03em",
-              color: "#0b1d3a",
+              color: "#0a0a0a",
               mb: 1.5,
             }}
           >
@@ -648,7 +648,7 @@ function RegisterContent() {
               fontSize: 13.5,
               fontWeight: 500,
               textTransform: "none",
-              "&:hover": { color: "#0b1d3a", bgcolor: "transparent" },
+              "&:hover": { color: "#0a0a0a", bgcolor: "transparent" },
             }}
           >
             {step === 2 ? "Back to edit details" : "Back to role selection"}
@@ -665,7 +665,7 @@ function RegisterContent() {
               fontWeight: 500,
               color: "#5F636B",
               textDecoration: "none",
-              "&:hover": { color: "#0b1d3a" },
+              "&:hover": { color: "#0a0a0a" },
             }}
           >
             <ArrowLeft size={15} strokeWidth={1.7} />
@@ -685,7 +685,7 @@ function RegisterContent() {
                 fontSize: { xs: 28, sm: 34 },
                 fontWeight: 600,
                 letterSpacing: "-0.03em",
-                color: "#0b1d3a",
+                color: "#0a0a0a",
                 lineHeight: 1.12,
                 mb: 0.75,
               }}
@@ -721,13 +721,13 @@ function RegisterContent() {
                   transition:
                     "border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease, background-color 200ms ease",
                   "&:hover": {
-                    borderColor: "#2855FF",
-                    bgcolor: "#F8FAFF",
+                    borderColor: "#111111",
+                    bgcolor: "#FFFFFF",
                     boxShadow: "0 10px 24px -14px rgba(40, 85, 255, 0.35)",
                     transform: "translateY(-1px)",
                     "& .role-arrow": {
                       transform: "translateX(3px)",
-                      color: "#2855FF",
+                      color: "#111111",
                     },
                   },
                 }}
@@ -737,8 +737,8 @@ function RegisterContent() {
                     width: 44,
                     height: 44,
                     borderRadius: "12px",
-                    bgcolor: "#EAF5FF",
-                    color: "#2855FF",
+                    bgcolor: "#f5f5f5",
+                    color: "#111111",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -755,7 +755,7 @@ function RegisterContent() {
                         fontFamily: "var(--font-inter-tight), sans-serif",
                         fontSize: 16.5,
                         fontWeight: 600,
-                        color: "#0b1d3a",
+                        color: "#0a0a0a",
                       }}
                     >
                       {item.title}
@@ -802,7 +802,7 @@ function RegisterContent() {
                 fontSize: { xs: 26, sm: 32 },
                 fontWeight: 600,
                 letterSpacing: "-0.03em",
-                color: "#0b1d3a",
+                color: "#0a0a0a",
                 lineHeight: 1.12,
                 mb: 0.75,
               }}
@@ -813,7 +813,7 @@ function RegisterContent() {
               {step === 2 ? (
                 <>
                   We&apos;ve sent a 6-digit verification code to{" "}
-                  <Box component="span" sx={{ fontWeight: 600, color: "#0b1d3a" }}>
+                  <Box component="span" sx={{ fontWeight: 600, color: "#0a0a0a" }}>
                     {formData.email}
                   </Box>
                 </>
@@ -822,7 +822,7 @@ function RegisterContent() {
                   Registering as a{" "}
                   <Box
                     component="span"
-                    sx={{ fontWeight: 600, color: "#2855FF", textTransform: "capitalize" }}
+                    sx={{ fontWeight: 600, color: "#111111", textTransform: "capitalize" }}
                   >
                     {role === "admin" ? "hospital" : role}
                   </Box>
@@ -858,7 +858,7 @@ function RegisterContent() {
                 {/* Basic Details */}
                 <div className="space-y-4">
                   <div className="border-b border-[#E9EAEC] pb-2">
-                    <h3 className="text-base font-semibold text-[#0b1d3a]">
+                    <h3 className="text-base font-semibold text-[#0a0a0a]">
                       {isAdmin ? "Hospital Information" : "Basic Details"}
                     </h3>
                     <p className="text-xs text-[#5F636B]">
@@ -869,7 +869,7 @@ function RegisterContent() {
                   {isAdmin ? (
                     <>
                       <div className="space-y-1.5">
-                        <Label htmlFor="hospitalName" className="text-sm font-medium text-[#0b1d3a]">
+                        <Label htmlFor="hospitalName" className="text-sm font-medium text-[#0a0a0a]">
                           Hospital Name <span className="text-red-500">*</span>
                         </Label>
                         <Input
@@ -884,7 +884,7 @@ function RegisterContent() {
                         <div className="space-y-1.5">
                           <Label
                             htmlFor="hospitalContactNumber"
-                            className="text-sm font-medium text-[#0b1d3a]"
+                            className="text-sm font-medium text-[#0a0a0a]"
                           >
                             Contact Number <span className="text-red-500">*</span>
                           </Label>
@@ -899,7 +899,7 @@ function RegisterContent() {
                         <div className="space-y-1.5">
                           <Label
                             htmlFor="hospitalMapLink"
-                            className="text-sm font-medium text-[#0b1d3a]"
+                            className="text-sm font-medium text-[#0a0a0a]"
                           >
                             Google Maps Link
                           </Label>
@@ -916,7 +916,7 @@ function RegisterContent() {
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <Label htmlFor="firstName" className="text-sm font-medium text-[#0b1d3a]">
+                        <Label htmlFor="firstName" className="text-sm font-medium text-[#0a0a0a]">
                           First name <span className="text-red-500">*</span>
                         </Label>
                         <Input
@@ -928,7 +928,7 @@ function RegisterContent() {
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <Label htmlFor="lastName" className="text-sm font-medium text-[#0b1d3a]">
+                        <Label htmlFor="lastName" className="text-sm font-medium text-[#0a0a0a]">
                           Last name <span className="text-red-500">*</span>
                         </Label>
                         <Input
@@ -943,7 +943,7 @@ function RegisterContent() {
                   )}
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="email" className="text-sm font-medium text-[#0b1d3a]">
+                    <Label htmlFor="email" className="text-sm font-medium text-[#0a0a0a]">
                       Email <span className="text-red-500">*</span>
                     </Label>
                     <Input
@@ -959,7 +959,7 @@ function RegisterContent() {
                   {!isReverifying && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <Label htmlFor="password" className="text-sm font-medium text-[#0b1d3a]">
+                        <Label htmlFor="password" className="text-sm font-medium text-[#0a0a0a]">
                           Password <span className="text-red-500">*</span>
                         </Label>
                         <div className="relative">
@@ -974,7 +974,7 @@ function RegisterContent() {
                           <button
                             type="button"
                             onClick={() => setShowPassword((prev) => !prev)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#768092] hover:text-[#0b1d3a] transition-colors"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#768092] hover:text-[#0a0a0a] transition-colors"
                           >
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                           </button>
@@ -983,7 +983,7 @@ function RegisterContent() {
                       <div className="space-y-1.5">
                         <Label
                           htmlFor="confirmPassword"
-                          className="text-sm font-medium text-[#0b1d3a]"
+                          className="text-sm font-medium text-[#0a0a0a]"
                         >
                           Confirm Password <span className="text-red-500">*</span>
                         </Label>
@@ -999,7 +999,7 @@ function RegisterContent() {
                           <button
                             type="button"
                             onClick={() => setShowPassword((prev) => !prev)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#768092] hover:text-[#0b1d3a] transition-colors"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#768092] hover:text-[#0a0a0a] transition-colors"
                           >
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                           </button>
@@ -1013,7 +1013,7 @@ function RegisterContent() {
                 {isPatient && (
                   <div className="space-y-4 pt-2 border-t border-[#E9EAEC]">
                     <div className="border-b border-[#E9EAEC] pb-2">
-                      <h3 className="text-base font-semibold text-[#0b1d3a]">
+                      <h3 className="text-base font-semibold text-[#0a0a0a]">
                         Medical Information
                       </h3>
                       <p className="text-xs text-[#5F636B]">Provide your basic health details.</p>
@@ -1021,7 +1021,7 @@ function RegisterContent() {
 
                     <div className="grid grid-cols-3 gap-3">
                       <div className="space-y-1.5">
-                        <Label htmlFor="age" className="text-sm font-medium text-[#0b1d3a]">
+                        <Label htmlFor="age" className="text-sm font-medium text-[#0a0a0a]">
                           Age
                         </Label>
                         <Input
@@ -1036,7 +1036,7 @@ function RegisterContent() {
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <Label htmlFor="sex" className="text-sm font-medium text-[#0b1d3a]">
+                        <Label htmlFor="sex" className="text-sm font-medium text-[#0a0a0a]">
                           Sex
                         </Label>
                         <select
@@ -1052,7 +1052,7 @@ function RegisterContent() {
                         </select>
                       </div>
                       <div className="space-y-1.5">
-                        <Label htmlFor="bloodGroup" className="text-sm font-medium text-[#0b1d3a]">
+                        <Label htmlFor="bloodGroup" className="text-sm font-medium text-[#0a0a0a]">
                           Blood Group
                         </Label>
                         <select
@@ -1075,7 +1075,7 @@ function RegisterContent() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label htmlFor="allergies" className="text-sm font-medium text-[#0b1d3a]">
+                      <Label htmlFor="allergies" className="text-sm font-medium text-[#0a0a0a]">
                         Allergies (if any)
                       </Label>
                       <Input
@@ -1088,7 +1088,7 @@ function RegisterContent() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label htmlFor="medications" className="text-sm font-medium text-[#0b1d3a]">
+                      <Label htmlFor="medications" className="text-sm font-medium text-[#0a0a0a]">
                         Current Medications
                       </Label>
                       <Input
@@ -1101,7 +1101,7 @@ function RegisterContent() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label htmlFor="history" className="text-sm font-medium text-[#0b1d3a]">
+                      <Label htmlFor="history" className="text-sm font-medium text-[#0a0a0a]">
                         Previous Disease History
                       </Label>
                       <Input
@@ -1114,7 +1114,7 @@ function RegisterContent() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label htmlFor="familyHistory" className="text-sm font-medium text-[#0b1d3a]">
+                      <Label htmlFor="familyHistory" className="text-sm font-medium text-[#0a0a0a]">
                         Family Disease History
                       </Label>
                       <Input
@@ -1130,7 +1130,7 @@ function RegisterContent() {
                       <div className="space-y-1.5">
                         <Label
                           htmlFor="emergencyName"
-                          className="text-sm font-medium text-[#0b1d3a]"
+                          className="text-sm font-medium text-[#0a0a0a]"
                         >
                           Emergency Contact Name <span className="text-red-500">*</span>
                         </Label>
@@ -1146,7 +1146,7 @@ function RegisterContent() {
                       <div className="space-y-1.5">
                         <Label
                           htmlFor="emergencyPhone"
-                          className="text-sm font-medium text-[#0b1d3a]"
+                          className="text-sm font-medium text-[#0a0a0a]"
                         >
                           Emergency Contact Phone <span className="text-red-500">*</span>
                         </Label>
@@ -1163,7 +1163,7 @@ function RegisterContent() {
 
                     <div className="space-y-3 pt-2">
                       <div className="border-b border-[#E9EAEC] pb-2">
-                        <h3 className="text-base font-semibold text-[#0b1d3a]">Profile Photo</h3>
+                        <h3 className="text-base font-semibold text-[#0a0a0a]">Profile Photo</h3>
                         <p className="text-xs text-[#5F636B]">Personalize your account (Optional).</p>
                       </div>
 
@@ -1182,7 +1182,7 @@ function RegisterContent() {
                               onClick={capturePhoto}
                               variant="contained"
                               disableElevation
-                              sx={{ bgcolor: "#2855FF", "&:hover": { bgcolor: "#1E44D9" }, textTransform: "none", borderRadius: "999px" }}
+                              sx={{ bgcolor: "#111111", "&:hover": { bgcolor: "#262626" }, textTransform: "none", borderRadius: "999px" }}
                             >
                               Capture
                             </Button>
@@ -1199,7 +1199,7 @@ function RegisterContent() {
                       ) : (
                         <Label
                           htmlFor="file-pho-patient"
-                          className="border border-dashed border-[#D0D5DD] bg-[#F8FAFF] rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group"
+                          className="border border-dashed border-[#D0D5DD] bg-[#FFFFFF] rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#f5f5f5] hover:border-[#111111] transition-colors group"
                         >
                           <input
                             type="file"
@@ -1220,16 +1220,16 @@ function RegisterContent() {
                               <img
                                 src={URL.createObjectURL(files.profilePhoto)}
                                 alt="Preview"
-                                className="w-20 h-20 object-cover rounded-full mb-2 border-2 border-[#2855FF] shadow-md"
+                                className="w-20 h-20 object-cover rounded-full mb-2 border-2 border-[#111111] shadow-md"
                               />
-                              <span className="text-xs font-medium text-[#2855FF]">Change Photo</span>
+                              <span className="text-xs font-medium text-[#111111]">Change Photo</span>
                             </div>
                           ) : (
                             <>
-                              <div className="p-2 bg-white border border-[#E2E4E7] rounded-full mb-2 group-hover:border-[#2855FF]">
-                                <ImageIcon className="h-5 w-5 text-[#5F636B] group-hover:text-[#2855FF]" />
+                              <div className="p-2 bg-white border border-[#E2E4E7] rounded-full mb-2 group-hover:border-[#111111]">
+                                <ImageIcon className="h-5 w-5 text-[#5F636B] group-hover:text-[#111111]" />
                               </div>
-                              <span className="text-sm font-medium text-[#0b1d3a]">Upload Photo</span>
+                              <span className="text-sm font-medium text-[#0a0a0a]">Upload Photo</span>
                               <span className="text-xs text-[#898D94] mt-0.5">Clear headshot</span>
                             </>
                           )}
@@ -1244,9 +1244,9 @@ function RegisterContent() {
                             onClick={startCamera}
                             sx={{
                               fontSize: 13,
-                              color: "#2855FF",
+                              color: "#111111",
                               textTransform: "none",
-                              "&:hover": { bgcolor: "#EAF5FF" },
+                              "&:hover": { bgcolor: "#f5f5f5" },
                             }}
                           >
                             Or take a photo with your camera
@@ -1262,7 +1262,7 @@ function RegisterContent() {
                   <div className="space-y-6 pt-2 border-t border-[#E9EAEC]">
                     <div className="space-y-4">
                       <div className="border-b border-[#E9EAEC] pb-2">
-                        <h3 className="text-base font-semibold text-[#0b1d3a]">
+                        <h3 className="text-base font-semibold text-[#0a0a0a]">
                           Professional Details
                         </h3>
                         <p className="text-xs text-[#5F636B]">Provide your medical qualifications.</p>
@@ -1272,7 +1272,7 @@ function RegisterContent() {
                         <div className="space-y-1.5">
                           <Label
                             htmlFor="specialization"
-                            className="text-sm font-medium text-[#0b1d3a]"
+                            className="text-sm font-medium text-[#0a0a0a]"
                           >
                             Specialization <span className="text-red-500">*</span>
                           </Label>
@@ -1293,7 +1293,7 @@ function RegisterContent() {
                           </select>
                         </div>
                         <div className="space-y-1.5">
-                          <Label htmlFor="experience" className="text-sm font-medium text-[#0b1d3a]">
+                          <Label htmlFor="experience" className="text-sm font-medium text-[#0a0a0a]">
                             Years of Experience <span className="text-red-500">*</span>
                           </Label>
                           <Input
@@ -1311,7 +1311,7 @@ function RegisterContent() {
 
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="space-y-1.5">
-                          <Label htmlFor="license" className="text-sm font-medium text-[#0b1d3a]">
+                          <Label htmlFor="license" className="text-sm font-medium text-[#0a0a0a]">
                             Medical License Number <span className="text-red-500">*</span>
                           </Label>
                           <Input
@@ -1324,7 +1324,7 @@ function RegisterContent() {
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <Label htmlFor="phone" className="text-sm font-medium text-[#0b1d3a]">
+                          <Label htmlFor="phone" className="text-sm font-medium text-[#0a0a0a]">
                             Phone Number <span className="text-red-500">*</span>
                           </Label>
                           <Input
@@ -1341,12 +1341,12 @@ function RegisterContent() {
 
                     <div className="space-y-4">
                       <div className="border-b border-[#E9EAEC] pb-2">
-                        <h3 className="text-base font-semibold text-[#0b1d3a]">Clinic Details</h3>
+                        <h3 className="text-base font-semibold text-[#0a0a0a]">Clinic Details</h3>
                         <p className="text-xs text-[#5F636B]">Where do you currently practice?</p>
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label htmlFor="clinic" className="text-sm font-medium text-[#0b1d3a]">
+                        <Label htmlFor="clinic" className="text-sm font-medium text-[#0a0a0a]">
                           Hospital / Clinic Name <span className="text-red-500">*</span>
                         </Label>
                         <Input
@@ -1360,7 +1360,7 @@ function RegisterContent() {
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label htmlFor="clinicAddress" className="text-sm font-medium text-[#0b1d3a]">
+                        <Label htmlFor="clinicAddress" className="text-sm font-medium text-[#0a0a0a]">
                           Clinic Address <span className="text-red-500">*</span>
                         </Label>
                         <Input
@@ -1376,7 +1376,7 @@ function RegisterContent() {
 
                     <div className="space-y-4">
                       <div className="border-b border-[#E9EAEC] pb-2">
-                        <h3 className="text-base font-semibold text-[#0b1d3a]">
+                        <h3 className="text-base font-semibold text-[#0a0a0a]">
                           Verification Documents
                         </h3>
                         <p className="text-xs text-[#5F636B]">
@@ -1420,12 +1420,12 @@ function RegisterContent() {
                           Icon={FileText}
                         />
                         <div className="space-y-1.5">
-                          <Label className="text-xs font-medium text-[#0b1d3a]">
+                          <Label className="text-xs font-medium text-[#0a0a0a]">
                             Profile Photo <span className="text-[#5F636B] font-normal">(Optional)</span>
                           </Label>
                           <Label
                             htmlFor="file-pho"
-                            className="border border-dashed border-[#D0D5DD] bg-[#F8FAFF] rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EAF5FF] hover:border-[#2855FF] transition-colors group"
+                            className="border border-dashed border-[#D0D5DD] bg-[#FFFFFF] rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#f5f5f5] hover:border-[#111111] transition-colors group"
                           >
                             <input
                               type="file"
@@ -1446,16 +1446,16 @@ function RegisterContent() {
                                 <img
                                   src={URL.createObjectURL(files.profilePhoto)}
                                   alt="Preview"
-                                  className="w-12 h-12 object-cover rounded-full mb-1 border border-[#2855FF]"
+                                  className="w-12 h-12 object-cover rounded-full mb-1 border border-[#111111]"
                                 />
-                                <span className="text-xs font-medium text-[#2855FF]">Change Photo</span>
+                                <span className="text-xs font-medium text-[#111111]">Change Photo</span>
                               </div>
                             ) : (
                               <>
-                                <div className="p-2 bg-white border border-[#E2E4E7] rounded-lg mb-2 group-hover:border-[#2855FF]">
-                                  <ImageIcon className="h-4 w-4 text-[#5F636B] group-hover:text-[#2855FF]" />
+                                <div className="p-2 bg-white border border-[#E2E4E7] rounded-lg mb-2 group-hover:border-[#111111]">
+                                  <ImageIcon className="h-4 w-4 text-[#5F636B] group-hover:text-[#111111]" />
                                 </div>
-                                <span className="text-xs font-medium text-[#0b1d3a]">Upload Photo</span>
+                                <span className="text-xs font-medium text-[#0a0a0a]">Upload Photo</span>
                                 <span className="text-[11px] text-[#898D94] mt-0.5">Clear headshot</span>
                               </>
                             )}
@@ -1479,7 +1479,7 @@ function RegisterContent() {
                   <div className="space-y-6 pt-2 border-t border-[#E9EAEC]">
                     <div className="space-y-4">
                       <div className="border-b border-[#E9EAEC] pb-2">
-                        <h3 className="text-base font-semibold text-[#0b1d3a]">Hospital Details</h3>
+                        <h3 className="text-base font-semibold text-[#0a0a0a]">Hospital Details</h3>
                         <p className="text-xs text-[#5F636B]">
                           Provide your institution&apos;s verification details.
                         </p>
@@ -1489,7 +1489,7 @@ function RegisterContent() {
                         <div className="space-y-1.5">
                           <Label
                             htmlFor="hospitalRegistrationNumber"
-                            className="text-sm font-medium text-[#0b1d3a]"
+                            className="text-sm font-medium text-[#0a0a0a]"
                           >
                             Hospital Registration Number <span className="text-red-500">*</span>
                           </Label>
@@ -1504,7 +1504,7 @@ function RegisterContent() {
                         <div className="space-y-1.5">
                           <Label
                             htmlFor="organizationPan"
-                            className="text-sm font-medium text-[#0b1d3a]"
+                            className="text-sm font-medium text-[#0a0a0a]"
                           >
                             Organization PAN <span className="text-red-500">*</span>
                           </Label>
@@ -1519,7 +1519,7 @@ function RegisterContent() {
                       </div>
 
                       <div className="space-y-3 pt-2">
-                        <Label className="text-sm font-semibold text-[#0b1d3a]">
+                        <Label className="text-sm font-semibold text-[#0a0a0a]">
                           Required Verification Documents
                         </Label>
                         <div className="grid sm:grid-cols-2 gap-4">
@@ -1582,7 +1582,7 @@ function RegisterContent() {
                       </div>
 
                       <div className="space-y-3 pt-2">
-                        <Label className="text-sm font-semibold text-[#0b1d3a]">
+                        <Label className="text-sm font-semibold text-[#0a0a0a]">
                           Additional Certificates
                         </Label>
                         <div className="grid sm:grid-cols-2 gap-4">
@@ -1636,11 +1636,11 @@ function RegisterContent() {
                       height: 54,
                       borderRadius: "999px",
                       borderColor: "#E2E4E7",
-                      color: "#0b1d3a",
+                      color: "#0a0a0a",
                       fontSize: 15,
                       fontWeight: 500,
                       textTransform: "none",
-                      "&:hover": { borderColor: "#0b1d3a", bgcolor: "#F8FAFF" },
+                      "&:hover": { borderColor: "#0a0a0a", bgcolor: "#FFFFFF" },
                     }}
                   >
                     Back
@@ -1699,9 +1699,9 @@ function RegisterContent() {
                     sx={{
                       fontSize: 13.5,
                       fontWeight: 600,
-                      color: "#2855FF",
+                      color: "#111111",
                       textTransform: "none",
-                      "&:hover": { bgcolor: "#EAF5FF" },
+                      "&:hover": { bgcolor: "#f5f5f5" },
                     }}
                   >
                     {resendTimer > 0
@@ -1723,7 +1723,7 @@ function RegisterContent() {
           sx={{
             fontSize: 14,
             fontWeight: 600,
-            color: "#2855FF",
+            color: "#111111",
             textDecoration: "none",
             "&:hover": { textDecoration: "underline" },
           }}

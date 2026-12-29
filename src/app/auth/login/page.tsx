@@ -98,7 +98,7 @@ function LoginContent() {
             fontSize: { xs: 28, sm: 36 },
             fontWeight: 600,
             letterSpacing: "-0.03em",
-            color: "#0b1d3a",
+            color: "#0a0a0a",
             lineHeight: 1.12,
             mb: 0.75,
           }}
@@ -171,7 +171,7 @@ function LoginContent() {
                 color: "#5F636B",
                 fontSize: 13.5,
                 textTransform: "none",
-                "&:hover": { color: "#0b1d3a", bgcolor: "#F4F8FF" },
+                "&:hover": { color: "#0a0a0a", bgcolor: "#f5f5f5" },
               }}
             >
               Back to Login
@@ -222,7 +222,7 @@ function LoginContent() {
                     top: "50%",
                     transform: "translateY(-50%)",
                     color: "#768092",
-                    "&:hover": { color: "#0b1d3a", bgcolor: "transparent" },
+                    "&:hover": { color: "#0a0a0a", bgcolor: "transparent" },
                   }}
                 >
                   {showPassword ? <EyeOff size={18} strokeWidth={1.7} /> : <Eye size={18} strokeWidth={1.7} />}
@@ -239,7 +239,7 @@ function LoginContent() {
                     size="small"
                     sx={{
                       color: "#D0D5DD",
-                      "&.Mui-checked": { color: "#0b1d3a" },
+                      "&.Mui-checked": { color: "#0a0a0a" },
                     }}
                   />
                 }
@@ -255,7 +255,7 @@ function LoginContent() {
                 sx={{
                   fontSize: 13.5,
                   fontWeight: 500,
-                  color: "#2855FF",
+                  color: "#111111",
                   textDecoration: "none",
                   "&:hover": { textDecoration: "underline" },
                 }}
@@ -279,7 +279,7 @@ function LoginContent() {
           sx={{
             fontSize: 14,
             fontWeight: 600,
-            color: "#2855FF",
+            color: "#111111",
             textDecoration: "none",
             "&:hover": { textDecoration: "underline" },
           }}

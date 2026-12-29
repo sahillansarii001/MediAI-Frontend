@@ -275,13 +275,13 @@ export default function EmergencySOS() {
               fontSize: { xs: 22, sm: 26 },
               fontWeight: 600,
               letterSpacing: "-0.02em",
-              color: "#0b1d3a",
+              color: "#0a0a0a",
               lineHeight: 1.2,
             }}
           >
             Emergency SOS
           </Typography>
-          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.35 }}>
+          <Typography sx={{ fontSize: 14, color: "#6b6b6b", mt: 0.35 }}>
             Immediate assistance, live GPS alerting, and responder Medical ID
           </Typography>
         </Box>
@@ -335,10 +335,10 @@ export default function EmergencySOS() {
                 <Phone size={20} strokeWidth={1.85} />
               </Box>
               <Box>
-                <Typography sx={{ fontSize: 18, fontWeight: 600, color: "#0b1d3a" }}>
+                <Typography sx={{ fontSize: 18, fontWeight: 600, color: "#0a0a0a" }}>
                   Ambulance dispatch
                 </Typography>
-                <Typography sx={{ fontSize: 13.5, color: "#5B6B8A", mt: 0.35, lineHeight: 1.5 }}>
+                <Typography sx={{ fontSize: 13.5, color: "#6b6b6b", mt: 0.35, lineHeight: 1.5 }}>
                   Call national emergency medical services immediately for urgent ambulance support
                 </Typography>
               </Box>
@@ -405,8 +405,8 @@ export default function EmergencySOS() {
               height: "100%",
               p: 3,
               borderRadius: "16px",
-              border: "1px solid #DCE7F5",
-              borderTop: "3px solid #2855FF",
+              border: "1px solid #E5E5E5",
+              borderTop: "3px solid #111111",
               bgcolor: "#FFFFFF",
               display: "flex",
               flexDirection: "column",
@@ -420,9 +420,9 @@ export default function EmergencySOS() {
                   width: 46,
                   height: 46,
                   borderRadius: "12px",
-                  bgcolor: "#EEF4FF",
-                  border: "1px solid #D4E2FF",
-                  color: "#2855FF",
+                  bgcolor: "#f5f5f5",
+                  border: "1px solid #D4D4D4",
+                  color: "#111111",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -432,10 +432,10 @@ export default function EmergencySOS() {
                 <MapPin size={20} strokeWidth={1.85} />
               </Box>
               <Box>
-                <Typography sx={{ fontSize: 18, fontWeight: 600, color: "#0b1d3a" }}>
+                <Typography sx={{ fontSize: 18, fontWeight: 600, color: "#0a0a0a" }}>
                   Medical alert &amp; GPS
                 </Typography>
-                <Typography sx={{ fontSize: 13.5, color: "#5B6B8A", mt: 0.35, lineHeight: 1.5 }}>
+                <Typography sx={{ fontSize: 13.5, color: "#6b6b6b", mt: 0.35, lineHeight: 1.5 }}>
                   Notify nearby on-call doctors and share your live GPS coordinates
                 </Typography>
               </Box>
@@ -447,14 +447,14 @@ export default function EmergencySOS() {
                   px: 2,
                   py: 1,
                   borderRadius: "11px",
-                  bgcolor: "#F8FAFF",
-                  border: "1px solid #DCE7F5",
+                  bgcolor: "#FFFFFF",
+                  border: "1px solid #E5E5E5",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
                 }}
               >
-                <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0b1d3a" }}>
+                <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0a0a0a" }}>
                   Emergency location sharing
                 </Typography>
                 <Switch
@@ -463,8 +463,8 @@ export default function EmergencySOS() {
                   onChange={(e) => handleToggleLocation(e.target.checked)}
                   slotProps={{ input: { "aria-label": "Emergency location sharing" } }}
                   sx={{
-                    "& .MuiSwitch-switchBase.Mui-checked": { color: "#2855FF" },
-                    "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": { bgcolor: "#2855FF" },
+                    "& .MuiSwitch-switchBase.Mui-checked": { color: "#111111" },
+                    "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": { bgcolor: "#111111" },
                   }}
                 />
               </Box>
@@ -511,7 +511,7 @@ export default function EmergencySOS() {
                         fontSize: 12,
                         fontWeight: 600,
                         borderRadius: "7px",
-                        color: "#2855FF",
+                        color: "#111111",
                         py: 0.25,
                         px: 1,
                       }}
@@ -537,7 +537,7 @@ export default function EmergencySOS() {
                 sx={{
                   height: 46,
                   borderRadius: "11px",
-                  bgcolor: "#2855FF",
+                  bgcolor: "#111111",
                   color: "#FFFFFF",
                   fontSize: 14.5,
                   fontWeight: 600,
@@ -553,7 +553,7 @@ export default function EmergencySOS() {
                     transition: "transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1)",
                   },
                   "&:hover": {
-                    bgcolor: "#1E44D9",
+                    bgcolor: "#262626",
                     transform: "translateY(-1.5px)",
                     boxShadow: "0 12px 24px -10px rgba(40, 85, 255, 0.55)",
                     "& .MuiButton-startIcon": {
@@ -580,11 +580,11 @@ export default function EmergencySOS() {
           sx={{
             p: 3,
             borderRadius: "16px",
-            border: "1px solid #D4E2FF",
+            border: "1px solid #D4D4D4",
             bgcolor: "#FFFFFF",
           }}
         >
-          <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0b1d3a", mb: 2 }}>
+          <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0a0a0a", mb: 2 }}>
             Nearby hospitals
           </Typography>
           <Stack spacing={1.25}>
@@ -594,8 +594,8 @@ export default function EmergencySOS() {
                 sx={{
                   p: 2,
                   borderRadius: "12px",
-                  border: "1px solid #DCE7F5",
-                  bgcolor: "#F8FAFF",
+                  border: "1px solid #E5E5E5",
+                  bgcolor: "#FFFFFF",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
@@ -603,8 +603,8 @@ export default function EmergencySOS() {
                 }}
               >
                 <Box>
-                  <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: "#0b1d3a" }}>{h.name}</Typography>
-                  <Typography sx={{ fontSize: 12.5, color: "#5B6B8A", fontVariantNumeric: "tabular-nums" }}>
+                  <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: "#0a0a0a" }}>{h.name}</Typography>
+                  <Typography sx={{ fontSize: 12.5, color: "#6b6b6b", fontVariantNumeric: "tabular-nums" }}>
                     {h.distance} km away
                   </Typography>
                 </Box>
@@ -617,9 +617,9 @@ export default function EmergencySOS() {
                   sx={{
                     height: 34,
                     borderRadius: "9px",
-                    borderColor: "#DCE7F5",
+                    borderColor: "#E5E5E5",
                     bgcolor: "#FFFFFF",
-                    color: "#0b1d3a",
+                    color: "#0a0a0a",
                     textTransform: "none",
                     fontSize: 13,
                     fontWeight: 500,
@@ -643,7 +643,7 @@ export default function EmergencySOS() {
           elevation={0}
           sx={{
             borderRadius: "16px",
-            border: "1px solid #DCE7F5",
+            border: "1px solid #E5E5E5",
             bgcolor: "#FFFFFF",
             overflow: "hidden",
           }}
@@ -652,7 +652,7 @@ export default function EmergencySOS() {
             sx={{
               px: 3,
               py: 2,
-              bgcolor: "#F8FAFF",
+              bgcolor: "#FFFFFF",
               borderBottom: "1px solid #EEF3FA",
               display: "flex",
               alignItems: "center",
@@ -664,10 +664,10 @@ export default function EmergencySOS() {
             <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
               <HeartPulse size={18} strokeWidth={1.85} color="#DC2626" />
               <Box>
-                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0b1d3a" }}>
+                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0a0a0a" }}>
                   Emergency contacts
                 </Typography>
-                <Typography sx={{ fontSize: 12.5, color: "#5B6B8A" }}>
+                <Typography sx={{ fontSize: 12.5, color: "#6b6b6b" }}>
                   People to notify in case of an emergency
                 </Typography>
               </Box>
@@ -683,13 +683,13 @@ export default function EmergencySOS() {
                 height: 34,
                 px: 1.75,
                 borderRadius: "9px",
-                borderColor: "#DCE7F5",
+                borderColor: "#E5E5E5",
                 bgcolor: "#FFFFFF",
-                color: "#2855FF",
+                color: "#111111",
                 fontSize: 12.5,
                 fontWeight: 500,
                 textTransform: "none",
-                "&:hover": { borderColor: "#2855FF", bgcolor: "#EEF4FF" },
+                "&:hover": { borderColor: "#111111", bgcolor: "#f5f5f5" },
               }}
             >
               Manage Contact
@@ -701,8 +701,8 @@ export default function EmergencySOS() {
               sx={{
                 p: 2,
                 borderRadius: "12px",
-                border: "1px solid #DCE7F5",
-                bgcolor: "#F8FAFF",
+                border: "1px solid #E5E5E5",
+                bgcolor: "#FFFFFF",
                 display: "flex",
                 flexDirection: { xs: "column", sm: "row" },
                 alignItems: { sm: "center" },
@@ -716,9 +716,9 @@ export default function EmergencySOS() {
                     width: 42,
                     height: 42,
                     borderRadius: "11px",
-                    bgcolor: "#EEF4FF",
-                    border: "1px solid #D4E2FF",
-                    color: "#2855FF",
+                    bgcolor: "#f5f5f5",
+                    border: "1px solid #D4D4D4",
+                    color: "#111111",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -730,10 +730,10 @@ export default function EmergencySOS() {
                   {getEmergencyContactInitial()}
                 </Box>
                 <Box>
-                  <Typography sx={{ fontSize: 15, fontWeight: 600, color: "#0b1d3a" }}>
+                  <Typography sx={{ fontSize: 15, fontWeight: 600, color: "#0a0a0a" }}>
                     {getEmergencyContactName()}
                   </Typography>
-                  <Typography sx={{ fontSize: 12.5, color: "#5B6B8A", fontVariantNumeric: "tabular-nums" }}>
+                  <Typography sx={{ fontSize: 12.5, color: "#6b6b6b", fontVariantNumeric: "tabular-nums" }}>
                     Primary contact{emergencyPhone ? ` · ${emergencyPhone}` : ""}
                   </Typography>
                 </Box>
@@ -751,13 +751,13 @@ export default function EmergencySOS() {
                     height: 36,
                     px: 1.75,
                     borderRadius: "9px",
-                    borderColor: "#DCE7F5",
+                    borderColor: "#E5E5E5",
                     bgcolor: "#FFFFFF",
-                    color: "#0b1d3a",
+                    color: "#0a0a0a",
                     fontSize: 13,
                     fontWeight: 500,
                     textTransform: "none",
-                    "&:hover": { borderColor: "#2855FF", color: "#2855FF" },
+                    "&:hover": { borderColor: "#111111", color: "#111111" },
                   }}
                 >
                   Call
@@ -802,7 +802,7 @@ export default function EmergencySOS() {
           sx={{
             p: 3,
             borderRadius: "16px",
-            bgcolor: "#0b1d3a",
+            bgcolor: "#0a0a0a",
             color: "#FFFFFF",
             border: "1px solid rgba(255,255,255,0.1)",
           }}

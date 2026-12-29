@@ -162,7 +162,7 @@ export default function EmergencyControlCenter() {
           </div>
         </div>
         <div className="flex items-center gap-4 bg-white border border-blue-100 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50">
+          <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-[#f5f5f5]">
             <Activity className="w-6 h-6 text-blue-500" />
           </div>
           <div>
@@ -171,7 +171,7 @@ export default function EmergencyControlCenter() {
           </div>
         </div>
         <div className="flex items-center gap-4 bg-white border border-blue-100 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50">
+          <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-[#f5f5f5]">
             <CheckCircle className="w-6 h-6 text-blue-500" />
           </div>
           <div>
@@ -186,8 +186,8 @@ export default function EmergencyControlCenter() {
         {[
           { key: 'all', label: 'All', activeClass: 'bg-slate-800 text-white' },
           { key: 'pending', label: 'Pending', activeClass: 'bg-red-600 text-white' },
-          { key: 'assigned', label: 'Assigned', activeClass: 'bg-blue-600 text-white' },
-          { key: 'resolved', label: 'Resolved', activeClass: 'bg-blue-600 text-white' },
+          { key: 'assigned', label: 'Assigned', activeClass: 'bg-[#111111] text-white' },
+          { key: 'resolved', label: 'Resolved', activeClass: 'bg-[#111111] text-white' },
         ].map(tab => (
           <button
             key={tab.key}
@@ -226,7 +226,7 @@ export default function EmergencyControlCenter() {
                 badge: 'bg-red-100 text-red-800',
               },
               assigned: {
-                border: 'border-blue-200',
+                border: 'border-[rgba(10,10,10,0.12)]',
                 headerBg: 'bg-gradient-to-r from-blue-500 to-blue-600',
                 badge: 'bg-blue-100 text-blue-800',
               },
@@ -236,7 +236,7 @@ export default function EmergencyControlCenter() {
                 badge: 'bg-indigo-100 text-indigo-800',
               },
               resolved: {
-                border: 'border-blue-200',
+                border: 'border-[rgba(10,10,10,0.12)]',
                 headerBg: 'bg-gradient-to-r from-blue-500 to-blue-600',
                 badge: 'bg-blue-100 text-blue-800',
               },
@@ -265,12 +265,12 @@ export default function EmergencyControlCenter() {
                   {/* User Info */}
                   <div className="flex items-center gap-4">
                     <div className={`flex items-center justify-center w-12 h-12 rounded-full ${isGuest ? 'bg-purple-100' : 'bg-blue-100'}`}>
-                      <User className={`w-6 h-6 ${isGuest ? 'text-purple-600' : 'text-blue-600'}`} />
+                      <User className={`w-6 h-6 ${isGuest ? 'text-purple-600' : 'text-[#0a0a0a]'}`} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md ${
-                          isGuest ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'
+                          isGuest ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-[#0a0a0a]'
                         }`}>
                           {isGuest ? 'Guest SOS' : 'Patient'}
                         </span>
@@ -304,12 +304,12 @@ export default function EmergencyControlCenter() {
                       href={`https://www.google.com/maps/search/?api=1&query=${emergency.latitude},${emergency.longitude}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2.5 text-sm text-slate-600 bg-blue-50/60 border border-blue-100 p-3.5 rounded-xl hover:bg-blue-100/80 transition-colors cursor-pointer group"
+                      className="flex items-center gap-2.5 text-sm text-slate-600 bg-[#f5f5f5]/60 border border-blue-100 p-3.5 rounded-xl hover:bg-blue-100/80 transition-colors cursor-pointer group"
                     >
-                      <MapPin className="w-4 h-4 text-blue-500 flex-shrink-0 group-hover:text-blue-600 transition-colors" />
+                      <MapPin className="w-4 h-4 text-blue-500 flex-shrink-0 group-hover:text-[#0a0a0a] transition-colors" />
                       <span>
                         <span className="font-medium text-slate-700">Location: </span>
-                        <span className="text-blue-600 group-hover:underline font-medium">
+                        <span className="text-[#0a0a0a] group-hover:underline font-medium">
                           {emergency.latitude.toFixed(4)}, {emergency.longitude.toFixed(4)}
                         </span>
                         <span className="ml-2 text-xs text-blue-500 opacity-80">(Click to view map)</span>
@@ -334,7 +334,7 @@ export default function EmergencyControlCenter() {
                       ) : (
                         <button
                           onClick={() => handleStatusUpdate(emergency._id, 'assigned')}
-                          className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
+                          className="w-full bg-[#111111] hover:bg-[#262626] text-white py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
                         >
                           <Shield className="w-4 h-4" />
                           Force Assign
@@ -364,7 +364,7 @@ export default function EmergencyControlCenter() {
                     <div className="flex gap-2 pt-3 border-t border-slate-100">
                       <button
                         onClick={() => handleStatusUpdate(emergency._id, 'resolved')}
-                        className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
+                        className="flex-1 bg-[#111111] hover:bg-[#262626] text-white py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
                       >
                         <CheckCircle className="w-4 h-4" />
                         Mark Resolved

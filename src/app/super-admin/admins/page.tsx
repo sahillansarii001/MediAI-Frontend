@@ -245,7 +245,7 @@ export default function ManageAdmins() {
                       {admin.verificationStatus !== 'approved' && (
                         <button
                           onClick={() => handleVerifyHospital(admin._id, 'approved')}
-                          className="text-xs font-semibold text-blue-600 hover:text-blue-900 mr-3 px-2 py-1 bg-blue-50 rounded-md border border-blue-200"
+                          className="text-xs font-semibold text-[#0a0a0a] hover:text-blue-900 mr-3 px-2 py-1 bg-[#f5f5f5] rounded-md border border-[rgba(10,10,10,0.12)]"
                         >
                           Approve
                         </button>
@@ -260,7 +260,7 @@ export default function ManageAdmins() {
                       )}
                       <button 
                         onClick={() => handleSuspend(admin._id, admin.isActive)}
-                        className={`text-sm mr-3 ${admin.isActive ? 'text-amber-600 hover:text-amber-900' : 'text-blue-600 hover:text-blue-900'}`}
+                        className={`text-sm mr-3 ${admin.isActive ? 'text-amber-600 hover:text-amber-900' : 'text-[#0a0a0a] hover:text-blue-900'}`}
                       >
                         {admin.isActive ? 'Suspend' : 'Activate'}
                       </button>

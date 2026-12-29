@@ -41,7 +41,7 @@ export default function Logo({
         <span
           className={cn(
             "text-xl font-semibold tracking-tight font-display",
-            isLight ? "text-white" : "text-[#101B36]",
+            isLight ? "text-white" : "text-[#0a0a0a]",
             textClassName
           )}
         >
@@ -55,7 +55,7 @@ export default function Logo({
     return (
       <Link
         href={href}
-        className="inline-flex items-center outline-none focus-visible:ring-2 focus-visible:ring-[#2855FF] rounded-lg active:scale-[0.97] transition-transform duration-150"
+        className="inline-flex items-center outline-none focus-visible:ring-2 focus-visible:ring-[#0a0a0a]/30 rounded-lg active:scale-[0.97] transition-transform duration-150"
       >
         {content}
       </Link>

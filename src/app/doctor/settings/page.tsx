@@ -185,7 +185,7 @@ export default function DoctorSettings() {
 
         <div className="w-full lg:w-80 flex-shrink-0">
           <Card className="overflow-hidden border-slate-200 shadow-sm h-full">
-            <div className="h-28 bg-blue-50 border-b border-blue-100"></div>
+            <div className="h-28 bg-[#f5f5f5] border-b border-blue-100"></div>
 
             {/* Avatar with camera overlay */}
             <div className="relative -mt-14 flex justify-center">
@@ -194,7 +194,7 @@ export default function DoctorSettings() {
                   {avatarPreview ? (
                     <img src={avatarPreview} alt="Profile" className="h-full w-full object-cover" />
                   ) : (
-                    <User className="h-12 w-12 text-blue-600" />
+                    <User className="h-12 w-12 text-[#0a0a0a]" />
                   )}
                 </div>
                 {/* Camera overlay on hover */}
@@ -221,7 +221,7 @@ export default function DoctorSettings() {
               </div>
 
               <div className="flex items-center justify-center gap-1.5 mt-2 text-sm text-slate-500">
-                <div className="h-2 w-2 rounded-full bg-blue-500"></div>
+                <div className="h-2 w-2 rounded-full bg-[#f5f5f5]0"></div>
                 Online
               </div>
 
@@ -260,11 +260,11 @@ export default function DoctorSettings() {
                       variant="outline"
                       onClick={handlePhotoClick}
                       disabled={isUploading}
-                      className="text-blue-700 border-blue-200 bg-blue-50 hover:bg-blue-100 shadow-sm transition-colors"
+                      className="text-[#0a0a0a] border-[rgba(10,10,10,0.12)] bg-[#f5f5f5] hover:bg-blue-100 shadow-sm transition-colors"
                     >
                       {isUploading ? (
                         <span className="flex items-center gap-2">
-                          <span className="h-3.5 w-3.5 rounded-full border-2 border-blue-600 border-t-transparent animate-spin" />
+                          <span className="h-3.5 w-3.5 rounded-full border-2 border-[#111111] border-t-transparent animate-spin" />
                           Uploading...
                         </span>
                       ) : (
@@ -273,7 +273,7 @@ export default function DoctorSettings() {
                     </Button>
                     <Button
                       onClick={() => setIsEditing(true)}
-                      className="bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-sm"
+                      className="bg-[#111111] hover:bg-[#262626] text-white font-medium shadow-sm"
                     >
                       <Edit3 className="mr-2 h-4 w-4" /> Edit Profile
                     </Button>
@@ -290,7 +290,7 @@ export default function DoctorSettings() {
                     <Button
                       onClick={handleSave}
                       disabled={isLoading}
-                      className="bg-blue-600 hover:bg-blue-700 text-white shadow-sm font-medium"
+                      className="bg-[#111111] hover:bg-[#262626] text-white shadow-sm font-medium"
                     >
                       {isLoading ? "Saving..." : "Save Changes"}
                     </Button>
@@ -344,7 +344,7 @@ export default function DoctorSettings() {
                   onChange={handleChange}
                   disabled={!isEditing}
                   placeholder="Write a brief professional description about your credentials and specialty..."
-                  className="w-full p-3 rounded-md border border-slate-200 text-sm text-slate-900 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 disabled:text-slate-600 disabled:cursor-default resize-none h-28"
+                  className="w-full p-3 rounded-md border border-slate-200 text-sm text-slate-900 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-[#111111] disabled:text-slate-600 disabled:cursor-default resize-none h-28"
                 />
               </div>
 
@@ -357,7 +357,7 @@ export default function DoctorSettings() {
                   <Button
                     onClick={handleSave}
                     disabled={isLoading}
-                    className="bg-blue-600 hover:bg-blue-700 px-8 text-white shadow-sm transition-all h-10 font-medium"
+                    className="bg-[#111111] hover:bg-[#262626] px-8 text-white shadow-sm transition-all h-10 font-medium"
                   >
                     {isLoading ? (
                       <span className="flex items-center gap-2">

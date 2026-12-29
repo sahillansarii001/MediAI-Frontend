@@ -124,7 +124,7 @@ export default function SuperAdminDoctorVerification() {
                       <div className="flex justify-between items-start mb-3">
                         <div>
                           <h3 className="text-xl font-bold text-slate-900">{doc.fullName}</h3>
-                          <p className="text-blue-600 font-semibold">{doc.specialization}</p>
+                          <p className="text-[#0a0a0a] font-semibold">{doc.specialization}</p>
                         </div>
                         <Badge variant="warning" className="bg-amber-100 text-amber-800 border-amber-200">
                           Pending Admin Verification
@@ -177,7 +177,7 @@ export default function SuperAdminDoctorVerification() {
                     </div>
 
                     <div className="flex lg:flex-col justify-center gap-2 lg:border-l border-slate-100 lg:pl-6 min-w-36">
-                      <Button onClick={() => handleVerify(doc._id, 'approved')} className="flex-1 bg-blue-600 hover:bg-blue-700 text-white gap-2 font-semibold shadow-xs">
+                      <Button onClick={() => handleVerify(doc._id, 'approved')} className="flex-1 bg-[#111111] hover:bg-[#262626] text-white gap-2 font-semibold shadow-xs">
                         <CheckCircle2 className="h-4 w-4" /> Approve
                       </Button>
                       <Button onClick={() => handleVerify(doc._id, 'rejected')} variant="danger" className="flex-1 bg-white text-red-600 border border-red-200 hover:bg-red-50 gap-2 font-semibold">

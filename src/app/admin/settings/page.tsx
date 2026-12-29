@@ -12,7 +12,7 @@ const Toggle = ({ enabled, onChange }) => (
     <button
       type="button"
       onClick={() => onChange(!enabled)}
-      className={`relative shrink-0 flex items-center rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 ${enabled ? 'bg-blue-600' : 'bg-slate-200'}`}
+      className={`relative shrink-0 flex items-center rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 ${enabled ? 'bg-[#111111]' : 'bg-slate-200'}`}
       style={{
         width: '52px',
         height: '28px',
@@ -133,7 +133,7 @@ export default function AdminSettings() {
         <Button
           onClick={handleSave}
           disabled={isSaving}
-          className="bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium shadow-md hover:shadow-lg transition-all text-white w-auto shrink-0"
+          className="bg-[#111111] hover:bg-[#262626] rounded-lg text-sm font-medium shadow-md hover:shadow-lg transition-all text-white w-auto shrink-0"
           style={{ padding: '10px 20px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
         >
           <Save className="h-4 w-4 shrink-0" />
@@ -145,7 +145,7 @@ export default function AdminSettings() {
       <Card className="shadow-sm border border-slate-200 rounded-2xl overflow-hidden bg-white transition-all hover:shadow-md">
         <CardHeader className="border-b border-slate-100 bg-slate-50/80 p-5">
           <CardTitle className="flex items-center gap-2 text-base font-semibold">
-            <Globe className="h-5 w-5 text-blue-600" />
+            <Globe className="h-5 w-5 text-[#0a0a0a]" />
             Platform Settings
           </CardTitle>
           <CardDescription className="text-sm">General platform identity and access controls.</CardDescription>
@@ -192,7 +192,7 @@ export default function AdminSettings() {
       <Card className="shadow-sm border border-slate-200 rounded-2xl overflow-hidden bg-white transition-all hover:shadow-md">
         <CardHeader className="border-b border-slate-100 bg-slate-50/80 p-5">
           <CardTitle className="flex items-center gap-2 text-base font-semibold">
-            <Bell className="h-5 w-5 text-blue-600" />
+            <Bell className="h-5 w-5 text-[#0a0a0a]" />
             Notification Settings
           </CardTitle>
           <CardDescription className="text-sm">Control how alerts and reminders are delivered platform-wide.</CardDescription>
@@ -253,7 +253,7 @@ export default function AdminSettings() {
       <Card className="shadow-sm border border-slate-200 rounded-2xl overflow-hidden bg-white transition-all hover:shadow-md">
         <CardHeader className="border-b border-slate-100 bg-slate-50/80 p-5">
           <CardTitle className="flex items-center gap-2 text-base font-semibold">
-            <Shield className="h-5 w-5 text-blue-600" />
+            <Shield className="h-5 w-5 text-[#0a0a0a]" />
             Security Settings
           </CardTitle>
           <CardDescription className="text-sm">Manage authentication rules and account protection policies.</CardDescription>
@@ -301,7 +301,7 @@ export default function AdminSettings() {
       <Card className="shadow-sm border border-slate-200 rounded-2xl overflow-hidden bg-white transition-all hover:shadow-md">
         <CardHeader className="border-b border-slate-100 bg-slate-50/80 p-5">
           <CardTitle className="flex items-center gap-2 text-base font-semibold">
-            <Activity className="h-5 w-5 text-blue-600" />
+            <Activity className="h-5 w-5 text-[#0a0a0a]" />
             AI Engine Settings
           </CardTitle>
           <CardDescription className="text-sm">Control AI diagnostic features and confidence thresholds.</CardDescription>
@@ -323,7 +323,7 @@ export default function AdminSettings() {
               <Toggle enabled={aiRiskScoring} onChange={setAiRiskScoring} />
             </div>
           </div>
-          <div className="flex flex-col space-y-2 bg-blue-50/50 p-5 rounded-xl border border-blue-100/50">
+          <div className="flex flex-col space-y-2 bg-[#f5f5f5]/50 p-5 rounded-xl border border-blue-100/50">
             <label className="text-sm font-medium text-slate-700">AI Confidence Threshold (%)</label>
             <div className="flex items-center gap-5 mt-1">
               <input
@@ -334,7 +334,7 @@ export default function AdminSettings() {
                 onChange={e => setAiConfidenceThreshold(e.target.value)}
                 className="flex-1 accent-blue-600 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer"
               />
-              <span className="text-sm font-bold text-blue-700 w-12 shrink-0 bg-white px-2 py-1 rounded-md text-center shadow-sm border border-blue-100">{aiConfidenceThreshold}%</span>
+              <span className="text-sm font-bold text-[#0a0a0a] w-12 shrink-0 bg-white px-2 py-1 rounded-md text-center shadow-sm border border-blue-100">{aiConfidenceThreshold}%</span>
             </div>
             <p className="text-xs text-slate-500 mt-1">AI will only surface diagnoses above this confidence level.</p>
           </div>
@@ -346,7 +346,7 @@ export default function AdminSettings() {
         <Button
           onClick={handleSave}
           disabled={isSaving}
-          className="bg-blue-600 hover:bg-blue-700 rounded-xl text-base font-medium shadow-md hover:shadow-lg transition-all text-white w-auto shrink-0"
+          className="bg-[#111111] hover:bg-[#262626] rounded-xl text-base font-medium shadow-md hover:shadow-lg transition-all text-white w-auto shrink-0"
           style={{ padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
         >
           <Save className="h-5 w-5 shrink-0" />

@@ -141,7 +141,7 @@ export default function PatientLayout({ children }) {
             <span className="text-xs">{formatDoctorName(data.doctorName)} scheduled call around {data.timeStr}.</span>
             <Button
               size="sm"
-              className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs mt-1"
+              className="bg-[#111111] hover:bg-[#262626] text-white font-bold text-xs mt-1"
               onClick={() => {
                 toast.dismiss(t.id);
                 router.push(`/patient/video-call?chatId=${data.chatId}&isVideo=true`);
@@ -326,9 +326,9 @@ export default function PatientLayout({ children }) {
   };
 
   return (
-    <div className="flex h-screen bg-[#1B3A8A] overflow-hidden">
+    <div className="flex h-screen bg-[#111111] overflow-hidden">
       <Sidebar role="patient" />
-      <div className="flex flex-col flex-1 overflow-hidden bg-[#F8FAFF] sm:rounded-l-[28px] shadow-[-12px_0_32px_-14px_rgba(8,20,40,0.4)]">
+      <div className="flex flex-col flex-1 overflow-hidden bg-[#FFFFFF] sm:rounded-l-[28px] shadow-[-12px_0_32px_-14px_rgba(8,20,40,0.4)]">
         <Topbar role="patient" />
         <main className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-7">
           <DashboardPageTransition className="mx-auto max-w-7xl">{children}</DashboardPageTransition>
@@ -350,11 +350,11 @@ export default function PatientLayout({ children }) {
                 </button>
 
                 <div className="relative mx-auto w-20 h-20 mb-6">
-                  <div className="absolute inset-0 rounded-full border-2 border-blue-200 animate-ping"></div>
+                  <div className="absolute inset-0 rounded-full border-2 border-[rgba(10,10,10,0.12)] animate-ping"></div>
                   <div className="relative h-20 w-20 bg-linear-to-b from-blue-500 to-blue-500 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30 border-4 border-white">
                     <MessageSquare className="h-8 w-8 text-white" />
                   </div>
-                  <div className="absolute -bottom-1 -right-1 h-5 w-5 bg-blue-500 rounded-full border-4 border-white flex items-center justify-center">
+                  <div className="absolute -bottom-1 -right-1 h-5 w-5 bg-[#f5f5f5]0 rounded-full border-4 border-white flex items-center justify-center">
                     <div className="h-2 w-2 bg-white rounded-full animate-pulse"></div>
                   </div>
                 </div>
@@ -362,7 +362,7 @@ export default function PatientLayout({ children }) {
                 <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">
                   Consultation Request
                 </h3>
-                <p className="text-blue-700 text-sm mt-2 font-medium">
+                <p className="text-[#0a0a0a] text-sm mt-2 font-medium">
                   {formatDoctorName(incomingDoctorRequest.doctor?.fullName)} wants to connect
                   with you
                 </p>
@@ -370,7 +370,7 @@ export default function PatientLayout({ children }) {
 
               <div className="p-8 space-y-6 bg-white">
                 <div className="flex items-center gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-100">
-                  <div className="h-14 w-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-xl border border-blue-200 shadow-sm">
+                  <div className="h-14 w-14 rounded-full bg-blue-100 flex items-center justify-center text-[#0a0a0a] font-bold text-xl border border-[rgba(10,10,10,0.12)] shadow-sm">
                     {incomingDoctorRequest.doctor?.fullName?.charAt(0) || "D"}
                   </div>
                   <div className="flex-1 overflow-hidden">
@@ -392,7 +392,7 @@ export default function PatientLayout({ children }) {
                     Decline
                   </Button>
                   <Button
-                    className="h-14 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2"
+                    className="h-14 rounded-xl bg-[#111111] hover:bg-[#262626] text-white font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2"
                     onClick={handleAcceptDoctorRequest}
                   >
                     Accept Consultation
@@ -420,11 +420,11 @@ export default function PatientLayout({ children }) {
               </button>
 
               <div className="relative mx-auto w-20 h-20 mb-6">
-                <div className="absolute inset-0 rounded-full border-2 border-blue-200 animate-ping"></div>
+                <div className="absolute inset-0 rounded-full border-2 border-[rgba(10,10,10,0.12)] animate-ping"></div>
                 <div className="relative h-20 w-20 bg-linear-to-b from-blue-500 to-blue-500 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30 border-4 border-white">
                   <Bell className="h-8 w-8 text-white" />
                 </div>
-                <div className="absolute -bottom-1 -right-1 h-5 w-5 bg-blue-500 rounded-full border-4 border-white flex items-center justify-center">
+                <div className="absolute -bottom-1 -right-1 h-5 w-5 bg-[#f5f5f5]0 rounded-full border-4 border-white flex items-center justify-center">
                   <div className="h-2 w-2 bg-white rounded-full animate-pulse"></div>
                 </div>
               </div>
@@ -432,7 +432,7 @@ export default function PatientLayout({ children }) {
               <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">
                 New Message
               </h3>
-              <p className="text-blue-700 text-sm mt-2 font-medium">
+              <p className="text-[#0a0a0a] text-sm mt-2 font-medium">
                 {formatDoctorName(followUpNotification.doctorName)} sent you a follow-up
               </p>
             </div>
@@ -462,7 +462,7 @@ export default function PatientLayout({ children }) {
                   Dismiss
                 </Button>
                 <Button
-                  className="h-14 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2"
+                  className="h-14 rounded-xl bg-[#111111] hover:bg-[#262626] text-white font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2"
                   onClick={() => {
                     notifTimers.current.forEach((t) => clearTimeout(t));
                     notifTimers.current = [];

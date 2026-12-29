@@ -403,7 +403,7 @@ const getTimeAgo = (date) => {
 }
 
 return (
-  <header className="h-16 border-b border-[#DCE7F5] bg-[#F8FAFF]/90 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between gap-4 sticky top-0 z-40">
+  <header className="h-16 border-b border-[#E5E5E5] bg-[#FFFFFF]/90 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between gap-4 sticky top-0 z-40">
     <div className="flex-1 max-w-md hidden sm:block" ref={searchRef}>
       <div className="relative">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#898D94] pointer-events-none" />
@@ -437,7 +437,7 @@ return (
             }
           }}
           placeholder="Search records, appointments, or doctors..."
-          className="pl-10 h-10 rounded-full bg-white border-[#DCE7F5] text-sm text-[#0b1d3a] placeholder:text-[#898D94] focus-visible:ring-[#2855FF]/25 focus-visible:border-[#2855FF]"
+          className="pl-10 h-10 rounded-full bg-white border-[#E5E5E5] text-sm text-[#0a0a0a] placeholder:text-[#898D94] focus-visible:ring-[#111111]/25 focus-visible:border-[#111111]"
         />
 
         <Fade in={searchFocused} timeout={160} unmountOnExit>
@@ -450,7 +450,7 @@ return (
               width: { xs: "100%", sm: 520 },
               maxWidth: "calc(100vw - 32px)",
               bgcolor: "#FFFFFF",
-              border: "1px solid #DCE7F5",
+              border: "1px solid #E5E5E5",
               borderRadius: "16px",
               boxShadow: "0 20px 48px -16px rgba(11, 29, 58, 0.22)",
               overflow: "hidden",
@@ -471,7 +471,7 @@ return (
                   sx={{
                     fontSize: "12px",
                     fontWeight: 500,
-                    color: "#5B6B8A",
+                    color: "#6b6b6b",
                     letterSpacing: "0.01em",
                   }}
                 >
@@ -515,13 +515,13 @@ return (
                           flexShrink: 0,
                           cursor: "pointer",
                           border: "1px solid",
-                          borderColor: active ? "#0b1d3a" : "#E6EEF8",
-                          bgcolor: active ? "#0b1d3a" : "#F8FAFF",
-                          color: active ? "#FFFFFF" : "#4B5B7C",
+                          borderColor: active ? "#0a0a0a" : "#E6EEF8",
+                          bgcolor: active ? "#0a0a0a" : "#FFFFFF",
+                          color: active ? "#FFFFFF" : "#6b6b6b",
                           transition: "background-color 140ms ease, border-color 140ms ease, color 140ms ease",
                           "&:hover": {
-                            borderColor: active ? "#0b1d3a" : "#2855FF",
-                            color: active ? "#FFFFFF" : "#2855FF",
+                            borderColor: active ? "#0a0a0a" : "#111111",
+                            color: active ? "#FFFFFF" : "#111111",
                           },
                         }}
                       >
@@ -535,10 +535,10 @@ return (
 
             {suggestions.length === 0 ? (
               <Box sx={{ py: 4, px: 3, textAlign: "center" }}>
-                <Typography sx={{ fontSize: "13px", fontWeight: 500, color: "#0b1d3a", mb: 0.5 }}>
+                <Typography sx={{ fontSize: "13px", fontWeight: 500, color: "#0a0a0a", mb: 0.5 }}>
                   No matching results
                 </Typography>
-                <Typography sx={{ fontSize: "12px", color: "#5B6B8A" }}>
+                <Typography sx={{ fontSize: "12px", color: "#6b6b6b" }}>
                   Try searching by doctor name, appointment, or report
                 </Typography>
               </Box>
@@ -551,7 +551,7 @@ return (
                   overscrollBehavior: "contain",
                   p: 1,
                   scrollbarWidth: "thin",
-                  scrollbarColor: "#DCE7F5 transparent",
+                  scrollbarColor: "#E5E5E5 transparent",
                 }}
               >
                 {suggestions.map((item, idx) => {
@@ -597,7 +597,7 @@ return (
                           bgcolor: "#ECF2FF",
                         },
                         "&:hover": {
-                          bgcolor: "#F8FAFF",
+                          bgcolor: "#FFFFFF",
                         },
                       }}
                     >
@@ -609,8 +609,8 @@ return (
                               height: 34,
                               fontSize: "12px",
                               fontWeight: 600,
-                              bgcolor: isHighlighted ? "#2855FF" : "#EAF1FF",
-                              color: isHighlighted ? "#FFFFFF" : "#2855FF",
+                              bgcolor: isHighlighted ? "#111111" : "#ececec",
+                              color: isHighlighted ? "#FFFFFF" : "#111111",
                               transition: "background-color 140ms ease, color 140ms ease",
                             }}
                           >
@@ -625,8 +625,8 @@ return (
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
-                              bgcolor: isHighlighted ? "#EAF1FF" : "#F4F7FC",
-                              color: isHighlighted ? "#2855FF" : "#5B6B8A",
+                              bgcolor: isHighlighted ? "#ececec" : "#F4F7FC",
+                              color: isHighlighted ? "#111111" : "#6b6b6b",
                               transition: "background-color 140ms ease, color 140ms ease",
                             }}
                           >
@@ -644,14 +644,14 @@ return (
                             sx: {
                               fontSize: "13px",
                               fontWeight: 500,
-                              color: "#0b1d3a",
+                              color: "#0a0a0a",
                             },
                           },
                           secondary: {
                             noWrap: true,
                             sx: {
                               fontSize: "12px",
-                              color: "#5B6B8A",
+                              color: "#6b6b6b",
                             },
                           },
                         }}
@@ -663,7 +663,7 @@ return (
                           sx={{
                             fontSize: "11px",
                             fontWeight: 500,
-                            color: isHighlighted ? "#2855FF" : "#898D94",
+                            color: isHighlighted ? "#111111" : "#898D94",
                           }}
                         >
                           {item.category}
@@ -672,7 +672,7 @@ return (
                           size={14}
                           strokeWidth={1.75}
                           style={{
-                            color: isHighlighted ? "#2855FF" : "#9AA7BD",
+                            color: isHighlighted ? "#111111" : "#9AA7BD",
                             transform: isHighlighted ? "translate(1px, -1px)" : "none",
                             transition: "transform 140ms ease, color 140ms ease",
                           }}
@@ -687,7 +687,7 @@ return (
             <Divider sx={{ borderColor: "#EEF3FA" }} />
             <Stack
               direction="row"
-              sx={{ px: 2, py: 1, bgcolor: "#F8FAFF", alignItems: "center", justifyContent: "space-between" }}
+              sx={{ px: 2, py: 1, bgcolor: "#FFFFFF", alignItems: "center", justifyContent: "space-between" }}
             >
               <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
                 <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
@@ -698,16 +698,16 @@ return (
                       py: 0.25,
                       fontSize: "10px",
                       fontWeight: 600,
-                      color: "#4B5B7C",
+                      color: "#6b6b6b",
                       bgcolor: "#FFFFFF",
-                      border: "1px solid #DCE7F5",
+                      border: "1px solid #E5E5E5",
                       borderRadius: "5px",
                       lineHeight: 1.2,
                     }}
                   >
                     ↑↓
                   </Box>
-                  <Typography sx={{ fontSize: "11px", color: "#5B6B8A" }}>Navigate</Typography>
+                  <Typography sx={{ fontSize: "11px", color: "#6b6b6b" }}>Navigate</Typography>
                 </Stack>
                 <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
                   <Box
@@ -717,16 +717,16 @@ return (
                       py: 0.25,
                       fontSize: "10px",
                       fontWeight: 600,
-                      color: "#4B5B7C",
+                      color: "#6b6b6b",
                       bgcolor: "#FFFFFF",
-                      border: "1px solid #DCE7F5",
+                      border: "1px solid #E5E5E5",
                       borderRadius: "5px",
                       lineHeight: 1.2,
                     }}
                   >
                     ↵
                   </Box>
-                  <Typography sx={{ fontSize: "11px", color: "#5B6B8A" }}>Open</Typography>
+                  <Typography sx={{ fontSize: "11px", color: "#6b6b6b" }}>Open</Typography>
                 </Stack>
               </Stack>
               <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
@@ -737,16 +737,16 @@ return (
                     py: 0.25,
                     fontSize: "10px",
                     fontWeight: 600,
-                    color: "#4B5B7C",
+                    color: "#6b6b6b",
                     bgcolor: "#FFFFFF",
-                    border: "1px solid #DCE7F5",
+                    border: "1px solid #E5E5E5",
                     borderRadius: "5px",
                     lineHeight: 1.2,
                   }}
                 >
                   Esc
                 </Box>
-                <Typography sx={{ fontSize: "11px", color: "#5B6B8A" }}>Close</Typography>
+                <Typography sx={{ fontSize: "11px", color: "#6b6b6b" }}>Close</Typography>
               </Stack>
             </Stack>
           </Paper>
@@ -763,8 +763,8 @@ return (
           onClick={() => setShowNotifications(!showNotifications)}
           className={`relative inline-flex items-center gap-2 h-9 px-3.5 rounded-full border text-xs font-medium transition-all cursor-pointer ${
             showNotifications
-              ? "bg-[#EAF5FF] border-[#2855FF] text-[#2855FF]"
-              : "bg-white border-[#DCE7F5] text-[#101B36] hover:border-[#2855FF]"
+              ? "bg-[#f5f5f5] border-[#111111] text-[#111111]"
+              : "bg-white border-[#E5E5E5] text-[#0a0a0a] hover:border-[#111111]"
           }`}
         >
           <Bell className="h-3.5 w-3.5" />
@@ -772,7 +772,7 @@ return (
             {unreadCount} {unreadCount === 1 ? "Alert" : "Alerts"}
           </span>
           {unreadCount > 0 && (
-            <span className="h-2 w-2 rounded-full bg-[#2855FF]" />
+            <span className="h-2 w-2 rounded-full bg-[#111111]" />
           )}
         </button>
 
@@ -781,10 +781,10 @@ return (
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <h3 className="font-bold text-slate-900 flex items-center gap-2 text-sm">
                 Notifications
-                {unreadCount > 0 && <span className="bg-blue-100 text-blue-700 text-[10px] px-2 py-0.5 rounded-full">{unreadCount} new</span>}
+                {unreadCount > 0 && <span className="bg-blue-100 text-[#0a0a0a] text-[10px] px-2 py-0.5 rounded-full">{unreadCount} new</span>}
               </h3>
               {unreadCount > 0 && (
-                <button onClick={markAllRead} className="text-[11px] font-medium text-blue-600 hover:text-blue-700 flex items-center gap-1">
+                <button onClick={markAllRead} className="text-[11px] font-medium text-[#0a0a0a] hover:text-[#0a0a0a] flex items-center gap-1">
                   <CheckCheck className="h-3 w-3" /> Mark all read
                 </button>
               )}
@@ -802,9 +802,9 @@ return (
                     <div
                       key={notif._id}
                       onClick={() => markAsRead(notif._id, notif.route)}
-                      className={`p-4 hover:bg-slate-50 cursor-pointer transition-colors flex gap-3 ${!notif.isRead ? 'bg-blue-50/30' : ''}`}
+                      className={`p-4 hover:bg-slate-50 cursor-pointer transition-colors flex gap-3 ${!notif.isRead ? 'bg-[#f5f5f5]/30' : ''}`}
                     >
-                      <div className={`h-8 w-8 rounded-full shrink-0 flex items-center justify-center ${!notif.isRead ? 'bg-blue-100 text-blue-600' : 'bg-slate-100 text-slate-400'}`}>
+                      <div className={`h-8 w-8 rounded-full shrink-0 flex items-center justify-center ${!notif.isRead ? 'bg-blue-100 text-[#0a0a0a]' : 'bg-slate-100 text-slate-400'}`}>
                         <Bell className="h-4 w-4" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -812,7 +812,7 @@ return (
                           <p className={`text-sm font-semibold truncate ${!notif.isRead ? 'text-slate-900' : 'text-slate-600'}`}>
                             {notif.title}
                           </p>
-                          {!notif.isRead && <div className="h-2 w-2 rounded-full bg-blue-500 mt-1.5 shrink-0" />}
+                          {!notif.isRead && <div className="h-2 w-2 rounded-full bg-[#f5f5f5]0 mt-1.5 shrink-0" />}
                         </div>
                         <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-1.5">
                           {notif.message}
@@ -854,7 +854,7 @@ return (
             <div
               className="text-xs font-bold rounded-full px-3 py-1.5 border select-none transition-all duration-300 inline-flex items-center gap-1.5"
               style={{
-                color: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#1B3A8A' : user?.onlineStatus === 'busy' ? '#b91c1c' : '#c2410c',
+                color: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#111111' : user?.onlineStatus === 'busy' ? '#b91c1c' : '#c2410c',
                 borderColor: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#BFDBFE' : user?.onlineStatus === 'busy' ? '#fecaca' : '#fed7aa',
                 backgroundColor: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#EFF6FF' : user?.onlineStatus === 'busy' ? '#fef2f2' : '#fff7ed'
               }}
@@ -878,7 +878,7 @@ return (
                         : '🟠 On Break'
                     : (
                       <>
-                        <span className="h-2 w-2 rounded-full bg-[#2855FF] shrink-0" />
+                        <span className="h-2 w-2 rounded-full bg-[#111111] shrink-0" />
                         <span>Active</span>
                       </>
                     );
@@ -898,7 +898,7 @@ return (
               className="h-full w-full object-cover"
             />
           ) : (
-            <User className="h-5 w-5 text-blue-600" />
+            <User className="h-5 w-5 text-[#0a0a0a]" />
           )}
         </div>
         <button

@@ -115,7 +115,7 @@ export default function AdminTransactions() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="bg-white border-slate-200">
           <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
+            <div className="p-3 bg-blue-100 text-[#0a0a0a] rounded-xl">
               <DollarSign className="w-6 h-6" />
             </div>
             <div>
@@ -137,7 +137,7 @@ export default function AdminTransactions() {
         </Card>
         <Card className="bg-white border-slate-200">
           <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
+            <div className="p-3 bg-blue-100 text-[#0a0a0a] rounded-xl">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <div>
@@ -298,7 +298,7 @@ export default function AdminTransactions() {
                       variant={currentPage === page ? "default" : "outline"}
                       size="sm"
                       onClick={() => setCurrentPage(page)}
-                      className={`h-8 min-w-[2rem] px-2 ${currentPage === page ? "bg-blue-600 text-white hover:bg-blue-700" : "text-slate-600"}`}
+                      className={`h-8 min-w-[2rem] px-2 ${currentPage === page ? "bg-[#111111] text-white hover:bg-[#262626]" : "text-slate-600"}`}
                     >
                       {page}
                     </Button>

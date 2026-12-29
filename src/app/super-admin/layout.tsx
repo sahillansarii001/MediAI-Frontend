@@ -96,9 +96,9 @@ export default function SuperAdminLayout({ children }) {
   }
 
   return (
-    <div className="flex h-screen bg-[#1B3A8A] overflow-hidden">
+    <div className="flex h-screen bg-[#111111] overflow-hidden">
       <Sidebar role="super_admin" />
-      <div className="flex flex-col flex-1 overflow-hidden bg-[#F8FAFF] sm:rounded-l-[28px] shadow-[-12px_0_32px_-14px_rgba(8,20,40,0.4)]">
+      <div className="flex flex-col flex-1 overflow-hidden bg-[#FFFFFF] sm:rounded-l-[28px] shadow-[-12px_0_32px_-14px_rgba(8,20,40,0.4)]">
         <Topbar role="super_admin" />
         <main className="flex-1 overflow-y-auto overflow-x-hidden p-6 lg:p-8">
           <DashboardPageTransition className="mx-auto max-w-7xl">

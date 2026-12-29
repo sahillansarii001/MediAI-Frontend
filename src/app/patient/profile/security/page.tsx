@@ -25,13 +25,13 @@ export default function PatientSecurityPage() {
               fontSize: { xs: 22, sm: 26 },
               fontWeight: 600,
               letterSpacing: "-0.02em",
-              color: "#0b1d3a",
+              color: "#0a0a0a",
               lineHeight: 1.2,
             }}
           >
             Security Settings
           </Typography>
-          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+          <Typography sx={{ fontSize: 14, color: "#6b6b6b", mt: 0.5 }}>
             Manage your password and account security
           </Typography>
         </Box>
@@ -45,21 +45,21 @@ export default function PatientSecurityPage() {
             height: 38,
             px: 2,
             borderRadius: "10px",
-            borderColor: "#DCE7F5",
+            borderColor: "#E5E5E5",
             bgcolor: "#FFFFFF",
-            color: "#0b1d3a",
+            color: "#0a0a0a",
             fontSize: 13.5,
             fontWeight: 500,
             textTransform: "none",
             alignSelf: { xs: "flex-start", sm: "auto" },
-            "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
+            "&:hover": { borderColor: "#111111", color: "#111111", bgcolor: "#FFFFFF" },
           }}
         >
           Back to Profile
         </MuiButton>
       </Stack>
 
-      <Suspense fallback={<Typography sx={{ fontSize: 14, color: "#5B6B8A" }}>Loading...</Typography>}>
+      <Suspense fallback={<Typography sx={{ fontSize: 14, color: "#6b6b6b" }}>Loading...</Typography>}>
         <ChangePasswordForm />
       </Suspense>
     </Box>

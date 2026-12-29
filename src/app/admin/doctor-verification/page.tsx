@@ -125,7 +125,7 @@ export default function DoctorVerification() {
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <h3 className="text-xl font-bold text-slate-900">{doc.fullName}</h3>
-                        <p className="text-blue-600 font-medium">{doc.specialization}</p>
+                        <p className="text-[#0a0a0a] font-medium">{doc.specialization}</p>
                       </div>
                       <Badge variant="warning">Pending Review</Badge>
                     </div>
@@ -174,7 +174,7 @@ export default function DoctorVerification() {
 
                   {canVerify && (
                     <div className="flex lg:flex-col justify-center gap-2 lg:border-l border-slate-100 lg:pl-6">
-                      <Button onClick={() => handleVerify(doc._id, 'approved')} className="flex-1 bg-[#2855FF] hover:bg-[#1E44D9] gap-2">
+                      <Button onClick={() => handleVerify(doc._id, 'approved')} className="flex-1 bg-[#111111] hover:bg-[#262626] gap-2">
                         <CheckCircle2 className="h-4 w-4" /> Approve
                       </Button>
                       <Button onClick={() => handleVerify(doc._id, 'rejected')} variant="danger" className="flex-1 bg-white text-red-600 border border-red-200 hover:bg-red-50 gap-2">

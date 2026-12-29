@@ -26,7 +26,7 @@ const TabList = React.forwardRef<
     <TabsPrimitive.List
       ref={ref}
       className={cn(
-        "w-full h-11 items-center justify-center rounded-xl bg-slate-100 p-1 text-slate-500",
+        "w-full min-h-[44px] items-center justify-center rounded-full bg-[#f5f5f5] p-1 text-[#6b6b6b]",
         isGrid ? "grid" : "inline-flex",
         className
       )}

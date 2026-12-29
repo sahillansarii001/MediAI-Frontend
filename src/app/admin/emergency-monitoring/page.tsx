@@ -141,7 +141,7 @@ export default function EmergencyMonitoring() {
     switch (status) {
       case 'pending': return <Badge variant="warning">Pending</Badge>
       case 'assigned':
-      case 'in progress': return <Badge className="bg-blue-100 text-blue-700 border border-blue-200">Dispatched</Badge>
+      case 'in progress': return <Badge className="bg-blue-100 text-[#0a0a0a] border border-[rgba(10,10,10,0.12)]">Dispatched</Badge>
       case 'resolved': return <Badge variant="success">Resolved</Badge>
       default: return <Badge variant="default">{status}</Badge>
     }
@@ -187,25 +187,25 @@ export default function EmergencyMonitoring() {
             </div>
           </CardContent>
         </Card>
-        <Card className="border-blue-100 bg-blue-50">
+        <Card className="border-blue-100 bg-[#f5f5f5]">
           <CardContent className="p-4 flex items-center gap-4">
             <div className="p-3 bg-blue-100 rounded-xl">
-              <Activity className="h-5 w-5 text-blue-600" />
+              <Activity className="h-5 w-5 text-[#0a0a0a]" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-blue-700 uppercase tracking-wide">Dispatched</p>
-              <p className="text-3xl font-bold text-blue-600">{emergencies.filter(e => e.status === 'assigned' && !e.isArchived).length}</p>
+              <p className="text-xs font-semibold text-[#0a0a0a] uppercase tracking-wide">Dispatched</p>
+              <p className="text-3xl font-bold text-[#0a0a0a]">{emergencies.filter(e => e.status === 'assigned' && !e.isArchived).length}</p>
             </div>
           </CardContent>
         </Card>
-        <Card className="border-blue-100 bg-blue-50">
+        <Card className="border-blue-100 bg-[#f5f5f5]">
           <CardContent className="p-4 flex items-center gap-4">
             <div className="p-3 bg-blue-100 rounded-xl">
-              <Shield className="h-5 w-5 text-blue-600" />
+              <Shield className="h-5 w-5 text-[#0a0a0a]" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-blue-700 uppercase tracking-wide">Resolved</p>
-              <p className="text-3xl font-bold text-blue-600">{emergencies.filter(e => e.status === 'resolved' && !e.isArchived).length}</p>
+              <p className="text-xs font-semibold text-[#0a0a0a] uppercase tracking-wide">Resolved</p>
+              <p className="text-3xl font-bold text-[#0a0a0a]">{emergencies.filter(e => e.status === 'resolved' && !e.isArchived).length}</p>
             </div>
           </CardContent>
         </Card>
@@ -240,7 +240,7 @@ export default function EmergencyMonitoring() {
                 <button
                   key={tab}
                   onClick={() => setStatusFilter(tab)}
-                  className={`flex-1 sm:flex-none px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors ${statusFilter === tab ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+                  className={`flex-1 sm:flex-none px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors ${statusFilter === tab ? 'bg-white text-[#0a0a0a] shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
                 >
                   {tab}
                 </button>
@@ -306,9 +306,9 @@ export default function EmergencyMonitoring() {
                                   href={`https://www.google.com/maps?q=${emergency.latitude},${emergency.longitude}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800 font-semibold hover:underline"
+                                  className="flex items-center gap-2 text-sm text-[#0a0a0a] hover:text-blue-800 font-semibold hover:underline"
                                >
-                                  <div className="p-1.5 bg-blue-100 rounded-md"><MapPin className="h-4 w-4 text-blue-600" /></div>
+                                  <div className="p-1.5 bg-blue-100 rounded-md"><MapPin className="h-4 w-4 text-[#0a0a0a]" /></div>
                                   <span>{`${emergency.latitude.toFixed(4)}, ${emergency.longitude.toFixed(4)}`}</span>
                                </a>
                              ) : (
@@ -346,7 +346,7 @@ export default function EmergencyMonitoring() {
                           <div className="flex flex-wrap gap-2">
                             {emergency.nearestDoctors.map((doc, idx) => (
                               <div key={idx} className="flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-full shadow-sm">
-                                <div className="w-2 h-2 rounded-full bg-blue-500"></div>
+                                <div className="w-2 h-2 rounded-full bg-[#f5f5f5]0"></div>
                                 <span className="text-sm font-medium text-slate-700">{doc.doctor?.fullName || "Doctor"}</span>
                                 <span className="text-xs text-slate-500">({doc.distance?.toFixed(1)} km)</span>
                               </div>
@@ -361,7 +361,7 @@ export default function EmergencyMonitoring() {
                        {emergency.status === 'pending' && (
                          <Button
                            onClick={() => handleUpdateStatus(emergency._id, 'assigned')}
-                           className="w-full h-10 gap-2 bg-[#2855FF] hover:bg-[#1E44D9] text-white shadow-sm font-semibold"
+                           className="w-full h-10 gap-2 bg-[#111111] hover:bg-[#262626] text-white shadow-sm font-semibold"
                          >
                            <Shield className="h-4 w-4" /> Mark Dispatched
                          </Button>
@@ -369,7 +369,7 @@ export default function EmergencyMonitoring() {
                        {emergency.status !== 'resolved' && (
                          <Button
                            onClick={() => handleUpdateStatus(emergency._id, 'resolved')}
-                           className="w-full h-10 gap-2 bg-[#2855FF] hover:bg-[#1E44D9] text-white shadow-sm font-semibold"
+                           className="w-full h-10 gap-2 bg-[#111111] hover:bg-[#262626] text-white shadow-sm font-semibold"
                          >
                            <Check className="h-4 w-4" /> Mark Resolved
                          </Button>
@@ -408,7 +408,7 @@ export default function EmergencyMonitoring() {
             ))
           ) : (
             <div className="text-center py-20 bg-white border border-slate-200 rounded-2xl border-dashed">
-              <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 mb-4">
+              <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#f5f5f5] mb-4">
                 <Shield className="h-8 w-8 text-blue-500" />
               </div>
               <h3 className="text-xl font-semibold text-slate-900 mb-2">No emergency cases found</h3>

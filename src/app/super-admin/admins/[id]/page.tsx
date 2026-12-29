@@ -75,13 +75,13 @@ export default function AdminDetailsPage() {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-blue-50 p-6 rounded-xl border border-blue-100">
-            <p className="text-4xl font-bold text-blue-700">{data.totalDoctors}</p>
-            <p className="text-sm font-semibold text-blue-600 mt-2 uppercase tracking-wide">Total Doctors</p>
+          <div className="bg-[#f5f5f5] p-6 rounded-xl border border-blue-100">
+            <p className="text-4xl font-bold text-[#0a0a0a]">{data.totalDoctors}</p>
+            <p className="text-sm font-semibold text-[#0a0a0a] mt-2 uppercase tracking-wide">Total Doctors</p>
           </div>
-          <div className="bg-blue-50 p-6 rounded-xl border border-blue-100">
-            <p className="text-4xl font-bold text-blue-700">{data.totalPatients}</p>
-            <p className="text-sm font-semibold text-blue-600 mt-2 uppercase tracking-wide">Total Patients</p>
+          <div className="bg-[#f5f5f5] p-6 rounded-xl border border-blue-100">
+            <p className="text-4xl font-bold text-[#0a0a0a]">{data.totalPatients}</p>
+            <p className="text-sm font-semibold text-[#0a0a0a] mt-2 uppercase tracking-wide">Total Patients</p>
           </div>
           <div className="bg-purple-50 p-6 rounded-xl border border-purple-100">
             <p className="text-4xl font-bold text-purple-700">{data.totalAmbulances || 0}</p>

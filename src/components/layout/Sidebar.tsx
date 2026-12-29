@@ -106,7 +106,7 @@ export function Sidebar({ role }) {
   const toggleMobile = () => setMobileOpen(!mobileOpen)
 
   const sidebarClass = cn(
-    "fixed inset-y-0 left-0 z-50 flex flex-col bg-[#1B3A8A] text-white transition-all duration-300 ease-in-out sm:relative",
+    "fixed inset-y-0 left-0 z-50 flex flex-col bg-[#111111] text-white transition-all duration-300 ease-in-out sm:relative",
     collapsed ? "w-20" : "w-64",
     mobileOpen ? "translate-x-0" : "-translate-x-full sm:translate-x-0"
   )
@@ -115,16 +115,16 @@ export function Sidebar({ role }) {
     <>
       {/* Mobile Toggle Button - Visible only on small screens when sidebar is hidden */}
       <button
-        className="fixed top-3 left-4 z-50 sm:hidden bg-white p-2 rounded-xl shadow-sm border border-[#DCE7F5]"
+        className="fixed top-3 left-4 z-50 sm:hidden bg-white p-2 rounded-xl shadow-sm border border-[rgba(10,10,10,0.1)]"
         onClick={toggleMobile}
       >
-        <Menu className="h-5 w-5 text-[#0b1d3a]" />
+        <Menu className="h-5 w-5 text-[#0a0a0a]" />
       </button>
 
       {/* Mobile Overlay */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-[#0b1d3a]/40 backdrop-blur-xs sm:hidden"
+          className="fixed inset-0 z-40 bg-black/45 backdrop-blur-xs sm:hidden"
           onClick={toggleMobile}
         />
       )}
@@ -196,10 +196,10 @@ export function Sidebar({ role }) {
                     isActive
                       ? isDestructive
                         ? "z-10 text-[#B81D1D] font-semibold"
-                        : "z-10 text-[#0b1d3a] font-semibold"
+                        : "z-10 text-[#0a0a0a] font-semibold"
                       : isDestructive
                         ? "text-rose-100 hover:bg-rose-500/25 hover:text-white rounded-full mr-3"
-                        : "text-white/85 hover:bg-white/15 hover:text-white rounded-full mr-3"
+                        : "text-white/75 hover:bg-white/10 hover:text-white rounded-full mr-3"
                   )}
                   title={collapsed ? item.name : undefined}
                 >
@@ -207,16 +207,16 @@ export function Sidebar({ role }) {
                   {isActive && (
                     <motion.div
                       layoutId="sidebarActiveTab"
-                      transition={{ duration: 0.34, ease: [0.22, 0.7, 0.2, 1] }}
+                      transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                       className={cn(
                         "pointer-events-none absolute inset-0 z-0",
                         collapsed
                           ? isDestructive
                             ? "rounded-xl bg-red-500/20"
-                            : "rounded-xl bg-[#F8FAFF]"
+                            : "rounded-xl bg-[#FFFFFF]"
                           : isDestructive
                             ? "rounded-l-full bg-[#FFF0F0]"
-                            : "rounded-l-full bg-[#F8FAFF]"
+                            : "rounded-l-full bg-[#FFFFFF]"
                       )}
                     >
                       {!collapsed && (
@@ -227,7 +227,7 @@ export function Sidebar({ role }) {
                             style={{
                               background: isDestructive
                                 ? "radial-gradient(circle at 0 0, transparent 20px, #FFF0F0 20.5px)"
-                                : "radial-gradient(circle at 0 0, transparent 20px, #F8FAFF 20.5px)",
+                                : "radial-gradient(circle at 0 0, transparent 20px, #FFFFFF 20.5px)",
                             }}
                           />
                           <span
@@ -236,7 +236,7 @@ export function Sidebar({ role }) {
                             style={{
                               background: isDestructive
                                 ? "radial-gradient(circle at 0 100%, transparent 20px, #FFF0F0 20.5px)"
-                                : "radial-gradient(circle at 0 100%, transparent 20px, #F8FAFF 20.5px)",
+                                : "radial-gradient(circle at 0 100%, transparent 20px, #FFFFFF 20.5px)",
                             }}
                           />
                         </>
@@ -246,9 +246,9 @@ export function Sidebar({ role }) {
                   <item.icon className={cn(
                     "relative z-10 h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-105",
                     isActive && isDestructive ? "text-[#D92D20]" :
-                      isActive ? "text-[#2855FF]" :
+                      isActive ? "text-[#0a0a0a]" :
                         isDestructive ? "text-rose-100" :
-                          "text-white/80 group-hover:text-white"
+                          "text-white/70 group-hover:text-white"
                   )} />
                   {!collapsed && <span className="relative z-10 truncate">{item.name}</span>}
                 </Link>

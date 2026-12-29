@@ -157,7 +157,7 @@ export default function AIDiagnosisAssistant() {
               </div>
 
               <Button
-                className="w-full gap-2 bg-[#2855FF] hover:bg-[#1E44D9] text-white"
+                className="w-full gap-2 bg-[#111111] hover:bg-[#262626] text-white"
                 onClick={handleAnalyze}
                 disabled={isAnalyzing}
               >
@@ -193,7 +193,7 @@ export default function AIDiagnosisAssistant() {
               <Card>
                 <CardHeader className="pb-3 border-b border-slate-100">
                   <CardTitle className="flex items-center gap-2">
-                    <Activity className="h-5 w-5 text-blue-600" /> Differential Diagnosis
+                    <Activity className="h-5 w-5 text-[#0a0a0a]" /> Differential Diagnosis
                   </CardTitle>
                   <div className="flex flex-wrap items-center gap-3 pt-2 text-sm">
                     <span className="text-slate-500">Primary suggestion:</span>
@@ -211,14 +211,14 @@ export default function AIDiagnosisAssistant() {
                     {result.differentials.map((item, index) => {
                       const isSelected = selectedIndex === index
                       const matchClass = item.matchPercent >= 75
-                        ? "bg-blue-100 text-blue-800 border-blue-200"
+                        ? "bg-blue-100 text-blue-800 border-[rgba(10,10,10,0.12)]"
                         : item.matchPercent >= 50
                           ? "bg-amber-50 text-amber-800 border-amber-200"
                           : "bg-slate-100 text-slate-700 border-slate-200"
                       return (
                         <div
                           key={`${item.condition}-${index}`}
-                          className={`p-6 transition-colors ${isSelected ? "bg-blue-50/40" : "hover:bg-slate-50"}`}
+                          className={`p-6 transition-colors ${isSelected ? "bg-[#f5f5f5]/40" : "hover:bg-slate-50"}`}
                         >
                           <div className="flex justify-between items-start mb-2 gap-4">
                             <div>
@@ -243,7 +243,7 @@ export default function AIDiagnosisAssistant() {
                             </div>
                             <div className="bg-white p-3 rounded border border-slate-200 text-sm">
                               <p className="font-semibold text-slate-700 mb-1 flex items-center gap-1">
-                                <FileText className="h-3 w-3 text-blue-600" /> Recommended Tests
+                                <FileText className="h-3 w-3 text-[#0a0a0a]" /> Recommended Tests
                               </p>
                               <ul className="list-disc pl-4 text-slate-600 space-y-1">
                                 {item.recommendedTests.length > 0
@@ -258,8 +258,8 @@ export default function AIDiagnosisAssistant() {
                               size="sm"
                               onClick={() => setSelectedIndex(index)}
                               className={isSelected
-                                ? "bg-[#1E44D9] hover:bg-[#1E44D9] text-white"
-                                : "bg-[#2855FF] hover:bg-[#1E44D9] text-white"}
+                                ? "bg-[#262626] hover:bg-[#262626] text-white"
+                                : "bg-[#111111] hover:bg-[#262626] text-white"}
                             >
                               {isSelected ? "Selected as Primary Diagnosis" : "Select as Primary Diagnosis"}
                             </Button>
@@ -274,7 +274,7 @@ export default function AIDiagnosisAssistant() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Stethoscope className="h-5 w-5 text-blue-600" /> Suggested Treatment Plan
+                    <Stethoscope className="h-5 w-5 text-[#0a0a0a]" /> Suggested Treatment Plan
                   </CardTitle>
                   <p className="text-sm text-slate-500">
                     For: {selectedDiagnosis?.condition || result.primaryCondition}
@@ -289,7 +289,7 @@ export default function AIDiagnosisAssistant() {
                   ></textarea>
                   <div className="mt-4 flex justify-end">
                     <Button
-                      className="gap-2 bg-[#2855FF] hover:bg-[#1E44D9] text-white"
+                      className="gap-2 bg-[#111111] hover:bg-[#262626] text-white"
                       onClick={handleCopyToClinicalNotes}
                     >
                       {copied ? <Check className="h-4 w-4" /> : <FileText className="h-4 w-4" />}

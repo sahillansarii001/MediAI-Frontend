@@ -355,7 +355,7 @@ export default function DoctorRecommendation() {
     return (
       <Box sx={{ display: "flex", flexDirection: "column", height: "60vh", alignItems: "center", justifyContent: "center", gap: 2 }}>
         <div className="h-10 w-10 animate-spin rounded-full border-3 border-cobalt border-t-transparent" />
-        <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#5B6B8A" }}>
+        <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#6b6b6b" }}>
           Finding recommended specialists...
         </Typography>
       </Box>
@@ -378,13 +378,13 @@ export default function DoctorRecommendation() {
               fontSize: { xs: 22, sm: 26 },
               fontWeight: 600,
               letterSpacing: "-0.02em",
-              color: "#0b1d3a",
+              color: "#0a0a0a",
               lineHeight: 1.2,
             }}
           >
             Recommended Doctors
           </Typography>
-          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+          <Typography sx={{ fontSize: 14, color: "#6b6b6b", mt: 0.5 }}>
             Based on your recent symptom check and medical history
           </Typography>
         </Box>
@@ -392,7 +392,7 @@ export default function DoctorRecommendation() {
           sx={{
             fontSize: 13,
             fontWeight: 500,
-            color: "#5B6B8A",
+            color: "#6b6b6b",
             fontVariantNumeric: "tabular-nums",
             flexShrink: 0,
           }}
@@ -407,7 +407,7 @@ export default function DoctorRecommendation() {
         sx={{
           p: 1.5,
           borderRadius: "14px",
-          border: "1px solid #DCE7F5",
+          border: "1px solid #E5E5E5",
           bgcolor: "#FFFFFF",
         }}
       >
@@ -430,12 +430,12 @@ export default function DoctorRecommendation() {
             sx={{
               "& .MuiOutlinedInput-root": {
                 borderRadius: "10px",
-                bgcolor: "#F8FAFF",
+                bgcolor: "#FFFFFF",
                 fontSize: 14,
-                color: "#0b1d3a",
+                color: "#0a0a0a",
                 "& fieldset": { borderColor: "#E2E8F0" },
                 "&:hover fieldset": { borderColor: "#CBD5E1" },
-                "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                "&.Mui-focused fieldset": { borderColor: "#111111", borderWidth: "1.5px" },
                 "&.Mui-focused": { bgcolor: "#FFFFFF" },
               },
             }}
@@ -449,12 +449,12 @@ export default function DoctorRecommendation() {
             sx={{
               minWidth: { xs: "100%", sm: 210 },
               borderRadius: "10px",
-              bgcolor: "#F8FAFF",
+              bgcolor: "#FFFFFF",
               fontSize: 14,
-              color: "#0b1d3a",
+              color: "#0a0a0a",
               "& .MuiOutlinedInput-notchedOutline": { borderColor: "#E2E8F0" },
               "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
-              "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
+              "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#111111", borderWidth: "1.5px" },
             }}
           >
             {uniqueSpecializations.map((spec) => (
@@ -514,7 +514,7 @@ export default function DoctorRecommendation() {
                     height: "100%",
                     p: 3,
                     borderRadius: "16px",
-                    border: "1px solid #DCE7F5",
+                    border: "1px solid #E5E5E5",
                     bgcolor: "#FFFFFF",
                     display: "flex",
                     flexDirection: "column",
@@ -537,9 +537,9 @@ export default function DoctorRecommendation() {
                             width: 52,
                             height: 52,
                             borderRadius: "14px",
-                            bgcolor: "#EEF4FF",
-                            border: "1px solid #D4E2FF",
-                            color: "#2855FF",
+                            bgcolor: "#f5f5f5",
+                            border: "1px solid #D4D4D4",
+                            color: "#111111",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -558,7 +558,7 @@ export default function DoctorRecommendation() {
                               sx={{
                                 fontSize: 17,
                                 fontWeight: 600,
-                                color: "#0b1d3a",
+                                color: "#0a0a0a",
                                 letterSpacing: "-0.015em",
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
@@ -567,12 +567,12 @@ export default function DoctorRecommendation() {
                             >
                               {formatDoctorName(doctor.fullName)}
                             </Typography>
-                            <BadgeCheck size={16} strokeWidth={2} color="#2855FF" style={{ flexShrink: 0 }} aria-label="Verified doctor" />
+                            <BadgeCheck size={16} strokeWidth={2} color="#111111" style={{ flexShrink: 0 }} aria-label="Verified doctor" />
                           </Stack>
 
                           <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mt: 0.35 }}>
-                            <Stethoscope size={14} strokeWidth={1.75} color="#2855FF" />
-                            <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#2855FF" }}>
+                            <Stethoscope size={14} strokeWidth={1.75} color="#111111" />
+                            <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#111111" }}>
                               {doctor.specialization || "General Physician"}
                             </Typography>
                           </Stack>
@@ -609,7 +609,7 @@ export default function DoctorRecommendation() {
                         mt: 2,
                         pt: 2,
                         borderTop: "1px solid #EEF3FA",
-                        color: "#5B6B8A",
+                        color: "#6b6b6b",
                         fontSize: 13,
                       }}
                     >
@@ -637,7 +637,7 @@ export default function DoctorRecommendation() {
 
                       <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
                         <Star size={14} fill="#F59E0B" color="#F59E0B" />
-                        <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#0b1d3a", fontVariantNumeric: "tabular-nums" }}>
+                        <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#0a0a0a", fontVariantNumeric: "tabular-nums" }}>
                           4.9
                         </Typography>
                       </Stack>
@@ -656,12 +656,12 @@ export default function DoctorRecommendation() {
                         flex: 1,
                         height: 40,
                         borderRadius: "10px",
-                        bgcolor: "#2855FF",
+                        bgcolor: "#111111",
                         color: "#FFFFFF",
                         fontSize: 13.5,
                         fontWeight: 500,
                         textTransform: "none",
-                        "&:hover": { bgcolor: "#1E44D9" },
+                        "&:hover": { bgcolor: "#262626" },
                       }}
                     >
                       Book Appointment
@@ -676,16 +676,16 @@ export default function DoctorRecommendation() {
                         flex: 1,
                         height: 40,
                         borderRadius: "10px",
-                        borderColor: "#DCE7F5",
-                        color: "#0b1d3a",
+                        borderColor: "#E5E5E5",
+                        color: "#0a0a0a",
                         bgcolor: "#FFFFFF",
                         fontSize: 13.5,
                         fontWeight: 500,
                         textTransform: "none",
                         "&:hover": {
-                          borderColor: "#2855FF",
-                          color: "#2855FF",
-                          bgcolor: "#F8FAFF",
+                          borderColor: "#111111",
+                          color: "#111111",
+                          bgcolor: "#FFFFFF",
                         },
                       }}
                     >
@@ -705,7 +705,7 @@ export default function DoctorRecommendation() {
             py: 8,
             px: 3,
             bgcolor: "#FFFFFF",
-            border: "1px dashed #DCE7F5",
+            border: "1px dashed #E5E5E5",
             borderRadius: "16px",
           }}
         >
@@ -717,17 +717,17 @@ export default function DoctorRecommendation() {
               alignItems: "center",
               justifyContent: "center",
               borderRadius: "14px",
-              bgcolor: "#F8FAFF",
+              bgcolor: "#FFFFFF",
               border: "1px solid #EEF3FA",
               mb: 2,
             }}
           >
             <Search size={22} strokeWidth={1.75} color="#898D94" />
           </Box>
-          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0b1d3a", mb: 0.5 }}>
+          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0a0a0a", mb: 0.5 }}>
             No doctors found
           </Typography>
-          <Typography sx={{ fontSize: 13.5, color: "#5B6B8A" }}>
+          <Typography sx={{ fontSize: 13.5, color: "#6b6b6b" }}>
             Try adjusting your search filters or specialty selection
           </Typography>
         </Paper>
@@ -741,7 +741,7 @@ export default function DoctorRecommendation() {
         }} title="Consultation">
           {isWaitingForDoctor ? (
             <div className="flex flex-col items-center justify-center p-8 space-y-4">
-              <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
+              <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#111111] border-t-transparent"></div>
               <p className="text-slate-700 font-medium text-center">Waiting for the doctor to accept your request...</p>
               <p className="text-sm text-slate-500 text-center">You will be prompted to pay once accepted.</p>
             </div>
@@ -761,7 +761,7 @@ export default function DoctorRecommendation() {
                       onClick={() => setSelectedMode(opt.id)}
                       className={`flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition-colors ${
                         selected
-                          ? 'bg-blue-50/70 border-blue-500 shadow-sm'
+                          ? 'bg-[#f5f5f5]/70 border-blue-500 shadow-sm'
                           : 'bg-white border-slate-200 hover:bg-slate-50'
                       }`}
                     >
@@ -770,18 +770,18 @@ export default function DoctorRecommendation() {
                         name="consultationMode"
                         checked={selected}
                         onChange={() => setSelectedMode(opt.id)}
-                        className="h-4 w-4 text-blue-600"
+                        className="h-4 w-4 text-[#0a0a0a]"
                       />
                       <div className="flex-1">
                         <span className="font-bold text-slate-800 block">{opt.label}</span>
                         <span className="text-[11px] text-slate-500 uppercase tracking-wider font-bold">{opt.desc}</span>
                       </div>
-                      <span className="font-extrabold text-blue-700">₹{opt.price}</span>
+                      <span className="font-extrabold text-[#0a0a0a]">₹{opt.price}</span>
                     </label>
                   );
                 })}
 
-                <div className="bg-blue-50/60 p-4 rounded-xl border border-blue-200/60 space-y-3">
+                <div className="bg-[#f5f5f5]/60 p-4 rounded-xl border border-[rgba(10,10,10,0.12)]/60 space-y-3">
                   <p className="text-xs font-bold text-blue-900 uppercase tracking-wider">
                     When would you like to consult?
                   </p>
@@ -797,7 +797,7 @@ export default function DoctorRecommendation() {
                       onClick={() => setCallScheduleType('now')}
                       className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
                         !isPendingDoctorBusy && callScheduleType === 'now'
-                          ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                          ? 'bg-[#111111] text-white border-[#111111] shadow-sm'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                     >
@@ -808,7 +808,7 @@ export default function DoctorRecommendation() {
                       onClick={() => setCallScheduleType('scheduled')}
                       className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all ${
                         isPendingDoctorBusy || callScheduleType === 'scheduled'
-                          ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                          ? 'bg-[#111111] text-white border-[#111111] shadow-sm'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                     >
@@ -823,10 +823,10 @@ export default function DoctorRecommendation() {
                         type="datetime-local"
                         value={scheduledCallTime}
                         onChange={(e) => setScheduledCallTime(e.target.value)}
-                        className="w-full h-10 px-3 rounded-lg border border-blue-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full h-10 px-3 rounded-lg border border-[rgba(10,10,10,0.12)] bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         min={new Date().toISOString().slice(0, 16)}
                       />
-                      <p className="text-[10px] text-blue-700 font-medium">
+                      <p className="text-[10px] text-[#0a0a0a] font-medium">
                         No payment is taken now. You will receive a reminder to pay at the scheduled time.
                       </p>
                     </div>
@@ -851,11 +851,11 @@ export default function DoctorRecommendation() {
                 sx={{
                   py: 1.5,
                   borderRadius: "12px",
-                  bgcolor: "#2855FF",
+                  bgcolor: "#111111",
                   fontSize: 15,
                   fontWeight: 600,
                   textTransform: "none",
-                  "&:hover": { bgcolor: "#1E44D9" },
+                  "&:hover": { bgcolor: "#262626" },
                 }}
               >
                 Request Consultation
@@ -871,7 +871,7 @@ export default function DoctorRecommendation() {
           <div className="w-full max-w-sm mx-4 rounded-2xl overflow-hidden shadow-2xl">
             {/* Dark header */}
             <div className="bg-[#0f172a] px-8 pt-8 pb-6 flex flex-col items-center text-center">
-              <div className="h-14 w-14 rounded-full bg-blue-500/20 border border-blue-400/30 flex items-center justify-center mb-4">
+              <div className="h-14 w-14 rounded-full bg-[#f5f5f5]0/20 border border-blue-400/30 flex items-center justify-center mb-4">
                 <svg className="h-7 w-7 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>

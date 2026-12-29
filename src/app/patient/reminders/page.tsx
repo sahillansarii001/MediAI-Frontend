@@ -85,9 +85,9 @@ export default function MedicineReminders() {
               duration: 10000,
               icon: '🔔',
               style: {
-                border: '1px solid #2855FF',
+                border: '1px solid #111111',
                 padding: '16px',
-                color: '#0b1d3a',
+                color: '#0a0a0a',
                 fontWeight: '600'
               },
             })
@@ -175,10 +175,10 @@ export default function MedicineReminders() {
 
   const getPeriodIcon = (period: string) => {
     const p = period.toLowerCase()
-    if (p === 'morning') return <Sunrise size={16} strokeWidth={1.85} color="#2855FF" />
-    if (p === 'afternoon') return <Sun size={16} strokeWidth={1.85} color="#2855FF" />
-    if (p === 'night') return <Moon size={16} strokeWidth={1.85} color="#2855FF" />
-    return <Clock size={16} strokeWidth={1.85} color="#2855FF" />
+    if (p === 'morning') return <Sunrise size={16} strokeWidth={1.85} color="#111111" />
+    if (p === 'afternoon') return <Sun size={16} strokeWidth={1.85} color="#111111" />
+    if (p === 'night') return <Moon size={16} strokeWidth={1.85} color="#111111" />
+    return <Clock size={16} strokeWidth={1.85} color="#111111" />
   }
 
   const pendingReminders = reminders.filter(r => r.status === 'pending')
@@ -202,13 +202,13 @@ export default function MedicineReminders() {
               fontSize: { xs: 22, sm: 26 },
               fontWeight: 600,
               letterSpacing: "-0.02em",
-              color: "#0b1d3a",
+              color: "#0a0a0a",
               lineHeight: 1.2,
             }}
           >
             Medicine Reminders
           </Typography>
-          <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+          <Typography sx={{ fontSize: 14, color: "#6b6b6b", mt: 0.5 }}>
             Manage your daily medication schedule
           </Typography>
         </Box>
@@ -219,7 +219,7 @@ export default function MedicineReminders() {
               sx={{
                 fontSize: 13,
                 fontWeight: 500,
-                color: "#5B6B8A",
+                color: "#6b6b6b",
                 fontVariantNumeric: "tabular-nums",
               }}
             >
@@ -240,12 +240,12 @@ export default function MedicineReminders() {
               height: 40,
               px: 2.25,
               borderRadius: "10px",
-              bgcolor: "#2855FF",
+              bgcolor: "#111111",
               color: "#FFFFFF",
               fontSize: 13.5,
               fontWeight: 500,
               textTransform: "none",
-              "&:hover": { bgcolor: "#1E44D9" },
+              "&:hover": { bgcolor: "#262626" },
             }}
           >
             Add Reminder
@@ -286,12 +286,12 @@ export default function MedicineReminders() {
                   fontSize: 13,
                   fontWeight: isSelected ? 600 : 500,
                   textTransform: "none",
-                  color: isSelected ? "#0b1d3a" : "#5B6B8A",
+                  color: isSelected ? "#0a0a0a" : "#6b6b6b",
                   bgcolor: isSelected ? "#FFFFFF" : "transparent",
                   boxShadow: isSelected ? "0 1px 3px rgba(11,29,58,0.08)" : "none",
                   "&:hover": {
                     bgcolor: isSelected ? "#FFFFFF" : "rgba(255,255,255,0.5)",
-                    color: "#0b1d3a",
+                    color: "#0a0a0a",
                   },
                 }}
               >
@@ -302,7 +302,7 @@ export default function MedicineReminders() {
                     ml: 0.75,
                     fontSize: 12,
                     fontWeight: 500,
-                    color: isSelected ? "#2855FF" : "#898D94",
+                    color: isSelected ? "#111111" : "#898D94",
                     fontVariantNumeric: "tabular-nums",
                   }}
                 >
@@ -326,9 +326,9 @@ export default function MedicineReminders() {
             sx={{
               p: 2.25,
               borderRadius: "14px",
-              bgcolor: "#F4F8FF",
-              border: "1px solid #D4E2FF",
-              borderLeft: "3px solid #2855FF",
+              bgcolor: "#f5f5f5",
+              border: "1px solid #D4D4D4",
+              borderLeft: "3px solid #111111",
             }}
           >
             <Stack
@@ -343,8 +343,8 @@ export default function MedicineReminders() {
                     height: 40,
                     borderRadius: "11px",
                     bgcolor: "#FFFFFF",
-                    border: "1px solid #D4E2FF",
-                    color: "#2855FF",
+                    border: "1px solid #D4D4D4",
+                    color: "#111111",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -354,12 +354,12 @@ export default function MedicineReminders() {
                   <Bell size={18} strokeWidth={1.85} />
                 </Box>
                 <Box>
-                  <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#1E44D9" }}>
+                  <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#262626" }}>
                     Next medication
                   </Typography>
-                  <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: "#0b1d3a", mt: 0.15 }}>
+                  <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: "#0a0a0a", mt: 0.15 }}>
                     {formatMedicineTitle(nextReminder.medicineName)}{" "}
-                    <Box component="span" sx={{ fontWeight: 500, color: "#5B6B8A", fontVariantNumeric: "tabular-nums" }}>
+                    <Box component="span" sx={{ fontWeight: 500, color: "#6b6b6b", fontVariantNumeric: "tabular-nums" }}>
                       · {nextReminder.time}
                     </Box>
                   </Typography>
@@ -377,7 +377,7 @@ export default function MedicineReminders() {
                     height: 36,
                     px: 2,
                     borderRadius: "9px",
-                    borderColor: "#D4E2FF",
+                    borderColor: "#D4D4D4",
                     bgcolor: "#FFFFFF",
                     color: "#475569",
                     fontSize: 13,
@@ -399,12 +399,12 @@ export default function MedicineReminders() {
                     height: 36,
                     px: 2,
                     borderRadius: "9px",
-                    bgcolor: "#2855FF",
+                    bgcolor: "#111111",
                     color: "#FFFFFF",
                     fontSize: 13,
                     fontWeight: 500,
                     textTransform: "none",
-                    "&:hover": { bgcolor: "#1E44D9" },
+                    "&:hover": { bgcolor: "#262626" },
                   }}
                 >
                   Take Now
@@ -418,8 +418,8 @@ export default function MedicineReminders() {
       {/* Schedule Groups */}
       {isLoading ? (
         <Box sx={{ py: 8, textAlign: "center" }}>
-          <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent mb-3" />
-          <Typography sx={{ fontSize: 14, color: "#5B6B8A" }}>Loading reminders...</Typography>
+          <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#111111] border-t-transparent mb-3" />
+          <Typography sx={{ fontSize: 14, color: "#6b6b6b" }}>Loading reminders...</Typography>
         </Box>
       ) : reminders.length === 0 ? (
         <Paper
@@ -429,7 +429,7 @@ export default function MedicineReminders() {
             py: 8,
             px: 3,
             bgcolor: "#FFFFFF",
-            border: "1px dashed #DCE7F5",
+            border: "1px dashed #E5E5E5",
             borderRadius: "16px",
           }}
         >
@@ -441,17 +441,17 @@ export default function MedicineReminders() {
               alignItems: "center",
               justifyContent: "center",
               borderRadius: "12px",
-              bgcolor: "#F8FAFF",
+              bgcolor: "#FFFFFF",
               border: "1px solid #EEF3FA",
               mb: 1.75,
             }}
           >
             <Clock size={22} strokeWidth={1.75} color="#898D94" />
           </Box>
-          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0b1d3a" }}>
+          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0a0a0a" }}>
             No active reminders
           </Typography>
-          <Typography sx={{ fontSize: 13.5, color: "#5B6B8A", mt: 0.5, mb: 2.5 }}>
+          <Typography sx={{ fontSize: 13.5, color: "#6b6b6b", mt: 0.5, mb: 2.5 }}>
             Add your first medicine reminder to stay on schedule
           </Typography>
           <MuiButton
@@ -462,11 +462,11 @@ export default function MedicineReminders() {
             startIcon={<Plus size={15} strokeWidth={2} />}
             sx={{
               borderRadius: "10px",
-              bgcolor: "#2855FF",
+              bgcolor: "#111111",
               textTransform: "none",
               fontSize: 13.5,
               fontWeight: 500,
-              "&:hover": { bgcolor: "#1E44D9" },
+              "&:hover": { bgcolor: "#262626" },
             }}
           >
             Add Reminder
@@ -489,7 +489,7 @@ export default function MedicineReminders() {
                   elevation={0}
                   sx={{
                     borderRadius: "16px",
-                    border: "1px solid #DCE7F5",
+                    border: "1px solid #E5E5E5",
                     bgcolor: "#FFFFFF",
                     overflow: "hidden",
                   }}
@@ -499,7 +499,7 @@ export default function MedicineReminders() {
                     sx={{
                       px: 3,
                       py: 1.5,
-                      bgcolor: "#F8FAFF",
+                      bgcolor: "#FFFFFF",
                       borderBottom: "1px solid #EEF3FA",
                       display: "flex",
                       alignItems: "center",
@@ -508,7 +508,7 @@ export default function MedicineReminders() {
                   >
                     <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
                       {getPeriodIcon(period)}
-                      <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: "#0b1d3a" }}>
+                      <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: "#0a0a0a" }}>
                         {period}
                       </Typography>
                     </Stack>
@@ -533,7 +533,7 @@ export default function MedicineReminders() {
                             py: 2.25,
                             bgcolor: isTaken ? "#FAFCFF" : "#FFFFFF",
                             transition: "background-color 160ms ease",
-                            "&:hover": { bgcolor: "#F8FAFF" },
+                            "&:hover": { bgcolor: "#FFFFFF" },
                           }}
                         >
                           <Stack
@@ -548,17 +548,17 @@ export default function MedicineReminders() {
                                   px: 1.5,
                                   py: 1,
                                   borderRadius: "10px",
-                                  bgcolor: "#EEF4FF",
-                                  border: "1px solid #D4E2FF",
+                                  bgcolor: "#f5f5f5",
+                                  border: "1px solid #D4D4D4",
                                   textAlign: "center",
                                   flexShrink: 0,
                                 }}
                               >
-                                <Typography sx={{ fontSize: 14, fontWeight: 600, color: "#1E44D9", fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>
+                                <Typography sx={{ fontSize: 14, fontWeight: 600, color: "#262626", fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>
                                   {timeMain}
                                 </Typography>
                                 {timeMeridiem && (
-                                  <Typography sx={{ fontSize: 10.5, fontWeight: 600, color: "#5B6B8A", mt: 0.25 }}>
+                                  <Typography sx={{ fontSize: 10.5, fontWeight: 600, color: "#6b6b6b", mt: 0.25 }}>
                                     {timeMeridiem}
                                   </Typography>
                                 )}
@@ -569,14 +569,14 @@ export default function MedicineReminders() {
                                   sx={{
                                     fontSize: 15.5,
                                     fontWeight: 600,
-                                    color: isTaken ? "#475569" : "#0b1d3a",
+                                    color: isTaken ? "#475569" : "#0a0a0a",
                                     lineHeight: 1.3,
                                   }}
                                 >
                                   {formatMedicineTitle(reminder.medicineName)}
                                 </Typography>
                                 {reminder.instructions && (
-                                  <Typography sx={{ fontSize: 13, color: "#5B6B8A", mt: 0.35 }}>
+                                  <Typography sx={{ fontSize: 13, color: "#6b6b6b", mt: 0.35 }}>
                                     {reminder.instructions}
                                   </Typography>
                                 )}
@@ -633,7 +633,7 @@ export default function MedicineReminders() {
                                       height: 34,
                                       px: 1.5,
                                       borderRadius: "9px",
-                                      borderColor: "#DCE7F5",
+                                      borderColor: "#E5E5E5",
                                       color: "#475569",
                                       fontSize: 12.5,
                                       fontWeight: 500,
@@ -654,12 +654,12 @@ export default function MedicineReminders() {
                                       height: 34,
                                       px: 1.75,
                                       borderRadius: "9px",
-                                      bgcolor: "#2855FF",
+                                      bgcolor: "#111111",
                                       color: "#FFFFFF",
                                       fontSize: 12.5,
                                       fontWeight: 500,
                                       textTransform: "none",
-                                      "&:hover": { bgcolor: "#1E44D9" },
+                                      "&:hover": { bgcolor: "#262626" },
                                     }}
                                   >
                                     Mark Taken
@@ -677,7 +677,7 @@ export default function MedicineReminders() {
                                     height: 32,
                                     borderRadius: "8px",
                                     color: "#64748B",
-                                    "&:hover": { bgcolor: "#EEF4FF", color: "#2855FF" },
+                                    "&:hover": { bgcolor: "#f5f5f5", color: "#111111" },
                                   }}
                                 >
                                   <Edit2 size={15} strokeWidth={1.85} />
@@ -732,11 +732,11 @@ export default function MedicineReminders() {
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     borderRadius: "10px",
-                    bgcolor: "#F8FAFF",
+                    bgcolor: "#FFFFFF",
                     fontSize: 14,
-                    "& fieldset": { borderColor: "#DCE7F5" },
+                    "& fieldset": { borderColor: "#E5E5E5" },
                     "&:hover fieldset": { borderColor: "#B6CCF8" },
-                    "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                    "&.Mui-focused fieldset": { borderColor: "#111111", borderWidth: "1.5px" },
                     "&.Mui-focused": { bgcolor: "#FFFFFF" },
                   },
                 }}
@@ -790,13 +790,13 @@ export default function MedicineReminders() {
                         fontSize: 13,
                         fontWeight: active ? 600 : 500,
                         textTransform: "none",
-                        color: active ? "#2855FF" : "#5B6B8A",
+                        color: active ? "#111111" : "#6b6b6b",
                         bgcolor: active ? "#FFFFFF" : "transparent",
                         boxShadow: active ? "0 1px 3px rgba(11,29,58,0.08)" : "none",
                         "& .MuiButton-startIcon": { mr: 0.75 },
                         "&:hover": {
                           bgcolor: active ? "#FFFFFF" : "rgba(255,255,255,0.55)",
-                          color: active ? "#2855FF" : "#0b1d3a",
+                          color: active ? "#111111" : "#0a0a0a",
                         },
                       }}
                     >
@@ -821,11 +821,11 @@ export default function MedicineReminders() {
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     borderRadius: "10px",
-                    bgcolor: "#F8FAFF",
+                    bgcolor: "#FFFFFF",
                     fontSize: 14,
-                    "& fieldset": { borderColor: "#DCE7F5" },
+                    "& fieldset": { borderColor: "#E5E5E5" },
                     "&:hover fieldset": { borderColor: "#B6CCF8" },
-                    "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                    "&.Mui-focused fieldset": { borderColor: "#111111", borderWidth: "1.5px" },
                     "&.Mui-focused": { bgcolor: "#FFFFFF" },
                   },
                 }}
@@ -841,7 +841,7 @@ export default function MedicineReminders() {
                   height: 38,
                   px: 2.25,
                   borderRadius: "10px",
-                  borderColor: "#DCE7F5",
+                  borderColor: "#E5E5E5",
                   color: "#475569",
                   fontSize: 13.5,
                   fontWeight: 500,
@@ -859,12 +859,12 @@ export default function MedicineReminders() {
                   height: 38,
                   px: 2.5,
                   borderRadius: "10px",
-                  bgcolor: "#2855FF",
+                  bgcolor: "#111111",
                   color: "#FFFFFF",
                   fontSize: 13.5,
                   fontWeight: 500,
                   textTransform: "none",
-                  "&:hover": { bgcolor: "#1E44D9" },
+                  "&:hover": { bgcolor: "#262626" },
                 }}
               >
                 {editingId ? "Update Reminder" : "Save Reminder"}

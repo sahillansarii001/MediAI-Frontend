@@ -53,7 +53,7 @@ export default function SuperAdminDashboard() {
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Executive Command Banner */}
       <DashboardReveal delay={0}>
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#1B3A8A] via-[#1E40AF] to-[#2855FF] p-6 sm:p-8 text-white shadow-xl border border-blue-400/30">
+      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#111111] via-[#1E40AF] to-[#111111] p-6 sm:p-8 text-white shadow-xl border border-blue-400/30">
         <div className="absolute right-0 top-0 -mt-10 -mr-10 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -92,14 +92,14 @@ export default function SuperAdminDashboard() {
         <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Global Patients</span>
-            <div className="dash-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0a0a0a] flex items-center justify-center">
               <Users className="w-5 h-5" />
             </div>
           </div>
           <div className="text-3xl font-black text-slate-900 mb-1">
             {stats?.totalUsers ?? "--"}
           </div>
-          <p className="text-xs text-blue-600 font-medium flex items-center gap-1">
+          <p className="text-xs text-[#0a0a0a] font-medium flex items-center gap-1">
             <TrendingUp className="w-3.5 h-3.5" /> Registered citizen records
           </p>
         </div>
@@ -110,14 +110,14 @@ export default function SuperAdminDashboard() {
         <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Active Specialists</span>
-            <div className="dash-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0a0a0a] flex items-center justify-center">
               <UserCheck className="w-5 h-5" />
             </div>
           </div>
           <div className="text-3xl font-black text-slate-900 mb-1">
             {stats?.activeDoctors ?? "--"}
           </div>
-          <p className="text-xs text-blue-600 font-medium flex items-center gap-1">
+          <p className="text-xs text-[#0a0a0a] font-medium flex items-center gap-1">
             <CheckCircle className="w-3.5 h-3.5" /> On-duty credentialed doctors
           </p>
         </div>
@@ -177,8 +177,8 @@ export default function SuperAdminDashboard() {
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">Real-time status of MediAI microservices and queue throughput</p>
               </div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-100">
-                <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f5f5] text-[#0a0a0a] text-xs font-bold border border-blue-100">
+                <span className="w-2 h-2 rounded-full bg-[#f5f5f5]0 animate-pulse"></span>
                 Nominal Latency
               </span>
             </div>
@@ -201,7 +201,7 @@ export default function SuperAdminDashboard() {
 
               <div className="flex items-center justify-between p-4 bg-slate-50/80 rounded-2xl border border-slate-100">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs">
+                  <div className="w-9 h-9 rounded-xl bg-blue-100 text-[#0a0a0a] flex items-center justify-center font-bold text-xs">
                     MED
                   </div>
                   <div>
@@ -224,8 +224,8 @@ export default function SuperAdminDashboard() {
                     <p className="text-xs text-slate-500">Primary replica sets synchronized across active regions</p>
                   </div>
                 </div>
-                <span className="flex items-center gap-1.5 text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
-                  <CheckCircle className="w-3.5 h-3.5 text-blue-600" /> Operational 99.98%
+                <span className="flex items-center gap-1.5 text-xs font-bold text-[#0a0a0a] bg-[#f5f5f5] px-3 py-1 rounded-full border border-blue-100">
+                  <CheckCircle className="w-3.5 h-3.5 text-[#0a0a0a]" /> Operational 99.98%
                 </span>
               </div>
             </div>
@@ -254,13 +254,13 @@ export default function SuperAdminDashboard() {
 
               <Link
                 href="/super-admin/doctors"
-                className="flex flex-col items-center justify-center p-3.5 bg-blue-50/70 rounded-2xl hover:bg-blue-100 transition-all border border-blue-200 text-center group"
+                className="flex flex-col items-center justify-center p-3.5 bg-[#f5f5f5]/70 rounded-2xl hover:bg-blue-100 transition-all border border-[rgba(10,10,10,0.12)] text-center group"
               >
-                <div className="w-9 h-9 rounded-xl bg-white shadow-xs text-blue-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                <div className="w-9 h-9 rounded-xl bg-white shadow-xs text-[#0a0a0a] flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                   <UserCheck className="w-5 h-5" />
                 </div>
                 <span className="font-bold text-xs text-blue-950">All Doctors</span>
-                <span className="text-[10px] text-blue-700 mt-0.5">Hospitals Registry</span>
+                <span className="text-[10px] text-[#0a0a0a] mt-0.5">Hospitals Registry</span>
               </Link>
 
               <Link
@@ -287,13 +287,13 @@ export default function SuperAdminDashboard() {
 
               <Link
                 href="/super-admin/ambulances"
-                className="flex flex-col items-center justify-center p-3.5 bg-blue-50/60 rounded-2xl hover:bg-blue-100 transition-all border border-blue-100 text-center group"
+                className="flex flex-col items-center justify-center p-3.5 bg-[#f5f5f5]/60 rounded-2xl hover:bg-blue-100 transition-all border border-blue-100 text-center group"
               >
-                <div className="w-9 h-9 rounded-xl bg-white shadow-xs text-blue-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                <div className="w-9 h-9 rounded-xl bg-white shadow-xs text-[#0a0a0a] flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                   <Activity className="w-5 h-5" />
                 </div>
                 <span className="font-bold text-xs text-blue-950">Ambulance Fleet</span>
-                <span className="text-[10px] text-blue-700 mt-0.5">Manage & Dispatch</span>
+                <span className="text-[10px] text-[#0a0a0a] mt-0.5">Manage & Dispatch</span>
               </Link>
 
               <Link

@@ -76,7 +76,7 @@ export default function AdminPharmacy() {
   const getStatusBadge = (status) => {
     switch(status) {
       case 'pending': return <Badge variant="warning">Pending</Badge>
-      case 'confirmed': return <Badge variant="default" className="bg-blue-500">Confirmed</Badge>
+      case 'confirmed': return <Badge variant="default" className="bg-[#f5f5f5]0">Confirmed</Badge>
       case 'out_for_delivery': return <Badge variant="default" className="bg-indigo-500">Out for Delivery</Badge>
       case 'delivered': return <Badge variant="success">Delivered</Badge>
       case 'cancelled': return <Badge variant="destructive">Cancelled</Badge>
@@ -190,7 +190,7 @@ export default function AdminPharmacy() {
                       <div className="flex flex-col gap-2 items-start">
                         {getStatusBadge(order.status)}
                         {order.paymentStatus === 'paid' ? (
-                          <Badge variant="outline" className="bg-blue-50 text-blue-600 border-blue-200">Paid ₹{order.totalAmount || 0}</Badge>
+                          <Badge variant="outline" className="bg-[#f5f5f5] text-[#0a0a0a] border-[rgba(10,10,10,0.12)]">Paid ₹{order.totalAmount || 0}</Badge>
                         ) : (
                           <Badge variant="outline" className="bg-amber-50 text-amber-600 border-amber-200">Payment Pending</Badge>
                         )}

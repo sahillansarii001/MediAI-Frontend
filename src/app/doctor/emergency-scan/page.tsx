@@ -71,7 +71,7 @@ export default function DoctorEmergencyScanPage() {
                         />
                         {scanStatus === 'scanning' && (
                             <div className="mt-6 text-center animate-pulse">
-                                <p className="text-blue-600 font-medium text-lg">Analyzing facial data...</p>
+                                <p className="text-[#0a0a0a] font-medium text-lg">Analyzing facial data...</p>
                                 <p className="text-slate-500 text-sm mt-1">Cross-referencing with emergency database</p>
                             </div>
                         )}
@@ -79,7 +79,7 @@ export default function DoctorEmergencyScanPage() {
                 ) : scanStatus === 'success' && result ? (
                     <div className="w-full max-w-3xl animate-in fade-in zoom-in duration-500">
                         <div className="flex items-center gap-4 mb-8 border-b border-slate-200 pb-6">
-                            <div className="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600">
+                            <div className="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center text-[#0a0a0a]">
                                 <CheckCircle2 className="w-8 h-8" />
                             </div>
                             <div>
@@ -139,13 +139,13 @@ export default function DoctorEmergencyScanPage() {
                                             )}
                                         
                                         {result.medications !== undefined && (
-                                            <div className="bg-blue-50 rounded-xl p-5 border border-blue-100 shadow-sm">
+                                            <div className="bg-[#f5f5f5] rounded-xl p-5 border border-blue-100 shadow-sm">
                                                 <span className="text-sm font-bold text-blue-800 block mb-3">Current Medications</span>
                                                 {result.medications?.length > 0 ? (
                                                     <ul className="list-disc list-inside text-blue-900 text-base font-medium space-y-1.5">
                                                         {result.medications.map((item, i) => <li key={i}>{item}</li>)}
                                                     </ul>
-                                                ) : <span className="text-blue-700/60 font-medium italic">None recorded</span>}
+                                                ) : <span className="text-[#0a0a0a]/60 font-medium italic">None recorded</span>}
                                             </div>
                                         )}
                                         
@@ -166,8 +166,8 @@ export default function DoctorEmergencyScanPage() {
                                 );
                             })()}
 
-                            <div className="col-span-2 bg-blue-50 rounded-2xl p-5 border border-blue-100 shadow-sm mt-4">
-                                <div className="flex items-center gap-2 text-blue-600 mb-4">
+                            <div className="col-span-2 bg-[#f5f5f5] rounded-2xl p-5 border border-blue-100 shadow-sm mt-4">
+                                <div className="flex items-center gap-2 text-[#0a0a0a] mb-4">
                                     <Phone className="w-5 h-5" />
                                     <span className="text-sm font-bold uppercase tracking-wider">Emergency Contacts</span>
                                 </div>
@@ -175,15 +175,15 @@ export default function DoctorEmergencyScanPage() {
                                     {result.emergency_contact ? (
                                         <div className="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-blue-100/50">
                                             <span className="text-blue-800 font-medium">Primary Contact</span>
-                                            <a href={`tel:${result.emergency_contact}`} className="text-blue-600 font-bold hover:text-blue-700 text-lg">{result.emergency_contact}</a>
+                                            <a href={`tel:${result.emergency_contact}`} className="text-[#0a0a0a] font-bold hover:text-[#0a0a0a] text-lg">{result.emergency_contact}</a>
                                         </div>
                                     ) : (
-                                        <p className="text-blue-700/60 italic font-medium">No primary contact provided.</p>
+                                        <p className="text-[#0a0a0a]/60 italic font-medium">No primary contact provided.</p>
                                     )}
                                     {result.family_contact && (
                                         <div className="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-blue-100/50">
                                             <span className="text-blue-800 font-medium">Family Contact</span>
-                                            <a href={`tel:${result.family_contact}`} className="text-blue-600 font-bold hover:text-blue-700 text-lg">{result.family_contact}</a>
+                                            <a href={`tel:${result.family_contact}`} className="text-[#0a0a0a] font-bold hover:text-[#0a0a0a] text-lg">{result.family_contact}</a>
                                         </div>
                                     )}
                                 </div>
@@ -193,7 +193,7 @@ export default function DoctorEmergencyScanPage() {
                         <div className="mt-8 flex justify-end">
                             <Button 
                                 onClick={() => setScanStatus('idle')}
-                                className="px-8 py-6 bg-[#2855FF] hover:bg-[#1E44D9] text-white rounded-xl font-bold text-lg shadow-md transition-all"
+                                className="px-8 py-6 bg-[#111111] hover:bg-[#262626] text-white rounded-xl font-bold text-lg shadow-md transition-all"
                             >
                                 Perform Another Scan
                             </Button>
@@ -210,7 +210,7 @@ export default function DoctorEmergencyScanPage() {
                         </p>
                         <Button 
                             onClick={() => setScanStatus('idle')}
-                            className="px-8 py-6 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-lg shadow-md transition-all"
+                            className="px-8 py-6 bg-[#111111] hover:bg-[#262626] text-white rounded-xl font-bold text-lg shadow-md transition-all"
                         >
                             Try Again
                         </Button>

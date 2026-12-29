@@ -259,7 +259,7 @@ export default function AdminAuditLogs() {
   const getSeverityBadge = (severity) => {
     switch(severity) {
       case 'Info': return <Badge variant="outline" className="bg-slate-50 text-slate-600 border-slate-200">Info</Badge>
-      case 'Low': return <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">Low</Badge>
+      case 'Low': return <Badge variant="outline" className="bg-[#f5f5f5] text-[#0a0a0a] border-[rgba(10,10,10,0.12)]">Low</Badge>
       case 'Medium': return <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200">Medium</Badge>
       case 'High': return <Badge variant="outline" className="bg-orange-50 text-orange-700 border-orange-200">High</Badge>
       case 'Critical': return <Badge variant="destructive" className="bg-red-600 text-white border-red-600">Critical</Badge>
@@ -270,7 +270,7 @@ export default function AdminAuditLogs() {
   const getStatusBadge = (status) => {
     switch(status) {
       case 'Successful':
-      case 'Success': return <span className="flex items-center text-blue-600 text-xs font-semibold"><CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Success</span>
+      case 'Success': return <span className="flex items-center text-[#0a0a0a] text-xs font-semibold"><CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Success</span>
       case 'Failed': return <span className="flex items-center text-red-600 text-xs font-semibold"><XCircle className="w-3.5 h-3.5 mr-1" /> Failed</span>
       case 'Blocked': return <span className="flex items-center text-amber-600 text-xs font-semibold"><AlertTriangle className="w-3.5 h-3.5 mr-1" /> Blocked</span>
       default: return <span className="text-slate-600 text-xs font-semibold">{status}</span>
@@ -294,7 +294,7 @@ export default function AdminAuditLogs() {
           <Button variant="outline" onClick={handleRefresh} disabled={isRefreshing} className="h-9 w-9 p-0 border-slate-200">
             <RefreshCw className={`h-4 w-4 text-slate-600 ${isRefreshing ? "animate-spin" : ""}`} />
           </Button>
-          <Button onClick={() => setIsExportOpen(true)} className="h-9 gap-2 bg-[#2855FF] hover:bg-[#1E44D9] text-white">
+          <Button onClick={() => setIsExportOpen(true)} className="h-9 gap-2 bg-[#111111] hover:bg-[#262626] text-white">
             <Download className="h-4 w-4" /> Export Logs
           </Button>
         </div>
@@ -313,7 +313,7 @@ export default function AdminAuditLogs() {
         </Card>
         <Card className="border-slate-200 shadow-sm">
           <CardContent className="p-4 flex items-center gap-4">
-            <div className="p-3 bg-blue-50 rounded-xl"><Calendar className="h-5 w-5 text-blue-600" /></div>
+            <div className="p-3 bg-[#f5f5f5] rounded-xl"><Calendar className="h-5 w-5 text-[#0a0a0a]" /></div>
             <div>
               <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Today's Events</p>
               <p className="text-2xl font-bold text-slate-900">1,284</p>
@@ -482,7 +482,7 @@ export default function AdminAuditLogs() {
                       {getSeverityBadge(log.severity)}
                     </TableCell>
                     <TableCell className="align-top py-4 text-right">
-                      <Button variant="ghost" size="sm" onClick={() => openDetails(log)} className="h-8 text-blue-600 hover:text-blue-700 hover:bg-blue-50 font-semibold px-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Button variant="ghost" size="sm" onClick={() => openDetails(log)} className="h-8 text-[#0a0a0a] hover:text-[#0a0a0a] hover:bg-[#f5f5f5] font-semibold px-3 opacity-0 group-hover:opacity-100 transition-opacity">
                         View <ArrowRight className="h-3.5 w-3.5 ml-1" />
                       </Button>
                     </TableCell>
@@ -504,7 +504,7 @@ export default function AdminAuditLogs() {
                 <ChevronLeft className="h-4 w-4 text-slate-500 mr-1" /> Previous
               </Button>
               <div className="flex items-center gap-1 hidden sm:flex">
-                <Button variant="default" size="sm" className="h-8 min-w-[2rem] px-2 bg-[#2855FF] hover:bg-[#1E44D9] text-white shadow-none">
+                <Button variant="default" size="sm" className="h-8 min-w-[2rem] px-2 bg-[#111111] hover:bg-[#262626] text-white shadow-none">
                   {currentPage}
                 </Button>
               </div>
@@ -569,7 +569,7 @@ export default function AdminAuditLogs() {
 
                 {/* User Info */}
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2"><User className="w-4 h-4 text-blue-600"/> Identity</h4>
+                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2"><User className="w-4 h-4 text-[#0a0a0a]"/> Identity</h4>
                   <div className="bg-slate-50 border border-slate-100 rounded-xl p-4 space-y-3">
                     <div className="flex justify-between">
                       <span className="text-xs text-slate-500 font-medium">User</span>
@@ -593,7 +593,7 @@ export default function AdminAuditLogs() {
                 {/* Changes (If Any) */}
                 {selectedEvent.changes && selectedEvent.changes.length > 0 && (
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2"><Activity className="w-4 h-4 text-blue-600"/> Modifications</h4>
+                    <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2"><Activity className="w-4 h-4 text-[#0a0a0a]"/> Modifications</h4>
                     <div className="border border-slate-200 rounded-xl overflow-hidden">
                       <Table>
                         <TableHeader className="bg-slate-50">
@@ -608,7 +608,7 @@ export default function AdminAuditLogs() {
                             <TableRow key={idx}>
                               <TableCell className="text-xs font-medium text-slate-900 py-2">{change.field}</TableCell>
                               <TableCell className="text-xs text-slate-500 py-2 line-through">{change.previous}</TableCell>
-                              <TableCell className="text-xs text-blue-600 font-semibold py-2">{change.new}</TableCell>
+                              <TableCell className="text-xs text-[#0a0a0a] font-semibold py-2">{change.new}</TableCell>
                             </TableRow>
                           ))}
                         </TableBody>
@@ -672,7 +672,7 @@ export default function AdminAuditLogs() {
                 <button
                   key={format}
                   onClick={() => setExportFormat(format)}
-                  className={`py-3 px-4 rounded-lg border text-sm font-bold transition-all ${exportFormat === format ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-sm ring-1 ring-blue-500' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'}`}
+                  className={`py-3 px-4 rounded-lg border text-sm font-bold transition-all ${exportFormat === format ? 'border-blue-500 bg-[#f5f5f5] text-[#0a0a0a] shadow-sm ring-1 ring-blue-500' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'}`}
                 >
                   {format}
                 </button>
@@ -682,7 +682,7 @@ export default function AdminAuditLogs() {
 
           <div className="pt-4 flex justify-end gap-3 border-t border-slate-100">
             <Button variant="outline" onClick={() => setIsExportOpen(false)} className="border-slate-200">Cancel</Button>
-            <Button onClick={handleExport} className="bg-blue-600 hover:bg-blue-700 text-white gap-2 shadow-sm">
+            <Button onClick={handleExport} className="bg-[#111111] hover:bg-[#262626] text-white gap-2 shadow-sm">
               <Download className="h-4 w-4" /> Export {exportFormat}
             </Button>
           </div>

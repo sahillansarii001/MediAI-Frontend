@@ -70,7 +70,7 @@ function ResetPasswordContent() {
               fontSize: { xs: 26, sm: 32 },
               fontWeight: 600,
               letterSpacing: "-0.03em",
-              color: "#0b1d3a",
+              color: "#0a0a0a",
               mb: 1,
             }}
           >
@@ -115,7 +115,7 @@ function ResetPasswordContent() {
               fontSize: { xs: 26, sm: 32 },
               fontWeight: 600,
               letterSpacing: "-0.03em",
-              color: "#0b1d3a",
+              color: "#0a0a0a",
               mb: 1,
             }}
           >
@@ -142,7 +142,7 @@ function ResetPasswordContent() {
             fontSize: { xs: 28, sm: 34 },
             fontWeight: 600,
             letterSpacing: "-0.03em",
-            color: "#0b1d3a",
+            color: "#0a0a0a",
             lineHeight: 1.12,
             mb: 0.75,
           }}
@@ -210,7 +210,7 @@ function ResetPasswordContent() {
                   top: "50%",
                   transform: "translateY(-50%)",
                   color: "#768092",
-                  "&:hover": { color: "#0b1d3a", bgcolor: "transparent" },
+                  "&:hover": { color: "#0a0a0a", bgcolor: "transparent" },
                 }}
               >
                 {showPassword ? <EyeOff size={18} strokeWidth={1.7} /> : <Eye size={18} strokeWidth={1.7} />}

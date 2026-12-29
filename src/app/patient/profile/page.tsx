@@ -21,14 +21,14 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "htt
 const fieldSx = (isEditing: boolean) => ({
   "& .MuiOutlinedInput-root": {
     borderRadius: "10px",
-    bgcolor: isEditing ? "#FFFFFF" : "#F8FAFF",
+    bgcolor: isEditing ? "#FFFFFF" : "#FFFFFF",
     fontSize: 14,
-    color: "#0b1d3a",
+    color: "#0a0a0a",
     "& fieldset": { borderColor: isEditing ? "#CBD5E1" : "#E2E8F0" },
-    "&:hover fieldset": { borderColor: isEditing ? "#2855FF" : "#E2E8F0" },
-    "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+    "&:hover fieldset": { borderColor: isEditing ? "#111111" : "#E2E8F0" },
+    "&.Mui-focused fieldset": { borderColor: "#111111", borderWidth: "1.5px" },
     "&.Mui-disabled": {
-      bgcolor: "#F8FAFF",
+      bgcolor: "#FFFFFF",
       WebkitTextFillColor: "#334155",
     },
     "& .MuiInputBase-input.Mui-disabled": {
@@ -226,13 +226,13 @@ export default function ProfileSettings() {
             fontSize: { xs: 22, sm: 26 },
             fontWeight: 600,
             letterSpacing: "-0.02em",
-            color: "#0b1d3a",
+            color: "#0a0a0a",
             lineHeight: 1.2,
           }}
         >
           Profile &amp; Settings
         </Typography>
-        <Typography sx={{ fontSize: 14, color: "#5B6B8A", mt: 0.5 }}>
+        <Typography sx={{ fontSize: 14, color: "#6b6b6b", mt: 0.5 }}>
           Manage your personal details, emergency contact, and security preferences
         </Typography>
       </Box>
@@ -256,12 +256,12 @@ export default function ProfileSettings() {
             elevation={0}
             sx={{
               borderRadius: "16px",
-              border: "1px solid #DCE7F5",
+              border: "1px solid #E5E5E5",
               bgcolor: "#FFFFFF",
               overflow: "hidden",
             }}
           >
-            <Box sx={{ height: 96, bgcolor: "#EEF4FF", borderBottom: "1px solid #D4E2FF" }} />
+            <Box sx={{ height: 96, bgcolor: "#f5f5f5", borderBottom: "1px solid #D4D4D4" }} />
 
             <Box sx={{ position: "relative", mt: "-48px", display: "flex", justifyContent: "center" }}>
               <Box className="relative group">
@@ -271,7 +271,7 @@ export default function ProfileSettings() {
                     height: 96,
                     borderRadius: "9999px",
                     border: "4px solid #FFFFFF",
-                    bgcolor: "#EEF4FF",
+                    bgcolor: "#f5f5f5",
                     boxShadow: "0 6px 18px -6px rgba(11, 29, 58, 0.2)",
                     display: "flex",
                     alignItems: "center",
@@ -282,7 +282,7 @@ export default function ProfileSettings() {
                   {avatarPreview ? (
                     <img src={avatarPreview} alt="Profile" className="h-full w-full object-cover" />
                   ) : (
-                    <User size={38} strokeWidth={1.75} color="#2855FF" />
+                    <User size={38} strokeWidth={1.75} color="#111111" />
                   )}
                 </Box>
                 <button
@@ -290,7 +290,7 @@ export default function ProfileSettings() {
                   aria-label="Change profile photo"
                   onClick={handlePhotoClick}
                   disabled={isUploading}
-                  className="absolute inset-0 rounded-full bg-[#0b1d3a]/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                  className="absolute inset-0 rounded-full bg-[#0a0a0a]/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                 >
                   {isUploading ? (
                     <span className="h-5 w-5 rounded-full border-2 border-white border-t-transparent animate-spin" />
@@ -303,7 +303,7 @@ export default function ProfileSettings() {
 
             <Box sx={{ px: 3, pt: 2, pb: 3, textAlign: "center" }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "center" }}>
-                <Typography sx={{ fontSize: 19, fontWeight: 600, color: "#0b1d3a", letterSpacing: "-0.015em" }}>
+                <Typography sx={{ fontSize: 19, fontWeight: 600, color: "#0a0a0a", letterSpacing: "-0.015em" }}>
                   {form.fullName || "Patient"}
                 </Typography>
                 <Box
@@ -311,9 +311,9 @@ export default function ProfileSettings() {
                     px: 1.1,
                     py: 0.3,
                     borderRadius: "999px",
-                    bgcolor: "#EEF4FF",
-                    border: "1px solid #D4E2FF",
-                    color: "#1E44D9",
+                    bgcolor: "#f5f5f5",
+                    border: "1px solid #D4D4D4",
+                    color: "#262626",
                     fontSize: 11,
                     fontWeight: 600,
                   }}
@@ -348,7 +348,7 @@ export default function ProfileSettings() {
                       sx={{
                         fontSize: 12.5,
                         fontWeight: 500,
-                        color: "#0b1d3a",
+                        color: "#0a0a0a",
                         textAlign: "right",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
@@ -372,13 +372,13 @@ export default function ProfileSettings() {
                   mt: 3,
                   height: 38,
                   borderRadius: "10px",
-                  borderColor: "#DCE7F5",
-                  color: "#0b1d3a",
+                  borderColor: "#E5E5E5",
+                  color: "#0a0a0a",
                   bgcolor: "#FFFFFF",
                   fontSize: 13,
                   fontWeight: 500,
                   textTransform: "none",
-                  "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
+                  "&:hover": { borderColor: "#111111", color: "#111111", bgcolor: "#FFFFFF" },
                 }}
               >
                 Security Settings
@@ -398,7 +398,7 @@ export default function ProfileSettings() {
               elevation={0}
               sx={{
                 borderRadius: "16px",
-                border: "1px solid #DCE7F5",
+                border: "1px solid #E5E5E5",
                 bgcolor: "#FFFFFF",
                 overflow: "hidden",
               }}
@@ -410,10 +410,10 @@ export default function ProfileSettings() {
                   sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
                 >
                   <Box>
-                    <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0b1d3a" }}>
+                    <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0a0a0a" }}>
                       Personal information
                     </Typography>
-                    <Typography sx={{ fontSize: 13, color: "#5B6B8A", mt: 0.25 }}>
+                    <Typography sx={{ fontSize: 13, color: "#6b6b6b", mt: 0.25 }}>
                       {isEditing ? "Make changes below and click Save Changes" : "Your verified contact and clinical profile details"}
                     </Typography>
                   </Box>
@@ -431,13 +431,13 @@ export default function ProfileSettings() {
                             height: 36,
                             px: 1.75,
                             borderRadius: "9px",
-                            borderColor: "#DCE7F5",
-                            color: "#0b1d3a",
+                            borderColor: "#E5E5E5",
+                            color: "#0a0a0a",
                             bgcolor: "#FFFFFF",
                             fontSize: 13,
                             fontWeight: 500,
                             textTransform: "none",
-                            "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#F8FAFF" },
+                            "&:hover": { borderColor: "#111111", color: "#111111", bgcolor: "#FFFFFF" },
                           }}
                         >
                           {isUploading ? "Uploading..." : "Change photo"}
@@ -452,12 +452,12 @@ export default function ProfileSettings() {
                             height: 36,
                             px: 2,
                             borderRadius: "9px",
-                            bgcolor: "#2855FF",
+                            bgcolor: "#111111",
                             color: "#FFFFFF",
                             fontSize: 13,
                             fontWeight: 500,
                             textTransform: "none",
-                            "&:hover": { bgcolor: "#1E44D9" },
+                            "&:hover": { bgcolor: "#262626" },
                           }}
                         >
                           Edit profile
@@ -473,7 +473,7 @@ export default function ProfileSettings() {
                             height: 36,
                             px: 1.75,
                             borderRadius: "9px",
-                            borderColor: "#DCE7F5",
+                            borderColor: "#E5E5E5",
                             color: "#475569",
                             fontSize: 13,
                             fontWeight: 500,
@@ -494,12 +494,12 @@ export default function ProfileSettings() {
                             height: 36,
                             px: 2,
                             borderRadius: "9px",
-                            bgcolor: "#2855FF",
+                            bgcolor: "#111111",
                             color: "#FFFFFF",
                             fontSize: 13,
                             fontWeight: 500,
                             textTransform: "none",
-                            "&:hover": { bgcolor: "#1E44D9" },
+                            "&:hover": { bgcolor: "#262626" },
                           }}
                         >
                           {isLoading ? "Saving..." : "Save changes"}
@@ -536,7 +536,7 @@ export default function ProfileSettings() {
                             px: 2,
                             py: 1.5,
                             borderRadius: "12px",
-                            bgcolor: "#F8FAFF",
+                            bgcolor: "#FFFFFF",
                             border: "1px solid #EEF3FA",
                           }}
                         >
@@ -547,7 +547,7 @@ export default function ProfileSettings() {
                             sx={{
                               fontSize: 14.5,
                               fontWeight: item.value ? 500 : 400,
-                              color: item.value ? "#0b1d3a" : "#94A3B8",
+                              color: item.value ? "#0a0a0a" : "#94A3B8",
                               fontVariantNumeric: item.tabular ? "tabular-nums" : undefined,
                             }}
                           >
@@ -563,12 +563,12 @@ export default function ProfileSettings() {
                         mt: 3,
                         p: 2.5,
                         borderRadius: "12px",
-                        bgcolor: "#F4F8FF",
-                        border: "1px solid #D4E2FF",
-                        borderLeft: "3px solid #2855FF",
+                        bgcolor: "#f5f5f5",
+                        border: "1px solid #D4D4D4",
+                        borderLeft: "3px solid #111111",
                       }}
                     >
-                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#1E44D9", mb: 1.75 }}>
+                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#262626", mb: 1.75 }}>
                         Emergency contact
                       </Typography>
                       <Box
@@ -590,7 +590,7 @@ export default function ProfileSettings() {
                               py: 1.25,
                               borderRadius: "10px",
                               bgcolor: "#FFFFFF",
-                              border: "1px solid #DCE7F5",
+                              border: "1px solid #E5E5E5",
                             }}
                           >
                             <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#64748B", mb: 0.25 }}>
@@ -600,7 +600,7 @@ export default function ProfileSettings() {
                               sx={{
                                 fontSize: 14,
                                 fontWeight: ec.value ? 500 : 400,
-                                color: ec.value ? "#0b1d3a" : "#94A3B8",
+                                color: ec.value ? "#0a0a0a" : "#94A3B8",
                                 fontVariantNumeric: ec.tabular ? "tabular-nums" : undefined,
                               }}
                             >
@@ -695,8 +695,8 @@ export default function ProfileSettings() {
                             bgcolor: "#FFFFFF",
                             fontSize: 14,
                             "& .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
-                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF" },
-                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#111111" },
+                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#111111", borderWidth: "1.5px" },
                           }}
                         >
                           <MenuItem value="" sx={{ fontSize: 14 }}>Select gender</MenuItem>
@@ -721,8 +721,8 @@ export default function ProfileSettings() {
                             bgcolor: "#FFFFFF",
                             fontSize: 14,
                             "& .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
-                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF" },
-                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#111111" },
+                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#111111", borderWidth: "1.5px" },
                           }}
                         >
                           <MenuItem value="" sx={{ fontSize: 14 }}>Select blood group</MenuItem>
@@ -754,11 +754,11 @@ export default function ProfileSettings() {
                         mt: 3,
                         p: 2.5,
                         borderRadius: "12px",
-                        bgcolor: "#F8FAFF",
-                        border: "1px solid #DCE7F5",
+                        bgcolor: "#FFFFFF",
+                        border: "1px solid #E5E5E5",
                       }}
                     >
-                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#1E44D9", mb: 2 }}>
+                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#262626", mb: 2 }}>
                         Emergency contact
                       </Typography>
                       <Box
@@ -828,19 +828,19 @@ export default function ProfileSettings() {
               elevation={0}
               sx={{
                 borderRadius: "16px",
-                border: "1px solid #DCE7F5",
+                border: "1px solid #E5E5E5",
                 bgcolor: "#FFFFFF",
                 overflow: "hidden",
               }}
             >
-              <Box sx={{ px: 3, py: 2, bgcolor: "#F8FAFF", borderBottom: "1px solid #EEF3FA" }}>
+              <Box sx={{ px: 3, py: 2, bgcolor: "#FFFFFF", borderBottom: "1px solid #EEF3FA" }}>
                 <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
                   <ShieldAlert size={18} strokeWidth={1.85} color="#B91C1C" />
                   <Box>
-                    <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0b1d3a" }}>
+                    <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0a0a0a" }}>
                       Emergency history
                     </Typography>
-                    <Typography sx={{ fontSize: 12.5, color: "#5B6B8A" }}>
+                    <Typography sx={{ fontSize: 12.5, color: "#6b6b6b" }}>
                       Your past SOS alerts and resolution statuses
                     </Typography>
                   </Box>
@@ -862,17 +862,17 @@ export default function ProfileSettings() {
                       }}
                     >
                       {[
-                        { label: "Total SOS", value: userEmergencies.length, color: "#0b1d3a" },
+                        { label: "Total SOS", value: userEmergencies.length, color: "#0a0a0a" },
                         { label: "Resolved", value: userEmergencies.filter((e) => e.status === "resolved").length, color: "#047857" },
                         { label: "Pending", value: userEmergencies.filter((e) => e.status !== "resolved").length, color: "#B45309" },
-                        { label: "Last alert", value: new Date(userEmergencies[0].createdAt).toLocaleDateString(), color: "#2855FF", small: true },
+                        { label: "Last alert", value: new Date(userEmergencies[0].createdAt).toLocaleDateString(), color: "#111111", small: true },
                       ].map((stat) => (
                         <Box
                           key={stat.label}
                           sx={{
                             p: 1.75,
                             borderRadius: "12px",
-                            bgcolor: "#F8FAFF",
+                            bgcolor: "#FFFFFF",
                             border: "1px solid #EEF3FA",
                           }}
                         >
@@ -901,7 +901,7 @@ export default function ProfileSettings() {
                           sx={{
                             p: 2,
                             borderRadius: "12px",
-                            border: "1px solid #DCE7F5",
+                            border: "1px solid #E5E5E5",
                             bgcolor: "#FFFFFF",
                             display: "flex",
                             flexDirection: { xs: "column", sm: "row" },
@@ -933,10 +933,10 @@ export default function ProfileSettings() {
                                   px: 1.1,
                                   py: 0.3,
                                   borderRadius: "999px",
-                                  bgcolor: e.riskLevel === "Critical" ? "#FEF2F2" : "#EEF4FF",
+                                  bgcolor: e.riskLevel === "Critical" ? "#FEF2F2" : "#f5f5f5",
                                   border: "1px solid",
-                                  borderColor: e.riskLevel === "Critical" ? "#FECACA" : "#D4E2FF",
-                                  color: e.riskLevel === "Critical" ? "#B91C1C" : "#1E44D9",
+                                  borderColor: e.riskLevel === "Critical" ? "#FECACA" : "#D4D4D4",
+                                  color: e.riskLevel === "Critical" ? "#B91C1C" : "#262626",
                                   fontSize: 11.5,
                                   fontWeight: 600,
                                 }}
@@ -944,7 +944,7 @@ export default function ProfileSettings() {
                                 {e.riskLevel} Risk
                               </Box>
                             </Stack>
-                            <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0b1d3a" }}>
+                            <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0a0a0a" }}>
                               {e.symptoms}
                             </Typography>
                           </Box>

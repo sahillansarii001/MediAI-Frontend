@@ -13,27 +13,27 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "default", size = "default", asChild: _asChild, ...props }, ref) => {
     const variants: Record<ButtonVariant, string> = {
-      default: "bg-[#2855FF] text-white hover:bg-[#1E44D9] shadow-sm active:translate-y-px",
-      teal: "bg-[#2855FF] text-white hover:bg-[#1E44D9] shadow-sm shadow-[#2855FF]/20 active:translate-y-px",
-      cobalt: "bg-[#2855FF] text-white hover:bg-[#1E44D9] shadow-sm active:translate-y-px",
-      outline: "border border-[#DCE7F5] bg-white hover:bg-[#F4F8FF] text-[#101B36] shadow-2xs",
-      ghost: "hover:bg-slate-100 hover:text-slate-900 text-slate-600",
-      link: "text-[#2855FF] underline-offset-4 hover:underline",
-      danger: "bg-rose-600 text-white hover:bg-rose-700 shadow-sm shadow-rose-600/20 active:translate-y-px",
+      default: "bg-[#111111] text-white hover:bg-[#262626] shadow-xs active:translate-y-px",
+      teal: "bg-[#111111] text-white hover:bg-[#262626] shadow-xs active:translate-y-px",
+      cobalt: "bg-[#111111] text-white hover:bg-[#262626] shadow-xs active:translate-y-px",
+      outline: "border border-[rgba(10,10,10,0.12)] bg-white hover:bg-[#f5f5f5] text-[#0a0a0a]",
+      ghost: "hover:bg-[#f5f5f5] hover:text-[#0a0a0a] text-[#6b6b6b]",
+      link: "text-[#0a0a0a] underline-offset-4 hover:underline",
+      danger: "bg-red-600 text-white hover:bg-red-700 shadow-xs active:translate-y-px",
     }
 
     const sizes: Record<ButtonSize, string> = {
-      default: "h-10 px-4 py-2 rounded-lg text-sm font-semibold",
-      sm: "h-8.5 rounded-lg px-3 text-xs font-semibold",
-      lg: "h-12 rounded-xl px-7 text-base font-semibold",
-      icon: "h-10 w-10 rounded-lg",
+      default: "min-h-[44px] px-5 py-2 rounded-full text-sm font-medium tracking-[-0.01em]",
+      sm: "min-h-[36px] rounded-full px-3.5 text-xs font-medium",
+      lg: "min-h-[48px] rounded-full px-7 text-[15px] font-medium tracking-[-0.01em]",
+      icon: "h-11 w-11 rounded-full",
     }
 
     return (
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-[1px] active:scale-[0.965] active:translate-y-[0.5px] active:duration-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2855FF]/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+          "inline-flex items-center justify-center whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[1px] active:scale-[0.97] active:translate-y-[0.5px] active:duration-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a0a0a]/30 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
           variants[variant],
           sizes[size],
           className
