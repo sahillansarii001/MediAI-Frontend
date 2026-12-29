@@ -42,28 +42,28 @@ const FOOTER_COLUMNS = [
   {
     title: "Product",
     links: [
-      { label: "Ecosystem", href: "#ecosystem" },
-      { label: "Find a Doctor", href: "#find-doctor" },
-      { label: "Consultations", href: "#consultations" },
-      { label: "Clinical Reports", href: "#workflow" },
+      { label: "Platform Overview", href: "#statement" },
+      { label: "Consultations", href: "#clinical-features" },
+      { label: "AI Report Workflow", href: "#workflow" },
+      { label: "OCR & Reminders", href: "#records-emergency" },
     ],
   },
   {
     title: "Patient Resources",
     links: [
-      { label: "Doctor Recommendation", href: "/patient/doctor-recommendation" },
-      { label: "Prescription OCR", href: "/patient/prescription-ocr" },
-      { label: "Medicine Reminders", href: "/patient/reminders" },
-      { label: "Emergency SOS", href: "/patient/emergency" },
+      { label: "Find a Doctor", href: "#find-doctor" },
+      { label: "Emergency Scan", href: "/emergency-scan" },
+      { label: "Clinical Safety", href: "#clinical-benchmarks" },
+      { label: "Patient FAQ", href: "#faq" },
     ],
   },
   {
-    title: "Doctor & Platform",
+    title: "Doctor Resources",
     links: [
-      { label: "Doctor Portal", href: "/login?role=doctor" },
-      { label: "Emergency Scanner", href: "/emergency-scan" },
-      { label: "Create Account", href: "/register" },
-      { label: "support@mediai.health", href: "mailto:support@mediai.health" },
+      { label: "Doctor Portal", href: "/login" },
+      { label: "Join as Doctor", href: "/register" },
+      { label: "Verification Process", href: "#verified-doctors" },
+      { label: "Testimonials", href: "/testimonials" },
     ],
   },
 ] as const;
@@ -99,6 +99,16 @@ function FooterCard() {
 
               <p className="text-[#4B5B7C] leading-relaxed text-[14.5px] font-normal max-w-[320px]">
                 One connected healthcare platform uniting patients, doctors, and hospitals through live consultations and clinical records.
+              </p>
+
+              <p className="text-[13px] text-[#4B5B7C]">
+                Contact:{" "}
+                <a
+                  href="mailto:support@mediai.health"
+                  className="font-medium text-[#0b1d3a] hover:text-[#2855FF] transition-colors"
+                >
+                  support@mediai.health
+                </a>
               </p>
 
               <div className="flex items-center gap-2.5">
@@ -161,17 +171,17 @@ function FooterCard() {
           </p>
           <div className="flex gap-6 text-[#4B5B7C] font-medium items-center">
             <a
-              href="#benchmarks"
+              href="#clinical-benchmarks"
               className="relative py-0.5 hover:text-[#2855FF] transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-full after:rounded-full after:bg-[#2855FF] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200"
             >
-              Legal Center
+              Privacy Policy
             </a>
             <div className="w-[1px] h-3.5 bg-[#B8CAE4]" />
             <a
               href="#faq"
               className="relative py-0.5 hover:text-[#2855FF] transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-full after:rounded-full after:bg-[#2855FF] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200"
             >
-              User Agreement
+              Terms &amp; Conditions
             </a>
           </div>
         </div>
