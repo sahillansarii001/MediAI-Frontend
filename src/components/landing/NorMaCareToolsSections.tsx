@@ -360,41 +360,6 @@ export function NorMaCareToolsSections({ onOpenSos }: { onOpenSos: () => void })
           </div>
         </div>
       </section>
-
-      {/* Section 9 — Final CTA */}
-      <section className="py-20 sm:py-24 px-[var(--hal-gut)] bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="rounded-[32px] bg-[#0b1d3a] text-white p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8 border border-[#1d2f4f]">
-            <div className="max-w-2xl space-y-4">
-              <p className="text-[13px] font-semibold text-[#55D8F2]">
-                Start with MediAI
-              </p>
-              <h2 className="font-[var(--font-display)] font-semibold text-[clamp(30px,4vw,50px)] leading-[1.06] tracking-[-0.03em]">
-                Healthcare built for clarity, speed, and clinical trust.
-              </h2>
-              <p className="text-[16px] leading-[1.6] text-white/75">
-                Join patients and verified doctors using MediAI for live consultations, organized medical records, and dependable care coordination.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3.5 shrink-0">
-              <Link
-                href="/register"
-                className="inline-flex items-center gap-2.5 min-h-[48px] px-6 rounded-full bg-[#2855FF] text-white text-[15px] font-semibold hover:bg-[#1E44D9] transition-colors"
-              >
-                <span>Create Free Account</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/login"
-                className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white/10 border border-white/20 text-white text-[15px] font-medium hover:bg-white/15 transition-colors"
-              >
-                Sign In
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

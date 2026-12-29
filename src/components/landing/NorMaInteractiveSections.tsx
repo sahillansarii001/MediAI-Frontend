@@ -183,7 +183,7 @@ export function NorMaInteractiveSections() {
             {/* Interactive Symptom Chips */}
             <div className="space-y-2.5">
               <p className="text-[12.5px] font-semibold text-[#4B5B7C]">
-                Try a symptom query:
+                Select a care need:
               </p>
               <div className="flex flex-wrap gap-2.5">
                 {SYMPTOM_ROUTES.map((item) => {
