@@ -46,14 +46,14 @@ export const authInputSx = {
   border: "1px solid #E2E4E7",
   px: 2,
   fontSize: 15,
-  color: "#0a0a0a",
+  color: "#0b1d3a",
   bgcolor: "#FFFFFF",
   outline: "none",
   transition: "border-color 180ms ease, box-shadow 180ms ease",
-  "&::placeholder": { color: "#a1a1a1" },
+  "&::placeholder": { color: "#95999F" },
   "&:focus": {
-    borderColor: "#0a0a0a",
-    boxShadow: "0 0 0 3px rgba(10, 10, 10, 0.1)",
+    borderColor: "#2855FF",
+    boxShadow: "0 0 0 3px rgba(40, 85, 255, 0.12)",
   },
 } as const;
 
@@ -61,7 +61,7 @@ export const authLabelSx = {
   display: "block",
   fontSize: 14,
   fontWeight: 500,
-  color: "#0a0a0a",
+  color: "#0b1d3a",
   mb: 0.85,
 } as const;
 
@@ -85,19 +85,19 @@ export function AuthPrimaryButton({
         position: "relative",
         height: 54,
         borderRadius: "999px",
-        bgcolor: "#00DCE5",
+        bgcolor: "#2855FF",
         color: "#FFFFFF",
         fontFamily: "var(--font-inter-tight), sans-serif",
         fontSize: 15.5,
         fontWeight: 500,
         letterSpacing: "-0.01em",
         textTransform: "none",
-        boxShadow: "0 12px 26px -12px rgba(10, 10, 10, 0.35)",
+        boxShadow: "0 12px 26px -12px rgba(40, 85, 255, 0.5)",
         transition:
-          "background-color 220ms ease, box-shadow 240ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1)",
+          "background-color 220ms ease, box-shadow 240ms ease, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)",
         "&:hover": {
-          bgcolor: "#00C4CC",
-          boxShadow: "0 16px 32px -12px rgba(10, 10, 10, 0.45)",
+          bgcolor: "#1E44D9",
+          boxShadow: "0 16px 32px -12px rgba(40, 85, 255, 0.65)",
           transform: "translateY(-1.5px)",
           "& .auth-btn-badge": {
             transform: "scale(1.1)",
@@ -131,7 +131,7 @@ export function AuthPrimaryButton({
               height: 24,
               borderRadius: "9999px",
               bgcolor: "#FFFFFF",
-              color: "#0a0a0a",
+              color: "#2855FF",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
@@ -188,7 +188,7 @@ export default function AuthSplitShell({
         display: "flex",
         flexDirection: { xs: "column", lg: "row" },
         overflow: { xs: "auto", lg: "hidden" },
-        bgcolor: "#0a0a0a",
+        bgcolor: "#0b1d3a",
       }}
     >
       {/* Full-bleed clinical workstation photograph */}
@@ -380,11 +380,11 @@ export default function AuthSplitShell({
               sx={{
                 width: 38,
                 height: 38,
-                bgcolor: "#00DCE5",
+                bgcolor: "#2855FF",
                 color: "#FFFFFF",
                 border: "1px solid rgba(255,255,255,0.25)",
                 transition: "background-color 180ms ease, transform 180ms ease",
-                "&:hover": { bgcolor: "#00C4CC", transform: "translateX(-2px)" },
+                "&:hover": { bgcolor: "#1E44D9", transform: "translateX(-2px)" },
               }}
             >
               <ArrowLeft size={17} strokeWidth={1.7} />
@@ -445,7 +445,7 @@ export default function AuthSplitShell({
               transition: "background-color 180ms ease, border-color 180ms ease, transform 180ms ease",
               "& .back-arrow": { color: "#FFFFFF", transition: "transform 180ms ease" },
               "&:hover": {
-                bgcolor: "#00C4CC",
+                bgcolor: "#1E44D9",
                 borderColor: "rgba(255, 255, 255, 0.5)",
                 transform: "translateX(-2px)",
                 "& .back-arrow": { transform: "translateX(-2px)" },

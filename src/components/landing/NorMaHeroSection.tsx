@@ -1,18 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
-import { ArrowRight, HelpCircle, Layers, Menu, Play, ScanFace, ShieldCheck, Sparkles, Stethoscope, Video, X } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { ArrowRight, CheckCircle2, FileText, Menu, ShieldCheck, Stethoscope, Video, X } from "lucide-react";
 import Logo from "@/components/shared/Logo";
 
 const NAV_ITEMS = [
-  { label: "How it works", href: "#how-it-works", icon: Sparkles },
-  { label: "Emergency Scan", href: "#emergency-scan", icon: ScanFace },
-  { label: "Features", href: "#feature-hub", icon: Layers },
-  { label: "Trust", href: "#trust", icon: ShieldCheck },
-  { label: "FAQ", href: "#faq", icon: HelpCircle },
+  { label: "Ecosystem", href: "#ecosystem" },
+  { label: "Find Doctor", href: "#find-doctor" },
+  { label: "Consult", href: "#consultations" },
+  { label: "Reports", href: "#workflow" },
+  { label: "Records", href: "#records" },
+  { label: "Emergency", href: "#emergency" },
 ] as const;
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -22,64 +23,49 @@ export function NorMaNavbar() {
 
   return (
     <>
-      {/* Nor.ma-inspired 3-pill floating navbar */}
-      <header className="fixed z-50 top-6 md:top-8 left-0 right-0 px-6 sm:px-10 lg:px-14 pointer-events-none">
-        <div className="max-w-[1340px] mx-auto flex items-center justify-between gap-3">
-          {/* Left pill: MediAI Brand */}
-          <div className="pointer-events-auto h-[46px] px-4 rounded-full bg-[#0e1f3d]/82 backdrop-blur-xl border border-white/18 shadow-[0_12px_30px_-14px_rgba(11,29,58,0.45)] flex items-center">
-            <Logo
-              href="#hero"
-              variant="light"
-              imageClassName="h-6 w-6"
-              textClassName="text-[16px] font-semibold tracking-[-0.02em]"
-            />
-          </div>
+      <header className="hal-nav on fixed z-50 top-3 md:top-5 left-[var(--hal-gut)] right-[var(--hal-gut)] h-[56px] md:h-[60px] rounded-full bg-white/95 backdrop-blur-md border border-[#DCE7F5]/80 flex items-center justify-between pl-4 md:pl-6 pr-2">
+        <Logo href="#hero" imageClassName="h-7 w-7" textClassName="text-[17px] font-semibold tracking-[-0.02em]" />
 
-          {/* Center pill: Navigation Links */}
-          <nav
-            aria-label="Primary navigation"
-            className="pointer-events-auto hidden lg:flex items-center gap-1 h-[46px] px-2 rounded-full bg-[#0e1f3d]/82 backdrop-blur-xl border border-white/18 shadow-[0_12px_30px_-14px_rgba(11,29,58,0.45)] text-[13.5px] font-medium whitespace-nowrap"
+        <nav
+          aria-label="Primary navigation"
+          className="hidden lg:flex items-center gap-7 text-[14px] font-medium tracking-[-0.005em] whitespace-nowrap"
+        >
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="relative py-1.5 text-[#0b1d3a]/85 hover:text-[#2855FF] transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:rounded-full after:bg-[#2855FF] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <Link
+            href="/login"
+            className="hidden sm:inline-flex items-center h-[40px] px-3.5 text-[14px] font-medium text-[#0b1d3a]/85 hover:text-[#2855FF] transition-colors"
           >
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="inline-flex items-center gap-1.5 h-[34px] px-3.5 rounded-full text-[#EAF5FF]/90 hover:text-white hover:bg-white/12 transition-colors duration-200"
-                >
-                  <Icon className="w-3.5 h-3.5 text-[#55D8F2]" />
-                  <span>{item.label}</span>
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* Right pill: Login + Get started */}
-          <div className="pointer-events-auto flex items-center gap-1.5 h-[46px] pl-4 pr-1.5 rounded-full bg-[#0e1f3d]/82 backdrop-blur-xl border border-white/18 shadow-[0_12px_30px_-14px_rgba(11,29,58,0.45)] shrink-0">
-            <Link
-              href="/login"
-              className="hidden sm:inline-flex items-center h-[34px] px-2.5 text-[13.5px] font-medium text-[#EAF5FF]/90 hover:text-white transition-colors"
-            >
-              Login
+            Login
+          </Link>
+          <div className="hal-navcta hidden sm:flex justify-end shrink-0">
+            <Link href="/register" className="hal-btn w-[146px] flex-none justify-start">
+              <span className="hal-lbl">Get started</span>
+              <span className="hal-dot" aria-hidden="true">
+                <ArrowRight className="w-3 h-3 text-[#2855FF]" />
+              </span>
             </Link>
-            <Link
-              href="/register"
-              className="hidden sm:inline-flex items-center gap-1.5 h-[34px] px-4 rounded-full bg-white text-[#0b1d3a] text-[13.5px] font-semibold hover:bg-[#EAF5FF] transition-colors"
-            >
-              <span>Get started</span>
-            </Link>
-
-            <button
-              type="button"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-white hover:bg-white/12 transition-colors"
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
           </div>
+
+          <button
+            type="button"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[#0b1d3a] hover:bg-[#F4F8FF] transition-colors"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </header>
 
@@ -90,7 +76,7 @@ export function NorMaNavbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.24, ease: EASE_OUT }}
-            className="fixed inset-x-4 top-[82px] z-40 rounded-3xl bg-white border border-[#DCE7F5] p-5 shadow-[0_24px_48px_-16px_rgba(11,29,58,0.18)] lg:hidden"
+            className="fixed inset-x-4 top-[78px] z-40 rounded-3xl bg-white border border-[#DCE7F5] p-5 shadow-[0_24px_48px_-16px_rgba(11,29,58,0.18)] lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
@@ -130,141 +116,180 @@ export function NorMaNavbar() {
 
 export function NorMaHeroSection() {
   const prefersReducedMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const mediaY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const cardLeftY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const cardRightY = useTransform(scrollYProgress, [0, 1], [0, -44]);
+
+  useEffect(() => {
+    // Ensure heroRef stays mounted for scroll transforms
+  }, []);
 
   return (
     <section
       id="hero"
-      className="relative w-full px-3 sm:px-5 pt-3 sm:pt-4 pb-10 sm:pb-14 bg-white"
+      ref={heroRef}
+      className="relative w-full px-[var(--hal-gut)] pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-24 overflow-hidden"
     >
-      {/* Nor.ma-inspired full-bleed framed editorial hero in MediAI's brand navy & cobalt */}
-      <div className="relative max-w-[1400px] mx-auto rounded-[28px] overflow-hidden border border-[#DCE7F5] bg-[#0b1d3a] min-h-[600px] sm:min-h-[660px] lg:min-h-[720px] flex flex-col justify-between px-6 sm:px-10 lg:px-14 pt-22 sm:pt-24 pb-8 sm:pb-12 shadow-[0_32px_72px_-28px_rgba(11,29,58,0.35)]">
-        {/* Background visual + editorial scrim */}
-        <div className="absolute inset-0 pointer-events-none">
-          <Image
-            src="/landing/hero-ecosystem.jpg"
-            alt="MediAI connected clinical ecosystem"
-            fill
-            priority
-            sizes="(max-width: 1400px) 100vw, 1400px"
-            className="object-cover object-center opacity-55 scale-[1.02]"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(115deg, rgba(11,29,58,0.92) 0%, rgba(16,27,54,0.78) 52%, rgba(38,42,114,0.72) 100%)",
-            }}
-          />
-        </div>
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Editorial Headline & CTAs */}
+          <div className="lg:col-span-6 space-y-6">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: EASE_OUT }}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4F8FF] border border-[#DCE7F5] text-[13px] font-medium text-[#1E44D9]"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#2855FF]" />
+              <span>AI-assisted healthcare coordination</span>
+            </motion.div>
 
-        {/* Top pill bar */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: EASE_OUT }}
-          className="relative z-10 flex flex-wrap items-center gap-2.5"
-        >
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/18 text-[12.5px] font-medium text-[#EAF5FF]">
-            <span className="w-2 h-2 rounded-full bg-[#55D8F2]" />
-            Connected Healthcare Platform
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[12.5px] font-medium text-white/85">
-            Patients · Doctors · Hospitals
-          </span>
-        </motion.div>
+            <motion.h1
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.08, ease: EASE_OUT }}
+              className="font-[var(--font-display)] font-semibold text-[clamp(38px,5.2vw,68px)] leading-[1.03] tracking-[-0.035em] text-[#0b1d3a]"
+            >
+              Healthcare, connected.{" "}
+              <span className="text-[#2855FF]">Care, reimagined.</span>
+            </motion.h1>
 
-        {/* Center asymmetric editorial split (Nor.ma composition) */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto py-8 sm:py-10">
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.72, delay: 0.08, ease: EASE_OUT }}
-            className="lg:col-span-7"
-          >
-            <h1 className="font-[var(--font-display)] font-medium text-[clamp(36px,5.1vw,68px)] leading-[1.03] tracking-[-0.035em]">
-              <span className="block text-[#B8CCF5]">Healthcare, connected.</span>
-              <span className="block text-white mt-1">Care, in one place.</span>
-            </h1>
-          </motion.div>
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.16, ease: EASE_OUT }}
+              className="text-[16.5px] sm:text-[18px] leading-[1.6] text-[#4B5B7C] max-w-[540px]"
+            >
+              Connect with trusted doctors, manage your medical records, and experience smarter healthcare through one intelligent platform.
+            </motion.p>
 
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.68, delay: 0.16, ease: EASE_OUT }}
-            className="lg:col-span-5 space-y-5"
-          >
-            <p className="text-[15.5px] sm:text-[17px] leading-[1.6] text-[#DCE7F5]">
-              Connect with verified doctors over chat, voice, and video, turn conversations into doctor-reviewed reports, scan prescriptions with OCR, and trigger Emergency SOS when seconds matter.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.24, ease: EASE_OUT }}
+              className="flex flex-wrap items-center gap-3.5 pt-2"
+            >
               <Link
                 href="/register?role=patient"
-                className="group inline-flex items-center gap-2.5 min-h-[46px] px-6 rounded-full bg-white text-[#0b1d3a] text-[14.5px] font-semibold hover:bg-[#EAF5FF] transition-all duration-200 hover:-translate-y-0.5 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.4)]"
+                className="group inline-flex items-center gap-3 min-h-[48px] pl-6 pr-5 rounded-full bg-[#2855FF] text-white text-[15px] font-medium hover:bg-[#1E44D9] transition-all duration-200 hover:-translate-y-0.5 shadow-[0_14px_28px_-12px_rgba(40,85,255,0.5)]"
               >
-                <span>Get started</span>
-                <ArrowRight className="w-4 h-4 text-[#2855FF] group-hover:translate-x-0.5 transition-transform" />
+                <span>Find a Doctor</span>
+                <span className="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </Link>
+
               <a
-                href="#feature-hub"
-                className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-white text-[14.5px] font-medium hover:bg-white/20 transition-all duration-200"
+                href="#ecosystem"
+                className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-white border border-[#DCE7F5] text-[#0b1d3a] text-[15px] font-medium hover:border-[#2855FF]/40 hover:bg-[#F4F8FF] transition-all duration-200"
               >
-                <span>Explore features</span>
+                <span>Explore MediAI</span>
               </a>
-            </div>
-          </motion.div>
-        </div>
+            </motion.div>
 
-        {/* Bottom-left docked interactive story preview card (Nor.ma signature) */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.24, ease: EASE_OUT }}
-          className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4"
-        >
-          <div className="max-w-[540px] rounded-2xl bg-[#0e1f3d]/85 backdrop-blur-xl border border-white/15 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-            <div className="relative w-24 h-16 rounded-xl overflow-hidden shrink-0 border border-white/15 hidden sm:block">
-              <Image
-                src="/landing/patient-consultation.jpg"
-                alt="Live doctor consultation preview"
-                fill
-                sizes="96px"
-                className="object-cover"
-              />
-            </div>
-            <div className="min-w-0 flex-1 pr-10 sm:pr-0">
-              <p className="text-[14px] font-semibold text-white leading-snug">
-                Care that stays continuous.
-              </p>
-              <p className="text-[12.5px] text-[#B8CCF5] mt-0.5 line-clamp-2">
-                From AI doctor matching to doctor-verified reports &amp; reminders.
-              </p>
-            </div>
-            <a
-              href="#how-it-works"
-              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 rounded-full bg-white text-[#0b1d3a] text-[13px] font-semibold shrink-0 self-start sm:self-auto hover:bg-[#EAF5FF] transition-colors"
+            {/* Quiet clinical trust bar */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.34, ease: EASE_OUT }}
+              className="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-[#4B5B7C]"
             >
-              <Play className="w-3.5 h-3.5 text-[#2855FF] fill-[#2855FF]" />
-              <span>See flow</span>
-            </a>
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#2855FF]" />
+                Doctor-verified reports
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Video className="w-4 h-4 text-[#2855FF]" />
+                Live chat, voice &amp; video
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FileText className="w-4 h-4 text-[#2855FF]" />
+                OCR records &amp; SOS
+              </span>
+            </motion.div>
           </div>
 
-          <div className="hidden lg:flex items-center gap-5 text-[12.5px] text-[#DCE7F5]/90 shrink-0">
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <ShieldCheck className="w-4 h-4 text-[#55D8F2]" />
-              Doctor-verified reports
-            </span>
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <Video className="w-4 h-4 text-[#55D8F2]" />
-              Chat, voice &amp; video
-            </span>
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <Stethoscope className="w-4 h-4 text-[#55D8F2]" />
-              Opt-in Emergency Scan
-            </span>
+          {/* Layered Architectural Ecosystem Composition */}
+          <div className="lg:col-span-6 relative">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.14, ease: EASE_OUT }}
+              style={prefersReducedMotion ? undefined : { y: mediaY }}
+              className="relative rounded-[28px] overflow-hidden border border-[#DCE7F5] bg-[#F4F8FF] shadow-[0_28px_64px_-24px_rgba(11,29,58,0.18)]"
+            >
+              <div className="relative aspect-[4/3] w-full">
+                <Image
+                  src="/landing/hero-ecosystem.jpg"
+                  alt="Doctor and patient connected through MediAI clinical consultation platform"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b1d3a]/55 via-transparent to-transparent" />
+              </div>
+
+              {/* Bottom integrated bar */}
+              <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/95 backdrop-blur-md border border-[#DCE7F5] p-3.5 sm:p-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#EEF4FF] border border-[#D4E2FF] flex items-center justify-center text-[#2855FF] shrink-0">
+                    <Stethoscope className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[13.5px] font-semibold text-[#0b1d3a] truncate">
+                      Dr. Priya Nair · Cardiology
+                    </p>
+                    <p className="text-[12px] text-[#4B5B7C] truncate">
+                      Matched from patient symptoms · Available now
+                    </p>
+                  </div>
+                </div>
+                <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E7F5EF] text-[#16865D] text-[11.5px] font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#16865D]" />
+                  Live
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Floating Layer 1: OCR & Report Verification Status */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.3, ease: EASE_OUT }}
+              style={prefersReducedMotion ? undefined : { y: cardLeftY }}
+              className="hidden sm:flex items-center gap-3 absolute -left-5 top-8 rounded-2xl bg-white border border-[#DCE7F5] px-4 py-3 shadow-[0_18px_40px_-16px_rgba(11,29,58,0.18)]"
+            >
+              <div className="w-8 h-8 rounded-lg bg-[#E7F5EF] text-[#16865D] flex items-center justify-center">
+                <CheckCircle2 className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-[12.5px] font-semibold text-[#0b1d3a]">Report signed by MD</p>
+                <p className="text-[11px] text-[#4B5B7C]">AI draft reviewed before release</p>
+              </div>
+            </motion.div>
+
+            {/* Floating Layer 2: Real-time Connection */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.38, ease: EASE_OUT }}
+              style={prefersReducedMotion ? undefined : { y: cardRightY }}
+              className="hidden sm:block absolute -right-4 top-20 rounded-2xl bg-[#0b1d3a] text-white px-4 py-3 shadow-[0_18px_40px_-14px_rgba(11,29,58,0.35)] border border-white/10"
+            >
+              <p className="text-[11px] text-[#55D8F2] font-medium">Records &amp; OCR</p>
+              <p className="text-[13px] font-semibold mt-0.5">3 prescriptions indexed</p>
+            </motion.div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
 }
+

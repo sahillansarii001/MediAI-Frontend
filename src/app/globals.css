@@ -28,16 +28,12 @@
   --hal-ink: #0b1d3a;
   --hal-ink-2: #1d2f4f;
   --hal-accent: #2855FF;
-  --hal-accent-hover: #1E44D9;
   --hal-dot: #FFFFFF;
   --hal-panel: #0e1f3d;
   --hal-panel-line: rgba(255, 255, 255, 0.12);
-  --hal-gut: clamp(16px, 4.5vw, 64px);
-  --hal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hal-gut: clamp(20px, 5.7vw, 82px);
+  --hal-ease: cubic-bezier(0.22, 0.7, 0.2, 1);
   --hal-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --medi-radius-frame: 28px;
-  --medi-radius-card: 20px;
-  --medi-radius-control: 12px;
 }
 
 body {

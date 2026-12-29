@@ -37,7 +37,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#14B8A6",
+  themeColor: "#2855FF",
 };
 
 export const metadata: Metadata = {
@@ -58,9 +58,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased selection:bg-[#ececec] selection:text-[#0a0a0a]`}
+      className={`${manrope.variable} ${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased selection:bg-[#EAF5FF] selection:text-[#2855FF]`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#0a0a0a] font-sans">
+      <body className="min-h-full flex flex-col bg-white text-[#101B36] font-sans">
         <AuthProvider>
           <Toaster
             position="top-right"
@@ -68,10 +68,10 @@ export default function RootLayout({
             toastOptions={{
               style: {
                 background: "#FFFFFF",
-                color: "#0a0a0a",
-                border: "1px solid rgba(10, 10, 10, 0.1)",
+                color: "#0b1d3a",
+                border: "1px solid #DCE7F5",
                 borderRadius: "12px",
-                boxShadow: "0 14px 32px -12px rgba(10, 10, 10, 0.14)",
+                boxShadow: "0 14px 32px -12px rgba(11, 29, 58, 0.22)",
                 fontSize: "13.5px",
                 fontWeight: 500,
                 padding: "10px 14px",
