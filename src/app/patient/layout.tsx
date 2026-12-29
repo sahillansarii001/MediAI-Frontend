@@ -77,9 +77,6 @@ export default function PatientLayout({ children }) {
       patientSocket.off("appointmentCancelled");
       patientSocket.off("doctorChatRequest");
       patientSocket.off("userProfileUpdated");
-      patientSocket.off("orderStatusUpdated");
-      patientSocket.off("orderDeletedPatient");
-      patientSocket.off("medicineStockUpdated");
       patientSocket.off("disconnect");
 
       patientSocket.on("connect", () => {
@@ -179,11 +176,6 @@ export default function PatientLayout({ children }) {
         }
       });
 
-      patientSocket.on("medicineStockUpdated", () => {
-        console.log(`[Socket] Patient received medicineStockUpdated`);
-        window.dispatchEvent(new CustomEvent("medicineStockUpdated"));
-      });
-
       patientSocket.on("doctorFollowUpMessage", (data) => {
         console.log(
           `[Socket] Patient received doctorFollowUpMessage event:`,
@@ -238,7 +230,6 @@ export default function PatientLayout({ children }) {
         socket.off("consultationResponded");
         socket.off("doctorChatRequest");
         socket.off("userProfileUpdated");
-        socket.off("medicineStockUpdated");
         socket.off("doctorFollowUp");
       }
     };

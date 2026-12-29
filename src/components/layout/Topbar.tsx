@@ -57,7 +57,6 @@ const ROLE_SEARCH_ROUTES = {
     { title: "Hospital Doctors", subtitle: "Manage clinicians", route: "/admin/doctors" },
     { title: "Appointments", subtitle: "Manage visits", route: "/admin/appointments" },
     { title: "Reports", subtitle: "Clinical reports", route: "/admin/reports" },
-    { title: "Medicine Stock", subtitle: "Inventory management", route: "/admin/medicine-stock" },
     { title: "Emergency Monitoring", subtitle: "Active SOS cases", route: "/admin/emergency-monitoring" },
     { title: "Hospital Ambulances", subtitle: "Fleet dispatch", route: "/admin/ambulances" },
     { title: "Audit Logs", subtitle: "Activity history", route: "/admin/audit-logs" },

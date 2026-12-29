@@ -109,7 +109,6 @@ export default function AdminLayout({ children }) {
         // Detach listeners without disconnecting pooled socket
         socket.off("emergency_alert");
         socket.off("appointmentCancelledAdmin");
-        socket.off("medicineStockUpdated");
         socket.off("new_appointment_payment");
         socket.off("new_transaction");
       };

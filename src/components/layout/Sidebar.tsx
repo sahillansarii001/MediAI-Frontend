@@ -77,7 +77,6 @@ export function Sidebar({ role }) {
       { name: "Hospital Doctors", href: "/admin/doctors", icon: Stethoscope },
       { name: "Appointments", href: "/admin/appointments", icon: Calendar },
       { name: "Reports", href: "/admin/reports", icon: FileText },
-      { name: "Medicine Stock", href: "/admin/medicine-stock", icon: BriefcaseMedical },
       { name: "Emergency Monitoring", href: "/admin/emergency-monitoring", icon: AlertTriangle, variant: "destructive" },
       { name: "Transactions", href: "/admin/transactions", icon: FileSpreadsheet },
       { name: "Support Tickets", href: "/admin/support-tickets", icon: LifeBuoy },
