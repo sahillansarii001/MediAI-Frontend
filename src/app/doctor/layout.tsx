@@ -159,6 +159,7 @@ export default function DoctorLayout({ children }) {
 
       const handleChatPaid = (paidChat) => {
         if (!paidChat?._id) return;
+        window.dispatchEvent(new CustomEvent('chatPaid', { detail: paidChat }));
         const features = paidChat.features || ['chat'];
         const isVideoOnly = features.includes('video') && !features.includes('chat');
         const isVoiceOnly = features.includes('voice') && !features.includes('chat');
@@ -170,7 +171,9 @@ export default function DoctorLayout({ children }) {
           router.push(`/doctor/video-call?chatId=${paidChat._id}&isVideo=false`);
         } else {
           toast.success("Patient has paid! Consultation is now active.");
-          router.push(`/doctor/chat/${paidChat._id}`);
+          if (!window.location.pathname.includes(`/doctor/chat/${paidChat._id}`)) {
+            router.push(`/doctor/chat/${paidChat._id}`);
+          }
         }
       };
 

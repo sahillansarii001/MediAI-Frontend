@@ -197,25 +197,39 @@ export default function DoctorChatSession() {
       }
     };
 
-    const handleChatPaid = (data) => {
-      if (data._id === chatId) {
-        toast.success("Patient has paid. Consultation is now active!");
-        const features = data.features || ['chat'];
-        const isVideoOnly = features.includes('video') && !features.includes('chat');
-        const isVoiceOnly = features.includes('voice') && !features.includes('chat');
-        if (isVideoOnly) {
-          router.push(`/doctor/video-call?chatId=${chatId}&isVideo=true`);
-          return;
-        }
-        if (isVoiceOnly) {
-          router.push(`/doctor/video-call?chatId=${chatId}&isVideo=false`);
-          return;
-        }
-        api.get(`/chats/${chatId}`).then(res => {
-          setChat(res.data.data);
-          fetchAllChats();
-        }).catch(() => { });
+    const applyPaidChat = (data: any) => {
+      if (!data || String(data._id) !== String(chatId)) return;
+      const features = data.features || ['chat'];
+      const isVideoOnly = features.includes('video') && !features.includes('chat');
+      const isVoiceOnly = features.includes('voice') && !features.includes('chat');
+      if (isVideoOnly) {
+        router.push(`/doctor/video-call?chatId=${chatId}&isVideo=true`);
+        return;
       }
+      if (isVoiceOnly) {
+        router.push(`/doctor/video-call?chatId=${chatId}&isVideo=false`);
+        return;
+      }
+      setChat((prev) =>
+        prev
+          ? { ...prev, paymentStatus: 'paid', isPaid: true, status: data.status || 'active' }
+          : { ...data, paymentStatus: 'paid', isPaid: true, status: data.status || 'active' }
+      );
+      api.get(`/chats/${chatId}`).then(res => {
+        if (res.data?.data) setChat(res.data.data);
+        fetchAllChats();
+      }).catch(() => { });
+    };
+
+    const handleChatPaid = (data) => {
+      if (String(data?._id) === String(chatId)) {
+        toast.success("Patient has paid. Consultation is now active!");
+        applyPaidChat(data);
+      }
+    };
+
+    const handleChatPaidEvent = (event) => {
+      applyPaidChat(event.detail);
     };
 
     socket.on('connect', handleConnect);
@@ -225,6 +239,7 @@ export default function DoctorChatSession() {
     socket.on('stopTyping', handlePatientStopTypingEvent);
     socket.on('consultationEnded', handleConsultationEnded);
     socket.on('chat_paid', handleChatPaid);
+    window.addEventListener('chatPaid', handleChatPaidEvent);
 
     if (socket.connected) {
       socket.emit('joinRoom', `chat_${chatId}`);
@@ -238,6 +253,7 @@ export default function DoctorChatSession() {
       socket.off('stopTyping', handlePatientStopTypingEvent);
       socket.off('consultationEnded', handleConsultationEnded);
       socket.off('chat_paid', handleChatPaid);
+      window.removeEventListener('chatPaid', handleChatPaidEvent);
     };
   }, [chatId, chat?.status]);
 
@@ -254,14 +270,19 @@ export default function DoctorChatSession() {
     }
   }, [])
 
-  // Polling for messages
+  // Polling for messages and payment/status changes (fallback if socket misses chat_paid)
   useEffect(() => {
     let interval;
     if (chatId && chat?.status !== 'ended') {
+      const waitingForPayment = Boolean(
+        chat && !chat.isPaid && chat.paymentStatus !== 'paid' && !['declined', 'doctor-requested'].includes(chat.status)
+      );
       interval = setInterval(async () => {
         try {
           const res = await api.get(`/chats/${chatId}`)
-          const formatted = res.data.data.messages.map(m => ({
+          const updated = res.data?.data
+          if (!updated) return
+          const formatted = (updated.messages || []).map(m => ({
             sender: m.senderModel === 'Doctor' ? 'user' : 'patient',
             content: m.content,
             imageUrl: m.imageUrl,
@@ -270,15 +291,43 @@ export default function DoctorChatSession() {
             _id: m._id
           }))
           setMessages(formatted)
-          if (res.data.data.status === 'ended') {
-            setChat(res.data.data)
+
+          const becamePaid =
+            waitingForPayment && Boolean(updated.isPaid || updated.paymentStatus === 'paid')
+
+          setChat(prev => {
+            if (
+              prev?.status === updated.status &&
+              prev?.paymentStatus === updated.paymentStatus &&
+              prev?.isPaid === updated.isPaid
+            ) {
+              return prev
+            }
+            return updated
+          })
+
+          if (becamePaid) {
+            fetchAllChats()
+            toast.success("Patient has paid. Consultation is now active!")
+            const features = updated.features || ['chat']
+            if (features.includes('video') && !features.includes('chat')) {
+              router.push(`/doctor/video-call?chatId=${chatId}&isVideo=true`)
+              return
+            }
+            if (features.includes('voice') && !features.includes('chat')) {
+              router.push(`/doctor/video-call?chatId=${chatId}&isVideo=false`)
+              return
+            }
+          }
+
+          if (updated.status === 'ended') {
             clearInterval(interval)
           }
         } catch (err) { }
-      }, 3000)
+      }, waitingForPayment ? 2000 : 3000)
     }
     return () => clearInterval(interval)
-  }, [chatId, chat?.status])
+  }, [chatId, chat?.status, chat?.paymentStatus, chat?.isPaid])
 
   // Fetch report when chat is ended
   useEffect(() => {
