@@ -83,9 +83,7 @@ export default function DoctorVerification() {
         payload.rejectionReason = rejectionReason;
       }
 
-      console.log('Verifying doctor:', doctorId, 'with payload:', payload);
-      const response = await api.put(`/admin/doctors/${doctorId}/verify`, payload);
-      console.log('Verification response:', response.data);
+      await api.put(`/admin/doctors/${doctorId}/verify`, payload);
 
       toast.success(`Doctor ${status === 'approved' ? 'approved' : 'rejected'} successfully! notification sent.`);
       fetchPendingDoctors();

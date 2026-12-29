@@ -113,13 +113,11 @@ export default function AdminLayout({ children }) {
         window.dispatchEvent(new CustomEvent("refreshAdminPharmacyOrders"));
       });
 
-      socket.on("orderDeletedAdmin", (orderId) => {
-        console.log(`[Socket] Admin received orderDeletedAdmin:`, orderId);
+      socket.on("orderDeletedAdmin", () => {
         window.dispatchEvent(new CustomEvent("refreshAdminPharmacyOrders"));
       });
 
       socket.on("new_appointment_payment", (data) => {
-        console.log(`[Socket] Admin received new_appointment_payment:`, data);
         toast.success(`📅 Appointment Paid by ${data.patientName} (₹${data.amount})`, {
           duration: 8000,
           position: "top-right",
