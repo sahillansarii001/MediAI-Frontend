@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
-import api from '@/lib/apiClient'
+import api, { refreshAccessToken } from '@/lib/apiClient'
 import { getSocket } from '@/lib/socketClient'
 import type { AuthUser, UserRole } from '@/types'
 
@@ -86,9 +86,62 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
+    const handleTokenRefreshed = (e: Event) => {
+      const nextToken = (e as CustomEvent<{ token?: string }>).detail?.token
+      if (nextToken) {
+        setToken(prev => (prev === nextToken ? prev : nextToken))
+      }
+    }
+
     window.addEventListener('storage', handleStorageChange)
-    return () => window.removeEventListener('storage', handleStorageChange)
+    window.addEventListener('authTokenRefreshed', handleTokenRefreshed)
+    return () => {
+      window.removeEventListener('storage', handleStorageChange)
+      window.removeEventListener('authTokenRefreshed', handleTokenRefreshed)
+    }
   }, [])
+
+  // Proactively refresh access token before its 15m expiry to prevent 401/socket races
+  useEffect(() => {
+    if (!authLoaded || !token || typeof window === 'undefined') return
+
+    let timeoutId: ReturnType<typeof setTimeout> | null = null
+    const getJwtExpMs = (jwtToken: string): number | null => {
+      try {
+        const payloadPart = jwtToken.split('.')[1]
+        if (!payloadPart) return null
+        const base64 = payloadPart.replace(/-/g, '+').replace(/_/g, '/')
+        const decoded = JSON.parse(atob(base64))
+        return typeof decoded?.exp === 'number' ? decoded.exp * 1000 : null
+      } catch {
+        return null
+      }
+    }
+
+    const expMs = getJwtExpMs(token)
+    if (!expMs) return
+
+    const triggerSilentRefresh = () => {
+      refreshAccessToken(token).catch(() => {
+        // Reactive 401 interceptor handles actual session revocation
+      })
+    }
+
+    const refreshDelay = Math.max(expMs - Date.now() - 90_000, 5_000)
+    timeoutId = setTimeout(triggerSilentRefresh, refreshDelay)
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible' && expMs - Date.now() < 120_000) {
+        triggerSilentRefresh()
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
+
+    return () => {
+      if (timeoutId) clearTimeout(timeoutId)
+      document.removeEventListener('visibilitychange', handleVisibility)
+    }
+  }, [authLoaded, token])
 
   useEffect(() => {
     if (authLoaded && token && role) {

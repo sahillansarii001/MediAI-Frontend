@@ -15,6 +15,74 @@ const apiClient = axios.create({
 
 let isRefreshing = false;
 let pendingQueue = [];
+let refreshPromise = null;
+
+const getStoredToken = () => {
+  if (typeof window === "undefined") return null;
+  return localStorage.getItem("token") || sessionStorage.getItem("token");
+};
+
+const persistRefreshedToken = (newToken) => {
+  if (typeof window === "undefined" || !newToken) return;
+  const hasLocal = localStorage.getItem("token") !== null;
+  const hasSession = sessionStorage.getItem("token") !== null;
+
+  if (hasLocal) localStorage.setItem("token", newToken);
+  if (hasSession || !hasLocal) sessionStorage.setItem("token", newToken);
+
+  window.dispatchEvent(
+    new CustomEvent("authTokenRefreshed", { detail: { token: newToken } }),
+  );
+};
+
+export const refreshAccessToken = async (staleToken = null) => {
+  if (typeof window === "undefined") {
+    throw new Error("Cannot refresh token on server");
+  }
+
+  const currentBeforeLock = getStoredToken();
+  if (staleToken && currentBeforeLock && currentBeforeLock !== staleToken) {
+    return currentBeforeLock;
+  }
+
+  if (refreshPromise) {
+    return refreshPromise;
+  }
+
+  const runRefresh = async () => {
+    const currentInsideLock = getStoredToken();
+    if (staleToken && currentInsideLock && currentInsideLock !== staleToken) {
+      return currentInsideLock;
+    }
+
+    const refreshResponse = await axios.post(
+      `${apiClient.defaults.baseURL}/auth/refresh`,
+      {},
+      { withCredentials: true },
+    );
+
+    if (!refreshResponse.data?.success || !refreshResponse.data?.token) {
+      throw new Error("Refresh response missing access token");
+    }
+
+    const { token: newToken } = refreshResponse.data;
+    persistRefreshedToken(newToken);
+    return newToken;
+  };
+
+  refreshPromise = (async () => {
+    try {
+      if (typeof navigator !== "undefined" && navigator.locks?.request) {
+        return await navigator.locks.request("mediai_auth_refresh", runRefresh);
+      }
+      return await runRefresh();
+    } finally {
+      refreshPromise = null;
+    }
+  })();
+
+  return refreshPromise;
+};
 
 const flushQueue = (error, token = null) => {
   pendingQueue.forEach((pending) => {
@@ -28,8 +96,7 @@ const flushQueue = (error, token = null) => {
 apiClient.interceptors.request.use(
   (config) => {
     if (typeof window !== "undefined") {
-      const token =
-        localStorage.getItem("token") || sessionStorage.getItem("token");
+      const token = getStoredToken();
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;
       }
@@ -63,10 +130,27 @@ apiClient.interceptors.response.use(
         return Promise.reject(error);
       }
 
+      const authHeader =
+        originalRequest.headers?.Authorization ||
+        originalRequest.headers?.authorization ||
+        "";
+      const sentToken =
+        typeof authHeader === "string"
+          ? authHeader.replace(/^Bearer\s+/i, "").trim()
+          : "";
+      const latestToken = getStoredToken();
+
+      if (sentToken && latestToken && latestToken !== sentToken) {
+        originalRequest._retry = true;
+        originalRequest.headers.Authorization = `Bearer ${latestToken}`;
+        return apiClient(originalRequest);
+      }
+
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           pendingQueue.push({ resolve, reject });
         }).then((token) => {
+          originalRequest._retry = true;
           originalRequest.headers.Authorization = `Bearer ${token}`;
           return apiClient(originalRequest);
         });
@@ -76,28 +160,18 @@ apiClient.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        // Refresh token is stored in an httpOnly cookie and sent automatically.
-        const refreshResponse = await axios.post(
-          `${apiClient.defaults.baseURL}/auth/refresh`,
-          {},
-          { withCredentials: true },
-        );
-
-        if (refreshResponse.data.success) {
-          const { token: newToken } = refreshResponse.data;
-          const activeStorage = localStorage.getItem("token") ? localStorage : sessionStorage;
-
-          activeStorage.setItem("token", newToken);
-          originalRequest.headers.Authorization = `Bearer ${newToken}`;
-
-          flushQueue(null, newToken);
-          return apiClient(originalRequest);
-        }
+        const newToken = await refreshAccessToken(sentToken || null);
+        originalRequest.headers.Authorization = `Bearer ${newToken}`;
+        flushQueue(null, newToken);
+        return apiClient(originalRequest);
       } catch (refreshError) {
         flushQueue(refreshError, null);
-        sessionStorage.clear();
-        localStorage.clear();
-        window.location.href = "/auth/login";
+        const refreshStatus = refreshError?.response?.status;
+        if (refreshStatus === 401 || refreshStatus === 403) {
+          sessionStorage.clear();
+          localStorage.clear();
+          window.location.href = "/auth/login";
+        }
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;

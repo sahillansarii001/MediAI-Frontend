@@ -34,6 +34,13 @@ export function getSocket() {
         console.warn("[Socket] Connection deferred:", error.message);
       }
     });
+
+    window.addEventListener("authTokenRefreshed", (e: Event) => {
+      const nextToken = (e as CustomEvent<{ token?: string }>)?.detail?.token;
+      if (socketInstance && nextToken) {
+        socketInstance.auth = { token: nextToken };
+      }
+    });
   }
 
   // Keep the handshake token in sync with the latest access token.
