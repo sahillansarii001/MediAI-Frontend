@@ -84,8 +84,8 @@ body {
 }
 
 .hal-nav.on .hal-navcta {
-  width: 146px;
-  margin-left: 16px;
+  width: 138px;
+  margin-left: 6px;
   transform: scale(1);
 }
 
@@ -103,7 +103,7 @@ body {
   display: inline-flex;
   align-items: center;
   height: 42px;
-  padding: 0 46px 0 18px;
+  padding: 0 42px 0 16px;
   border-radius: 999px;
   background: var(--color-cobalt);
   color: #fff;

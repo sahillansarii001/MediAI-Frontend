@@ -23,7 +23,7 @@ export function NorMaNavbar() {
 
   return (
     <>
-      <header className="hal-nav on fixed z-50 top-3 md:top-5 left-[var(--hal-gut)] right-[var(--hal-gut)] h-[56px] md:h-[60px] rounded-full bg-white/95 backdrop-blur-md border border-[#DCE7F5]/80 flex items-center justify-between pl-4 md:pl-6 pr-2">
+      <header className="hal-nav on fixed z-50 top-3 md:top-5 left-[var(--hal-gut)] right-[var(--hal-gut)] h-[52px] md:h-[54px] rounded-full bg-white/95 backdrop-blur-md border border-[#DCE7F5]/80 flex items-center justify-between pl-4 md:pl-6 pr-1.5">
         <Logo href="#hero" imageClassName="h-7 w-7" textClassName="text-[17px] font-semibold tracking-[-0.02em]" />
 
         <nav
@@ -41,15 +41,15 @@ export function NorMaNavbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1 shrink-0">
           <Link
             href="/login"
-            className="hidden sm:inline-flex items-center h-[40px] px-3.5 text-[14px] font-medium text-[#0b1d3a]/85 hover:text-[#2855FF] transition-colors"
+            className="hidden sm:inline-flex items-center h-[40px] px-3 text-[14px] font-medium text-[#0b1d3a]/85 hover:text-[#2855FF] transition-colors"
           >
             Login
           </Link>
           <div className="hal-navcta hidden sm:flex justify-end shrink-0">
-            <Link href="/register" className="hal-btn w-[146px] flex-none justify-start">
+            <Link href="/register" className="hal-btn w-[138px] flex-none justify-start">
               <span className="hal-lbl">Get started</span>
               <span className="hal-dot" aria-hidden="true">
                 <ArrowRight className="w-3 h-3 text-[#2855FF]" />
