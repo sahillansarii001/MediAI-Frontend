@@ -121,6 +121,7 @@ export default function AdminMedicineStockPage() {
         if (res.data.success) toast.success("Medicine added")
       }
       setModalOpen(false)
+      await fetchMedicines()
     } catch (err) {
       toast.error(err.response?.data?.message || "Operation failed")
     } finally {
@@ -138,7 +139,10 @@ export default function AdminMedicineStockPage() {
         type: adjustForm.type
       }
       const res = await api.patch(`/medicine-stock/${adjustTarget._id}/stock`, payload)
-      if (res.data.success) toast.success("Stock adjusted")
+      if (res.data.success) {
+        toast.success("Stock adjusted")
+        await fetchMedicines()
+      }
       setAdjustModalOpen(false)
     } catch (err) {
       toast.error("Failed to adjust stock")
@@ -150,7 +154,11 @@ export default function AdminMedicineStockPage() {
   const handleDelete = async (id) => {
     if (!confirm("Are you sure you want to delete this medicine?")) return
     try {
-      await api.delete(`/medicine-stock/${id}`)
+      const res = await api.delete(`/medicine-stock/${id}`)
+      if (res.data?.success) {
+        toast.success("Medicine deleted")
+        await fetchMedicines()
+      }
     } catch {
       toast.error("Failed to delete medicine")
     }

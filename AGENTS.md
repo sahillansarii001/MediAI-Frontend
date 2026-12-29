@@ -223,7 +223,9 @@ Next.js web frontend for MediAI, providing role-specific portals for patients, d
 - `src/components/ui/badge.tsx`: Styled status badge primitive.
 - `src/components/ui/button.tsx`: Styled button primitive.
 - `src/components/ui/card.tsx`: Card layout primitives.
+- `src/components/ui/ClockTimePicker.tsx`: Interactive MUI analog clock time picker used in medication reminders.
 - `src/components/ui/empty-state.tsx`: Empty-list UI helper.
+- `src/components/ui/FlyingLaunchPlane.tsx`: Flying launch-plane overlay animation triggered on SOS and support-ticket submit.
 - `src/components/ui/input.tsx`: Form input and label primitives.
 - `src/components/ui/modal.tsx`: Accessible dialog/modal wrapper.
 - `src/components/ui/skeleton.tsx`: Loading skeleton block.

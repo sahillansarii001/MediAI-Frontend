@@ -748,7 +748,7 @@ export default function DoctorChat() {
                             className={`flex flex-col ${isDoctor ? 'items-start' : 'items-end'}`}
                           >
                             <span className="text-[10px] text-slate-400 mb-0.5 font-medium">
-                              {isDoctor ? `Dr. ${selectedHistoryChat.doctor?.fullName || 'Doctor'}` : 'You'}
+                              {isDoctor ? formatDoctorName(selectedHistoryChat.doctor?.fullName) : 'You'}
                             </span>
                             <div
                               className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm relative ${isDoctor
@@ -920,7 +920,7 @@ export default function DoctorChat() {
           onDeleteMessage={!consultationEnded ? handleDeleteMessage : undefined}
           onTyping={handlePatientTyping}
           isTyping={isDoctorTyping}
-          typingText={`Dr. ${doctor.fullName} is typing...`}
+          typingText={`${formatDoctorName(doctor.fullName)} is typing...`}
           disabled={consultationEnded || chat?.status !== 'active'}
           headerRight={
             <div className="flex items-center gap-2">
@@ -1103,7 +1103,7 @@ export default function DoctorChat() {
                           className={`flex flex-col ${isDoctor ? 'items-start' : 'items-end'}`}
                         >
                           <span className="text-[10px] text-slate-400 mb-0.5 font-medium">
-                            {isDoctor ? `Dr. ${doctor.fullName}` : 'You'}
+                            {isDoctor ? formatDoctorName(doctor.fullName) : 'You'}
                           </span>
                           <div
                             className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm relative ${isDoctor

@@ -59,7 +59,7 @@ export default function AdminReports() {
       doc.setFontSize(14)
       doc.text("Doctor Information", 120, 45)
       doc.setFontSize(11)
-      doc.text(`Name: Dr. ${report.doctor?.fullName || "N/A"}`, 120, 55)
+      doc.text(`Name: ${report.doctor?.fullName ? formatDoctorName(report.doctor.fullName) : "N/A"}`, 120, 55)
       doc.text(`Specialization: ${report.doctor?.specialization || "N/A"}`, 120, 62)
 
       doc.line(20, 70, 190, 70)

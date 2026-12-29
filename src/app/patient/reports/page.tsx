@@ -95,7 +95,7 @@ export default function HealthReports() {
       doc.setTextColor(71, 85, 105);
       doc.text(`Report Title: ${report.title || 'Consultation Report'}`, 14, 42);
       doc.text(`Date: ${new Date(report.createdAt).toLocaleDateString()}`, 14, 48);
-      doc.text(`Consulting Physician: Dr. ${report.doctor?.fullName || 'N/A'}`, 14, 54);
+      doc.text(`Consulting Physician: ${report.doctor?.fullName ? formatDoctorName(report.doctor.fullName) : 'N/A'}`, 14, 54);
       doc.text(`Specialization: ${report.doctor?.specialization || 'General'}`, 14, 60);
 
       let yPos = 72;

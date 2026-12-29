@@ -188,7 +188,7 @@ export default function DoctorRecommendation() {
       // If "Now", connect directly to the Video Call page without entering the chat screen!
       if (pendingFeatures.includes('video')) {
         if (callScheduleType === 'scheduled') {
-          alert(`Your video call consultation has been scheduled with Dr. ${doctors.find(d => d._id === pendingDoctorId)?.fullName || 'Doctor'}! You will receive a reminder when the call is due.`);
+          alert(`Your video call consultation has been scheduled with ${formatDoctorName(doctors.find(d => d._id === pendingDoctorId)?.fullName)}! You will receive a reminder when the call is due.`);
           router.push(`/patient/appointments`);
         } else {
           router.push(`/patient/video-call?chatId=${pendingChatId}&isVideo=true`);

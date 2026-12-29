@@ -160,7 +160,7 @@ export default function PatientLayout({ children }) {
         );
         if (chatData.status === "doctor-requested") {
           setIncomingDoctorRequest(chatData);
-          toast.success(`Dr. ${chatData.doctor?.fullName} wants to chat!`);
+          toast.success(`${formatDoctorName(chatData.doctor?.fullName)} wants to chat!`);
         }
       });
 
@@ -262,7 +262,7 @@ export default function PatientLayout({ children }) {
 
         // Show both the custom popup and the toast notification
         setFollowUpNotification(data);
-        toast.success(`New message from Dr. ${data.doctorName}`);
+        toast.success(`New message from ${formatDoctorName(data.doctorName)}`);
       });
 
       patientSocket.on("disconnect", () => {

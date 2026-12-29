@@ -1,10 +1,11 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Settings, Bell, Shield, Globe, Mail, Smartphone, Activity, Save, ToggleLeft, ToggleRight } from "lucide-react"
 import { toast } from "react-hot-toast"
+import api from "@/lib/apiClient"
 
 const Toggle = ({ enabled, onChange }) => (
   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -61,10 +62,64 @@ export default function SuperAdminSettings() {
   const [aiRiskScoring, setAiRiskScoring] = useState(true)
   const [aiConfidenceThreshold, setAiConfidenceThreshold] = useState("75")
 
-  const handleSave = () => {
-    toast.success("Settings saved successfully!")
-    setSaved(true)
-    setTimeout(() => setSaved(false), 3000)
+  const [isSaving, setIsSaving] = useState(false)
+
+  useEffect(() => {
+    const loadSettings = async () => {
+      try {
+        const res = await api.get("/settings")
+        const data = res.data?.data
+        if (!data) return
+        if (data.platformName !== undefined) setPlatformName(data.platformName)
+        if (data.supportEmail !== undefined) setSupportEmail(data.supportEmail)
+        if (data.maintenanceMode !== undefined) setMaintenanceMode(data.maintenanceMode)
+        if (data.registrationOpen !== undefined) setRegistrationOpen(data.registrationOpen)
+        if (data.emailNotifs !== undefined) setEmailNotifs(data.emailNotifs)
+        if (data.smsNotifs !== undefined) setSmsNotifs(data.smsNotifs)
+        if (data.emergencyAlerts !== undefined) setEmergencyAlerts(data.emergencyAlerts)
+        if (data.appointmentReminders !== undefined) setAppointmentReminders(data.appointmentReminders)
+        if (data.requireEmailVerification !== undefined) setRequireEmailVerification(data.requireEmailVerification)
+        if (data.autoSuspendInactive !== undefined) setAutoSuspendInactive(data.autoSuspendInactive)
+        if (data.twoFactorAdmin !== undefined) setTwoFactorAdmin(data.twoFactorAdmin)
+        if (data.sessionTimeout !== undefined) setSessionTimeout(String(data.sessionTimeout))
+        if (data.aiDiagnostics !== undefined) setAiDiagnostics(data.aiDiagnostics)
+        if (data.aiRiskScoring !== undefined) setAiRiskScoring(data.aiRiskScoring)
+        if (data.aiConfidenceThreshold !== undefined) setAiConfidenceThreshold(String(data.aiConfidenceThreshold))
+      } catch (error) {
+        console.error("Failed to load settings:", error)
+      }
+    }
+    loadSettings()
+  }, [])
+
+  const handleSave = async () => {
+    setIsSaving(true)
+    try {
+      await api.put("/settings", {
+        platformName,
+        supportEmail,
+        maintenanceMode,
+        registrationOpen,
+        emailNotifs,
+        smsNotifs,
+        emergencyAlerts,
+        appointmentReminders,
+        requireEmailVerification,
+        autoSuspendInactive,
+        twoFactorAdmin,
+        sessionTimeout: Number(sessionTimeout) || 60,
+        aiDiagnostics,
+        aiRiskScoring,
+        aiConfidenceThreshold: Number(aiConfidenceThreshold) || 75
+      })
+      toast.success("Settings saved successfully!")
+      setSaved(true)
+      setTimeout(() => setSaved(false), 3000)
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Failed to save settings")
+    } finally {
+      setIsSaving(false)
+    }
   }
 
   return (
@@ -77,6 +132,7 @@ export default function SuperAdminSettings() {
         </div>
         <Button
           onClick={handleSave}
+          disabled={isSaving}
           className="bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium shadow-md hover:shadow-lg transition-all text-white w-auto shrink-0"
           style={{ padding: '10px 20px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
         >
@@ -289,6 +345,7 @@ export default function SuperAdminSettings() {
       <div className="flex justify-end pt-2 pb-6">
         <Button
           onClick={handleSave}
+          disabled={isSaving}
           className="bg-blue-600 hover:bg-blue-700 rounded-xl text-base font-medium shadow-md hover:shadow-lg transition-all text-white w-auto shrink-0"
           style={{ padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
         >

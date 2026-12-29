@@ -9,6 +9,7 @@ import { FileText, Eye, Download, Search, CheckCircle2, Trash2 } from "lucide-re
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import { jsPDF } from "jspdf"
+import { formatDoctorName } from "@/lib/utils"
 
 export default function DoctorReports() {
   const [reports, setReports] = useState([])
@@ -71,7 +72,7 @@ export default function DoctorReports() {
       doc.text(`Report Title: ${report.title || 'Consultation Report'}`, 14, 42);
       doc.text(`Date: ${new Date(report.createdAt).toLocaleDateString()}`, 14, 48);
       doc.text(`Patient: ${report.patient?.fullName || 'N/A'}`, 14, 54);
-      doc.text(`Consulting Physician: Dr. ${report.doctor?.fullName || 'N/A'}`, 14, 60);
+      doc.text(`Consulting Physician: ${report.doctor?.fullName ? formatDoctorName(report.doctor.fullName) : 'N/A'}`, 14, 60);
 
       let yPos = 72;
 
