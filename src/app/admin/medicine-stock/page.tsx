@@ -198,7 +198,7 @@ export default function AdminMedicineStockPage() {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">Medicine Stock Management</h1>
           <p className="text-slate-500 mt-1">Manage inventory, pricing, and stock levels.</p>
         </div>
-        <Button onClick={openAdd} className="bg-[#00DCE5] hover:bg-[#00C4CC] flex items-center gap-2">
+        <Button onClick={openAdd} className="bg-[#2855FF] hover:bg-[#1E44D9] flex items-center gap-2">
           <Plus className="w-4 h-4" /> Add Medicine
         </Button>
       </div>
@@ -208,7 +208,7 @@ export default function AdminMedicineStockPage() {
           { label: "Total Medicines", value: stats.total, color: "bg-indigo-100 text-indigo-700", icon: BriefcaseMedical },
           { label: "Low Stock", value: stats.lowStock, color: "bg-amber-100 text-amber-700", icon: AlertTriangle },
           { label: "Out of Stock", value: stats.outOfStock, color: "bg-red-100 text-red-700", icon: Activity },
-          { label: "Total Value", value: `₹${stats.totalValue.toLocaleString()}`, color: "bg-blue-100 text-[#0a0a0a]", icon: IndianRupee },
+          { label: "Total Value", value: `₹${stats.totalValue.toLocaleString()}`, color: "bg-blue-100 text-[#0B1D3A]", icon: IndianRupee },
         ].map(stat => (
           <Card key={stat.label} className="border-slate-200">
             <CardContent className="p-5 flex items-center gap-3">
@@ -283,7 +283,7 @@ export default function AdminMedicineStockPage() {
                       </TableCell>
                       <TableCell>
                         <div className="font-medium text-slate-900">
-                          ₹{med.price} {med.discount > 0 && <span className="text-xs text-[#0a0a0a] font-bold bg-blue-100 px-1 rounded ml-1">-{med.discount}%</span>}
+                          ₹{med.price} {med.discount > 0 && <span className="text-xs text-[#0B1D3A] font-bold bg-blue-100 px-1 rounded ml-1">-{med.discount}%</span>}
                         </div>
                         <div className="text-xs text-slate-500">per {med.unit}</div>
                       </TableCell>
@@ -301,7 +301,7 @@ export default function AdminMedicineStockPage() {
                             Low Stock
                           </span>
                         ) : (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-blue-100 text-[#0a0a0a]">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-blue-100 text-[#0B1D3A]">
                             In Stock
                           </span>
                         )}
@@ -311,7 +311,7 @@ export default function AdminMedicineStockPage() {
                           <Button variant="ghost" size="sm" className="h-8 text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50" onClick={() => openAdjust(med)}>
                             Adjust
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-500 hover:text-[#0a0a0a] hover:bg-[#f5f5f5]" onClick={() => openEdit(med)}>
+                          <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-500 hover:text-[#0B1D3A] hover:bg-[#f5f5f5]" onClick={() => openEdit(med)}>
                             <Pencil className="w-4 h-4" />
                           </Button>
                           <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400 hover:text-red-600 hover:bg-red-50" onClick={() => handleDelete(med._id)}>
@@ -392,7 +392,7 @@ export default function AdminMedicineStockPage() {
           </div>
           <div className="flex justify-end gap-2 pt-4">
             <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>Cancel</Button>
-            <Button type="submit" className="bg-[#00DCE5] hover:bg-[#00C4CC]" disabled={submitting}>{submitting ? "Saving..." : editTarget ? "Update" : "Save Medicine"}</Button>
+            <Button type="submit" className="bg-[#2855FF] hover:bg-[#1E44D9]" disabled={submitting}>{submitting ? "Saving..." : editTarget ? "Update" : "Save Medicine"}</Button>
           </div>
         </form>
       </Modal>

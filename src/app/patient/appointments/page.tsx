@@ -311,11 +311,11 @@ export default function AppointmentsPage() {
     switch (status) {
       case "scheduled":
       case "confirmed":
-        return { label: "Confirmed", dot: "#00DCE5", text: "#00C4CC", bg: "#f5f5f5", border: "#D4D4D4" };
+        return { label: "Confirmed", dot: "#2855FF", text: "#1E44D9", bg: "#f5f5f5", border: "#D4D4D4" };
       case "pending":
         return { label: "Awaiting approval", dot: "#F59E0B", text: "#B45309", bg: "#FFFBEB", border: "#FDE68A" };
       case "pending_reschedule_by_doctor":
-        return { label: "Doctor rescheduled", dot: "#00DCE5", text: "#00C4CC", bg: "#f5f5f5", border: "#D4D4D4" };
+        return { label: "Doctor rescheduled", dot: "#2855FF", text: "#1E44D9", bg: "#f5f5f5", border: "#D4D4D4" };
       case "pending_reschedule_by_patient":
         return { label: "Reschedule sent", dot: "#64748B", text: "#475569", bg: "#F8FAFC", border: "#E2E8F0" };
       case "approved_pending_payment":
@@ -368,7 +368,7 @@ export default function AppointmentsPage() {
             <div className="p-6">
               {/* Icon */}
               <div className="mx-auto mb-4 h-14 w-14 flex items-center justify-center rounded-full bg-[#f5f5f5] ring-4 ring-blue-100">
-                <BellRing className="h-7 w-7 text-[#0a0a0a] animate-bounce" />
+                <BellRing className="h-7 w-7 text-[#0B1D3A] animate-bounce" />
               </div>
 
               <h2 className="text-xl font-bold text-slate-900 text-center">It's appointment time!</h2>
@@ -382,7 +382,7 @@ export default function AppointmentsPage() {
                   href={`/patient/chat?doctorId=${chatNowAlert.doctorId}`}
                   onClick={() => setChatNowAlert(null)}
                 >
-                  <Button className="w-full bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] gap-2 h-11 text-base shadow-sm">
+                  <Button className="w-full bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] gap-2 h-11 text-base shadow-sm">
                     <MessageCircle className="h-5 w-5" /> Chat Now!
                   </Button>
                 </Link>
@@ -423,7 +423,7 @@ export default function AppointmentsPage() {
               fontSize: { xs: 22, sm: 26 },
               fontWeight: 600,
               letterSpacing: "-0.02em",
-              color: "#0a0a0a",
+              color: "#0B1D3A",
               lineHeight: 1.2,
             }}
           >
@@ -444,13 +444,13 @@ export default function AppointmentsPage() {
             height: 40,
             px: 2.25,
             borderRadius: "10px",
-            bgcolor: "#00DCE5",
+            bgcolor: "#2855FF",
             color: "#FFFFFF",
             fontSize: 13.5,
             fontWeight: 500,
             textTransform: "none",
             alignSelf: { xs: "flex-start", sm: "auto" },
-            "&:hover": { bgcolor: "#00C4CC" },
+            "&:hover": { bgcolor: "#1E44D9" },
           }}
         >
           Book Appointment
@@ -518,12 +518,12 @@ export default function AppointmentsPage() {
                     fontSize: 13.5,
                     fontWeight: isSelected ? 600 : 500,
                     textTransform: "none",
-                    color: isSelected ? "#0a0a0a" : "#6b6b6b",
+                    color: isSelected ? "#0B1D3A" : "#6b6b6b",
                     bgcolor: isSelected ? "#FFFFFF" : "transparent",
                     boxShadow: isSelected ? "0 1px 3px rgba(11,29,58,0.08)" : "none",
                     "&:hover": {
                       bgcolor: isSelected ? "#FFFFFF" : "rgba(255,255,255,0.5)",
-                      color: "#0a0a0a",
+                      color: "#0B1D3A",
                     },
                   }}
                 >
@@ -534,7 +534,7 @@ export default function AppointmentsPage() {
                       ml: 0.75,
                       fontSize: 12,
                       fontWeight: 500,
-                      color: isSelected ? "#00DCE5" : "#898D94",
+                      color: isSelected ? "#2855FF" : "#898D94",
                       fontVariantNumeric: "tabular-nums",
                     }}
                   >
@@ -555,10 +555,10 @@ export default function AppointmentsPage() {
                 borderRadius: "10px",
                 bgcolor: "#FFFFFF",
                 fontSize: 13.5,
-                color: "#0a0a0a",
+                color: "#0B1D3A",
                 "& .MuiOutlinedInput-notchedOutline": { borderColor: "#E2E8F0" },
                 "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
-                "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#00DCE5", borderWidth: "1.5px" },
+                "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
               }}
             >
               <MenuItem value="all" sx={{ fontSize: 13.5 }}>All types</MenuItem>
@@ -587,10 +587,10 @@ export default function AppointmentsPage() {
                   borderRadius: "10px",
                   bgcolor: "#FFFFFF",
                   fontSize: 13.5,
-                  color: "#0a0a0a",
+                  color: "#0B1D3A",
                   "& fieldset": { borderColor: "#E2E8F0" },
                   "&:hover fieldset": { borderColor: "#CBD5E1" },
-                  "&.Mui-focused fieldset": { borderColor: "#00DCE5", borderWidth: "1.5px" },
+                  "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
                   "&.Mui-focused": { bgcolor: "#FFFFFF" },
                 },
               }}
@@ -603,7 +603,7 @@ export default function AppointmentsPage() {
       <Stack spacing={2}>
         {isLoading ? (
           <Box sx={{ py: 8, textAlign: "center" }}>
-            <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#00DCE5] border-t-transparent mb-3" />
+            <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent mb-3" />
             <Typography sx={{ fontSize: 14, color: "#6b6b6b" }}>Loading appointments...</Typography>
           </Box>
         ) : filteredAppointments.length > 0 ? (
@@ -647,8 +647,8 @@ export default function AppointmentsPage() {
                           borderRadius: "12px",
                           bgcolor: "#FFFFFF",
                           border: "1px solid #E5E5E5",
-                          borderTop: { xs: "1px solid #E5E5E5", sm: "3px solid #14B8A6" },
-                          borderLeft: { xs: "3px solid #14B8A6", sm: "1px solid #E5E5E5" },
+                          borderTop: { xs: "1px solid #E5E5E5", sm: "3px solid #2855FF" },
+                          borderLeft: { xs: "3px solid #2855FF", sm: "1px solid #E5E5E5" },
                           overflow: "hidden",
                           display: "flex",
                           flexDirection: { xs: "row", sm: "column" },
@@ -674,7 +674,7 @@ export default function AppointmentsPage() {
                             sx={{
                               fontSize: 11,
                               fontWeight: 600,
-                              color: "#00C4CC",
+                              color: "#1E44D9",
                               letterSpacing: "0.08em",
                               textTransform: "uppercase",
                               lineHeight: 1.1,
@@ -701,7 +701,7 @@ export default function AppointmentsPage() {
                             sx={{
                               fontSize: { xs: 22, sm: 26 },
                               fontWeight: 600,
-                              color: "#0a0a0a",
+                              color: "#0B1D3A",
                               lineHeight: 1.05,
                               fontVariantNumeric: "tabular-nums",
                             }}
@@ -749,7 +749,7 @@ export default function AppointmentsPage() {
 
                       <Box sx={{ minWidth: 0, flex: 1 }}>
                         <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.75 }}>
-                          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0a0a0a", letterSpacing: "-0.015em" }}>
+                          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0B1D3A", letterSpacing: "-0.015em" }}>
                             {formatDoctorName(apt.doctor?.fullName || "Unknown")}
                           </Typography>
 
@@ -785,9 +785,9 @@ export default function AppointmentsPage() {
                         <Stack direction="row" spacing={2.5} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.75, mt: 1.5 }}>
                           <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
                             {apt.consultationType === "online" ? (
-                              <Video size={14} strokeWidth={1.75} color="#00DCE5" />
+                              <Video size={14} strokeWidth={1.75} color="#2855FF" />
                             ) : apt.consultationType === "chat" ? (
-                              <MessageCircle size={14} strokeWidth={1.75} color="#00DCE5" />
+                              <MessageCircle size={14} strokeWidth={1.75} color="#2855FF" />
                             ) : (
                               <MapPin size={14} strokeWidth={1.75} color="#6b6b6b" />
                             )}
@@ -842,11 +842,11 @@ export default function AppointmentsPage() {
                               flex: { xs: 1, md: "none" },
                               height: 36,
                               borderRadius: "9px",
-                              bgcolor: "#00DCE5",
+                              bgcolor: "#2855FF",
                               fontSize: 12.5,
                               fontWeight: 500,
                               textTransform: "none",
-                              "&:hover": { bgcolor: "#00C4CC" },
+                              "&:hover": { bgcolor: "#1E44D9" },
                             }}
                           >
                             Accept Suggested Time
@@ -860,11 +860,11 @@ export default function AppointmentsPage() {
                               height: 36,
                               borderRadius: "9px",
                               borderColor: "#E5E5E5",
-                              color: "#0a0a0a",
+                              color: "#0B1D3A",
                               fontSize: 12.5,
                               fontWeight: 500,
                               textTransform: "none",
-                              "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
+                              "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#FFFFFF" },
                             }}
                           >
                             Suggest New Time
@@ -882,11 +882,11 @@ export default function AppointmentsPage() {
                             flex: { xs: 1, md: "none" },
                             height: 38,
                             borderRadius: "9px",
-                            bgcolor: "#00DCE5",
+                            bgcolor: "#2855FF",
                             fontSize: 13,
                             fontWeight: 600,
                             textTransform: "none",
-                            "&:hover": { bgcolor: "#00C4CC" },
+                            "&:hover": { bgcolor: "#1E44D9" },
                           }}
                         >
                           Pay Now to Book
@@ -907,11 +907,11 @@ export default function AppointmentsPage() {
                                   flex: { xs: 1, md: "none" },
                                   height: 36,
                                   borderRadius: "9px",
-                                  bgcolor: "#00DCE5",
+                                  bgcolor: "#2855FF",
                                   fontSize: 13,
                                   fontWeight: 500,
                                   textTransform: "none",
-                                  "&:hover": { bgcolor: "#00C4CC" },
+                                  "&:hover": { bgcolor: "#1E44D9" },
                                 }}
                               >
                                 Video Call
@@ -926,11 +926,11 @@ export default function AppointmentsPage() {
                                   height: 36,
                                   borderRadius: "9px",
                                   borderColor: "#E5E5E5",
-                                  color: "#0a0a0a",
+                                  color: "#0B1D3A",
                                   fontSize: 13,
                                   fontWeight: 500,
                                   textTransform: "none",
-                                  "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
+                                  "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#FFFFFF" },
                                 }}
                               >
                                 Chat
@@ -947,11 +947,11 @@ export default function AppointmentsPage() {
                                 flex: { xs: 1, md: "none" },
                                 height: 36,
                                 borderRadius: "9px",
-                                bgcolor: "#00DCE5",
+                                bgcolor: "#2855FF",
                                 fontSize: 13,
                                 fontWeight: 500,
                                 textTransform: "none",
-                                "&:hover": { bgcolor: "#00C4CC" },
+                                "&:hover": { bgcolor: "#1E44D9" },
                               }}
                             >
                               Chat
@@ -992,11 +992,11 @@ export default function AppointmentsPage() {
                             flex: { xs: 1, md: "none" },
                             height: 36,
                             borderRadius: "9px",
-                            bgcolor: "#00DCE5",
+                            bgcolor: "#2855FF",
                             fontSize: 13,
                             fontWeight: 500,
                             textTransform: "none",
-                            "&:hover": { bgcolor: "#00C4CC" },
+                            "&:hover": { bgcolor: "#1E44D9" },
                           }}
                         >
                           Book Follow-up
@@ -1035,7 +1035,7 @@ export default function AppointmentsPage() {
             >
               <CalendarIcon size={22} strokeWidth={1.75} color="#898D94" />
             </Box>
-            <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0a0a0a" }}>
+            <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0B1D3A" }}>
               No appointments found
             </Typography>
             <Typography sx={{ fontSize: 13.5, color: "#6b6b6b", mt: 0.5, mb: 2.5 }}>
@@ -1049,11 +1049,11 @@ export default function AppointmentsPage() {
                 onClick={() => setIsBookingModalOpen(true)}
                 sx={{
                   borderRadius: "10px",
-                  bgcolor: "#00DCE5",
+                  bgcolor: "#2855FF",
                   textTransform: "none",
                   fontSize: 13.5,
                   fontWeight: 500,
-                  "&:hover": { bgcolor: "#00C4CC" },
+                  "&:hover": { bgcolor: "#1E44D9" },
                 }}
               >
                 Book your first appointment
@@ -1084,7 +1084,7 @@ export default function AppointmentsPage() {
             </select>
             {selectedDoc && (
               <div className="p-3 bg-[#f5f5f5] border border-blue-100 rounded-xl flex items-start gap-2.5 mt-1.5 animate-in slide-in-from-top-1 fade-in duration-200">
-                <CalendarIcon className="h-4 w-4 text-[#0a0a0a] shrink-0 mt-0.5" />
+                <CalendarIcon className="h-4 w-4 text-[#0B1D3A] shrink-0 mt-0.5" />
                 <div className="text-xs">
                   <span className="font-bold text-blue-800">Doctor Availability: </span>
                   <span className="text-slate-600 font-medium capitalize">
@@ -1141,7 +1141,7 @@ export default function AppointmentsPage() {
           </div>
           <div className="pt-4 flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={() => setIsBookingModalOpen(false)}>Cancel</Button>
-            <Button type="submit" className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-medium">Book Appointment</Button>
+            <Button type="submit" className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-medium">Book Appointment</Button>
           </div>
         </form>
       </Modal>
@@ -1170,14 +1170,14 @@ export default function AppointmentsPage() {
             />
           </div>
           <div className="bg-[#f5f5f5] p-3 rounded-lg border border-blue-100 flex items-start gap-2 animate-pulse">
-            <CalendarIcon className="h-4 w-4 text-[#0a0a0a] mt-0.5 shrink-0" />
+            <CalendarIcon className="h-4 w-4 text-[#0B1D3A] mt-0.5 shrink-0" />
             <p className="text-xs text-blue-800">
               Note: The doctor will see this timing proposal and can approve it to prompt your checkout payment.
             </p>
           </div>
           <div className="flex justify-end gap-2 pt-4 border-t">
             <Button type="button" variant="outline" onClick={() => setIsRescheduleModalOpen(false)}>Cancel</Button>
-            <Button type="submit" className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a]">Suggest to Doctor</Button>
+            <Button type="submit" className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A]">Suggest to Doctor</Button>
           </div>
         </form>
       </Modal>

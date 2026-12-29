@@ -222,8 +222,8 @@ export default function SuperAdminDoctors() {
           <p className="text-2xl font-extrabold text-slate-900 mt-1">{doctors.length}</p>
         </Card>
         <Card className="p-4 border-slate-200">
-          <p className="text-xs font-semibold text-[#0a0a0a] uppercase tracking-wider">Verified Active</p>
-          <p className="text-2xl font-extrabold text-[#0a0a0a] mt-1">
+          <p className="text-xs font-semibold text-[#0B1D3A] uppercase tracking-wider">Verified Active</p>
+          <p className="text-2xl font-extrabold text-[#0B1D3A] mt-1">
             {doctors.filter(d => d.verificationStatus === 'approved' && d.accountStatus === 'active').length}
           </p>
         </Card>
@@ -351,7 +351,7 @@ export default function SuperAdminDoctors() {
                             size="icon"
                             onClick={() => handleQuickVerify(doctor._id, 'approved')}
                             title="Approve Doctor"
-                            className="text-[#0a0a0a] hover:text-[#0a0a0a] hover:bg-[#f5f5f5]"
+                            className="text-[#0B1D3A] hover:text-[#0B1D3A] hover:bg-[#f5f5f5]"
                           >
                             <CheckCircle className="w-4 h-4" />
                           </Button>

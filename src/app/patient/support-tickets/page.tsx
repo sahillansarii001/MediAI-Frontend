@@ -22,10 +22,10 @@ const inputSx = {
     borderRadius: "10px",
     bgcolor: "#FFFFFF",
     fontSize: 14,
-    color: "#0a0a0a",
+    color: "#0B1D3A",
     "& fieldset": { borderColor: "#E5E5E5" },
     "&:hover fieldset": { borderColor: "#B6CCF8" },
-    "&.Mui-focused fieldset": { borderColor: "#00DCE5", borderWidth: "1.5px" },
+    "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
     "&.Mui-focused": { bgcolor: "#FFFFFF" },
   },
 } as const
@@ -117,7 +117,7 @@ export default function PatientSupportTickets() {
       case "in-progress":
         return { label: "In progress", icon: <Clock size={13.5} strokeWidth={2} />, text: "#B45309", bg: "#FFFBEB", border: "#FDE68A" }
       case "pending":
-        return { label: "Open", icon: <MessageCircle size={13.5} strokeWidth={2} />, text: "#00C4CC", bg: "#f5f5f5", border: "#D4D4D4" }
+        return { label: "Open", icon: <MessageCircle size={13.5} strokeWidth={2} />, text: "#1E44D9", bg: "#f5f5f5", border: "#D4D4D4" }
       default:
         return { label: status, icon: <AlertCircle size={13.5} strokeWidth={2} />, text: "#475569", bg: "#F8FAFC", border: "#E2E8F0" }
     }
@@ -130,7 +130,7 @@ export default function PatientSupportTickets() {
       case "medium":
         return { label: "Medium priority", dot: "#F59E0B", text: "#B45309", bg: "#FFFBEB", border: "#FDE68A" }
       default:
-        return { label: "Low priority", dot: "#00DCE5", text: "#00C4CC", bg: "#f5f5f5", border: "#D4D4D4" }
+        return { label: "Low priority", dot: "#2855FF", text: "#1E44D9", bg: "#f5f5f5", border: "#D4D4D4" }
     }
   }
 
@@ -150,7 +150,7 @@ export default function PatientSupportTickets() {
               fontSize: { xs: 22, sm: 26 },
               fontWeight: 600,
               letterSpacing: "-0.02em",
-              color: "#0a0a0a",
+              color: "#0B1D3A",
               lineHeight: 1.2,
             }}
           >
@@ -191,12 +191,12 @@ export default function PatientSupportTickets() {
                     height: 40,
                     px: 2.25,
                     borderRadius: "10px",
-                    bgcolor: "#00DCE5",
+                    bgcolor: "#2855FF",
                     color: "#FFFFFF",
                     fontSize: 13.5,
                     fontWeight: 500,
                     textTransform: "none",
-                    "&:hover": { bgcolor: "#00C4CC" },
+                    "&:hover": { bgcolor: "#1E44D9" },
                   }
             }
           >
@@ -224,7 +224,7 @@ export default function PatientSupportTickets() {
               }}
             >
               <Box sx={{ px: 3, py: 2.25, bgcolor: "#FFFFFF", borderBottom: "1px solid #EEF3FA" }}>
-                <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0a0a0a" }}>
+                <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0B1D3A" }}>
                   Submit new ticket
                 </Typography>
                 <Typography sx={{ fontSize: 13, color: "#6b6b6b", mt: 0.25 }}>
@@ -276,7 +276,7 @@ export default function PatientSupportTickets() {
                           fontSize: 14,
                           "& .MuiOutlinedInput-notchedOutline": { borderColor: "#E5E5E5" },
                           "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#B6CCF8" },
-                          "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#00DCE5", borderWidth: "1.5px" },
+                          "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
                         }}
                       >
                         <MenuItem value="Technical" sx={{ fontSize: 14 }}>Technical Issue</MenuItem>
@@ -304,7 +304,7 @@ export default function PatientSupportTickets() {
                       }}
                     >
                       {[
-                        { value: "low", label: "Low", dot: "#00DCE5" },
+                        { value: "low", label: "Low", dot: "#2855FF" },
                         { value: "medium", label: "Medium", dot: "#F59E0B" },
                         { value: "high", label: "High", dot: "#EF4444" },
                       ].map((opt) => {
@@ -321,13 +321,13 @@ export default function PatientSupportTickets() {
                               fontSize: 13,
                               fontWeight: active ? 600 : 500,
                               textTransform: "none",
-                              color: active ? "#0a0a0a" : "#6b6b6b",
+                              color: active ? "#0B1D3A" : "#6b6b6b",
                               bgcolor: active ? "#FFFFFF" : "transparent",
                               boxShadow: active ? "0 1px 3px rgba(11,29,58,0.08)" : "none",
                               gap: 0.75,
                               "&:hover": {
                                 bgcolor: active ? "#FFFFFF" : "rgba(255,255,255,0.55)",
-                                color: "#0a0a0a",
+                                color: "#0B1D3A",
                               },
                             }}
                           >
@@ -397,7 +397,7 @@ export default function PatientSupportTickets() {
       {/* Tickets List */}
       {isLoading ? (
         <Box sx={{ py: 8, textAlign: "center" }}>
-          <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#00DCE5] border-t-transparent mb-3" />
+          <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent mb-3" />
           <Typography sx={{ fontSize: 14, color: "#6b6b6b" }}>Loading tickets...</Typography>
         </Box>
       ) : tickets.length === 0 ? (
@@ -427,7 +427,7 @@ export default function PatientSupportTickets() {
           >
             <MessageCircle size={22} strokeWidth={1.75} color="#898D94" />
           </Box>
-          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0a0a0a" }}>
+          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0B1D3A" }}>
             No support tickets yet
           </Typography>
           <Typography sx={{ fontSize: 13.5, color: "#6b6b6b", mt: 0.5, mb: showForm ? 0 : 2.5 }}>
@@ -442,11 +442,11 @@ export default function PatientSupportTickets() {
               startIcon={<Plus size={15} strokeWidth={2} />}
               sx={{
                 borderRadius: "10px",
-                bgcolor: "#00DCE5",
+                bgcolor: "#2855FF",
                 textTransform: "none",
                 fontSize: 13.5,
                 fontWeight: 500,
-                "&:hover": { bgcolor: "#00C4CC" },
+                "&:hover": { bgcolor: "#1E44D9" },
               }}
             >
               Submit a ticket
@@ -494,7 +494,7 @@ export default function PatientSupportTickets() {
                     >
                       <Box>
                         <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.5 }}>
-                          <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0a0a0a" }}>
+                          <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0B1D3A" }}>
                             {ticket.title}
                           </Typography>
                           <Box
@@ -577,13 +577,13 @@ export default function PatientSupportTickets() {
                           borderRadius: "10px",
                           bgcolor: "#f5f5f5",
                           border: "1px solid #D4D4D4",
-                          borderLeft: "3px solid #14B8A6",
+                          borderLeft: "3px solid #2855FF",
                         }}
                       >
-                        <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#00C4CC", mb: 0.5 }}>
+                        <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#1E44D9", mb: 0.5 }}>
                           Admin response
                         </Typography>
-                        <Typography sx={{ fontSize: 13.5, color: "#0a0a0a", lineHeight: 1.55 }}>
+                        <Typography sx={{ fontSize: 13.5, color: "#0B1D3A", lineHeight: 1.55 }}>
                           {ticket.adminReply}
                         </Typography>
                       </Paper>

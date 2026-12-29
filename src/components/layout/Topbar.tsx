@@ -437,7 +437,7 @@ return (
             }
           }}
           placeholder="Search records, appointments, or doctors..."
-          className="pl-10 h-10 rounded-full bg-white border-[#E5E5E5] text-sm text-[#0a0a0a] placeholder:text-[#898D94] focus-visible:ring-[#14B8A6]/25 focus-visible:border-[#00DCE5]"
+          className="pl-10 h-10 rounded-full bg-white border-[#E5E5E5] text-sm text-[#0B1D3A] placeholder:text-[#898D94] focus-visible:ring-[#2855FF]/25 focus-visible:border-[#2855FF]"
         />
 
         <Fade in={searchFocused} timeout={160} unmountOnExit>
@@ -515,13 +515,13 @@ return (
                           flexShrink: 0,
                           cursor: "pointer",
                           border: "1px solid",
-                          borderColor: active ? "#0a0a0a" : "#E6EEF8",
-                          bgcolor: active ? "#0a0a0a" : "#FFFFFF",
+                          borderColor: active ? "#0B1D3A" : "#E6EEF8",
+                          bgcolor: active ? "#0B1D3A" : "#FFFFFF",
                           color: active ? "#FFFFFF" : "#6b6b6b",
                           transition: "background-color 140ms ease, border-color 140ms ease, color 140ms ease",
                           "&:hover": {
-                            borderColor: active ? "#0a0a0a" : "#00DCE5",
-                            color: active ? "#FFFFFF" : "#00DCE5",
+                            borderColor: active ? "#0B1D3A" : "#2855FF",
+                            color: active ? "#FFFFFF" : "#2855FF",
                           },
                         }}
                       >
@@ -535,7 +535,7 @@ return (
 
             {suggestions.length === 0 ? (
               <Box sx={{ py: 4, px: 3, textAlign: "center" }}>
-                <Typography sx={{ fontSize: "13px", fontWeight: 500, color: "#0a0a0a", mb: 0.5 }}>
+                <Typography sx={{ fontSize: "13px", fontWeight: 500, color: "#0B1D3A", mb: 0.5 }}>
                   No matching results
                 </Typography>
                 <Typography sx={{ fontSize: "12px", color: "#6b6b6b" }}>
@@ -609,8 +609,8 @@ return (
                               height: 34,
                               fontSize: "12px",
                               fontWeight: 600,
-                              bgcolor: isHighlighted ? "#00DCE5" : "#ececec",
-                              color: isHighlighted ? "#FFFFFF" : "#00DCE5",
+                              bgcolor: isHighlighted ? "#2855FF" : "#ececec",
+                              color: isHighlighted ? "#FFFFFF" : "#2855FF",
                               transition: "background-color 140ms ease, color 140ms ease",
                             }}
                           >
@@ -626,7 +626,7 @@ return (
                               alignItems: "center",
                               justifyContent: "center",
                               bgcolor: isHighlighted ? "#ececec" : "#F4F7FC",
-                              color: isHighlighted ? "#00DCE5" : "#6b6b6b",
+                              color: isHighlighted ? "#2855FF" : "#6b6b6b",
                               transition: "background-color 140ms ease, color 140ms ease",
                             }}
                           >
@@ -644,7 +644,7 @@ return (
                             sx: {
                               fontSize: "13px",
                               fontWeight: 500,
-                              color: "#0a0a0a",
+                              color: "#0B1D3A",
                             },
                           },
                           secondary: {
@@ -663,7 +663,7 @@ return (
                           sx={{
                             fontSize: "11px",
                             fontWeight: 500,
-                            color: isHighlighted ? "#00DCE5" : "#898D94",
+                            color: isHighlighted ? "#2855FF" : "#898D94",
                           }}
                         >
                           {item.category}
@@ -672,7 +672,7 @@ return (
                           size={14}
                           strokeWidth={1.75}
                           style={{
-                            color: isHighlighted ? "#00DCE5" : "#9AA7BD",
+                            color: isHighlighted ? "#2855FF" : "#9AA7BD",
                             transform: isHighlighted ? "translate(1px, -1px)" : "none",
                             transition: "transform 140ms ease, color 140ms ease",
                           }}
@@ -763,8 +763,8 @@ return (
           onClick={() => setShowNotifications(!showNotifications)}
           className={`relative inline-flex items-center gap-2 h-9 px-3.5 rounded-full border text-xs font-medium transition-all cursor-pointer ${
             showNotifications
-              ? "bg-[#f5f5f5] border-[#00DCE5] text-[#00B8C4]"
-              : "bg-white border-[#E5E5E5] text-[#0a0a0a] hover:border-[#00DCE5]"
+              ? "bg-[#f5f5f5] border-[#2855FF] text-[#1E44D9]"
+              : "bg-white border-[#E5E5E5] text-[#0B1D3A] hover:border-[#2855FF]"
           }`}
         >
           <Bell className="h-3.5 w-3.5" />
@@ -772,7 +772,7 @@ return (
             {unreadCount} {unreadCount === 1 ? "Alert" : "Alerts"}
           </span>
           {unreadCount > 0 && (
-            <span className="h-2 w-2 rounded-full bg-[#00DCE5]" />
+            <span className="h-2 w-2 rounded-full bg-[#2855FF]" />
           )}
         </button>
 
@@ -781,10 +781,10 @@ return (
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <h3 className="font-bold text-slate-900 flex items-center gap-2 text-sm">
                 Notifications
-                {unreadCount > 0 && <span className="bg-blue-100 text-[#0a0a0a] text-[10px] px-2 py-0.5 rounded-full">{unreadCount} new</span>}
+                {unreadCount > 0 && <span className="bg-blue-100 text-[#0B1D3A] text-[10px] px-2 py-0.5 rounded-full">{unreadCount} new</span>}
               </h3>
               {unreadCount > 0 && (
-                <button onClick={markAllRead} className="text-[11px] font-medium text-[#0a0a0a] hover:text-[#0a0a0a] flex items-center gap-1">
+                <button onClick={markAllRead} className="text-[11px] font-medium text-[#0B1D3A] hover:text-[#0B1D3A] flex items-center gap-1">
                   <CheckCheck className="h-3 w-3" /> Mark all read
                 </button>
               )}
@@ -804,7 +804,7 @@ return (
                       onClick={() => markAsRead(notif._id, notif.route)}
                       className={`p-4 hover:bg-slate-50 cursor-pointer transition-colors flex gap-3 ${!notif.isRead ? 'bg-[#f5f5f5]/30' : ''}`}
                     >
-                      <div className={`h-8 w-8 rounded-full shrink-0 flex items-center justify-center ${!notif.isRead ? 'bg-blue-100 text-[#0a0a0a]' : 'bg-slate-100 text-slate-400'}`}>
+                      <div className={`h-8 w-8 rounded-full shrink-0 flex items-center justify-center ${!notif.isRead ? 'bg-blue-100 text-[#0B1D3A]' : 'bg-slate-100 text-slate-400'}`}>
                         <Bell className="h-4 w-4" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -854,7 +854,7 @@ return (
             <div
               className="text-xs font-bold rounded-full px-3 py-1.5 border select-none transition-all duration-300 inline-flex items-center gap-1.5"
               style={{
-                color: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#14B8A6' : user?.onlineStatus === 'busy' ? '#b91c1c' : '#c2410c',
+                color: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#2855FF' : user?.onlineStatus === 'busy' ? '#b91c1c' : '#c2410c',
                 borderColor: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#BFDBFE' : user?.onlineStatus === 'busy' ? '#fecaca' : '#fed7aa',
                 backgroundColor: (user?.onlineStatus === 'available' || !user?.onlineStatus) ? '#EFF6FF' : user?.onlineStatus === 'busy' ? '#fef2f2' : '#fff7ed'
               }}
@@ -878,7 +878,7 @@ return (
                         : '🟠 On Break'
                     : (
                       <>
-                        <span className="h-2 w-2 rounded-full bg-[#00DCE5] shrink-0" />
+                        <span className="h-2 w-2 rounded-full bg-[#2855FF] shrink-0" />
                         <span>Active</span>
                       </>
                     );
@@ -898,7 +898,7 @@ return (
               className="h-full w-full object-cover"
             />
           ) : (
-            <User className="h-5 w-5 text-[#0a0a0a]" />
+            <User className="h-5 w-5 text-[#0B1D3A]" />
           )}
         </div>
         <button

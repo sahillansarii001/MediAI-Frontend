@@ -151,7 +151,7 @@ export default function DoctorPatients() {
                 </div>
                 <div className="flex flex-col sm:flex-row items-center gap-3 self-start sm:self-auto">
                   {detail.patient?.age && (
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 backdrop-blur-md rounded-xl text-xs font-semibold border border-[#0a0a0a]/12">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 backdrop-blur-md rounded-xl text-xs font-semibold border border-[#0B1D3A]/12">
                       <Activity className="h-4 w-4 text-blue-400 animate-pulse" />
                       <span>{detail.patient?.age} yrs</span>
                     </div>

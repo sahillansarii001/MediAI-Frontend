@@ -164,7 +164,7 @@ export default function AdminReports() {
                   <TableRow key={report._id}>
                     <TableCell>
                       <div className="flex items-center gap-3">
-                        <FileText className="h-4 w-4 text-[#0a0a0a]" />
+                        <FileText className="h-4 w-4 text-[#0B1D3A]" />
                         <span className="font-medium text-slate-900">{report.title || "Untitled Report"}</span>
                       </div>
                     </TableCell>
@@ -220,7 +220,7 @@ export default function AdminReports() {
                       variant={currentPage === page ? "default" : "outline"}
                       size="sm"
                       onClick={() => setCurrentPage(page)}
-                      className={`h-8 min-w-8 px-2 ${currentPage === page ? "bg-[#00DCE5] text-[#0a0a0a] hover:bg-[#00C4CC]" : "text-slate-600"}`}
+                      className={`h-8 min-w-8 px-2 ${currentPage === page ? "bg-[#2855FF] text-[#0B1D3A] hover:bg-[#1E44D9]" : "text-slate-600"}`}
                     >
                       {page}
                     </Button>

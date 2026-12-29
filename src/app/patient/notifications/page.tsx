@@ -104,15 +104,15 @@ export default function NotificationsPage() {
       return { icon: <CalendarCheck size={18} strokeWidth={1.75} />, color: "#B45309", bg: "#FFFBEB", border: "#FDE68A" }
     }
     if (type === "appointment_confirm" || type.includes("appointment")) {
-      return { icon: <CheckCircle size={18} strokeWidth={1.75} />, color: "#00DCE5", bg: "#f5f5f5", border: "#D4D4D4" }
+      return { icon: <CheckCircle size={18} strokeWidth={1.75} />, color: "#2855FF", bg: "#f5f5f5", border: "#D4D4D4" }
     }
     if (title.includes("payment") || type.includes("payment")) {
       return { icon: <CreditCard size={18} strokeWidth={1.75} />, color: "#047857", bg: "#ECFDF5", border: "#A7F3D0" }
     }
     if (title.includes("report") || type.includes("report")) {
-      return { icon: <FileText size={18} strokeWidth={1.75} />, color: "#00DCE5", bg: "#f5f5f5", border: "#D4D4D4" }
+      return { icon: <FileText size={18} strokeWidth={1.75} />, color: "#2855FF", bg: "#f5f5f5", border: "#D4D4D4" }
     }
-    return { icon: <Bell size={18} strokeWidth={1.75} />, color: "#00DCE5", bg: "#f5f5f5", border: "#D4D4D4" }
+    return { icon: <Bell size={18} strokeWidth={1.75} />, color: "#2855FF", bg: "#f5f5f5", border: "#D4D4D4" }
   }
 
   return (
@@ -131,7 +131,7 @@ export default function NotificationsPage() {
               fontSize: { xs: 22, sm: 26 },
               fontWeight: 600,
               letterSpacing: "-0.02em",
-              color: "#0a0a0a",
+              color: "#0B1D3A",
               lineHeight: 1.2,
             }}
           >
@@ -154,12 +154,12 @@ export default function NotificationsPage() {
               borderRadius: "10px",
               borderColor: "#E5E5E5",
               bgcolor: "#FFFFFF",
-              color: "#0a0a0a",
+              color: "#0B1D3A",
               fontSize: 13.5,
               fontWeight: 500,
               textTransform: "none",
               alignSelf: { xs: "flex-start", sm: "auto" },
-              "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
+              "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#FFFFFF" },
             }}
           >
             Mark all as read
@@ -198,12 +198,12 @@ export default function NotificationsPage() {
                 fontSize: 13.5,
                 fontWeight: isSelected ? 600 : 500,
                 textTransform: "none",
-                color: isSelected ? "#0a0a0a" : "#6b6b6b",
+                color: isSelected ? "#0B1D3A" : "#6b6b6b",
                 bgcolor: isSelected ? "#FFFFFF" : "transparent",
                 boxShadow: isSelected ? "0 1px 3px rgba(11,29,58,0.08)" : "none",
                 "&:hover": {
                   bgcolor: isSelected ? "#FFFFFF" : "rgba(255,255,255,0.5)",
-                  color: "#0a0a0a",
+                  color: "#0B1D3A",
                 },
               }}
             >
@@ -214,7 +214,7 @@ export default function NotificationsPage() {
                   ml: 0.75,
                   fontSize: 12,
                   fontWeight: 500,
-                  color: isSelected ? "#00DCE5" : "#898D94",
+                  color: isSelected ? "#2855FF" : "#898D94",
                   fontVariantNumeric: "tabular-nums",
                 }}
               >
@@ -228,7 +228,7 @@ export default function NotificationsPage() {
       {/* Notifications Feed */}
       {isLoading ? (
         <Box sx={{ py: 8, textAlign: "center" }}>
-          <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#00DCE5] border-t-transparent mb-3" />
+          <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent mb-3" />
           <Typography sx={{ fontSize: 14, color: "#6b6b6b" }}>Loading notifications...</Typography>
         </Box>
       ) : filteredNotifications.length > 0 ? (
@@ -257,7 +257,7 @@ export default function NotificationsPage() {
                       px: { xs: 2, sm: 3 },
                       py: { xs: 2, sm: 2.25 },
                       bgcolor: isUnread ? "#FFFFFF" : "#FFFFFF",
-                      borderLeft: isUnread ? "3px solid #14B8A6" : "3px solid transparent",
+                      borderLeft: isUnread ? "3px solid #2855FF" : "3px solid transparent",
                       transition: "background-color 160ms ease",
                       "&:hover": {
                         bgcolor: isUnread ? "#F2F6FF" : "#FAFCFF",
@@ -292,7 +292,7 @@ export default function NotificationsPage() {
                                 width: 7,
                                 height: 7,
                                 borderRadius: "9999px",
-                                bgcolor: "#00DCE5",
+                                bgcolor: "#2855FF",
                                 flexShrink: 0,
                               }}
                             />
@@ -301,7 +301,7 @@ export default function NotificationsPage() {
                             sx={{
                               fontSize: 15,
                               fontWeight: isUnread ? 600 : 500,
-                              color: "#0a0a0a",
+                              color: "#0B1D3A",
                               lineHeight: 1.35,
                             }}
                           >
@@ -320,7 +320,7 @@ export default function NotificationsPage() {
                           {notif.type?.includes("appointment") && (
                             <Link
                               href="/patient/appointments"
-                              className="inline-flex items-center gap-1 text-xs font-medium text-[#00B8C4] hover:underline"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[#1E44D9] hover:underline"
                             >
                               View appointments
                               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -340,9 +340,9 @@ export default function NotificationsPage() {
                                 width: 32,
                                 height: 32,
                                 borderRadius: "8px",
-                                color: "#00DCE5",
+                                color: "#2855FF",
                                 bgcolor: "#f5f5f5",
-                                "&:hover": { bgcolor: "#00DCE5", color: "#FFFFFF" },
+                                "&:hover": { bgcolor: "#2855FF", color: "#FFFFFF" },
                               }}
                             >
                               <Check size={15} strokeWidth={2} />
@@ -400,7 +400,7 @@ export default function NotificationsPage() {
           >
             <Bell size={22} strokeWidth={1.75} color="#898D94" />
           </Box>
-          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0a0a0a" }}>
+          <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0B1D3A" }}>
             No notifications
           </Typography>
           <Typography sx={{ fontSize: 13.5, color: "#6b6b6b", mt: 0.5 }}>

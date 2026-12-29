@@ -186,8 +186,8 @@ export default function EmergencyControlCenter() {
         {[
           { key: 'all', label: 'All', activeClass: 'bg-slate-800 text-white' },
           { key: 'pending', label: 'Pending', activeClass: 'bg-red-600 text-white' },
-          { key: 'assigned', label: 'Assigned', activeClass: 'bg-[#00DCE5] text-[#0a0a0a]' },
-          { key: 'resolved', label: 'Resolved', activeClass: 'bg-[#00DCE5] text-[#0a0a0a]' },
+          { key: 'assigned', label: 'Assigned', activeClass: 'bg-[#2855FF] text-[#0B1D3A]' },
+          { key: 'resolved', label: 'Resolved', activeClass: 'bg-[#2855FF] text-[#0B1D3A]' },
         ].map(tab => (
           <button
             key={tab.key}
@@ -226,7 +226,7 @@ export default function EmergencyControlCenter() {
                 badge: 'bg-red-100 text-red-800',
               },
               assigned: {
-                border: 'border-[rgba(10,10,10,0.12)]',
+                border: 'border-[rgba(11, 29, 58,0.12)]',
                 headerBg: 'bg-gradient-to-r from-blue-500 to-blue-600',
                 badge: 'bg-blue-100 text-blue-800',
               },
@@ -236,7 +236,7 @@ export default function EmergencyControlCenter() {
                 badge: 'bg-indigo-100 text-indigo-800',
               },
               resolved: {
-                border: 'border-[rgba(10,10,10,0.12)]',
+                border: 'border-[rgba(11, 29, 58,0.12)]',
                 headerBg: 'bg-gradient-to-r from-blue-500 to-blue-600',
                 badge: 'bg-blue-100 text-blue-800',
               },
@@ -250,10 +250,10 @@ export default function EmergencyControlCenter() {
               >
                 {/* Card Header */}
                 <div className={`${config.headerBg} px-6 py-4 flex justify-between items-center`}>
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#0a0a0a] bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm">
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#0B1D3A] bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm">
                     {emergency.status}
                   </span>
-                  <span className="text-xs text-[#0a0a0a]/80 flex items-center gap-1.5 font-medium">
+                  <span className="text-xs text-[#0B1D3A]/80 flex items-center gap-1.5 font-medium">
                     <Clock className="w-3.5 h-3.5" />
                     {new Date(emergency.createdAt).toLocaleTimeString()}
                   </span>
@@ -265,12 +265,12 @@ export default function EmergencyControlCenter() {
                   {/* User Info */}
                   <div className="flex items-center gap-4">
                     <div className={`flex items-center justify-center w-12 h-12 rounded-full ${isGuest ? 'bg-purple-100' : 'bg-blue-100'}`}>
-                      <User className={`w-6 h-6 ${isGuest ? 'text-purple-600' : 'text-[#0a0a0a]'}`} />
+                      <User className={`w-6 h-6 ${isGuest ? 'text-purple-600' : 'text-[#0B1D3A]'}`} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md ${
-                          isGuest ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-[#0a0a0a]'
+                          isGuest ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-[#0B1D3A]'
                         }`}>
                           {isGuest ? 'Guest SOS' : 'Patient'}
                         </span>
@@ -306,10 +306,10 @@ export default function EmergencyControlCenter() {
                       rel="noopener noreferrer"
                       className="flex items-center gap-2.5 text-sm text-slate-600 bg-[#f5f5f5]/60 border border-blue-100 p-3.5 rounded-xl hover:bg-blue-100/80 transition-colors cursor-pointer group"
                     >
-                      <MapPin className="w-4 h-4 text-blue-500 flex-shrink-0 group-hover:text-[#0a0a0a] transition-colors" />
+                      <MapPin className="w-4 h-4 text-blue-500 flex-shrink-0 group-hover:text-[#0B1D3A] transition-colors" />
                       <span>
                         <span className="font-medium text-slate-700">Location: </span>
-                        <span className="text-[#0a0a0a] group-hover:underline font-medium">
+                        <span className="text-[#0B1D3A] group-hover:underline font-medium">
                           {emergency.latitude.toFixed(4)}, {emergency.longitude.toFixed(4)}
                         </span>
                         <span className="ml-2 text-xs text-blue-500 opacity-80">(Click to view map)</span>
@@ -334,7 +334,7 @@ export default function EmergencyControlCenter() {
                       ) : (
                         <button
                           onClick={() => handleStatusUpdate(emergency._id, 'assigned')}
-                          className="w-full bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
+                          className="w-full bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
                         >
                           <Shield className="w-4 h-4" />
                           Force Assign
@@ -364,7 +364,7 @@ export default function EmergencyControlCenter() {
                     <div className="flex gap-2 pt-3 border-t border-slate-100">
                       <button
                         onClick={() => handleStatusUpdate(emergency._id, 'resolved')}
-                        className="flex-1 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
+                        className="flex-1 bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
                       >
                         <CheckCircle className="w-4 h-4" />
                         Mark Resolved

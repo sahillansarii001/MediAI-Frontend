@@ -60,7 +60,7 @@ export default function DoctorChatDashboard() {
         {/* Queue/History list */}
         <Card className="flex-1 overflow-hidden flex flex-col min-h-0 bg-white border border-slate-200 rounded-2xl">
           <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2 shrink-0 px-4 pt-4 pb-1">
-            <History className="h-4 w-4 text-[#0a0a0a]" /> Spontaneous Consults
+            <History className="h-4 w-4 text-[#0B1D3A]" /> Spontaneous Consults
           </h4>
 
           <div className="flex-1 min-h-0 overflow-y-auto space-y-4 px-4 py-3">
@@ -77,7 +77,7 @@ export default function DoctorChatDashboard() {
                     <div className="flex justify-between items-start">
                       <p className="text-xs font-bold text-slate-800 truncate pr-1">{c.patient?.fullName}</p>
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="bg-[#00DCE5] text-[#0a0a0a] text-[9px] px-2.5 py-0.5 rounded-full font-bold capitalize shadow-sm">
+                        <span className="bg-[#2855FF] text-[#0B1D3A] text-[9px] px-2.5 py-0.5 rounded-full font-bold capitalize shadow-sm">
                           {c.status}
                         </span>
                         <button
@@ -144,7 +144,7 @@ export default function DoctorChatDashboard() {
 
           <div className="px-4 pb-4 pt-1 shrink-0 bg-white">
             <Button variant="outline" className="w-full text-xs py-2.5 border-slate-200 rounded-xl flex items-center justify-center gap-2 font-semibold text-slate-700 hover:bg-slate-50 shadow-sm" onClick={() => router.push(`/doctor/patients`)}>
-              <Folder className="h-4 w-4 text-[#0a0a0a]" /> View Patient Records
+              <Folder className="h-4 w-4 text-[#0B1D3A]" /> View Patient Records
             </Button>
           </div>
         </Card>
@@ -153,7 +153,7 @@ export default function DoctorChatDashboard() {
       {/* Main Chat Area Placeholder */}
       <div className="flex-1 flex flex-col items-center justify-center bg-slate-50/50 rounded-3xl border border-dashed border-slate-200 p-8 text-center h-full">
         <div className="h-24 w-24 bg-[#f5f5f5]/80 rounded-4xl flex items-center justify-center mb-6 shadow-sm border border-blue-100 rotate-3 transition-transform hover:rotate-6">
-          <MessageSquare className="h-10 w-10 text-[#0a0a0a]" />
+          <MessageSquare className="h-10 w-10 text-[#0B1D3A]" />
         </div>
         <h2 className="text-2xl font-black tracking-tight text-slate-800 mb-3">Patient Consultations</h2>
         <p className="text-slate-500 font-medium max-w-md leading-relaxed mb-8">

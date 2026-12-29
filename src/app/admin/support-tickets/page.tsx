@@ -104,7 +104,7 @@ export default function AdminSupportTickets() {
 
   const getStatusBadge = (status) => {
     switch (status) {
-      case 'pending': return <Badge variant="outline" className="border-[rgba(10,10,10,0.12)] text-[#0a0a0a] bg-[#f5f5f5]">Pending</Badge>
+      case 'pending': return <Badge variant="outline" className="border-[rgba(11, 29, 58,0.12)] text-[#0B1D3A] bg-[#f5f5f5]">Pending</Badge>
       case 'in-progress': return <Badge variant="warning">In Progress</Badge>
       case 'resolved': return <Badge variant="success">Resolved</Badge>
       default: return <Badge variant="secondary" className="capitalize">{status}</Badge>
@@ -137,7 +137,7 @@ export default function AdminSupportTickets() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardContent className="p-4 flex items-center gap-4">
-            <div className="p-3 bg-blue-100 text-[#0a0a0a] rounded-lg"><AlertCircle className="h-6 w-6" /></div>
+            <div className="p-3 bg-blue-100 text-[#0B1D3A] rounded-lg"><AlertCircle className="h-6 w-6" /></div>
             <div>
               <p className="text-sm font-medium text-slate-500">Pending Tickets</p>
               <h3 className="text-2xl font-bold text-slate-900">{tickets.filter(t => t.status === 'pending').length}</h3>
@@ -155,7 +155,7 @@ export default function AdminSupportTickets() {
         </Card>
         <Card>
           <CardContent className="p-4 flex items-center gap-4">
-            <div className="p-3 bg-blue-100 text-[#0a0a0a] rounded-lg"><CheckCircle2 className="h-6 w-6" /></div>
+            <div className="p-3 bg-blue-100 text-[#0B1D3A] rounded-lg"><CheckCircle2 className="h-6 w-6" /></div>
             <div>
               <p className="text-sm font-medium text-slate-500">Resolved Today</p>
               <h3 className="text-2xl font-bold text-slate-900">{tickets.filter(t => t.status === 'resolved' && new Date(t.updatedAt).toDateString() === new Date().toDateString()).length}</h3>
@@ -226,7 +226,7 @@ export default function AdminSupportTickets() {
               {isLoading ? (
                 <TableRow>
                   <TableCell colSpan={6} className="text-center py-12">
-                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#00DCE5] border-t-transparent mx-auto"></div>
+                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#2855FF] border-t-transparent mx-auto"></div>
                     <p className="mt-2 text-sm text-slate-500">Loading support tickets...</p>
                   </TableCell>
                 </TableRow>
@@ -246,7 +246,7 @@ export default function AdminSupportTickets() {
                       <div className="flex items-center gap-2">
                         <div className={cn(
                           "h-8 w-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white uppercase",
-                          ticket.role === 'doctor' ? "bg-[#00DCE5]" : "bg-[#00DCE5]"
+                          ticket.role === 'doctor' ? "bg-[#2855FF]" : "bg-[#2855FF]"
                         )}>
                           {ticket.role.charAt(0)}
                         </div>
@@ -269,7 +269,7 @@ export default function AdminSupportTickets() {
                     <TableCell>{getStatusBadge(ticket.status)}</TableCell>
                     <TableCell className="text-right">
                       <div className="flex items-center justify-end gap-1">
-                        <Button variant="ghost" size="icon" onClick={() => handleOpenTicket(ticket)} className="text-slate-500 hover:text-[#0a0a0a]">
+                        <Button variant="ghost" size="icon" onClick={() => handleOpenTicket(ticket)} className="text-slate-500 hover:text-[#0B1D3A]">
                           <MessageSquare className="h-4 w-4" />
                         </Button>
                         <Button variant="ghost" size="icon" onClick={() => handleDeleteTicket(ticket._id)} className="text-slate-500 hover:text-red-600">

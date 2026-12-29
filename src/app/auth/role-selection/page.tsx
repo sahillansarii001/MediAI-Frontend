@@ -45,7 +45,7 @@ export default function RoleSelectionPage() {
             fontSize: { xs: 28, sm: 34 },
             fontWeight: 600,
             letterSpacing: "-0.03em",
-            color: "#0a0a0a",
+            color: "#0B1D3A",
             lineHeight: 1.12,
             mb: 0.75,
           }}
@@ -75,13 +75,13 @@ export default function RoleSelectionPage() {
               transition:
                 "border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease, background-color 200ms ease",
               "&:hover": {
-                borderColor: "#00DCE5",
+                borderColor: "#2855FF",
                 bgcolor: "#FFFFFF",
                 boxShadow: "0 10px 24px -14px rgba(40, 85, 255, 0.35)",
                 transform: "translateY(-1px)",
                 "& .role-arrow": {
                   transform: "translateX(3px)",
-                  color: "#00DCE5",
+                  color: "#2855FF",
                 },
               },
             }}
@@ -92,7 +92,7 @@ export default function RoleSelectionPage() {
                 height: 44,
                 borderRadius: "12px",
                 bgcolor: "#f5f5f5",
-                color: "#00DCE5",
+                color: "#2855FF",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -109,7 +109,7 @@ export default function RoleSelectionPage() {
                     fontFamily: "var(--font-inter-tight), sans-serif",
                     fontSize: 16.5,
                     fontWeight: 600,
-                    color: "#0a0a0a",
+                    color: "#0B1D3A",
                   }}
                 >
                   {role.title}
@@ -147,7 +147,7 @@ export default function RoleSelectionPage() {
           sx={{
             fontSize: 14,
             fontWeight: 600,
-            color: "#00DCE5",
+            color: "#2855FF",
             textDecoration: "none",
             "&:hover": { textDecoration: "underline" },
           }}

@@ -66,21 +66,21 @@ const SearchableMedicineSelect = ({
           px: 1.5,
           borderRadius: "10px",
           bgcolor: "#FFFFFF",
-          border: isOpen ? "1.5px solid #14B8A6" : "1px solid #E5E5E5",
+          border: isOpen ? "1.5px solid #2855FF" : "1px solid #E5E5E5",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           gap: 1,
           cursor: "pointer",
           transition: "border-color 160ms ease",
-          "&:hover": { borderColor: isOpen ? "#00DCE5" : "#B6CCF8" },
+          "&:hover": { borderColor: isOpen ? "#2855FF" : "#B6CCF8" },
         }}
       >
         <Typography
           sx={{
             fontSize: 13.5,
             fontWeight: selectedMed ? 500 : 400,
-            color: selectedMed ? "#0a0a0a" : "#94A3B8",
+            color: selectedMed ? "#0B1D3A" : "#94A3B8",
             overflow: "hidden",
             textOverflow: "ellipsis",
             whiteSpace: "nowrap",
@@ -133,7 +133,7 @@ const SearchableMedicineSelect = ({
             <Search size={14} strokeWidth={1.85} color="#898D94" />
             <input
               type="text"
-              className="w-full text-sm text-[#0a0a0a] placeholder:text-[#94A3B8] outline-none bg-transparent"
+              className="w-full text-sm text-[#0B1D3A] placeholder:text-[#94A3B8] outline-none bg-transparent"
               placeholder="Search medicine..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -165,7 +165,7 @@ const SearchableMedicineSelect = ({
                     "&:last-of-type": { borderBottom: "none" },
                   }}
                 >
-                  <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0a0a0a" }}>
+                  <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0B1D3A" }}>
                     {med.name}
                     {med.mg && (
                       <Box component="span" sx={{ ml: 0.75, fontSize: 12, color: "#64748B", fontWeight: 400 }}>
@@ -173,7 +173,7 @@ const SearchableMedicineSelect = ({
                       </Box>
                     )}
                   </Typography>
-                  <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#00DCE5", fontVariantNumeric: "tabular-nums" }}>
+                  <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#2855FF", fontVariantNumeric: "tabular-nums" }}>
                     ₹{discountedPrice}
                   </Typography>
                 </Box>
@@ -344,9 +344,9 @@ export default function PatientPharmacy() {
       case "pending":
         return { label: "Pending approval", dot: "#F59E0B", text: "#B45309", bg: "#FFFBEB", border: "#FDE68A", icon: <Clock size={14} strokeWidth={1.85} /> }
       case "confirmed":
-        return { label: "Confirmed", dot: "#00DCE5", text: "#00C4CC", bg: "#f5f5f5", border: "#D4D4D4", icon: <CheckCircle size={14} strokeWidth={1.85} /> }
+        return { label: "Confirmed", dot: "#2855FF", text: "#1E44D9", bg: "#f5f5f5", border: "#D4D4D4", icon: <CheckCircle size={14} strokeWidth={1.85} /> }
       case "out_for_delivery":
-        return { label: "Out for delivery", dot: "#00DCE5", text: "#00C4CC", bg: "#f5f5f5", border: "#D4D4D4", icon: <Truck size={14} strokeWidth={1.85} /> }
+        return { label: "Out for delivery", dot: "#2855FF", text: "#1E44D9", bg: "#f5f5f5", border: "#D4D4D4", icon: <Truck size={14} strokeWidth={1.85} /> }
       case "delivered":
         return { label: "Delivered", dot: "#10B981", text: "#047857", bg: "#ECFDF5", border: "#A7F3D0", icon: <Package size={14} strokeWidth={1.85} /> }
       case "cancelled":
@@ -372,7 +372,7 @@ export default function PatientPharmacy() {
               fontSize: { xs: 22, sm: 26 },
               fontWeight: 600,
               letterSpacing: "-0.02em",
-              color: "#0a0a0a",
+              color: "#0B1D3A",
               lineHeight: 1.2,
             }}
           >
@@ -435,7 +435,7 @@ export default function PatientPharmacy() {
                 borderRadius: "10px",
                 bgcolor: "#f5f5f5",
                 border: "1px solid #D4D4D4",
-                color: "#00DCE5",
+                color: "#2855FF",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -444,7 +444,7 @@ export default function PatientPharmacy() {
               <ShoppingBag size={18} strokeWidth={1.85} />
             </Box>
             <Box>
-              <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0a0a0a" }}>
+              <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0B1D3A" }}>
                 Place new order
               </Typography>
               <Typography sx={{ fontSize: 12.5, color: "#6b6b6b" }}>
@@ -518,7 +518,7 @@ export default function PatientPharmacy() {
                                 borderRadius: "7px",
                                 border: "1px solid #E5E5E5",
                                 bgcolor: "#FFFFFF",
-                                color: "#0a0a0a",
+                                color: "#0B1D3A",
                               }}
                             >
                               <Minus size={13} strokeWidth={2} />
@@ -529,7 +529,7 @@ export default function PatientPharmacy() {
                                 textAlign: "center",
                                 fontSize: 13.5,
                                 fontWeight: 600,
-                                color: "#0a0a0a",
+                                color: "#0B1D3A",
                                 fontVariantNumeric: "tabular-nums",
                               }}
                             >
@@ -548,7 +548,7 @@ export default function PatientPharmacy() {
                                 borderRadius: "7px",
                                 border: "1px solid #E5E5E5",
                                 bgcolor: "#FFFFFF",
-                                color: "#0a0a0a",
+                                color: "#0B1D3A",
                               }}
                             >
                               <Plus size={13} strokeWidth={2} />
@@ -560,7 +560,7 @@ export default function PatientPharmacy() {
                               sx={{
                                 fontSize: 14,
                                 fontWeight: 600,
-                                color: "#0a0a0a",
+                                color: "#0B1D3A",
                                 fontVariantNumeric: "tabular-nums",
                               }}
                             >
@@ -582,12 +582,12 @@ export default function PatientPharmacy() {
                       height: 36,
                       borderRadius: "9px",
                       borderColor: "#E5E5E5",
-                      color: "#00DCE5",
+                      color: "#2855FF",
                       bgcolor: "#FFFFFF",
                       fontSize: 13,
                       fontWeight: 500,
                       textTransform: "none",
-                      "&:hover": { borderColor: "#00DCE5", bgcolor: "#FFFFFF" },
+                      "&:hover": { borderColor: "#2855FF", bgcolor: "#FFFFFF" },
                     }}
                   >
                     Add another medicine
@@ -620,7 +620,7 @@ export default function PatientPharmacy() {
                       fontSize: 13.5,
                       "& fieldset": { borderColor: "#E5E5E5" },
                       "&:hover fieldset": { borderColor: "#B6CCF8" },
-                      "&.Mui-focused fieldset": { borderColor: "#00DCE5", borderWidth: "1.5px" },
+                      "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
                       "&.Mui-focused": { bgcolor: "#FFFFFF" },
                     },
                   }}
@@ -637,7 +637,7 @@ export default function PatientPharmacy() {
                     sx={{
                       fontSize: 22,
                       fontWeight: 700,
-                      color: "#0a0a0a",
+                      color: "#0B1D3A",
                       fontVariantNumeric: "tabular-nums",
                     }}
                   >
@@ -654,12 +654,12 @@ export default function PatientPharmacy() {
                   sx={{
                     height: 44,
                     borderRadius: "10px",
-                    bgcolor: "#00DCE5",
+                    bgcolor: "#2855FF",
                     color: "#FFFFFF",
                     fontSize: 14,
                     fontWeight: 500,
                     textTransform: "none",
-                    "&:hover": { bgcolor: "#00C4CC" },
+                    "&:hover": { bgcolor: "#1E44D9" },
                     "&.Mui-disabled": { bgcolor: "#CBD5E1", color: "#FFFFFF" },
                   }}
                 >
@@ -672,13 +672,13 @@ export default function PatientPharmacy() {
 
         {/* Right: Order History */}
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0a0a0a" }}>
+          <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0B1D3A" }}>
             Your orders
           </Typography>
 
           {isLoading ? (
             <Box sx={{ py: 8, textAlign: "center" }}>
-              <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#00DCE5] border-t-transparent mb-3" />
+              <div className="h-9 w-9 mx-auto animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent mb-3" />
               <Typography sx={{ fontSize: 14, color: "#6b6b6b" }}>Loading orders...</Typography>
             </Box>
           ) : orders.length === 0 ? (
@@ -708,7 +708,7 @@ export default function PatientPharmacy() {
               >
                 <Package size={22} strokeWidth={1.75} color="#898D94" />
               </Box>
-              <Typography sx={{ fontSize: 16.5, fontWeight: 600, color: "#0a0a0a" }}>
+              <Typography sx={{ fontSize: 16.5, fontWeight: 600, color: "#0B1D3A" }}>
                 No orders yet
               </Typography>
               <Typography sx={{ fontSize: 13.5, color: "#6b6b6b", mt: 0.5 }}>
@@ -751,7 +751,7 @@ export default function PatientPharmacy() {
                           sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
                         >
                           <Box>
-                            <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#0a0a0a", fontVariantNumeric: "tabular-nums" }}>
+                            <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#0B1D3A", fontVariantNumeric: "tabular-nums" }}>
                               Order #{shortId}
                             </Typography>
                             <Typography sx={{ fontSize: 12, color: "#64748B", mt: 0.2, fontVariantNumeric: "tabular-nums" }}>
@@ -828,7 +828,7 @@ export default function PatientPharmacy() {
                                 <Box key={itemIdx}>
                                   {itemIdx > 0 && <Divider sx={{ borderColor: "#F1F5F9", mb: 1 }} />}
                                   <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 1 }}>
-                                    <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0a0a0a" }}>
+                                    <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0B1D3A" }}>
                                       {item.medicineName}
                                     </Typography>
                                     <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", flexShrink: 0 }}>
@@ -836,7 +836,7 @@ export default function PatientPharmacy() {
                                         Qty {item.quantity}
                                       </Typography>
                                       {item.price > 0 && (
-                                        <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#0a0a0a", fontVariantNumeric: "tabular-nums", minWidth: 44, textAlign: "right" }}>
+                                        <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#0B1D3A", fontVariantNumeric: "tabular-nums", minWidth: 44, textAlign: "right" }}>
                                           ₹{item.price * item.quantity}
                                         </Typography>
                                       )}

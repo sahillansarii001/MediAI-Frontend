@@ -23,10 +23,10 @@ const fieldSx = (isEditing: boolean) => ({
     borderRadius: "10px",
     bgcolor: isEditing ? "#FFFFFF" : "#FFFFFF",
     fontSize: 14,
-    color: "#0a0a0a",
+    color: "#0B1D3A",
     "& fieldset": { borderColor: isEditing ? "#CBD5E1" : "#E2E8F0" },
-    "&:hover fieldset": { borderColor: isEditing ? "#00DCE5" : "#E2E8F0" },
-    "&.Mui-focused fieldset": { borderColor: "#00DCE5", borderWidth: "1.5px" },
+    "&:hover fieldset": { borderColor: isEditing ? "#2855FF" : "#E2E8F0" },
+    "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
     "&.Mui-disabled": {
       bgcolor: "#FFFFFF",
       WebkitTextFillColor: "#334155",
@@ -226,7 +226,7 @@ export default function ProfileSettings() {
             fontSize: { xs: 22, sm: 26 },
             fontWeight: 600,
             letterSpacing: "-0.02em",
-            color: "#0a0a0a",
+            color: "#0B1D3A",
             lineHeight: 1.2,
           }}
         >
@@ -282,7 +282,7 @@ export default function ProfileSettings() {
                   {avatarPreview ? (
                     <img src={avatarPreview} alt="Profile" className="h-full w-full object-cover" />
                   ) : (
-                    <User size={38} strokeWidth={1.75} color="#00DCE5" />
+                    <User size={38} strokeWidth={1.75} color="#2855FF" />
                   )}
                 </Box>
                 <button
@@ -290,7 +290,7 @@ export default function ProfileSettings() {
                   aria-label="Change profile photo"
                   onClick={handlePhotoClick}
                   disabled={isUploading}
-                  className="absolute inset-0 rounded-full bg-[#0a0a0a]/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                  className="absolute inset-0 rounded-full bg-[#0B1D3A]/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                 >
                   {isUploading ? (
                     <span className="h-5 w-5 rounded-full border-2 border-white border-t-transparent animate-spin" />
@@ -303,7 +303,7 @@ export default function ProfileSettings() {
 
             <Box sx={{ px: 3, pt: 2, pb: 3, textAlign: "center" }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "center" }}>
-                <Typography sx={{ fontSize: 19, fontWeight: 600, color: "#0a0a0a", letterSpacing: "-0.015em" }}>
+                <Typography sx={{ fontSize: 19, fontWeight: 600, color: "#0B1D3A", letterSpacing: "-0.015em" }}>
                   {form.fullName || "Patient"}
                 </Typography>
                 <Box
@@ -313,7 +313,7 @@ export default function ProfileSettings() {
                     borderRadius: "999px",
                     bgcolor: "#f5f5f5",
                     border: "1px solid #D4D4D4",
-                    color: "#00C4CC",
+                    color: "#1E44D9",
                     fontSize: 11,
                     fontWeight: 600,
                   }}
@@ -348,7 +348,7 @@ export default function ProfileSettings() {
                       sx={{
                         fontSize: 12.5,
                         fontWeight: 500,
-                        color: "#0a0a0a",
+                        color: "#0B1D3A",
                         textAlign: "right",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
@@ -373,12 +373,12 @@ export default function ProfileSettings() {
                   height: 38,
                   borderRadius: "10px",
                   borderColor: "#E5E5E5",
-                  color: "#0a0a0a",
+                  color: "#0B1D3A",
                   bgcolor: "#FFFFFF",
                   fontSize: 13,
                   fontWeight: 500,
                   textTransform: "none",
-                  "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
+                  "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#FFFFFF" },
                 }}
               >
                 Security Settings
@@ -410,7 +410,7 @@ export default function ProfileSettings() {
                   sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
                 >
                   <Box>
-                    <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0a0a0a" }}>
+                    <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0B1D3A" }}>
                       Personal information
                     </Typography>
                     <Typography sx={{ fontSize: 13, color: "#6b6b6b", mt: 0.25 }}>
@@ -432,12 +432,12 @@ export default function ProfileSettings() {
                             px: 1.75,
                             borderRadius: "9px",
                             borderColor: "#E5E5E5",
-                            color: "#0a0a0a",
+                            color: "#0B1D3A",
                             bgcolor: "#FFFFFF",
                             fontSize: 13,
                             fontWeight: 500,
                             textTransform: "none",
-                            "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
+                            "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#FFFFFF" },
                           }}
                         >
                           {isUploading ? "Uploading..." : "Change photo"}
@@ -452,12 +452,12 @@ export default function ProfileSettings() {
                             height: 36,
                             px: 2,
                             borderRadius: "9px",
-                            bgcolor: "#00DCE5",
+                            bgcolor: "#2855FF",
                             color: "#FFFFFF",
                             fontSize: 13,
                             fontWeight: 500,
                             textTransform: "none",
-                            "&:hover": { bgcolor: "#00C4CC" },
+                            "&:hover": { bgcolor: "#1E44D9" },
                           }}
                         >
                           Edit profile
@@ -494,12 +494,12 @@ export default function ProfileSettings() {
                             height: 36,
                             px: 2,
                             borderRadius: "9px",
-                            bgcolor: "#00DCE5",
+                            bgcolor: "#2855FF",
                             color: "#FFFFFF",
                             fontSize: 13,
                             fontWeight: 500,
                             textTransform: "none",
-                            "&:hover": { bgcolor: "#00C4CC" },
+                            "&:hover": { bgcolor: "#1E44D9" },
                           }}
                         >
                           {isLoading ? "Saving..." : "Save changes"}
@@ -547,7 +547,7 @@ export default function ProfileSettings() {
                             sx={{
                               fontSize: 14.5,
                               fontWeight: item.value ? 500 : 400,
-                              color: item.value ? "#0a0a0a" : "#94A3B8",
+                              color: item.value ? "#0B1D3A" : "#94A3B8",
                               fontVariantNumeric: item.tabular ? "tabular-nums" : undefined,
                             }}
                           >
@@ -565,10 +565,10 @@ export default function ProfileSettings() {
                         borderRadius: "12px",
                         bgcolor: "#f5f5f5",
                         border: "1px solid #D4D4D4",
-                        borderLeft: "3px solid #14B8A6",
+                        borderLeft: "3px solid #2855FF",
                       }}
                     >
-                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#00C4CC", mb: 1.75 }}>
+                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#1E44D9", mb: 1.75 }}>
                         Emergency contact
                       </Typography>
                       <Box
@@ -600,7 +600,7 @@ export default function ProfileSettings() {
                               sx={{
                                 fontSize: 14,
                                 fontWeight: ec.value ? 500 : 400,
-                                color: ec.value ? "#0a0a0a" : "#94A3B8",
+                                color: ec.value ? "#0B1D3A" : "#94A3B8",
                                 fontVariantNumeric: ec.tabular ? "tabular-nums" : undefined,
                               }}
                             >
@@ -695,8 +695,8 @@ export default function ProfileSettings() {
                             bgcolor: "#FFFFFF",
                             fontSize: 14,
                             "& .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
-                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#00DCE5" },
-                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#00DCE5", borderWidth: "1.5px" },
+                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF" },
+                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
                           }}
                         >
                           <MenuItem value="" sx={{ fontSize: 14 }}>Select gender</MenuItem>
@@ -721,8 +721,8 @@ export default function ProfileSettings() {
                             bgcolor: "#FFFFFF",
                             fontSize: 14,
                             "& .MuiOutlinedInput-notchedOutline": { borderColor: "#CBD5E1" },
-                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#00DCE5" },
-                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#00DCE5", borderWidth: "1.5px" },
+                            "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF" },
+                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2855FF", borderWidth: "1.5px" },
                           }}
                         >
                           <MenuItem value="" sx={{ fontSize: 14 }}>Select blood group</MenuItem>
@@ -758,7 +758,7 @@ export default function ProfileSettings() {
                         border: "1px solid #E5E5E5",
                       }}
                     >
-                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#00C4CC", mb: 2 }}>
+                      <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#1E44D9", mb: 2 }}>
                         Emergency contact
                       </Typography>
                       <Box
@@ -837,7 +837,7 @@ export default function ProfileSettings() {
                 <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
                   <ShieldAlert size={18} strokeWidth={1.85} color="#B91C1C" />
                   <Box>
-                    <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0a0a0a" }}>
+                    <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0B1D3A" }}>
                       Emergency history
                     </Typography>
                     <Typography sx={{ fontSize: 12.5, color: "#6b6b6b" }}>
@@ -862,10 +862,10 @@ export default function ProfileSettings() {
                       }}
                     >
                       {[
-                        { label: "Total SOS", value: userEmergencies.length, color: "#0a0a0a" },
+                        { label: "Total SOS", value: userEmergencies.length, color: "#0B1D3A" },
                         { label: "Resolved", value: userEmergencies.filter((e) => e.status === "resolved").length, color: "#047857" },
                         { label: "Pending", value: userEmergencies.filter((e) => e.status !== "resolved").length, color: "#B45309" },
-                        { label: "Last alert", value: new Date(userEmergencies[0].createdAt).toLocaleDateString(), color: "#00DCE5", small: true },
+                        { label: "Last alert", value: new Date(userEmergencies[0].createdAt).toLocaleDateString(), color: "#2855FF", small: true },
                       ].map((stat) => (
                         <Box
                           key={stat.label}
@@ -936,7 +936,7 @@ export default function ProfileSettings() {
                                   bgcolor: e.riskLevel === "Critical" ? "#FEF2F2" : "#f5f5f5",
                                   border: "1px solid",
                                   borderColor: e.riskLevel === "Critical" ? "#FECACA" : "#D4D4D4",
-                                  color: e.riskLevel === "Critical" ? "#B91C1C" : "#00C4CC",
+                                  color: e.riskLevel === "Critical" ? "#B91C1C" : "#1E44D9",
                                   fontSize: 11.5,
                                   fontWeight: 600,
                                 }}
@@ -944,7 +944,7 @@ export default function ProfileSettings() {
                                 {e.riskLevel} Risk
                               </Box>
                             </Stack>
-                            <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0a0a0a" }}>
+                            <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0B1D3A" }}>
                               {e.symptoms}
                             </Typography>
                           </Box>

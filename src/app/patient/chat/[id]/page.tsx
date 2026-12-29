@@ -17,7 +17,7 @@ export default function PatientChatDynamicRedirect() {
 
   return (
     <div className="flex h-64 items-center justify-center">
-      <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#00DCE5] border-t-transparent"></div>
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#2855FF] border-t-transparent"></div>
     </div>
   )
 }

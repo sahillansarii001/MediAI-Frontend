@@ -101,11 +101,11 @@ export default function DoctorAppointments() {
     switch (status) {
       case 'scheduled':
       case 'confirmed':
-        return <Badge className="bg-blue-100 text-blue-800 border-[rgba(10,10,10,0.12)]">Confirmed & Scheduled</Badge>;
+        return <Badge className="bg-blue-100 text-blue-800 border-[rgba(11, 29, 58,0.12)]">Confirmed & Scheduled</Badge>;
       case 'pending':
         return <Badge className="bg-amber-100 text-amber-800 border-amber-200">New Request</Badge>;
       case 'pending_reschedule_by_doctor':
-        return <Badge className="bg-blue-100 text-blue-800 border-[rgba(10,10,10,0.12)]">Waiting for Patient Response</Badge>;
+        return <Badge className="bg-blue-100 text-blue-800 border-[rgba(11, 29, 58,0.12)]">Waiting for Patient Response</Badge>;
       case 'pending_reschedule_by_patient':
         return <Badge className="bg-purple-100 text-purple-800 border-purple-200">Patient Rescheduled (Action Needed)</Badge>;
       case 'approved_pending_payment':
@@ -147,7 +147,7 @@ export default function DoctorAppointments() {
                 <CardContent className="p-6">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="flex items-start gap-4">
-                      <div className="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center font-bold text-[#0a0a0a] shrink-0">
+                      <div className="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center font-bold text-[#0B1D3A] shrink-0">
                         {apt.patient?.fullName?.charAt(0) || "P"}
                       </div>
                       <div>
@@ -155,7 +155,7 @@ export default function DoctorAppointments() {
                           <h4 className="font-semibold text-slate-900 text-lg">{apt.patient?.fullName}</h4>
                           {getStatusBadge(apt.status, apt.paymentStatus)}
                           {apt.paymentStatus === 'paid' && (
-                            <Badge variant="outline" className="bg-[#f5f5f5] text-[#0a0a0a] border-[rgba(10,10,10,0.12)]">Paid</Badge>
+                            <Badge variant="outline" className="bg-[#f5f5f5] text-[#0B1D3A] border-[rgba(11, 29, 58,0.12)]">Paid</Badge>
                           )}
                         </div>
                         <p className="text-sm text-slate-600 mb-2">{apt.reason}</p>
@@ -171,7 +171,7 @@ export default function DoctorAppointments() {
                               <Video className="h-3.5 w-3.5" /> Video
                             </span>
                           ) : (
-                            <span className="flex items-center gap-1 text-[#0a0a0a] bg-[#f5f5f5] px-2 py-0.5 rounded">
+                            <span className="flex items-center gap-1 text-[#0B1D3A] bg-[#f5f5f5] px-2 py-0.5 rounded">
                               <MapPin className="h-3.5 w-3.5" /> Clinic
                             </span>
                           )}
@@ -184,7 +184,7 @@ export default function DoctorAppointments() {
                         <Button 
                           onClick={() => handleStatusChange(apt._id, 'approved_pending_payment')} 
                           size="sm" 
-                          className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-medium shadow-sm"
+                          className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-medium shadow-sm"
                         >
                           Approve
                         </Button>
@@ -205,7 +205,7 @@ export default function DoctorAppointments() {
                         <Button
                           onClick={() => handleStatusChange(apt._id, 'completed')}
                           size="sm"
-                          className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a]"
+                          className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A]"
                         >
                           Complete
                         </Button>
@@ -236,14 +236,14 @@ export default function DoctorAppointments() {
         <div className="space-y-6">
           <Card>
             <CardContent className="p-6 text-center">
-              <Calendar className="h-12 w-12 mx-auto text-[#0a0a0a] mb-4 opacity-50" />
+              <Calendar className="h-12 w-12 mx-auto text-[#0B1D3A] mb-4 opacity-50" />
               <h3 className="font-semibold mb-2">Schedule Management</h3>
               <p className="text-sm text-slate-500 mb-4">View your full monthly schedule and block out unavailable times.</p>
               <Button variant="outline" className="w-full">Open Calendar</Button>
             </CardContent>
           </Card>
 
-          <Card className="bg-linear-to-br from-[#14B8A6] to-[#14B8A6] text-white border-transparent shadow-md">
+          <Card className="bg-linear-to-br from-[#2855FF] to-[#2855FF] text-white border-transparent shadow-md">
             <CardContent className="p-6">
               <div className="flex items-center gap-3 mb-4">
                 <AlertCircle className="h-5 w-5 text-blue-200" />
@@ -290,7 +290,7 @@ export default function DoctorAppointments() {
           </div>
           <div className="flex justify-end gap-2 pt-4 border-t">
             <Button type="button" variant="outline" onClick={() => setIsRescheduleModalOpen(false)}>Cancel</Button>
-            <Button type="submit" className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a]">Update & Notify Patient</Button>
+            <Button type="submit" className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A]">Update & Notify Patient</Button>
           </div>
         </form>
       </Modal>

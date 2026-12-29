@@ -135,7 +135,7 @@ export default function ForgotPasswordPage() {
             fontSize: { xs: 28, sm: 34 },
             fontWeight: 600,
             letterSpacing: "-0.03em",
-            color: "#0a0a0a",
+            color: "#0B1D3A",
             lineHeight: 1.12,
             mb: 0.75,
           }}
@@ -264,7 +264,7 @@ export default function ForgotPasswordPage() {
                   fontSize: 14,
                   fontWeight: 500,
                   color: "#5F636B",
-                  "&:hover": { color: "#0a0a0a" },
+                  "&:hover": { color: "#0B1D3A" },
                 }}
               >
                 Change email
@@ -320,7 +320,7 @@ export default function ForgotPasswordPage() {
                     border: 0,
                     cursor: "pointer",
                     p: 0.5,
-                    "&:hover": { color: "#0a0a0a" },
+                    "&:hover": { color: "#0B1D3A" },
                   }}
                 >
                   {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
@@ -374,7 +374,7 @@ export default function ForgotPasswordPage() {
                 fontSize: 14,
                 fontWeight: 500,
                 color: "#5F636B",
-                "&:hover": { color: "#0a0a0a" },
+                "&:hover": { color: "#0B1D3A" },
               }}
             >
               Change email
@@ -395,7 +395,7 @@ export default function ForgotPasswordPage() {
             fontWeight: 500,
             color: "#5F636B",
             textDecoration: "none",
-            "&:hover": { color: "#0a0a0a" },
+            "&:hover": { color: "#0B1D3A" },
           }}
         >
           <ArrowLeft size={15} strokeWidth={1.7} />

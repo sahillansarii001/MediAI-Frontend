@@ -183,7 +183,7 @@ export default function AdminDoctors() {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">Hospital Doctors</h1>
           <p className="text-slate-500">Register and manage doctors affiliated with your hospital.</p>
         </div>
-        <Button onClick={handleOpenAdd} className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] shadow-xs">
+        <Button onClick={handleOpenAdd} className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] shadow-xs">
           <Plus className="w-4 h-4 mr-2" /> Add Doctor
         </Button>
       </div>

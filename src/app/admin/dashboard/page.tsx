@@ -42,7 +42,7 @@ export default function AdminDashboard() {
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Header Banner */}
       <DashboardReveal delay={0}>
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#14B8A6] via-[#1E40AF] to-[#14B8A6] p-6 sm:p-8 text-white shadow-xl border border-blue-400/30">
+      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#2855FF] via-[#1E40AF] to-[#2855FF] p-6 sm:p-8 text-white shadow-xl border border-blue-400/30">
         <div className="absolute right-0 top-0 -mt-8 -mr-8 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -59,7 +59,7 @@ export default function AdminDashboard() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/admin/doctor-verification">
-              <Button className="bg-white hover:bg-[#f5f5f5] text-[#00B8C4] font-bold px-5 h-11 rounded-xl shadow-lg shadow-black/15 transition-all">
+              <Button className="bg-white hover:bg-[#f5f5f5] text-[#1E44D9] font-bold px-5 h-11 rounded-xl shadow-lg shadow-black/15 transition-all">
                 <ShieldCheck className="w-4 h-4 mr-2" /> Verify Physicians
               </Button>
             </Link>
@@ -80,12 +80,12 @@ export default function AdminDashboard() {
           <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Registered Patients</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0a0a0a] flex items-center justify-center">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0B1D3A] flex items-center justify-center">
                 <Users className="w-5 h-5" />
               </div>
             </div>
             <div className="text-3xl font-black text-slate-900 mb-1">{stats?.users ?? "--"}</div>
-            <p className="text-xs text-[#0a0a0a] font-medium flex items-center gap-1">
+            <p className="text-xs text-[#0B1D3A] font-medium flex items-center gap-1">
               <TrendingUp className="w-3.5 h-3.5" /> Total verified patient base
             </p>
           </div>
@@ -97,12 +97,12 @@ export default function AdminDashboard() {
           <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Active Doctors</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0a0a0a] flex items-center justify-center">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0B1D3A] flex items-center justify-center">
                 <Stethoscope className="w-5 h-5" />
               </div>
             </div>
             <div className="text-3xl font-black text-slate-900 mb-1">{stats?.doctors ?? "--"}</div>
-            <p className="text-xs text-[#0a0a0a] font-medium flex items-center gap-1">
+            <p className="text-xs text-[#0B1D3A] font-medium flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" /> Approved specialists on-duty
             </p>
           </div>
@@ -148,12 +148,12 @@ export default function AdminDashboard() {
           <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 h-full">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Clinical Reports</span>
-              <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0a0a0a] flex items-center justify-center">
+              <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0B1D3A] flex items-center justify-center">
                 <FileText className="w-5 h-5" />
               </div>
             </div>
             <div className="text-3xl font-black text-slate-900 mb-1">{stats?.reports ?? "--"}</div>
-            <p className="text-xs text-[#0a0a0a] font-medium flex items-center gap-1">
+            <p className="text-xs text-[#0B1D3A] font-medium flex items-center gap-1">
               AI Prescriptions &amp; Lab OCR records
             </p>
           </div>
@@ -164,12 +164,12 @@ export default function AdminDashboard() {
         <div className="dash-card p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs h-full">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Platform Uptime</span>
-            <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0a0a0a] flex items-center justify-center">
+            <div className="dash-icon w-10 h-10 rounded-xl bg-[#f5f5f5] text-[#0B1D3A] flex items-center justify-center">
               <Server className="w-5 h-5" />
             </div>
           </div>
           <div className="text-3xl font-black text-slate-900 mb-1">{stats?.uptime || "99.9%"}</div>
-          <p className="text-xs text-[#0a0a0a] font-medium flex items-center gap-1">
+          <p className="text-xs text-[#0B1D3A] font-medium flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" /> High-availability WebSocket cluster
           </p>
         </div>
@@ -229,19 +229,19 @@ export default function AdminDashboard() {
             <div className="space-y-3">
               <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-xs font-semibold text-slate-700">REST API Gateway</span>
-                <span className="text-xs font-bold text-[#0a0a0a] bg-blue-100/80 px-2.5 py-0.5 rounded-full">Operational</span>
+                <span className="text-xs font-bold text-[#0B1D3A] bg-blue-100/80 px-2.5 py-0.5 rounded-full">Operational</span>
               </div>
               <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-xs font-semibold text-slate-700">Socket.IO Signaling (WebRTC)</span>
-                <span className="text-xs font-bold text-[#0a0a0a] bg-blue-100/80 px-2.5 py-0.5 rounded-full">Connected</span>
+                <span className="text-xs font-bold text-[#0B1D3A] bg-blue-100/80 px-2.5 py-0.5 rounded-full">Connected</span>
               </div>
               <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-xs font-semibold text-slate-700">AI Diagnostic Routing (Gemini & Groq)</span>
-                <span className="text-xs font-bold text-[#0a0a0a] bg-blue-100/80 px-2.5 py-0.5 rounded-full">Online</span>
+                <span className="text-xs font-bold text-[#0B1D3A] bg-blue-100/80 px-2.5 py-0.5 rounded-full">Online</span>
               </div>
               <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-xs font-semibold text-slate-700">MongoDB Geospatial Clusters</span>
-                <span className="text-xs font-bold text-[#0a0a0a] bg-blue-100/80 px-2.5 py-0.5 rounded-full">Synced</span>
+                <span className="text-xs font-bold text-[#0B1D3A] bg-blue-100/80 px-2.5 py-0.5 rounded-full">Synced</span>
               </div>
             </div>
           </CardContent>

@@ -260,7 +260,7 @@ export default function AdminUsers() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
           <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-blue-100 text-[#0a0a0a] rounded-lg">
+            <div className="p-3 bg-blue-100 text-[#0B1D3A] rounded-lg">
               <Users className="w-6 h-6" />
             </div>
             <div>
@@ -271,7 +271,7 @@ export default function AdminUsers() {
         </Card>
         <Card>
           <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-blue-100 text-[#0a0a0a] rounded-lg">
+            <div className="p-3 bg-blue-100 text-[#0B1D3A] rounded-lg">
               <UserCheck className="w-6 h-6" />
             </div>
             <div>
@@ -293,7 +293,7 @@ export default function AdminUsers() {
         </Card>
         <Card>
           <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-blue-100 text-[#0a0a0a] rounded-lg">
+            <div className="p-3 bg-blue-100 text-[#0B1D3A] rounded-lg">
               <UserPlus className="w-6 h-6" />
             </div>
             <div>
@@ -444,7 +444,7 @@ export default function AdminUsers() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0a0a0a] transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0B1D3A] transition-colors"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -478,7 +478,7 @@ export default function AdminUsers() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0a0a0a] transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0B1D3A] transition-colors"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -504,7 +504,7 @@ export default function AdminUsers() {
                 id="mustChangePassword"
                 checked={formData.mustChangePassword}
                 onChange={e => setFormData({ ...formData, mustChangePassword: e.target.checked })}
-                className="rounded border-slate-300 text-[#0a0a0a]"
+                className="rounded border-slate-300 text-[#0B1D3A]"
               />
               <Label htmlFor="mustChangePassword" className="text-slate-700 cursor-pointer">Require password change on first login</Label>
             </div>
@@ -660,16 +660,16 @@ export default function AdminUsers() {
                       <p className="text-lg font-bold text-slate-900">{userEmergencies.length}</p>
                     </div>
                     <div className="bg-[#f5f5f5] p-3 rounded-lg border border-blue-100">
-                      <p className="text-xs text-[#0a0a0a] mb-1">Resolved</p>
-                      <p className="text-lg font-bold text-[#0a0a0a]">{userEmergencies.filter(e => e.status === 'resolved').length}</p>
+                      <p className="text-xs text-[#0B1D3A] mb-1">Resolved</p>
+                      <p className="text-lg font-bold text-[#0B1D3A]">{userEmergencies.filter(e => e.status === 'resolved').length}</p>
                     </div>
                     <div className="bg-amber-50 p-3 rounded-lg border border-amber-100">
                       <p className="text-xs text-amber-600 mb-1">Pending/Active</p>
                       <p className="text-lg font-bold text-amber-700">{userEmergencies.filter(e => e.status !== 'resolved').length}</p>
                     </div>
                     <div className="bg-[#f5f5f5] p-3 rounded-lg border border-blue-100">
-                      <p className="text-xs text-[#0a0a0a] mb-1">Last Emergency</p>
-                      <p className="text-sm font-bold text-[#0a0a0a] mt-1">{new Date(userEmergencies[0].createdAt).toLocaleDateString()}</p>
+                      <p className="text-xs text-[#0B1D3A] mb-1">Last Emergency</p>
+                      <p className="text-sm font-bold text-[#0B1D3A] mt-1">{new Date(userEmergencies[0].createdAt).toLocaleDateString()}</p>
                     </div>
                   </div>
 

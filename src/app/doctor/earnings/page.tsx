@@ -32,7 +32,7 @@ export default function DoctorEarnings() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#00DCE5] border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#2855FF] border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Loading your earnings...</p>
       </div>
     )
@@ -67,7 +67,7 @@ export default function DoctorEarnings() {
                 <div key={tx.id || tx._id} className="flex items-center justify-between p-4 border border-slate-100 rounded-lg bg-white">
                   <div className="flex items-center gap-4">
                     <div className="p-2 bg-slate-50 rounded-lg">
-                      <CreditCard className="h-5 w-5 text-[#0a0a0a]" />
+                      <CreditCard className="h-5 w-5 text-[#0B1D3A]" />
                     </div>
                     <div>
                       <p className="font-semibold text-slate-900">{tx.patient?.fullName || "Patient"}</p>
@@ -76,7 +76,7 @@ export default function DoctorEarnings() {
                   </div>
                   <div className="text-right">
                     <p className="font-bold text-slate-900">${Number(tx.amount || 0).toFixed(2)}</p>
-                    <p className={`text-xs font-medium ${tx.status === 'Success' || tx.status === 'completed' ? 'text-[#0a0a0a]' : 'text-amber-600'}`}>
+                    <p className={`text-xs font-medium ${tx.status === 'Success' || tx.status === 'completed' ? 'text-[#0B1D3A]' : 'text-amber-600'}`}>
                       {tx.status}
                     </p>
                   </div>

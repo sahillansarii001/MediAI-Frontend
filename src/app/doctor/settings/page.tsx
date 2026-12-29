@@ -194,7 +194,7 @@ export default function DoctorSettings() {
                   {avatarPreview ? (
                     <img src={avatarPreview} alt="Profile" className="h-full w-full object-cover" />
                   ) : (
-                    <User className="h-12 w-12 text-[#0a0a0a]" />
+                    <User className="h-12 w-12 text-[#0B1D3A]" />
                   )}
                 </div>
                 {/* Camera overlay on hover */}
@@ -260,11 +260,11 @@ export default function DoctorSettings() {
                       variant="outline"
                       onClick={handlePhotoClick}
                       disabled={isUploading}
-                      className="text-[#0a0a0a] border-[rgba(10,10,10,0.12)] bg-[#f5f5f5] hover:bg-blue-100 shadow-sm transition-colors"
+                      className="text-[#0B1D3A] border-[rgba(11, 29, 58,0.12)] bg-[#f5f5f5] hover:bg-blue-100 shadow-sm transition-colors"
                     >
                       {isUploading ? (
                         <span className="flex items-center gap-2">
-                          <span className="h-3.5 w-3.5 rounded-full border-2 border-[#00DCE5] border-t-transparent animate-spin" />
+                          <span className="h-3.5 w-3.5 rounded-full border-2 border-[#2855FF] border-t-transparent animate-spin" />
                           Uploading...
                         </span>
                       ) : (
@@ -273,7 +273,7 @@ export default function DoctorSettings() {
                     </Button>
                     <Button
                       onClick={() => setIsEditing(true)}
-                      className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-medium shadow-sm"
+                      className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-medium shadow-sm"
                     >
                       <Edit3 className="mr-2 h-4 w-4" /> Edit Profile
                     </Button>
@@ -290,7 +290,7 @@ export default function DoctorSettings() {
                     <Button
                       onClick={handleSave}
                       disabled={isLoading}
-                      className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] shadow-sm font-medium"
+                      className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] shadow-sm font-medium"
                     >
                       {isLoading ? "Saving..." : "Save Changes"}
                     </Button>
@@ -344,7 +344,7 @@ export default function DoctorSettings() {
                   onChange={handleChange}
                   disabled={!isEditing}
                   placeholder="Write a brief professional description about your credentials and specialty..."
-                  className="w-full p-3 rounded-md border border-slate-200 text-sm text-slate-900 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-[#00DCE5] disabled:text-slate-600 disabled:cursor-default resize-none h-28"
+                  className="w-full p-3 rounded-md border border-slate-200 text-sm text-slate-900 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-[#2855FF] disabled:text-slate-600 disabled:cursor-default resize-none h-28"
                 />
               </div>
 
@@ -357,7 +357,7 @@ export default function DoctorSettings() {
                   <Button
                     onClick={handleSave}
                     disabled={isLoading}
-                    className="bg-[#00DCE5] hover:bg-[#00C4CC] px-8 text-white shadow-sm transition-all h-10 font-medium"
+                    className="bg-[#2855FF] hover:bg-[#1E44D9] px-8 text-white shadow-sm transition-all h-10 font-medium"
                   >
                     {isLoading ? (
                       <span className="flex items-center gap-2">

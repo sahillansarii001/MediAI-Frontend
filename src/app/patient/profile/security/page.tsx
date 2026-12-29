@@ -25,7 +25,7 @@ export default function PatientSecurityPage() {
               fontSize: { xs: 22, sm: 26 },
               fontWeight: 600,
               letterSpacing: "-0.02em",
-              color: "#0a0a0a",
+              color: "#0B1D3A",
               lineHeight: 1.2,
             }}
           >
@@ -47,12 +47,12 @@ export default function PatientSecurityPage() {
             borderRadius: "10px",
             borderColor: "#E5E5E5",
             bgcolor: "#FFFFFF",
-            color: "#0a0a0a",
+            color: "#0B1D3A",
             fontSize: 13.5,
             fontWeight: 500,
             textTransform: "none",
             alignSelf: { xs: "flex-start", sm: "auto" },
-            "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
+            "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#FFFFFF" },
           }}
         >
           Back to Profile

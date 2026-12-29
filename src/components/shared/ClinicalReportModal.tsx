@@ -226,7 +226,7 @@ export default function ClinicalReportModal({ isOpen = true, onClose, patient })
                 <p className="text-xs text-slate-500 font-medium">Get plenty of sleep for the next 48 hours.</p>
               </div>
               <div className="p-4 bg-white border border-slate-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-8 h-8 rounded-full bg-cyan-50 text-cyan-600 flex items-center justify-center mb-3">
+                <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
                   <Droplets size={16} />
                 </div>
                 <h4 className="font-semibold text-slate-800 text-sm mb-1">Hydration</h4>

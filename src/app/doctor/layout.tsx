@@ -141,7 +141,7 @@ export default function DoctorLayout({ children }) {
             </span>
             <Button
               size="sm"
-              className="bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-bold text-xs mt-1"
+              className="bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-bold text-xs mt-1"
               onClick={() => {
                 toast.dismiss(t.id);
                 if (data.requiresPayment || mode === 'chat') {
@@ -337,7 +337,7 @@ export default function DoctorLayout({ children }) {
   }
 
   return (
-    <div className="flex h-screen bg-[#00DCE5] overflow-hidden">
+    <div className="flex h-screen bg-[#2855FF] overflow-hidden">
       <Sidebar role="doctor" />
       <div className="flex flex-col flex-1 overflow-hidden bg-[#FFFFFF] sm:rounded-l-[28px] shadow-[-12px_0_32px_-14px_rgba(8,20,40,0.4)]">
         <Topbar role="doctor" />
@@ -360,7 +360,7 @@ export default function DoctorLayout({ children }) {
               >✕</button>
               
               <div className="relative mx-auto w-20 h-20 mb-6">
-                <div className="absolute inset-0 rounded-full border-2 border-[rgba(10,10,10,0.12)] animate-ping"></div>
+                <div className="absolute inset-0 rounded-full border-2 border-[rgba(11, 29, 58,0.12)] animate-ping"></div>
                 <div className="relative h-20 w-20 bg-linear-to-b from-blue-500 to-blue-500 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30 border-4 border-white">
                   <MessageSquare className="h-8 w-8 text-white" />
                 </div>
@@ -370,12 +370,12 @@ export default function DoctorLayout({ children }) {
               </div>
               
               <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">Consultation Request</h3>
-              <p className="text-[#0a0a0a] text-sm mt-2 font-medium">{incomingRequest.patient?.fullName} wants to connect with you</p>
+              <p className="text-[#0B1D3A] text-sm mt-2 font-medium">{incomingRequest.patient?.fullName} wants to connect with you</p>
             </div>
 
             <div className="p-8 space-y-6 bg-white">
               <div className="flex items-center gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-100">
-                <div className="h-14 w-14 rounded-full bg-blue-100 flex items-center justify-center text-[#0a0a0a] font-bold text-xl border border-[rgba(10,10,10,0.12)] shadow-sm">
+                <div className="h-14 w-14 rounded-full bg-blue-100 flex items-center justify-center text-[#0B1D3A] font-bold text-xl border border-[rgba(11, 29, 58,0.12)] shadow-sm">
                   {incomingRequest.patient?.fullName?.charAt(0)}
                 </div>
                 <div className="flex-1 overflow-hidden">
@@ -385,7 +385,7 @@ export default function DoctorLayout({ children }) {
               </div>
 
               {/* Details of selected consultation mode */}
-              <div className="p-4 bg-[#f5f5f5] rounded-2xl border border-[rgba(10,10,10,0.12)]/70 space-y-3">
+              <div className="p-4 bg-[#f5f5f5] rounded-2xl border border-[rgba(11, 29, 58,0.12)]/70 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-blue-800 uppercase tracking-wider">
                     {incomingRequest.features?.includes('video')
@@ -403,7 +403,7 @@ export default function DoctorLayout({ children }) {
 
                 {incomingRequest.patientScheduledTime && (
                   <div className="text-xs text-blue-950 font-medium">
-                    <p className="text-[10px] text-[#0a0a0a] font-bold uppercase">Patient Preferred Time:</p>
+                    <p className="text-[10px] text-[#0B1D3A] font-bold uppercase">Patient Preferred Time:</p>
                     <p className="font-bold text-sm text-blue-900 mt-0.5">
                       {new Date(incomingRequest.patientScheduledTime).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
                     </p>
@@ -419,7 +419,7 @@ export default function DoctorLayout({ children }) {
                       type="datetime-local"
                       value={doctorCallTime}
                       onChange={(e) => setDoctorCallTime(e.target.value)}
-                      className="w-full h-10 px-3 rounded-xl border border-[rgba(10,10,10,0.12)] bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full h-10 px-3 rounded-xl border border-[rgba(11, 29, 58,0.12)] bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                       min={new Date().toISOString().slice(0, 16)}
                     />
                   </div>
@@ -441,7 +441,7 @@ export default function DoctorLayout({ children }) {
                   </div>
                   <div className="flex gap-3">
                     <Button variant="outline" className="flex-1 h-12 rounded-xl border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900" onClick={() => setIsRescheduling(false)}>Back</Button>
-                    <Button className="flex-1 h-12 rounded-xl bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-bold" onClick={handleReschedule}>Confirm Time</Button>
+                    <Button className="flex-1 h-12 rounded-xl bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-bold" onClick={handleReschedule}>Confirm Time</Button>
                   </div>
                 </div>
               ) : (
@@ -450,7 +450,7 @@ export default function DoctorLayout({ children }) {
                     <Button variant="outline" className="h-12 rounded-xl border-slate-200 bg-white text-slate-700 font-bold hover:bg-slate-50 hover:text-slate-900 transition-all shadow-sm" onClick={() => setIsRescheduling(true)}>
                       Busy / Schedule
                     </Button>
-                    <Button className="h-12 rounded-xl bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2" onClick={handleAccept}>
+                    <Button className="h-12 rounded-xl bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-extrabold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2" onClick={handleAccept}>
                       Accept & Request Pay
                     </Button>
                   </div>

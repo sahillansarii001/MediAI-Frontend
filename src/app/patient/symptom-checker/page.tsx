@@ -313,7 +313,7 @@ export default function SymptomChecker() {
                 initial={prefersReducedMotion ? false : { opacity: 0, x: 26 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.42, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ececec] border border-[#D4D4D4] text-[#00B8C4] text-[11.5px] font-medium mb-3"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ececec] border border-[#D4D4D4] text-[#1E44D9] text-[11.5px] font-medium mb-3"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 MediAI Clinical Assistant
@@ -323,7 +323,7 @@ export default function SymptomChecker() {
                 initial={prefersReducedMotion ? false : { opacity: 0, x: 28 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.44, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#0a0a0a] leading-tight"
+                className="text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#0B1D3A] leading-tight"
               >
                 How can MediAI help today?
               </motion.h3>
@@ -346,10 +346,10 @@ export default function SymptomChecker() {
                     transition={{ duration: 0.42, delay: 0.28 + idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
                     onClick={() => handleSendMessage(opt, null)}
                     disabled={isTyping}
-                    className="group flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white border border-[#E5E5E5] text-left text-[13px] font-medium text-[#0a0a0a] shadow-[0_2px_8px_rgba(11,29,58,0.03)] hover:border-[#00DCE5] hover:bg-[#f5f5f5] hover:text-[#00B8C4] hover:-translate-y-0.5 transition-all duration-150 cursor-pointer disabled:opacity-50"
+                    className="group flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white border border-[#E5E5E5] text-left text-[13px] font-medium text-[#0B1D3A] shadow-[0_2px_8px_rgba(11,29,58,0.03)] hover:border-[#2855FF] hover:bg-[#f5f5f5] hover:text-[#1E44D9] hover:-translate-y-0.5 transition-all duration-150 cursor-pointer disabled:opacity-50"
                   >
                     <span className="leading-snug">{opt}</span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:text-[#00B8C4] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:text-[#1E44D9] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </motion.button>
                 ))}
               </div>
@@ -374,9 +374,9 @@ export default function SymptomChecker() {
                   fontSize: "12.5px",
                   fontWeight: 500,
                   textTransform: "none",
-                  color: "#0a0a0a",
+                  color: "#0B1D3A",
                   borderColor: "#E5E5E5",
-                  "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
+                  "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#FFFFFF" },
                 }}
               >
                 History
@@ -395,8 +395,8 @@ export default function SymptomChecker() {
                   fontSize: "12.5px",
                   fontWeight: 500,
                   textTransform: "none",
-                  bgcolor: "#00DCE5",
-                  "&:hover": { bgcolor: "#00C4CC" },
+                  bgcolor: "#2855FF",
+                  "&:hover": { bgcolor: "#1E44D9" },
                 }}
               >
                 New chat
@@ -408,13 +408,13 @@ export default function SymptomChecker() {
         {showChoiceButtons && (
           <div className="flex gap-2 mt-3 px-4 animate-in slide-in-from-bottom-2 duration-300 flex-wrap">
             <Button
-              className="flex-1 h-12 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
+              className="flex-1 h-12 bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
               onClick={() => handleConsultDoctor("Find Doctors")}
             >
               <Stethoscope className="h-5 w-5" /> Find Doctors
             </Button>
             <Button
-              className="flex-1 h-12 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
+              className="flex-1 h-12 bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] font-semibold gap-2 shadow-lg shadow-blue-100 min-w-35"
               onClick={() => handleConsultDoctor("Book Appointment")}
             >
               <Calendar className="h-5 w-5" /> Book Appointment
@@ -470,7 +470,7 @@ export default function SymptomChecker() {
                 <CardContent className="p-4 space-y-4">
                   <div>
                     <h4 className="text-sm font-semibold text-slate-800 flex items-center gap-2 mb-1.5">
-                      <Activity className="h-4 w-4 text-[#0a0a0a]" />
+                      <Activity className="h-4 w-4 text-[#0B1D3A]" />
                       Possible Condition
                     </h4>
                     <p className="text-sm text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-100 leading-relaxed">
@@ -480,17 +480,17 @@ export default function SymptomChecker() {
 
                   <div>
                     <h4 className="text-sm font-semibold text-slate-800 flex items-center gap-2 mb-1.5">
-                      <Stethoscope className="h-4 w-4 text-[#0a0a0a]" />
+                      <Stethoscope className="h-4 w-4 text-[#0B1D3A]" />
                       Recommended Specialist
                     </h4>
-                    <Badge variant="outline" className="bg-[#f5f5f5] text-[#0a0a0a] border-[rgba(10,10,10,0.12)] font-medium px-2.5 py-0.5">
+                    <Badge variant="outline" className="bg-[#f5f5f5] text-[#0B1D3A] border-[rgba(11, 29, 58,0.12)] font-medium px-2.5 py-0.5">
                       {analysisData.recommendedSpecialization || "General Physician"}
                     </Badge>
                   </div>
 
                   <div>
                     <h4 className="text-sm font-semibold text-slate-800 flex items-center gap-2 mb-1.5">
-                      <MessageSquare className="h-4 w-4 text-[#0a0a0a]" />
+                      <MessageSquare className="h-4 w-4 text-[#0B1D3A]" />
                       Prevention & Advice
                     </h4>
                     <p className="text-sm text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-100 whitespace-pre-wrap leading-relaxed">
@@ -501,7 +501,7 @@ export default function SymptomChecker() {
                   {analysisData.suggestedPrescriptions && analysisData.suggestedPrescriptions.length > 0 && (
                     <div>
                       <h4 className="text-sm font-semibold text-slate-800 flex items-center gap-2 mb-2">
-                        <Activity className="h-4 w-4 text-[#0a0a0a]" />
+                        <Activity className="h-4 w-4 text-[#0B1D3A]" />
                         Over-the-Counter (OTC) Suggestions
                       </h4>
                       <ul className="space-y-2">
@@ -528,7 +528,7 @@ export default function SymptomChecker() {
             <div className="space-y-3 pb-2">
               <div className="sticky top-0 bg-[#FAFAFA] z-10 py-2 border-b border-slate-200 mb-4 flex items-center justify-between">
                 <h3 className="font-bold text-slate-800 text-base flex items-center gap-2">
-                  <Stethoscope className="h-5 w-5 text-[#0a0a0a]" /> Recommended Doctors
+                  <Stethoscope className="h-5 w-5 text-[#0B1D3A]" /> Recommended Doctors
                 </h3>
               </div>
 
@@ -554,17 +554,17 @@ export default function SymptomChecker() {
                           <span className="text-xs font-medium text-amber-600 flex items-center bg-amber-50 px-1.5 py-0.5 rounded">
                             ★ {doctor.rating || '4.5'}
                           </span>
-                          <span className="text-xs font-medium text-[#0a0a0a] bg-[#f5f5f5] px-1.5 py-0.5 rounded">
+                          <span className="text-xs font-medium text-[#0B1D3A] bg-[#f5f5f5] px-1.5 py-0.5 rounded">
                             ₹{doctor.consultationFee}
                           </span>
                         </div>
                       </div>
                     </div>
                     <div className="flex gap-2 mt-4 pt-3 border-t border-slate-100">
-                      <Button asChild variant="outline" className="flex-1 h-9 text-xs border-[rgba(10,10,10,0.12)] text-[#0a0a0a] hover:bg-[#f5f5f5] hover:text-blue-800">
+                      <Button asChild variant="outline" className="flex-1 h-9 text-xs border-[rgba(11, 29, 58,0.12)] text-[#0B1D3A] hover:bg-[#f5f5f5] hover:text-blue-800">
                         <Link href={`/patient/doctor-recommendation?doctorId=${doctor._id}`}>View Profile</Link>
                       </Button>
-                      <Button asChild className="flex-1 h-9 text-xs bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] shadow-sm">
+                      <Button asChild className="flex-1 h-9 text-xs bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] shadow-sm">
                         <Link href={`/patient/chat?doctorId=${doctor._id}`}>Message</Link>
                       </Button>
                     </div>
@@ -574,7 +574,7 @@ export default function SymptomChecker() {
 
               <Button
                 variant="ghost"
-                className="w-full mt-4 text-slate-500 hover:text-[#0a0a0a] text-sm"
+                className="w-full mt-4 text-slate-500 hover:text-[#0B1D3A] text-sm"
                 onClick={() => { setShowDoctorCards(false); setShowAnalysis(true); }}
               >
                 Back to Analysis Report

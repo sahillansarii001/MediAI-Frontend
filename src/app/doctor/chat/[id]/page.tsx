@@ -517,7 +517,7 @@ export default function DoctorChatSession() {
           <div className="relative mx-auto w-24 h-24">
             <div className="absolute inset-0 rounded-full border-4 border-blue-100 border-t-blue-600 animate-spin" />
             <div className="absolute inset-2 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
-              <span className="text-3xl font-bold text-[#0a0a0a]">{chat.patient?.fullName?.charAt(0) || 'P'}</span>
+              <span className="text-3xl font-bold text-[#0B1D3A]">{chat.patient?.fullName?.charAt(0) || 'P'}</span>
             </div>
           </div>
           <div>
@@ -538,7 +538,7 @@ export default function DoctorChatSession() {
           <div className="relative mx-auto w-24 h-24">
             <div className="absolute inset-0 rounded-full border-4 border-blue-100 border-t-blue-600 animate-spin" />
             <div className="absolute inset-2 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
-              <span className="text-3xl font-bold text-[#0a0a0a]">{chat.patient?.fullName?.charAt(0) || 'P'}</span>
+              <span className="text-3xl font-bold text-[#0B1D3A]">{chat.patient?.fullName?.charAt(0) || 'P'}</span>
             </div>
           </div>
           <div>
@@ -561,7 +561,7 @@ export default function DoctorChatSession() {
             <h2 className="text-2xl font-bold text-slate-900">Request Declined</h2>
             <p className="text-slate-500 mt-2">The patient declined your chat request.</p>
           </div>
-          <Button className="w-full bg-[#00DCE5] hover:bg-[#00C4CC]" onClick={() => router.push('/doctor/patients')}>Go Back</Button>
+          <Button className="w-full bg-[#2855FF] hover:bg-[#1E44D9]" onClick={() => router.push('/doctor/patients')}>Go Back</Button>
         </Card>
       </div>
     )
@@ -575,10 +575,10 @@ export default function DoctorChatSession() {
       {/* Sidebar Area: Consultations List */}
       <div className="hidden lg:flex w-full lg:w-3/12 h-full flex-col gap-4 overflow-hidden">
         {/* Active Patient Card */}
-        <Card className="bg-[#00DCE5] text-[#0a0a0a] border-transparent shrink-0">
+        <Card className="bg-[#2855FF] text-[#0B1D3A] border-transparent shrink-0">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-[#00DCE5] flex items-center justify-center font-bold text-base">
+              <div className="h-10 w-10 rounded-full bg-[#2855FF] flex items-center justify-center font-bold text-base">
                 {chat.patient?.fullName?.charAt(0) || 'P'}
               </div>
               <div className="overflow-hidden">
@@ -592,7 +592,7 @@ export default function DoctorChatSession() {
         {/* Queue/History list */}
         <Card className="flex-1 overflow-hidden flex flex-col min-h-0 bg-white border border-slate-200">
           <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2 shrink-0 px-4 pt-4 pb-1">
-            <History className="h-4 w-4 text-[#0a0a0a]" /> Spontaneous Consults
+            <History className="h-4 w-4 text-[#0B1D3A]" /> Spontaneous Consults
           </h4>
 
           <div className="flex-1 min-h-0 overflow-y-auto space-y-4 px-4 py-3">
@@ -607,14 +607,14 @@ export default function DoctorChatSession() {
                       key={c._id}
                       onClick={() => router.push(`/doctor/chat/${c._id}`)}
                       className={`p-3 rounded-xl border cursor-pointer transition-all group relative ${isActive
-                          ? 'bg-[#f5f5f5] border-[rgba(10,10,10,0.12)] shadow-sm'
+                          ? 'bg-[#f5f5f5] border-[rgba(11, 29, 58,0.12)] shadow-sm'
                           : 'bg-slate-50 hover:bg-slate-100 border-slate-100'
                         }`}
                     >
                       <div className="flex justify-between items-start">
                         <p className="text-xs font-bold text-slate-800 truncate pr-1">{c.patient?.fullName}</p>
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="bg-[#00DCE5] text-[#0a0a0a] text-[9px] px-2.5 py-0.5 rounded-full font-bold capitalize shadow-sm">
+                          <span className="bg-[#2855FF] text-[#0B1D3A] text-[9px] px-2.5 py-0.5 rounded-full font-bold capitalize shadow-sm">
                             {c.status}
                           </span>
                           <button
@@ -688,7 +688,7 @@ export default function DoctorChatSession() {
 
           <div className="px-4 pb-4 pt-1 shrink-0 bg-white">
             <Button variant="outline" className="w-full text-xs py-2.5 border-slate-200 rounded-xl flex items-center justify-center gap-2 font-semibold text-slate-700 hover:bg-slate-50 shadow-sm" onClick={() => router.push(`/doctor/patients`)}>
-              <Folder className="h-4 w-4 text-[#0a0a0a]" /> View Patient Records
+              <Folder className="h-4 w-4 text-[#0B1D3A]" /> View Patient Records
             </Button>
           </div>
         </Card>
@@ -728,16 +728,16 @@ export default function DoctorChatSession() {
         />
 
         {chat.status !== 'ended' && (
-          <div className="mt-4 flex items-center justify-center gap-2 text-xs font-medium text-[#0a0a0a] bg-[#f5f5f5] border border-blue-100 py-2 px-4 rounded-full self-center shadow-sm">
-            <Activity className="h-4 w-4 text-[#0a0a0a] animate-pulse" />
+          <div className="mt-4 flex items-center justify-center gap-2 text-xs font-medium text-[#0B1D3A] bg-[#f5f5f5] border border-blue-100 py-2 px-4 rounded-full self-center shadow-sm">
+            <Activity className="h-4 w-4 text-[#0B1D3A] animate-pulse" />
             AI Diagnosis Assistant is listening and drafting clinical notes
           </div>
         )}
 
         {/* Follow-up composer for ended chats */}
         {chat.status === 'ended' && (
-          <div className="mt-3 shrink-0 rounded-2xl border border-[rgba(10,10,10,0.12)] bg-linear-to-br from-blue-50 to-slate-50 p-4 shadow-sm">
-            <p className="text-[11px] font-bold text-[#0a0a0a] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+          <div className="mt-3 shrink-0 rounded-2xl border border-[rgba(11, 29, 58,0.12)] bg-linear-to-br from-blue-50 to-slate-50 p-4 shadow-sm">
+            <p className="text-[11px] font-bold text-[#0B1D3A] uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <MessageSquare className="h-3.5 w-3.5" />
               Send Follow-up Message to Patient
             </p>
@@ -753,7 +753,7 @@ export default function DoctorChatSession() {
                 }}
                 placeholder="Type a follow-up message... (Enter to send)"
                 rows={2}
-                className="flex-1 resize-none text-sm rounded-xl border border-[rgba(10,10,10,0.12)] bg-white px-3 py-2 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-sm"
+                className="flex-1 resize-none text-sm rounded-xl border border-[rgba(11, 29, 58,0.12)] bg-white px-3 py-2 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-sm"
               />
               <SendButton
                 iconOnly
@@ -772,11 +772,11 @@ export default function DoctorChatSession() {
         {chat.status !== 'ended' ? (
           <>
             {/* Patient Vitals Card */}
-            <Card className="border-[rgba(10,10,10,0.12)] bg-[#f5f5f5]/40 shadow-sm shrink-0">
+            <Card className="border-[rgba(11, 29, 58,0.12)] bg-[#f5f5f5]/40 shadow-sm shrink-0">
               <CardContent className="p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                    <Activity className="h-4 w-4 text-[#0a0a0a] animate-pulse" /> Patient Vitals
+                    <Activity className="h-4 w-4 text-[#0B1D3A] animate-pulse" /> Patient Vitals
                   </h4>
                   {latestVitals && (
                     <Badge variant="teal" className="text-[10px] capitalize">
@@ -787,7 +787,7 @@ export default function DoctorChatSession() {
 
                 {vitalsLoading ? (
                   <div className="flex flex-col items-center justify-center py-6">
-                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#00DCE5] border-t-transparent"></div>
+                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#2855FF] border-t-transparent"></div>
                   </div>
                 ) : !latestVitals ? (
                   <div className="text-center py-6 px-3 bg-white rounded-xl border border-blue-100/50">
@@ -809,7 +809,7 @@ export default function DoctorChatSession() {
 
                       {/* Blood Pressure */}
                       <div className="p-2 rounded-lg bg-white border border-blue-100/30 flex items-center gap-2">
-                        <Activity className="h-4 w-4 text-[#0a0a0a] shrink-0" />
+                        <Activity className="h-4 w-4 text-[#0B1D3A] shrink-0" />
                         <div>
                           <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Blood Pres.</p>
                           <p className="text-xs font-extrabold text-slate-800 font-sans">
@@ -874,15 +874,15 @@ export default function DoctorChatSession() {
             </Card>
 
             {/* AI Insights Card */}
-            <Card className="border-[rgba(10,10,10,0.12)] bg-[#f5f5f5]/50 shadow-sm shrink-0">
+            <Card className="border-[rgba(11, 29, 58,0.12)] bg-[#f5f5f5]/50 shadow-sm shrink-0">
               <CardContent className="p-4 pt-4 space-y-4">
                 <h4 className="font-semibold text-blue-900 text-sm flex items-center gap-2">
-                  <Activity className="h-4 w-4 text-[#0a0a0a]" /> AI Insights (Live)
+                  <Activity className="h-4 w-4 text-[#0B1D3A]" /> AI Insights (Live)
                 </h4>
                 <p className="text-xs text-slate-600 italic">AI will analyze the conversation as it progresses.</p>
 
                 <div className="p-3 bg-white rounded-lg border border-blue-100 shadow-sm">
-                  <p className="text-xs font-semibold text-[#0a0a0a] uppercase mb-1 flex items-center gap-1">
+                  <p className="text-xs font-semibold text-[#0B1D3A] uppercase mb-1 flex items-center gap-1">
                     <FileClock className="h-3 w-3" /> Draft Note Preview
                   </p>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -897,12 +897,12 @@ export default function DoctorChatSession() {
         ) : (
           <Card className="border-slate-200 bg-white shadow-lg flex-1 overflow-hidden flex flex-col min-h-0 relative">
             {/* Header */}
-            <div className="bg-[#00DCE5] text-[#0a0a0a] px-4 py-3 shrink-0 flex justify-between items-center gap-2 overflow-hidden rounded-t-[inherit]">
+            <div className="bg-[#2855FF] text-[#0B1D3A] px-4 py-3 shrink-0 flex justify-between items-center gap-2 overflow-hidden rounded-t-[inherit]">
               <h4 className="font-bold text-base flex items-center gap-2 tracking-wide whitespace-nowrap truncate">
                 <FileText className="h-4 w-4 text-blue-200 shrink-0" /> <span className="truncate">Clinical Report</span>
               </h4>
               {report && (
-                <Badge className={`whitespace-nowrap shrink-0 ${report.status === 'Sent to Patient' ? 'bg-[#00DCE5] hover:bg-[#00C4CC] text-[10px] px-2 py-0.5' : 'bg-amber-500 hover:bg-amber-600 text-[10px] px-2 py-0.5'}`}>
+                <Badge className={`whitespace-nowrap shrink-0 ${report.status === 'Sent to Patient' ? 'bg-[#2855FF] hover:bg-[#1E44D9] text-[10px] px-2 py-0.5' : 'bg-amber-500 hover:bg-amber-600 text-[10px] px-2 py-0.5'}`}>
                   {report.status}
                 </Badge>
               )}
@@ -911,7 +911,7 @@ export default function DoctorChatSession() {
             <div className="flex-1 min-h-0 overflow-y-auto px-6 sm:px-8 py-8">
               {!report ? (
                 <div className="flex flex-col items-center justify-center h-48 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 p-4">
-                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#00DCE5] border-t-transparent mb-2"></div>
+                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#2855FF] border-t-transparent mb-2"></div>
                   <p className="text-xs text-slate-500 font-medium">Generating Report Document...</p>
                 </div>
               ) : (
@@ -944,7 +944,7 @@ export default function DoctorChatSession() {
                     {/* Prescription Section */}
                     <div className="pt-2">
                       <h3 className="text-sm font-bold text-slate-900 uppercase mb-4 flex items-center gap-2">
-                        <span className="text-[#0a0a0a] font-serif text-3xl font-bold leading-none">Rx</span>
+                        <span className="text-[#0B1D3A] font-serif text-3xl font-bold leading-none">Rx</span>
                         <span className="translate-y-0.5">Medicines & Directions</span>
                       </h3>
                       {isEditingReport ? (
@@ -994,7 +994,7 @@ export default function DoctorChatSession() {
                         <Button variant="outline" className="flex-1 text-xs py-1 h-8" onClick={() => setIsEditingReport(false)}>
                           Cancel
                         </Button>
-                        <Button className="flex-1 text-xs py-1 h-8 bg-[#00DCE5] hover:bg-[#00C4CC] text-[#0a0a0a] gap-1" onClick={handleSaveReport}>
+                        <Button className="flex-1 text-xs py-1 h-8 bg-[#2855FF] hover:bg-[#1E44D9] text-[#0B1D3A] gap-1" onClick={handleSaveReport}>
                           <CheckCircle className="h-3.5 w-3.5" /> Save Changes
                         </Button>
                       </div>
@@ -1011,7 +1011,7 @@ export default function DoctorChatSession() {
                     />
                   </>
                 ) : (
-                  <div className="flex items-center justify-center gap-2 text-sm font-semibold text-[#0a0a0a] py-4 w-full">
+                  <div className="flex items-center justify-center gap-2 text-sm font-semibold text-[#0B1D3A] py-4 w-full">
                     <CheckCircle className="h-5 w-5" /> Finalized & Sent
                   </div>
                 )}

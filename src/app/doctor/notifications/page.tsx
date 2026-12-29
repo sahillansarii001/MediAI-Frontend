@@ -27,10 +27,10 @@ export default function DoctorNotifications() {
 
   const getIcon = (type) => {
     switch (type) {
-      case 'payment': return <CreditCard className="h-5 w-5 text-[#0a0a0a]" />;
+      case 'payment': return <CreditCard className="h-5 w-5 text-[#0B1D3A]" />;
       case 'emergency': return <AlertTriangle className="h-5 w-5 text-red-600" />;
-      case 'appointment': return <Calendar className="h-5 w-5 text-[#0a0a0a]" />;
-      case 'verification': return <CheckCircle2 className="h-5 w-5 text-[#0a0a0a]" />;
+      case 'appointment': return <Calendar className="h-5 w-5 text-[#0B1D3A]" />;
+      case 'verification': return <CheckCircle2 className="h-5 w-5 text-[#0B1D3A]" />;
       case 'message': return <MessageSquare className="h-5 w-5 text-indigo-600" />;
       default: return <Bell className="h-5 w-5 text-slate-600" />;
     }
@@ -48,7 +48,7 @@ export default function DoctorNotifications() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-[60vh] items-center justify-center space-y-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#00DCE5] border-t-transparent"></div>
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#2855FF] border-t-transparent"></div>
         <p className="text-slate-500 font-medium">Loading notifications...</p>
       </div>
     )
@@ -68,7 +68,7 @@ export default function DoctorNotifications() {
               <div className="p-2 bg-white rounded-full shadow-sm border border-slate-100">{getIcon(note.type)}</div>
               <div className="flex-1">
                 <h4 className={`font-semibold ${note.type === 'emergency' ? 'text-red-900' : note.type === 'payment' ? 'text-blue-900' : 'text-slate-900'}`}>{note.title}{note.type === 'payment' && note.amount ? ` – ₹${note.amount}` : ''}</h4>
-                <p className={`text-sm mt-1 ${note.type === 'emergency' ? 'text-red-700' : note.type === 'payment' ? 'text-[#0a0a0a]' : 'text-slate-600'}`}>{note.message}</p>
+                <p className={`text-sm mt-1 ${note.type === 'emergency' ? 'text-red-700' : note.type === 'payment' ? 'text-[#0B1D3A]' : 'text-slate-600'}`}>{note.message}</p>
                 <p className="text-[10px] text-slate-500 mt-2 font-medium uppercase tracking-wider">{new Date(note.createdAt).toLocaleString()}</p>
               </div>
               {!note.read && <div className="h-2 w-2 rounded-full bg-[#f5f5f5]0 mt-2"></div>}

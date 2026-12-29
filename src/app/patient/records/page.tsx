@@ -144,7 +144,7 @@ export default function HealthRecords() {
   if (isLoading) {
     return (
       <Box sx={{ display: "flex", flexDirection: "column", height: "60vh", alignItems: "center", justifyContent: "center", gap: 2 }}>
-        <div className="h-10 w-10 animate-spin rounded-full border-3 border-[#00DCE5] border-t-transparent" />
+        <div className="h-10 w-10 animate-spin rounded-full border-3 border-[#2855FF] border-t-transparent" />
         <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#6b6b6b" }}>
           Loading your health profile...
         </Typography>
@@ -155,7 +155,7 @@ export default function HealthRecords() {
   if (!user) {
     return (
       <Paper elevation={0} sx={{ textAlign: "center", py: 10, px: 3, borderRadius: "16px", border: "1px solid #E5E5E5", bgcolor: "#FFFFFF" }}>
-        <Typography sx={{ fontSize: 18, fontWeight: 600, color: "#0a0a0a" }}>User Profile Not Found</Typography>
+        <Typography sx={{ fontSize: 18, fontWeight: 600, color: "#0B1D3A" }}>User Profile Not Found</Typography>
         <Typography sx={{ fontSize: 14, color: "#6b6b6b", mt: 0.75 }}>Please login to view your health records.</Typography>
       </Paper>
     )
@@ -177,7 +177,7 @@ export default function HealthRecords() {
               fontSize: { xs: 22, sm: 26 },
               fontWeight: 600,
               letterSpacing: "-0.02em",
-              color: "#0a0a0a",
+              color: "#0B1D3A",
               lineHeight: 1.2,
             }}
           >
@@ -199,12 +199,12 @@ export default function HealthRecords() {
             borderRadius: "10px",
             borderColor: "#E5E5E5",
             bgcolor: "#FFFFFF",
-            color: "#0a0a0a",
+            color: "#0B1D3A",
             fontSize: 13.5,
             fontWeight: 500,
             textTransform: "none",
             alignSelf: { xs: "flex-start", sm: "auto" },
-            "&:hover": { borderColor: "#00DCE5", color: "#00DCE5", bgcolor: "#FFFFFF" },
+            "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#FFFFFF" },
           }}
         >
           Export PDF
@@ -247,8 +247,8 @@ export default function HealthRecords() {
                   gap: 1.25,
                 }}
               >
-                <User size={17} strokeWidth={1.85} color="#00DCE5" />
-                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0a0a0a" }}>
+                <User size={17} strokeWidth={1.85} color="#2855FF" />
+                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0B1D3A" }}>
                   Physical details
                 </Typography>
               </Box>
@@ -257,7 +257,7 @@ export default function HealthRecords() {
                 {[
                   {
                     label: "Age / Sex",
-                    icon: <Activity size={16} strokeWidth={1.75} color="#00DCE5" />,
+                    icon: <Activity size={16} strokeWidth={1.75} color="#2855FF" />,
                     value: (
                       <>
                         {user.age || "N/A"} yrs ·{" "}
@@ -269,12 +269,12 @@ export default function HealthRecords() {
                   },
                   {
                     label: "Height / Weight",
-                    icon: <Heart size={16} strokeWidth={1.75} color="#00DCE5" />,
+                    icon: <Heart size={16} strokeWidth={1.75} color="#2855FF" />,
                     value: `${user.height || "N/A"} / ${user.weight || "N/A"}`,
                   },
                   {
                     label: "Blood group",
-                    icon: <Droplet size={16} strokeWidth={1.75} color="#00DCE5" />,
+                    icon: <Droplet size={16} strokeWidth={1.75} color="#2855FF" />,
                     value: user.bloodGroup || "N/A",
                     accent: true,
                   },
@@ -318,7 +318,7 @@ export default function HealthRecords() {
                       sx={{
                         fontSize: row.accent ? 15 : 14,
                         fontWeight: 600,
-                        color: row.accent ? "#00DCE5" : "#0a0a0a",
+                        color: row.accent ? "#2855FF" : "#0B1D3A",
                         fontVariantNumeric: "tabular-nums",
                       }}
                     >
@@ -356,7 +356,7 @@ export default function HealthRecords() {
                 }}
               >
                 <AlertTriangle size={17} strokeWidth={1.85} color="#B45309" />
-                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0a0a0a" }}>
+                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0B1D3A" }}>
                   Allergies
                 </Typography>
               </Box>
@@ -419,8 +419,8 @@ export default function HealthRecords() {
                   gap: 1.25,
                 }}
               >
-                <Calendar size={17} strokeWidth={1.85} color="#00DCE5" />
-                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0a0a0a" }}>
+                <Calendar size={17} strokeWidth={1.85} color="#2855FF" />
+                <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0B1D3A" }}>
                   Medical history
                 </Typography>
               </Box>
@@ -446,8 +446,8 @@ export default function HealthRecords() {
                             gap: 1.5,
                           }}
                         >
-                          <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#00DCE5", flexShrink: 0 }} />
-                          <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#0a0a0a" }}>
+                          <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#2855FF", flexShrink: 0 }} />
+                          <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#0B1D3A" }}>
                             {disease}
                           </Typography>
                         </Box>
@@ -493,8 +493,8 @@ export default function HealthRecords() {
                             gap: 1.25,
                           }}
                         >
-                          <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#00DCE5", flexShrink: 0 }} />
-                          <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0a0a0a" }}>
+                          <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#2855FF", flexShrink: 0 }} />
+                          <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#0B1D3A" }}>
                             {history}
                           </Typography>
                         </Box>
@@ -548,8 +548,8 @@ export default function HealthRecords() {
                 }}
               >
                 <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
-                  <FileText size={17} strokeWidth={1.85} color="#00DCE5" />
-                  <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0a0a0a" }}>
+                  <FileText size={17} strokeWidth={1.85} color="#2855FF" />
+                  <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0B1D3A" }}>
                     Medical documents
                   </Typography>
                 </Stack>
@@ -574,11 +574,11 @@ export default function HealthRecords() {
                     borderRadius: "9px",
                     borderColor: "#E5E5E5",
                     bgcolor: "#FFFFFF",
-                    color: "#00DCE5",
+                    color: "#2855FF",
                     fontSize: 12.5,
                     fontWeight: 500,
                     textTransform: "none",
-                    "&:hover": { borderColor: "#00DCE5", bgcolor: "#f5f5f5" },
+                    "&:hover": { borderColor: "#2855FF", bgcolor: "#f5f5f5" },
                   }}
                 >
                   {isUploading ? "Uploading..." : "Upload new"}
@@ -612,7 +612,7 @@ export default function HealthRecords() {
                               borderRadius: "9px",
                               bgcolor: "#FFFFFF",
                               border: "1px solid #E5E5E5",
-                              color: "#00DCE5",
+                              color: "#2855FF",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
@@ -626,7 +626,7 @@ export default function HealthRecords() {
                               href={doc.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="block text-[13.5px] font-medium text-[#0a0a0a] hover:text-[#00B8C4] truncate"
+                              className="block text-[13.5px] font-medium text-[#0B1D3A] hover:text-[#1E44D9] truncate"
                             >
                               {doc.title}
                             </a>
@@ -682,7 +682,7 @@ export default function HealthRecords() {
                     >
                       <FileText size={20} strokeWidth={1.75} color="#898D94" />
                     </Box>
-                    <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: "#0a0a0a" }}>
+                    <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: "#0B1D3A" }}>
                       No documents uploaded
                     </Typography>
                     <Typography sx={{ fontSize: 12.5, color: "#64748B", mt: 0.5, maxWidth: 260, mx: "auto" }}>
