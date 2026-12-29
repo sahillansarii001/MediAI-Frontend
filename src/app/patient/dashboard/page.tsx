@@ -201,22 +201,22 @@ export default function PatientDashboard() {
                 Health Overview: <span className="text-white font-semibold">Vitals &amp; Checkups</span> • Consultations, medicine schedule, and clinical reports
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
               <Button
                 type="button"
                 onClick={() => setIsManualModalOpen(true)}
-                className="bg-white hover:bg-[#f5f5f5] text-[#1E44D9] font-bold px-5 h-11 rounded-xl shadow-lg shadow-black/15 transition-all"
+                className="bg-white hover:bg-[#f5f5f5] text-[#1E44D9] font-bold px-4 h-10 rounded-xl shadow-lg shadow-black/15 transition-all whitespace-nowrap"
               >
-                <Plus className="w-4 h-4 mr-2" /> Log vitals
+                <Plus className="w-4 h-4 mr-1.5" /> Log vitals
               </Button>
               <Link href="/patient/symptom-checker">
-                <Button variant="outline" className="border-white/30 bg-white/10 hover:bg-white/20 text-white font-medium px-4 h-11 rounded-xl transition-all">
-                  <Activity className="w-4 h-4 mr-2" /> Symptom checker
+                <Button variant="outline" className="border-white/30 bg-white/10 hover:bg-white/20 text-white font-medium px-3.5 h-10 rounded-xl transition-all whitespace-nowrap">
+                  <Activity className="w-4 h-4 mr-1.5" /> Symptom checker
                 </Button>
               </Link>
               <Link href="/patient/emergency">
-                <Button variant="outline" className="border-red-300/40 bg-red-500/20 hover:bg-red-500/30 text-white font-medium px-4 h-11 rounded-xl transition-all">
-                  <AlertTriangle className="w-4 h-4 mr-2" /> Emergency SOS
+                <Button variant="outline" className="border-red-300/40 bg-red-500/20 hover:bg-red-500/30 text-white font-medium px-3.5 h-10 rounded-xl transition-all whitespace-nowrap">
+                  <AlertTriangle className="w-4 h-4 mr-1.5" /> Emergency SOS
                 </Button>
               </Link>
             </div>
