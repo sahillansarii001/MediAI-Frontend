@@ -133,7 +133,8 @@ export function BowlGlowCanvas() {
       for (let pyIdx = 0; pyIdx < CH; pyIdx++) {
         const py = (pyIdx + 0.5) / CH;
         for (let pxIdx = 0; pxIdx < CW; pxIdx++) {
-          const px = Math.abs((pxIdx + 0.5) / CW - 0.5) * aspect;
+          const nx = (pxIdx + 0.5) / CW;
+          const px = Math.abs(nx - 0.5) * aspect;
 
           let minDist = 1e9;
           for (let s = 0; s < PTS - 1; s++) {
@@ -158,16 +159,16 @@ export function BowlGlowCanvas() {
             r = lerp(255, BOWL_RIM[0], t1);
             gr = lerp(255, BOWL_RIM[1], t1);
             b = lerp(255, BOWL_RIM[2], t1);
-          } else if (g < 0.72) {
-            const t2 = smoothstep((g - 0.38) / 0.34);
-            r = lerp(BOWL_RIM[0], BOWL_MID[0], t2);
-            gr = lerp(BOWL_RIM[1], BOWL_MID[1], t2);
-            b = lerp(BOWL_RIM[2], BOWL_MID[2], t2);
           } else {
-            const t3 = smoothstep((g - 0.72) / 0.28);
-            r = lerp(BOWL_MID[0], BOWL_CORE[0], t3);
-            gr = lerp(BOWL_MID[1], BOWL_CORE[1], t3);
-            b = lerp(BOWL_MID[2], BOWL_CORE[2], t3);
+            const t2 = smoothstep((g - 0.38) / 0.62);
+            // Soft sky-blue (#60A5FA) across upper-middle, blending smoothly toward #1E40AF in the upper-right
+            const upperRight = smoothstep(nx) * smoothstep(1 - py * 0.9);
+            const targetR = lerp(BOWL_MID[0], BOWL_CORE[0], upperRight * 0.55);
+            const targetG = lerp(BOWL_MID[1], BOWL_CORE[1], upperRight * 0.55);
+            const targetB = lerp(BOWL_MID[2], BOWL_CORE[2], upperRight * 0.55);
+            r = lerp(BOWL_RIM[0], targetR, t2);
+            gr = lerp(BOWL_RIM[1], targetG, t2);
+            b = lerp(BOWL_RIM[2], targetB, t2);
           }
 
           data[idx++] = r;
