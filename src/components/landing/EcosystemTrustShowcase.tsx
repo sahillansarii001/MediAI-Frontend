@@ -13,9 +13,14 @@ import {
   Mic,
   PhoneOff,
   ScanLine,
+  ShieldCheck,
   Stethoscope,
   Video,
 } from "lucide-react";
+import Box from "@mui/material/Box";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 
 type ZoneId = "patient" | "doctor" | "records" | "hospital";
 
@@ -32,28 +37,28 @@ const ECOSYSTEM_STEPS: EcosystemStep[] = [
     id: "patient",
     index: "01",
     title: "Patient",
-    subtitle: "Personal records, visits and reminders.",
+    subtitle: "Personal records, visits & reminders",
     href: "/register?role=patient",
   },
   {
     id: "doctor",
     index: "02",
     title: "Doctor",
-    subtitle: "Video consultations and patient context.",
+    subtitle: "Video consultations & patient context",
     href: "/register?role=doctor",
   },
   {
     id: "records",
     index: "03",
     title: "Records",
-    subtitle: "OCR vault and document management.",
+    subtitle: "OCR vault & document management",
     href: "/patient/records",
   },
   {
     id: "hospital",
     index: "04",
     title: "Hospital",
-    subtitle: "Departments and emergency dispatch.",
+    subtitle: "Departments & emergency dispatch",
     href: "/register?role=admin",
   },
 ];
@@ -175,203 +180,368 @@ export function EcosystemTrustShowcase() {
         </div>
       </div>
 
-      {/* Connected 4-Card Healthcare Ecosystem Flow */}
-      <div
-        className="hal-fade-up relative rounded-[28px] bg-white/55 backdrop-blur-md border border-white/80 ring-1 ring-[#DCE7F5]/75 shadow-[0_24px_60px_-24px_rgba(11,29,58,0.16)] p-5 sm:p-7 md:p-9"
+      {/* Connected 4-Card Healthcare Ecosystem Flow (MUI + unslop) */}
+      <Paper
+        elevation={0}
+        className="hal-fade-up"
         style={{ "--d": "1.28s" } as React.CSSProperties}
+        sx={{
+          position: "relative",
+          mt: { xs: 4, md: 7 },
+          borderRadius: "24px",
+          bgcolor: "rgba(255, 255, 255, 0.48)",
+          backdropFilter: "blur(14px)",
+          border: "1px solid rgba(255, 255, 255, 0.78)",
+          outline: "1px solid rgba(220, 231, 245, 0.72)",
+          boxShadow: "0 24px 60px -26px rgba(11, 29, 58, 0.14)",
+          p: { xs: 2.5, sm: 3.5, md: 4.5 },
+        }}
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 relative z-10">
+        <Box
+          sx={{
+            position: "relative",
+            zIndex: 1,
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "1fr",
+              md: "repeat(2, minmax(0, 1fr))",
+              lg: "repeat(4, minmax(0, 1fr))",
+            },
+            gap: { xs: 2.5, lg: 3 },
+          }}
+        >
           {ECOSYSTEM_STEPS.map((step, idx) => {
             const isActive = activeZone === step.id;
             return (
-              <div
+              <Box
                 key={step.id}
                 onMouseEnter={() => setHoveredZone(step.id)}
                 onMouseLeave={() => setHoveredZone(null)}
-                className="relative flex flex-col gap-3.5"
+                sx={{ position: "relative", display: "flex", flexDirection: "column", gap: 1.75 }}
               >
                 {/* Step Header */}
-                <div className="flex items-start gap-2.5 min-h-[56px]">
-                  <span
-                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold font-mono tabular-nums transition-colors duration-250 ${
-                      isActive
-                        ? "bg-[#2855FF] text-white shadow-[0_6px_16px_-4px_rgba(40,85,255,0.55)]"
-                        : "bg-[#EEF4FF] text-[#1E44D9] border border-[#D4E2FF]"
-                    }`}
+                <Stack direction="row" spacing={1.25} sx={{ alignItems: "flex-start", minHeight: 48 }}>
+                  <Box
+                    sx={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: "9999px",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                      fontFamily: "var(--font-mono), monospace",
+                      fontSize: 11,
+                      fontWeight: 600,
+                      fontVariantNumeric: "tabular-nums",
+                      bgcolor: isActive ? "#2855FF" : "#EEF4FF",
+                      color: isActive ? "#FFFFFF" : "#1E44D9",
+                      border: "1px solid",
+                      borderColor: isActive ? "#2855FF" : "#D4E2FF",
+                      boxShadow: isActive ? "0 6px 16px -4px rgba(40, 85, 255, 0.45)" : "none",
+                      transition: "all 220ms ease",
+                    }}
                   >
                     {step.index}
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="text-[15.5px] font-semibold tracking-[-0.015em] text-[#0b1d3a]">
+                  </Box>
+                  <Box sx={{ minWidth: 0 }}>
+                    <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0B1D3A", letterSpacing: "-0.015em", lineHeight: 1.25 }}>
                       {step.title}
-                    </h3>
-                    <p className="text-[12.5px] leading-[1.45] text-[#4B5B7C] mt-0.5">
+                    </Typography>
+                    <Typography sx={{ fontSize: 12.5, color: "#4B5B7C", lineHeight: 1.45, mt: 0.35 }}>
                       {step.subtitle}
-                    </p>
-                  </div>
-                </div>
+                    </Typography>
+                  </Box>
+                </Stack>
 
                 {/* Card Surface */}
-                <div
-                  className={`relative flex-1 rounded-[20px] bg-white/90 border p-4 flex flex-col justify-between min-h-[210px] transition-all duration-300 ${
-                    isActive
-                      ? "border-[#2855FF]/70 shadow-[0_18px_38px_-16px_rgba(40,85,255,0.28)] -translate-y-0.5"
-                      : "border-[#DCE7F5] shadow-[0_10px_24px_-16px_rgba(11,29,58,0.12)]"
-                  }`}
+                <Paper
+                  elevation={0}
+                  sx={{
+                    flex: 1,
+                    p: 2,
+                    borderRadius: "18px",
+                    bgcolor: "rgba(255, 255, 255, 0.94)",
+                    border: "1px solid",
+                    borderColor: isActive ? "#2855FF" : "#DCE7F5",
+                    boxShadow: isActive
+                      ? "0 18px 36px -18px rgba(40, 85, 255, 0.28)"
+                      : "0 8px 20px -16px rgba(11, 29, 58, 0.12)",
+                    transform: isActive ? "translateY(-2px)" : "translateY(0)",
+                    transition: "border-color 220ms ease, box-shadow 220ms ease, transform 240ms ease",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    minHeight: 212,
+                  }}
                 >
                   {step.id === "patient" && (
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
-                          <Image src="/logo-icon.png" alt="MediAI" width={18} height={18} className="h-4.5 w-4.5 object-contain" />
-                          <span className="text-[12px] font-semibold text-[#0b1d3a]">MediAI</span>
-                        </div>
-                        <span className="px-2 py-0.5 rounded-full bg-[#EEF4FF] text-[10px] font-medium text-[#1E44D9]">
+                    <Stack spacing={1.5} sx={{ height: "100%", justifyContent: "space-between" }}>
+                      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
+                        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                          <Image src="/logo-icon.png" alt="MediAI" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                          <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#0B1D3A" }}>MediAI</Typography>
+                        </Stack>
+                        <Box sx={{ px: 1, py: 0.25, borderRadius: "999px", bgcolor: "#EEF4FF", fontSize: 10.5, fontWeight: 600, color: "#1E44D9" }}>
                           Patient
-                        </span>
-                      </div>
+                        </Box>
+                      </Stack>
 
-                      <div className="flex items-center justify-between rounded-xl bg-[#F4F8FF] border border-[#DCE7F5] px-3 py-2">
-                        <div className="flex items-center gap-2">
-                          <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#2855FF] text-white">
-                            <FolderHeart size={13} strokeWidth={1.8} />
-                          </span>
-                          <span className="text-[12px] font-medium text-[#0b1d3a]">My Health Records</span>
-                        </div>
-                        <ArrowRight size={13} className="text-[#4B5B7C]" />
-                      </div>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          borderRadius: "12px",
+                          bgcolor: "#F4F8FF",
+                          border: "1px solid #DCE7F5",
+                          px: 1.5,
+                          py: 1.1,
+                        }}
+                      >
+                        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                          <Box
+                            sx={{
+                              width: 24,
+                              height: 24,
+                              borderRadius: "8px",
+                              bgcolor: "#2855FF",
+                              color: "#FFFFFF",
+                              display: "inline-flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                            }}
+                          >
+                            <FolderHeart size={13} strokeWidth={1.7} />
+                          </Box>
+                          <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#0B1D3A" }}>
+                            My Health Records
+                          </Typography>
+                        </Stack>
+                        <ArrowRight size={13} color="#4B5B7C" strokeWidth={1.7} />
+                      </Box>
 
-                      <div className="grid grid-cols-3 gap-2">
+                      <Box sx={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 1 }}>
                         {[
                           { label: "Doctors", Icon: Stethoscope },
                           { label: "Visits", Icon: Calendar },
                           { label: "Reminders", Icon: Bell },
                         ].map(({ label, Icon }) => (
-                          <div
+                          <Stack
                             key={label}
-                            className="rounded-xl bg-[#F8FAFF] border border-[#E6EEF8] py-2 px-1.5 flex flex-col items-center gap-1 text-center"
+                            spacing={0.5}
+                            sx={{
+                              borderRadius: "10px",
+                              bgcolor: "#F8FAFF",
+                              border: "1px solid #E6EEF8",
+                              py: 1,
+                              px: 0.75,
+                              alignItems: "center",
+                              textAlign: "center",
+                            }}
                           >
-                            <Icon size={13} className="text-[#2855FF]" strokeWidth={1.75} />
-                            <span className="text-[10.5px] font-medium text-[#475569]">{label}</span>
-                          </div>
+                            <Icon size={14} color="#2855FF" strokeWidth={1.6} />
+                            <Typography sx={{ fontSize: 10.5, fontWeight: 500, color: "#475569" }}>
+                              {label}
+                            </Typography>
+                          </Stack>
                         ))}
-                      </div>
-                    </div>
+                      </Box>
+                    </Stack>
                   )}
 
                   {step.id === "doctor" && (
-                    <div className="flex flex-col justify-between h-full rounded-xl bg-linear-to-b from-[#EFF6FF] to-[#DBEAFE]/70 border border-[#D4E2FF] p-3 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/90 border border-[#DCE7F5] text-[10.5px] font-medium text-[#0b1d3a]">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
-                          Live Consultation
-                        </span>
-                        <span className="text-[10.5px] font-medium text-[#1E44D9]">Context Synced</span>
-                      </div>
+                    <Stack
+                      spacing={1.5}
+                      sx={{
+                        height: "100%",
+                        justifyContent: "space-between",
+                        borderRadius: "12px",
+                        bgcolor: "#F4F8FF",
+                        border: "1px solid #D4E2FF",
+                        p: 1.5,
+                      }}
+                    >
+                      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
+                        <Stack
+                          direction="row"
+                          spacing={0.75}
+                          sx={{
+                            alignItems: "center",
+                            px: 1,
+                            py: 0.25,
+                            borderRadius: "999px",
+                            bgcolor: "#FFFFFF",
+                            border: "1px solid #DCE7F5",
+                          }}
+                        >
+                          <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#10B981" }} />
+                          <Typography sx={{ fontSize: 10.5, fontWeight: 500, color: "#0B1D3A" }}>
+                            Live Consultation
+                          </Typography>
+                        </Stack>
+                        <Typography sx={{ fontSize: 10.5, fontWeight: 600, color: "#1E44D9" }}>
+                          Context Synced
+                        </Typography>
+                      </Stack>
 
-                      <div className="flex flex-col items-center justify-center py-2 text-center">
-                        <div className="h-12 w-12 rounded-full bg-white border border-[#BFD6FF] shadow-xs flex items-center justify-center text-[#2855FF] mb-2">
-                          <Stethoscope size={22} strokeWidth={1.65} />
-                        </div>
-                        <p className="text-[12.5px] font-semibold text-[#0b1d3a]">Specialist Video Room</p>
-                        <p className="text-[11px] text-[#4B5B7C]">Vitals &amp; history attached</p>
-                      </div>
+                      <Stack spacing={0.5} sx={{ alignItems: "center", textAlign: "center", py: 0.75 }}>
+                        <Box
+                          sx={{
+                            width: 44,
+                            height: 44,
+                            borderRadius: "9999px",
+                            bgcolor: "#FFFFFF",
+                            border: "1px solid #BFD6FF",
+                            color: "#2855FF",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            mb: 0.5,
+                          }}
+                        >
+                          <Stethoscope size={20} strokeWidth={1.6} />
+                        </Box>
+                        <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#0B1D3A" }}>
+                          Specialist Video Room
+                        </Typography>
+                        <Typography sx={{ fontSize: 11, color: "#4B5B7C" }}>
+                          Vitals &amp; history attached
+                        </Typography>
+                      </Stack>
 
-                      <div className="flex items-center justify-center gap-2.5">
-                        <span className="h-7 w-7 rounded-full bg-white border border-[#DCE7F5] flex items-center justify-center text-[#0b1d3a]">
-                          <Mic size={12} strokeWidth={1.8} />
-                        </span>
-                        <span className="h-7 w-7 rounded-full bg-[#2855FF] flex items-center justify-center text-white shadow-xs">
-                          <Video size={12} strokeWidth={1.8} />
-                        </span>
-                        <span className="h-7 w-7 rounded-full bg-[#DC2626] flex items-center justify-center text-white shadow-xs">
-                          <PhoneOff size={12} strokeWidth={1.8} />
-                        </span>
-                      </div>
-                    </div>
+                      <Stack direction="row" spacing={1.25} sx={{ justifyContent: "center" }}>
+                        <Box sx={{ width: 28, height: 28, borderRadius: "9999px", bgcolor: "#FFFFFF", border: "1px solid #DCE7F5", display: "flex", alignItems: "center", justifyContent: "center", color: "#0B1D3A" }}>
+                          <Mic size={12} strokeWidth={1.7} />
+                        </Box>
+                        <Box sx={{ width: 28, height: 28, borderRadius: "9999px", bgcolor: "#2855FF", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF" }}>
+                          <Video size={12} strokeWidth={1.7} />
+                        </Box>
+                        <Box sx={{ width: 28, height: 28, borderRadius: "9999px", bgcolor: "#DC2626", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF" }}>
+                          <PhoneOff size={12} strokeWidth={1.7} />
+                        </Box>
+                      </Stack>
+                    </Stack>
                   )}
 
                   {step.id === "records" && (
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
-                          <ScanLine size={14} className="text-[#2855FF]" strokeWidth={1.9} />
-                          <span className="text-[12px] font-semibold text-[#0b1d3a]">OCR &amp; Clinical Vault</span>
-                        </div>
-                        <span className="px-2 py-0.5 rounded-full bg-[#EEF4FF] text-[10px] font-medium text-[#1E44D9]">
+                    <Stack spacing={1.5} sx={{ height: "100%", justifyContent: "space-between" }}>
+                      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
+                        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                          <ScanLine size={14} color="#2855FF" strokeWidth={1.75} />
+                          <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#0B1D3A" }}>
+                            OCR &amp; Clinical Vault
+                          </Typography>
+                        </Stack>
+                        <Box sx={{ px: 1, py: 0.25, borderRadius: "999px", bgcolor: "#EEF4FF", fontSize: 10.5, fontWeight: 600, color: "#1E44D9" }}>
                           Verified
-                        </span>
-                      </div>
+                        </Box>
+                      </Stack>
 
-                      <div className="rounded-xl bg-[#F8FAFF] border border-[#E6EEF8] p-2.5 space-y-2">
-                        <div className="flex items-center justify-between text-[11px]">
-                          <span className="font-medium text-[#0b1d3a]">Observations &amp; Assessment</span>
-                          <FileText size={12} className="text-[#2855FF]" />
-                        </div>
-                        <div className="space-y-1.5">
-                          <div className="h-2 w-full rounded-full bg-[#DCE7F5]" />
-                          <div className="h-2 w-5/6 rounded-full bg-[#E6EEF8]" />
-                          <div className="h-2 w-2/3 rounded-full bg-[#E6EEF8]" />
-                        </div>
-                      </div>
+                      <Box sx={{ borderRadius: "12px", bgcolor: "#F8FAFF", border: "1px solid #E6EEF8", p: 1.5 }}>
+                        <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 1.25 }}>
+                          <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#0B1D3A" }}>
+                            Observations &amp; Assessment
+                          </Typography>
+                          <FileText size={13} color="#2855FF" strokeWidth={1.6} />
+                        </Stack>
+                        <Stack spacing={0.75}>
+                          <Box sx={{ height: 7, width: "100%", borderRadius: "999px", bgcolor: "#DCE7F5" }} />
+                          <Box sx={{ height: 7, width: "84%", borderRadius: "999px", bgcolor: "#E6EEF8" }} />
+                          <Box sx={{ height: 7, width: "68%", borderRadius: "999px", bgcolor: "#E6EEF8" }} />
+                        </Stack>
+                      </Box>
 
-                      <div className="flex items-center gap-2 pt-0.5">
-                        <span className="flex-1 text-center py-1.5 rounded-lg bg-[#F4F8FF] border border-[#DCE7F5] text-[11px] font-medium text-[#0b1d3a]">
+                      <Stack direction="row" spacing={1}>
+                        <Box sx={{ flex: 1, textAlign: "center", py: 0.85, borderRadius: "9px", bgcolor: "#F4F8FF", border: "1px solid #DCE7F5", fontSize: 11, fontWeight: 500, color: "#0B1D3A" }}>
                           Review
-                        </span>
-                        <span className="flex-1 text-center py-1.5 rounded-lg bg-[#2855FF] text-[11px] font-medium text-white">
+                        </Box>
+                        <Box sx={{ flex: 1, textAlign: "center", py: 0.85, borderRadius: "9px", bgcolor: "#2855FF", fontSize: 11, fontWeight: 500, color: "#FFFFFF" }}>
                           Share Report
-                        </span>
-                      </div>
-                    </div>
+                        </Box>
+                      </Stack>
+                    </Stack>
                   )}
 
                   {step.id === "hospital" && (
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
-                          <Hospital size={14} className="text-[#2855FF]" strokeWidth={1.85} />
-                          <span className="text-[12px] font-semibold text-[#0b1d3a]">Hospital &amp; Dispatch</span>
-                        </div>
-                        <span className="px-2 py-0.5 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[10px] font-medium text-[#DC2626]">
+                    <Stack spacing={1.5} sx={{ height: "100%", justifyContent: "space-between" }}>
+                      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
+                        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                          <Hospital size={14} color="#2855FF" strokeWidth={1.75} />
+                          <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#0B1D3A" }}>
+                            Hospital &amp; Dispatch
+                          </Typography>
+                        </Stack>
+                        <Box sx={{ px: 1, py: 0.25, borderRadius: "999px", bgcolor: "#FEF2F2", border: "1px solid #FECACA", fontSize: 10, fontWeight: 600, color: "#DC2626" }}>
                           SOS Ready
-                        </span>
-                      </div>
+                        </Box>
+                      </Stack>
 
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between rounded-xl bg-[#F8FAFF] border border-[#E6EEF8] px-2.5 py-2">
-                          <span className="text-[11.5px] font-medium text-[#0b1d3a]">Departments &amp; Triage</span>
-                          <span className="h-2 w-2 rounded-full bg-[#10B981]" />
-                        </div>
-                        <div className="flex items-center justify-between rounded-xl bg-[#F8FAFF] border border-[#E6EEF8] px-2.5 py-2">
-                          <span className="text-[11.5px] font-medium text-[#0b1d3a]">Emergency Dispatch</span>
-                          <span className="text-[10.5px] font-semibold text-[#2855FF]">Live GPS</span>
-                        </div>
-                      </div>
-                    </div>
+                      <Stack spacing={1}>
+                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderRadius: "11px", bgcolor: "#F8FAFF", border: "1px solid #E6EEF8", px: 1.5, py: 1 }}>
+                          <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#0B1D3A" }}>
+                            Departments &amp; Triage
+                          </Typography>
+                          <Box sx={{ width: 7, height: 7, borderRadius: "9999px", bgcolor: "#10B981" }} />
+                        </Box>
+                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderRadius: "11px", bgcolor: "#F8FAFF", border: "1px solid #E6EEF8", px: 1.5, py: 1 }}>
+                          <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#0B1D3A" }}>
+                            Emergency Dispatch
+                          </Typography>
+                          <Typography sx={{ fontSize: 10.5, fontWeight: 600, color: "#2855FF" }}>
+                            Live GPS
+                          </Typography>
+                        </Box>
+                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderRadius: "11px", bgcolor: "#F8FAFF", border: "1px solid #E6EEF8", px: 1.5, py: 1 }}>
+                          <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                            <ShieldCheck size={13} color="#2855FF" strokeWidth={1.7} />
+                            <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#0B1D3A" }}>
+                              Doctor Verification
+                            </Typography>
+                          </Stack>
+                          <Typography sx={{ fontSize: 10.5, fontWeight: 600, color: "#4B5B7C" }}>
+                            Active
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    </Stack>
                   )}
-                </div>
+                </Paper>
 
                 {/* Desktop horizontal connector arrow between cards */}
                 {idx < ECOSYSTEM_STEPS.length - 1 && (
-                  <span
+                  <Box
                     aria-hidden="true"
-                    className={`hidden lg:flex absolute -right-[22px] top-[62%] -translate-y-1/2 z-20 h-7 w-7 rounded-full items-center justify-center border transition-all duration-300 ${
-                      isActive
-                        ? "bg-[#2855FF] border-[#2855FF] text-white shadow-[0_6px_16px_-4px_rgba(40,85,255,0.5)]"
-                        : "bg-white/95 border-[#DCE7F5] text-[#2855FF] shadow-xs"
-                    }`}
+                    sx={{
+                      display: { xs: "none", lg: "flex" },
+                      position: "absolute",
+                      right: -24,
+                      top: "62%",
+                      transform: "translateY(-50%)",
+                      zIndex: 2,
+                      width: 26,
+                      height: 26,
+                      borderRadius: "9999px",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      border: "1px solid",
+                      borderColor: isActive ? "#2855FF" : "#DCE7F5",
+                      bgcolor: isActive ? "#2855FF" : "#FFFFFF",
+                      color: isActive ? "#FFFFFF" : "#2855FF",
+                      boxShadow: isActive ? "0 6px 16px -4px rgba(40, 85, 255, 0.45)" : "0 2px 6px rgba(11, 29, 58, 0.08)",
+                      transition: "all 240ms ease",
+                    }}
                   >
                     <ArrowRight size={13} strokeWidth={2} />
-                  </span>
+                  </Box>
                 )}
-              </div>
+              </Box>
             );
           })}
-        </div>
+        </Box>
 
         {/* Central MediAI Connection Arc & Hub Pill */}
-        <div className="relative mt-7 pt-2 flex flex-col items-center">
+        <Box sx={{ position: "relative", mt: 3.5, pt: 1, display: "flex", flexDirection: "column", alignItems: "center" }}>
           <svg
             viewBox="0 0 900 44"
             fill="none"
@@ -393,18 +563,52 @@ export function EcosystemTrustShowcase() {
             </defs>
           </svg>
 
-          <div className="relative z-10 inline-flex items-center gap-3 rounded-full bg-white/95 backdrop-blur-md border border-[#DCE7F5] px-5 py-2.5 shadow-[0_12px_30px_-14px_rgba(40,85,255,0.28)]">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#EEF4FF] border border-[#D4E2FF]">
-              <Image src="/logo-icon.png" alt="MediAI" width={20} height={20} className="h-5 w-5 object-contain" />
-            </span>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px]">
-              <span className="font-semibold text-[#0b1d3a]">MediAI Central Hub</span>
-              <span className="text-[#94A3B8]" aria-hidden="true">|</span>
-              <span className="text-[#4B5B7C]">Connecting Patient, Doctor, Records &amp; Hospital in real time</span>
-            </div>
-          </div>
-        </div>
-      </div>
+          <Paper
+            elevation={0}
+            sx={{
+              position: "relative",
+              zIndex: 1,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 1.5,
+              borderRadius: "999px",
+              bgcolor: "rgba(255, 255, 255, 0.96)",
+              backdropFilter: "blur(10px)",
+              border: "1px solid #DCE7F5",
+              px: 2.5,
+              py: 1.1,
+              boxShadow: "0 12px 30px -16px rgba(40, 85, 255, 0.25)",
+            }}
+          >
+            <Box
+              sx={{
+                width: 30,
+                height: 30,
+                borderRadius: "9999px",
+                bgcolor: "#EEF4FF",
+                border: "1px solid #D4E2FF",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+            >
+              <Image src="/logo-icon.png" alt="MediAI" width={19} height={19} className="h-[19px] w-[19px] object-contain" />
+            </Box>
+            <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.25 }}>
+              <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#0B1D3A" }}>
+                MediAI Central Hub
+              </Typography>
+              <Typography sx={{ fontSize: 13, color: "#94A3B8" }} aria-hidden="true">
+                |
+              </Typography>
+              <Typography sx={{ fontSize: 13, color: "#4B5B7C" }}>
+                Connecting Patient, Doctor, Records &amp; Hospital in real time
+              </Typography>
+            </Stack>
+          </Paper>
+        </Box>
+      </Paper>
     </div>
   );
 }
