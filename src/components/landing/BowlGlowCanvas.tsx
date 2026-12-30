@@ -160,9 +160,9 @@ export function BowlGlowCanvas() {
             gr = lerp(255, BOWL_RIM[1], t1);
             b = lerp(255, BOWL_RIM[2], t1);
           } else {
-            const t2 = smoothstep((g - 0.38) / 0.62);
+            const t2 = smoothstep((g - 0.38) / 0.62) * 0.86;
             const upperFade = smoothstep(1 - py * 0.85);
-            const mix = smoothstep(clamp((g - 0.38) * 0.8 + nx * 0.25, 0, 1)) * upperFade * 0.85;
+            const mix = smoothstep(clamp((g - 0.38) * 0.8 + nx * 0.25, 0, 1)) * upperFade * 0.65;
             const targetR = lerp(BOWL_MID[0], BOWL_CORE[0], mix);
             const targetG = lerp(BOWL_MID[1], BOWL_CORE[1], mix);
             const targetB = lerp(BOWL_MID[2], BOWL_CORE[2], mix);
