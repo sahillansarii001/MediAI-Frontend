@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 const BOWL_RIM: [number, number, number] = [219, 234, 254]; // #DBEAFE
 const BOWL_MID: [number, number, number] = [59, 130, 246];  // #3B82F6
-const BOWL_CORE: [number, number, number] = [33, 108, 219]; // #216CDB
+const BOWL_CORE: [number, number, number] = [32, 95, 196];  // #205FC4
 const RND = 0.25;
 const PTS = 48;
 
@@ -160,9 +160,9 @@ export function BowlGlowCanvas() {
             gr = lerp(255, BOWL_RIM[1], t1);
             b = lerp(255, BOWL_RIM[2], t1);
           } else {
-            const t2 = smoothstep((g - 0.38) / 0.62) * 0.94;
+            const t2 = smoothstep((g - 0.38) / 0.62);
             const upperFade = smoothstep(1 - py * 0.85);
-            const mix = smoothstep(clamp((g - 0.38) * 0.8 + nx * 0.25, 0, 1)) * upperFade * 0.76;
+            const mix = smoothstep(clamp((g - 0.38) * 0.8 + nx * 0.25, 0, 1)) * upperFade * 0.85;
             const targetR = lerp(BOWL_MID[0], BOWL_CORE[0], mix);
             const targetG = lerp(BOWL_MID[1], BOWL_CORE[1], mix);
             const targetB = lerp(BOWL_MID[2], BOWL_CORE[2], mix);
