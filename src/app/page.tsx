@@ -187,7 +187,7 @@ export default function LandingPage() {
             ref={h1Ref}
             className="max-w-7xl mx-auto font-normal text-[7.4vw] md:text-[clamp(34px,4.4vw,66px)] leading-[1.03] tracking-[-0.035em] md:whitespace-nowrap text-[#0b1d3a]"
           >
-            Meet <span className="hl text-[#5b7cf0]">MediAI</span>, your AI teammate
+            Meet <span className="hl text-[#1E40AF]">MediAI</span>, your AI teammate
             <br />
             for connected care
           </h1>
