@@ -7,7 +7,6 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Box from "@mui/material/Box";
 import Button, { type ButtonProps } from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
@@ -373,23 +372,6 @@ export default function AuthSplitShell({
         {/* Top Bar */}
         <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
           <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-            <IconButton
-              component={Link}
-              href="/"
-              aria-label="Back to website"
-              sx={{
-                width: 38,
-                height: 38,
-                bgcolor: "#2855FF",
-                color: "#FFFFFF",
-                border: "1px solid rgba(255,255,255,0.25)",
-                transition: "background-color 180ms ease, transform 180ms ease",
-                "&:hover": { bgcolor: "#1E44D9", transform: "translateX(-2px)" },
-              }}
-            >
-              <ArrowLeft size={17} strokeWidth={1.7} />
-            </IconButton>
-
             <Stack
               component={Link}
               href="/"
