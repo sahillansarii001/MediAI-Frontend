@@ -113,6 +113,41 @@ export function EcosystemTrustShowcase() {
             <br className="hidden sm:inline" />{" "}
             <span className="text-[#2855FF]">One connection.</span>
           </h2>
+
+          <svg
+            viewBox="0 0 440 40"
+            fill="none"
+            aria-hidden="true"
+            className="hal-fade-up w-full max-w-[360px] h-8 overflow-visible"
+            style={{ "--d": "1.18s" } as React.CSSProperties}
+          >
+            <defs>
+              <linearGradient id="ecosystemWaveFade" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#60A5FA" stopOpacity="0" />
+                <stop offset="20%" stopColor="#60A5FA" stopOpacity="0.85" />
+                <stop offset="52%" stopColor="#BFDBFE" stopOpacity="1" />
+                <stop offset="82%" stopColor="#60A5FA" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#60A5FA" stopOpacity="0" />
+              </linearGradient>
+              <filter id="ecosystemWaveGlow" x="-10%" y="-80%" width="120%" height="260%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+              </filter>
+            </defs>
+            <path
+              d="M 4 22 C 95 4, 175 4, 240 20 C 305 36, 375 34, 436 16"
+              stroke="url(#ecosystemWaveFade)"
+              strokeWidth="6"
+              strokeLinecap="round"
+              filter="url(#ecosystemWaveGlow)"
+              opacity="0.7"
+            />
+            <path
+              d="M 4 22 C 95 4, 175 4, 240 20 C 305 36, 375 34, 436 16"
+              stroke="url(#ecosystemWaveFade)"
+              strokeWidth="2.25"
+              strokeLinecap="round"
+            />
+          </svg>
         </div>
 
         <div
