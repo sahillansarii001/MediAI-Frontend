@@ -56,7 +56,7 @@ export function NorMaNavbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex items-center gap-3 shrink-0">
           <Link
             href="/login"
             className="hidden sm:inline-flex items-center h-10 px-3 text-[14px] font-medium text-[#0b1d3a]/85 hover:text-cobalt transition-colors"
