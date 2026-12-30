@@ -182,7 +182,7 @@ export default function LandingPage() {
       <main className="relative z-10 flex-1 overflow-x-clip">
         <MotionConfig reducedMotion="user">
         {/* Scene 1: Bowl-glow Hero */}
-        <section id="hero" className="relative w-full px-(--hal-gut) pt-[13vh] md:pt-[15vh] pb-14 md:pb-20">
+        <section id="hero" className="relative w-full px-(--hal-gut) pt-[16vh] md:pt-[19vh] pb-14 md:pb-20">
           <h1
             ref={h1Ref}
             className="max-w-7xl mx-auto font-normal text-[7.4vw] md:text-[clamp(34px,4.4vw,66px)] leading-[1.03] tracking-[-0.035em] md:whitespace-nowrap text-[#0b1d3a]"

@@ -98,13 +98,6 @@ export function EcosystemTrustShowcase() {
       {/* Two-column editorial heading & Unified Platform glass card */}
       <div className="grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-8 lg:gap-12 items-center">
         <div className="space-y-4">
-          <p
-            className="hal-fade-up text-[11px] font-semibold tracking-[0.12em] uppercase text-[#1A42DB]"
-            style={{ "--d": "1.05s" } as React.CSSProperties}
-          >
-            CONNECTED HEALTHCARE ECOSYSTEM
-          </p>
-
           <h2
             className="hal-fade-up text-[clamp(30px,3.35vw,48px)] font-medium leading-[1.08] tracking-[-0.03em] text-[#0b1d3a]"
             style={{ "--d": "1.12s" } as React.CSSProperties}
