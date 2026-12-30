@@ -180,13 +180,21 @@ export function EcosystemTrustShowcase() {
         </div>
       </div>
 
-      {/* Connected 4-Card Healthcare Ecosystem Flow (MUI + unslop, airy spacing) */}
-      <Box
+      {/* Connected 4-Card Healthcare Ecosystem Flow (MUI + unslop) */}
+      <Paper
+        elevation={0}
         className="hal-fade-up"
         style={{ "--d": "1.28s" } as React.CSSProperties}
         sx={{
           position: "relative",
           mt: { xs: 5, md: 8 },
+          borderRadius: "28px",
+          bgcolor: "rgba(255, 255, 255, 0.46)",
+          backdropFilter: "blur(14px)",
+          border: "1px solid rgba(255, 255, 255, 0.8)",
+          outline: "1px solid rgba(220, 231, 245, 0.72)",
+          boxShadow: "0 24px 60px -26px rgba(11, 29, 58, 0.14)",
+          p: { xs: 3, sm: 4.5, md: 5.5 },
         }}
       >
         <Box
@@ -199,7 +207,7 @@ export function EcosystemTrustShowcase() {
               md: "repeat(2, minmax(0, 1fr))",
               lg: "repeat(4, minmax(0, 1fr))",
             },
-            gap: { xs: 3, md: 3.5, lg: 4.5 },
+            gap: { xs: 3, md: 3.5, lg: 5 },
           }}
         >
           {ECOSYSTEM_STEPS.map((step, idx) => {
@@ -209,38 +217,38 @@ export function EcosystemTrustShowcase() {
                 key={step.id}
                 onMouseEnter={() => setHoveredZone(step.id)}
                 onMouseLeave={() => setHoveredZone(null)}
-                sx={{ position: "relative", display: "flex", flexDirection: "column", gap: 2 }}
+                sx={{ position: "relative", display: "flex", flexDirection: "column", gap: 2.25 }}
               >
                 {/* Step Header */}
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start", minHeight: 52, px: 0.5 }}>
+                <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start", minHeight: 52 }}>
                   <Box
                     sx={{
-                      width: 30,
-                      height: 30,
+                      width: 28,
+                      height: 28,
                       borderRadius: "9999px",
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
                       flexShrink: 0,
                       fontFamily: "var(--font-mono), monospace",
-                      fontSize: 11.5,
+                      fontSize: 11,
                       fontWeight: 600,
                       fontVariantNumeric: "tabular-nums",
-                      bgcolor: isActive ? "#2855FF" : "rgba(255, 255, 255, 0.9)",
+                      bgcolor: isActive ? "#2855FF" : "#EEF4FF",
                       color: isActive ? "#FFFFFF" : "#1E44D9",
                       border: "1px solid",
                       borderColor: isActive ? "#2855FF" : "#D4E2FF",
-                      boxShadow: isActive ? "0 6px 16px -4px rgba(40, 85, 255, 0.45)" : "0 2px 8px rgba(11, 29, 58, 0.06)",
+                      boxShadow: isActive ? "0 6px 16px -4px rgba(40, 85, 255, 0.45)" : "none",
                       transition: "all 220ms ease",
                     }}
                   >
                     {step.index}
                   </Box>
                   <Box sx={{ minWidth: 0 }}>
-                    <Typography sx={{ fontSize: 16, fontWeight: 600, color: "#0B1D3A", letterSpacing: "-0.015em", lineHeight: 1.25 }}>
+                    <Typography sx={{ fontSize: 15.5, fontWeight: 600, color: "#0B1D3A", letterSpacing: "-0.015em", lineHeight: 1.25 }}>
                       {step.title}
                     </Typography>
-                    <Typography sx={{ fontSize: 13, color: "#4B5B7C", lineHeight: 1.45, mt: 0.4 }}>
+                    <Typography sx={{ fontSize: 12.5, color: "#4B5B7C", lineHeight: 1.45, mt: 0.4 }}>
                       {step.subtitle}
                     </Typography>
                   </Box>
@@ -253,19 +261,18 @@ export function EcosystemTrustShowcase() {
                     flex: 1,
                     p: 2.5,
                     borderRadius: "20px",
-                    bgcolor: "rgba(255, 255, 255, 0.88)",
-                    backdropFilter: "blur(12px)",
+                    bgcolor: "rgba(255, 255, 255, 0.96)",
                     border: "1px solid",
-                    borderColor: isActive ? "#2855FF" : "rgba(220, 231, 245, 0.95)",
+                    borderColor: isActive ? "#2855FF" : "#DCE7F5",
                     boxShadow: isActive
-                      ? "0 20px 42px -18px rgba(40, 85, 255, 0.28)"
-                      : "0 12px 30px -20px rgba(11, 29, 58, 0.14)",
-                    transform: isActive ? "translateY(-3px)" : "translateY(0)",
+                      ? "0 20px 40px -18px rgba(40, 85, 255, 0.28)"
+                      : "0 10px 26px -18px rgba(11, 29, 58, 0.12)",
+                    transform: isActive ? "translateY(-2px)" : "translateY(0)",
                     transition: "border-color 220ms ease, box-shadow 220ms ease, transform 240ms ease",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    minHeight: 228,
+                    minHeight: 244,
                   }}
                 >
                   {step.id === "patient" && (
@@ -273,7 +280,7 @@ export function EcosystemTrustShowcase() {
                       <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
                         <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
                           <Image src="/logo-icon.png" alt="MediAI" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
-                          <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#0B1D3A" }}>MediAI</Typography>
+                          <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#0B1D3A" }}>MediAI</Typography>
                         </Stack>
                         <Box sx={{ px: 1.1, py: 0.3, borderRadius: "999px", bgcolor: "#EEF4FF", fontSize: 10.5, fontWeight: 600, color: "#1E44D9" }}>
                           Patient
@@ -305,16 +312,16 @@ export function EcosystemTrustShowcase() {
                               justifyContent: "center",
                             }}
                           >
-                            <FolderHeart size={14} strokeWidth={1.7} />
+                            <FolderHeart size={13} strokeWidth={1.7} />
                           </Box>
-                          <Typography sx={{ fontSize: 12.5, fontWeight: 500, color: "#0B1D3A" }}>
+                          <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#0B1D3A" }}>
                             My Health Records
                           </Typography>
                         </Stack>
-                        <ArrowRight size={14} color="#4B5B7C" strokeWidth={1.7} />
+                        <ArrowRight size={13} color="#4B5B7C" strokeWidth={1.7} />
                       </Box>
 
-                      <Box sx={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 1.25 }}>
+                      <Box sx={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 1 }}>
                         {[
                           { label: "Doctors", Icon: Stethoscope },
                           { label: "Visits", Icon: Calendar },
@@ -324,7 +331,7 @@ export function EcosystemTrustShowcase() {
                             key={label}
                             spacing={0.6}
                             sx={{
-                              borderRadius: "11px",
+                              borderRadius: "10px",
                               bgcolor: "#F8FAFF",
                               border: "1px solid #E6EEF8",
                               py: 1.15,
@@ -333,8 +340,8 @@ export function EcosystemTrustShowcase() {
                               textAlign: "center",
                             }}
                           >
-                            <Icon size={15} color="#2855FF" strokeWidth={1.6} />
-                            <Typography sx={{ fontSize: 11, fontWeight: 500, color: "#475569" }}>
+                            <Icon size={14} color="#2855FF" strokeWidth={1.6} />
+                            <Typography sx={{ fontSize: 10.5, fontWeight: 500, color: "#475569" }}>
                               {label}
                             </Typography>
                           </Stack>
@@ -354,13 +361,13 @@ export function EcosystemTrustShowcase() {
                             px: 1.1,
                             py: 0.3,
                             borderRadius: "999px",
-                            bgcolor: "#ECFDF5",
-                            border: "1px solid #A7F3D0",
+                            bgcolor: "#F4F8FF",
+                            border: "1px solid #DCE7F5",
                           }}
                         >
                           <Box sx={{ width: 6, height: 6, borderRadius: "9999px", bgcolor: "#10B981" }} />
-                          <Typography sx={{ fontSize: 10.5, fontWeight: 600, color: "#047857" }}>
-                            Live Call
+                          <Typography sx={{ fontSize: 10.5, fontWeight: 500, color: "#0B1D3A" }}>
+                            Live Video
                           </Typography>
                         </Stack>
                         <Typography sx={{ fontSize: 10.5, fontWeight: 600, color: "#1E44D9" }}>
@@ -368,14 +375,24 @@ export function EcosystemTrustShowcase() {
                         </Typography>
                       </Stack>
 
-                      <Stack spacing={0.5} sx={{ alignItems: "center", textAlign: "center", py: 0.5 }}>
+                      <Stack
+                        spacing={0.5}
+                        sx={{
+                          alignItems: "center",
+                          textAlign: "center",
+                          py: 1.5,
+                          px: 1.5,
+                          borderRadius: "14px",
+                          bgcolor: "#F4F8FF",
+                        }}
+                      >
                         <Box
                           sx={{
-                            width: 48,
-                            height: 48,
+                            width: 44,
+                            height: 44,
                             borderRadius: "9999px",
-                            bgcolor: "#F4F8FF",
-                            border: "1px solid #D4E2FF",
+                            bgcolor: "#FFFFFF",
+                            border: "1px solid #BFD6FF",
                             color: "#2855FF",
                             display: "flex",
                             alignItems: "center",
@@ -383,24 +400,24 @@ export function EcosystemTrustShowcase() {
                             mb: 0.5,
                           }}
                         >
-                          <Stethoscope size={21} strokeWidth={1.6} />
+                          <Stethoscope size={20} strokeWidth={1.6} />
                         </Box>
-                        <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#0B1D3A" }}>
+                        <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#0B1D3A" }}>
                           Specialist Video Room
                         </Typography>
-                        <Typography sx={{ fontSize: 11.5, color: "#4B5B7C" }}>
+                        <Typography sx={{ fontSize: 11, color: "#4B5B7C" }}>
                           Vitals &amp; history attached
                         </Typography>
                       </Stack>
 
                       <Stack direction="row" spacing={1.5} sx={{ justifyContent: "center" }}>
-                        <Box sx={{ width: 32, height: 32, borderRadius: "9999px", bgcolor: "#F8FAFF", border: "1px solid #DCE7F5", display: "flex", alignItems: "center", justifyContent: "center", color: "#0B1D3A" }}>
+                        <Box sx={{ width: 30, height: 30, borderRadius: "9999px", bgcolor: "#F8FAFF", border: "1px solid #DCE7F5", display: "flex", alignItems: "center", justifyContent: "center", color: "#0B1D3A" }}>
                           <Mic size={13} strokeWidth={1.7} />
                         </Box>
-                        <Box sx={{ width: 32, height: 32, borderRadius: "9999px", bgcolor: "#2855FF", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF" }}>
+                        <Box sx={{ width: 30, height: 30, borderRadius: "9999px", bgcolor: "#2855FF", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF" }}>
                           <Video size={13} strokeWidth={1.7} />
                         </Box>
-                        <Box sx={{ width: 32, height: 32, borderRadius: "9999px", bgcolor: "#DC2626", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF" }}>
+                        <Box sx={{ width: 30, height: 30, borderRadius: "9999px", bgcolor: "#DC2626", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF" }}>
                           <PhoneOff size={13} strokeWidth={1.7} />
                         </Box>
                       </Stack>
@@ -411,9 +428,9 @@ export function EcosystemTrustShowcase() {
                     <Stack spacing={2} sx={{ height: "100%", justifyContent: "space-between" }}>
                       <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
                         <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                          <ScanLine size={15} color="#2855FF" strokeWidth={1.75} />
-                          <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#0B1D3A" }}>
-                            OCR &amp; Clinical Vault
+                          <ScanLine size={14} color="#2855FF" strokeWidth={1.75} />
+                          <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#0B1D3A" }}>
+                            OCR &amp; Vault
                           </Typography>
                         </Stack>
                         <Box sx={{ px: 1.1, py: 0.3, borderRadius: "999px", bgcolor: "#EEF4FF", fontSize: 10.5, fontWeight: 600, color: "#1E44D9" }}>
@@ -422,24 +439,24 @@ export function EcosystemTrustShowcase() {
                       </Stack>
 
                       <Box sx={{ borderRadius: "12px", bgcolor: "#F8FAFF", border: "1px solid #E6EEF8", p: 1.75 }}>
-                        <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 1.25 }}>
-                          <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#0B1D3A" }}>
-                            Observations &amp; Assessment
+                        <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 1.5 }}>
+                          <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#0B1D3A" }}>
+                            Clinical Summary
                           </Typography>
                           <FileText size={13} color="#2855FF" strokeWidth={1.6} />
                         </Stack>
-                        <Stack spacing={0.85}>
+                        <Stack spacing={0.9}>
                           <Box sx={{ height: 7, width: "100%", borderRadius: "999px", bgcolor: "#DCE7F5" }} />
                           <Box sx={{ height: 7, width: "84%", borderRadius: "999px", bgcolor: "#E6EEF8" }} />
                           <Box sx={{ height: 7, width: "68%", borderRadius: "999px", bgcolor: "#E6EEF8" }} />
                         </Stack>
                       </Box>
 
-                      <Stack direction="row" spacing={1.25}>
-                        <Box sx={{ flex: 1, textAlign: "center", py: 0.9, borderRadius: "10px", bgcolor: "#F4F8FF", border: "1px solid #DCE7F5", fontSize: 11.5, fontWeight: 500, color: "#0B1D3A" }}>
+                      <Stack direction="row" spacing={1}>
+                        <Box sx={{ flex: 1, textAlign: "center", py: 1, borderRadius: "10px", bgcolor: "#F4F8FF", border: "1px solid #DCE7F5", fontSize: 11, fontWeight: 500, color: "#0B1D3A" }}>
                           Review
                         </Box>
-                        <Box sx={{ flex: 1, textAlign: "center", py: 0.9, borderRadius: "10px", bgcolor: "#2855FF", fontSize: 11.5, fontWeight: 500, color: "#FFFFFF" }}>
+                        <Box sx={{ flex: 1, textAlign: "center", py: 1, borderRadius: "10px", bgcolor: "#2855FF", fontSize: 11, fontWeight: 500, color: "#FFFFFF" }}>
                           Share Report
                         </Box>
                       </Stack>
@@ -450,39 +467,39 @@ export function EcosystemTrustShowcase() {
                     <Stack spacing={2} sx={{ height: "100%", justifyContent: "space-between" }}>
                       <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
                         <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                          <Hospital size={15} color="#2855FF" strokeWidth={1.75} />
-                          <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#0B1D3A" }}>
+                          <Hospital size={14} color="#2855FF" strokeWidth={1.75} />
+                          <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#0B1D3A" }}>
                             Hospital &amp; Dispatch
                           </Typography>
                         </Stack>
-                        <Box sx={{ px: 1.1, py: 0.3, borderRadius: "999px", bgcolor: "#FEF2F2", border: "1px solid #FECACA", fontSize: 10.5, fontWeight: 600, color: "#DC2626" }}>
+                        <Box sx={{ px: 1.1, py: 0.3, borderRadius: "999px", bgcolor: "#FEF2F2", border: "1px solid #FECACA", fontSize: 10, fontWeight: 600, color: "#DC2626" }}>
                           SOS Ready
                         </Box>
                       </Stack>
 
-                      <Stack spacing={1.1}>
-                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderRadius: "11px", bgcolor: "#F8FAFF", border: "1px solid #E6EEF8", px: 1.5, py: 1.05 }}>
-                          <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#0B1D3A" }}>
+                      <Stack spacing={1.15}>
+                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderRadius: "11px", bgcolor: "#F8FAFF", border: "1px solid #E6EEF8", px: 1.5, py: 1.15 }}>
+                          <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#0B1D3A" }}>
                             Departments &amp; Triage
                           </Typography>
                           <Box sx={{ width: 7, height: 7, borderRadius: "9999px", bgcolor: "#10B981" }} />
                         </Box>
-                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderRadius: "11px", bgcolor: "#F8FAFF", border: "1px solid #E6EEF8", px: 1.5, py: 1.05 }}>
-                          <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#0B1D3A" }}>
+                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderRadius: "11px", bgcolor: "#F8FAFF", border: "1px solid #E6EEF8", px: 1.5, py: 1.15 }}>
+                          <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#0B1D3A" }}>
                             Emergency Dispatch
                           </Typography>
-                          <Typography sx={{ fontSize: 11, fontWeight: 600, color: "#2855FF" }}>
+                          <Typography sx={{ fontSize: 10.5, fontWeight: 600, color: "#2855FF" }}>
                             Live GPS
                           </Typography>
                         </Box>
-                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderRadius: "11px", bgcolor: "#F8FAFF", border: "1px solid #E6EEF8", px: 1.5, py: 1.05 }}>
+                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderRadius: "11px", bgcolor: "#F8FAFF", border: "1px solid #E6EEF8", px: 1.5, py: 1.15 }}>
                           <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
                             <ShieldCheck size={13} color="#2855FF" strokeWidth={1.7} />
-                            <Typography sx={{ fontSize: 12, fontWeight: 500, color: "#0B1D3A" }}>
+                            <Typography sx={{ fontSize: 11.5, fontWeight: 500, color: "#0B1D3A" }}>
                               Doctor Verification
                             </Typography>
                           </Stack>
-                          <Typography sx={{ fontSize: 11, fontWeight: 600, color: "#4B5B7C" }}>
+                          <Typography sx={{ fontSize: 10.5, fontWeight: 600, color: "#4B5B7C" }}>
                             Active
                           </Typography>
                         </Box>
@@ -491,19 +508,19 @@ export function EcosystemTrustShowcase() {
                   )}
                 </Paper>
 
-                {/* Desktop horizontal connector arrow centered cleanly in the 36px gap */}
+                {/* Desktop horizontal connector arrow centered inside 40px grid gap */}
                 {idx < ECOSYSTEM_STEPS.length - 1 && (
                   <Box
                     aria-hidden="true"
                     sx={{
                       display: { xs: "none", lg: "flex" },
                       position: "absolute",
-                      right: -30,
-                      top: "61%",
+                      right: -34,
+                      top: "62%",
                       transform: "translateY(-50%)",
                       zIndex: 2,
-                      width: 24,
-                      height: 24,
+                      width: 28,
+                      height: 28,
                       borderRadius: "9999px",
                       alignItems: "center",
                       justifyContent: "center",
@@ -515,7 +532,7 @@ export function EcosystemTrustShowcase() {
                       transition: "all 240ms ease",
                     }}
                   >
-                    <ArrowRight size={12} strokeWidth={2} />
+                    <ArrowRight size={13} strokeWidth={2} />
                   </Box>
                 )}
               </Box>
@@ -524,7 +541,7 @@ export function EcosystemTrustShowcase() {
         </Box>
 
         {/* Central MediAI Connection Arc & Hub Pill */}
-        <Box sx={{ position: "relative", mt: 4.5, pt: 1, display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <Box sx={{ position: "relative", mt: 5, pt: 1, display: "flex", flexDirection: "column", alignItems: "center" }}>
           <svg
             viewBox="0 0 900 44"
             fill="none"
@@ -555,11 +572,11 @@ export function EcosystemTrustShowcase() {
               alignItems: "center",
               gap: 1.5,
               borderRadius: "999px",
-              bgcolor: "rgba(255, 255, 255, 0.94)",
+              bgcolor: "rgba(255, 255, 255, 0.96)",
               backdropFilter: "blur(10px)",
               border: "1px solid #DCE7F5",
-              px: 2.75,
-              py: 1.15,
+              px: 2.5,
+              py: 1.1,
               boxShadow: "0 12px 30px -16px rgba(40, 85, 255, 0.25)",
             }}
           >
@@ -579,7 +596,7 @@ export function EcosystemTrustShowcase() {
               <Image src="/logo-icon.png" alt="MediAI" width={19} height={19} className="h-[19px] w-[19px] object-contain" />
             </Box>
             <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.25 }}>
-              <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: "#0B1D3A" }}>
+              <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#0B1D3A" }}>
                 MediAI Central Hub
               </Typography>
               <Typography sx={{ fontSize: 13, color: "#94A3B8" }} aria-hidden="true">
@@ -591,7 +608,7 @@ export function EcosystemTrustShowcase() {
             </Stack>
           </Paper>
         </Box>
-      </Box>
+      </Paper>
     </div>
   );
 }
