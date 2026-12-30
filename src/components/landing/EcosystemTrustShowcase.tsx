@@ -151,7 +151,7 @@ export function EcosystemTrustShowcase() {
         </div>
 
         <div
-          className="hal-fade-up rounded-[24px] bg-white/75 backdrop-blur-md border border-white/80 ring-1 ring-[#DCE7F5]/75 shadow-[0_20px_50px_-24px_rgba(11,29,58,0.16)] p-6 sm:p-7 space-y-5"
+          className="hal-fade-up rounded-[24px] bg-white/40 backdrop-blur-md border border-white/70 ring-1 ring-[#DCE7F5]/55 shadow-[0_20px_50px_-24px_rgba(11,29,58,0.14)] p-6 sm:p-7 space-y-5"
           style={{ "--d": "1.2s" } as React.CSSProperties}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
