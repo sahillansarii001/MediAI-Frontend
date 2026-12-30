@@ -161,11 +161,18 @@ export function BowlGlowCanvas() {
             b = lerp(255, BOWL_RIM[2], t1);
           } else {
             const t2 = smoothstep((g - 0.38) / 0.62);
-            // Vibrant sky blue (#60A5FA) transitioning smoothly into rich Ocean Blue (#1E40AF)
-            const oceanMix = smoothstep(clamp((g - 0.38) * 0.85 + nx * 0.38 - py * 0.22, 0, 1)) * 0.62;
-            const targetR = lerp(BOWL_MID[0], BOWL_CORE[0], oceanMix);
-            const targetG = lerp(BOWL_MID[1], BOWL_CORE[1], oceanMix);
-            const targetB = lerp(BOWL_MID[2], BOWL_CORE[2], oceanMix);
+            // Bright sky/cyan-blue in the upper-middle, deeper cobalt (#1E40AF) towards the right
+            const upperFade = smoothstep(1 - py * 0.85);
+            const centerSkyLift = Math.exp(-Math.pow((nx - 0.42) / 0.26, 2)) * upperFade * 0.45;
+            const skyR = lerp(BOWL_MID[0], 135, centerSkyLift);
+            const skyG = lerp(BOWL_MID[1], 212, centerSkyLift);
+            const skyB = lerp(BOWL_MID[2], 252, centerSkyLift);
+
+            const rightCobalt = smoothstep((nx - 0.46) / 0.54) * upperFade * 0.72;
+            const targetR = lerp(skyR, BOWL_CORE[0], rightCobalt);
+            const targetG = lerp(skyG, BOWL_CORE[1], rightCobalt);
+            const targetB = lerp(skyB, BOWL_CORE[2], rightCobalt);
+
             r = lerp(BOWL_RIM[0], targetR, t2);
             gr = lerp(BOWL_RIM[1], targetG, t2);
             b = lerp(BOWL_RIM[2], targetB, t2);
