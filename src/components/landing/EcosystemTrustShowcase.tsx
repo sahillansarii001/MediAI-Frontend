@@ -541,15 +541,15 @@ export function EcosystemTrustShowcase() {
         </Box>
 
         {/* Central MediAI Connection Arc & Hub Pill */}
-        <Box sx={{ position: "relative", mt: 5, pt: 1, display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <Box sx={{ position: "relative", mt: 3.5, pt: 0, display: "flex", flexDirection: "column", alignItems: "center" }}>
           <svg
             viewBox="0 0 900 44"
             fill="none"
             aria-hidden="true"
-            className="hidden md:block w-full max-w-4xl h-10 -mb-5 pointer-events-none"
+            className="hidden md:block w-full max-w-4xl h-9 -mt-2 mb-1 pointer-events-none"
           >
             <path
-              d="M 80 4 Q 450 56 820 4"
+              d="M 80 4 Q 450 42 820 4"
               stroke="url(#hubArcGrad)"
               strokeWidth="2"
               strokeLinecap="round"
