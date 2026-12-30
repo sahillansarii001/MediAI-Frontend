@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 
 const BOWL_RIM: [number, number, number] = [219, 234, 254]; // #DBEAFE
-const BOWL_MID: [number, number, number] = [96, 165, 250];  // #60A5FA
-const BOWL_CORE: [number, number, number] = [30, 64, 175];  // #1E40AF
+const BOWL_MID: [number, number, number] = [59, 130, 246];  // #3B82F6
+const BOWL_CORE: [number, number, number] = [33, 108, 219]; // #216CDB
 const RND = 0.25;
 const PTS = 48;
 
@@ -161,17 +161,11 @@ export function BowlGlowCanvas() {
             b = lerp(255, BOWL_RIM[2], t1);
           } else {
             const t2 = smoothstep((g - 0.38) / 0.62);
-            // Bright sky/cyan-blue in the upper-middle, deeper cobalt (#1E40AF) towards the right
             const upperFade = smoothstep(1 - py * 0.85);
-            const centerSkyLift = Math.exp(-Math.pow((nx - 0.42) / 0.26, 2)) * upperFade * 0.45;
-            const skyR = lerp(BOWL_MID[0], 135, centerSkyLift);
-            const skyG = lerp(BOWL_MID[1], 212, centerSkyLift);
-            const skyB = lerp(BOWL_MID[2], 252, centerSkyLift);
-
-            const rightCobalt = smoothstep((nx - 0.46) / 0.54) * upperFade * 0.72;
-            const targetR = lerp(skyR, BOWL_CORE[0], rightCobalt);
-            const targetG = lerp(skyG, BOWL_CORE[1], rightCobalt);
-            const targetB = lerp(skyB, BOWL_CORE[2], rightCobalt);
+            const mix = smoothstep(clamp((g - 0.38) * 0.8 + nx * 0.25, 0, 1)) * upperFade * 0.85;
+            const targetR = lerp(BOWL_MID[0], BOWL_CORE[0], mix);
+            const targetG = lerp(BOWL_MID[1], BOWL_CORE[1], mix);
+            const targetB = lerp(BOWL_MID[2], BOWL_CORE[2], mix);
 
             r = lerp(BOWL_RIM[0], targetR, t2);
             gr = lerp(BOWL_RIM[1], targetG, t2);
