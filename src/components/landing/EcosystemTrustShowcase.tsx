@@ -95,37 +95,47 @@ export function EcosystemTrustShowcase() {
 
   return (
     <div className="w-full max-w-7xl mx-auto mt-16 md:mt-24 space-y-12 md:space-y-16">
-      {/* Separate editorial heading & CTA block */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-        <div className="lg:col-span-7 space-y-3.5">
+      {/* Two-column editorial heading & Unified Platform glass card */}
+      <div className="grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-8 lg:gap-12 items-center">
+        <div className="space-y-4">
           <p
             className="hal-fade-up text-[11px] font-semibold tracking-[0.12em] uppercase text-[#1A42DB]"
             style={{ "--d": "1.05s" } as React.CSSProperties}
           >
-            Connected healthcare ecosystem
+            CONNECTED HEALTHCARE ECOSYSTEM
           </p>
 
           <h2
-            className="hal-fade-up text-[clamp(30px,3.4vw,50px)] font-medium leading-[1.06] tracking-[-0.03em] text-[#0b1d3a]"
+            className="hal-fade-up text-[clamp(30px,3.35vw,48px)] font-medium leading-[1.08] tracking-[-0.03em] text-[#0b1d3a]"
             style={{ "--d": "1.12s" } as React.CSSProperties}
           >
-            One ecosystem. Three worlds.{" "}
+            One ecosystem. Three worlds.
+            <br className="hidden sm:inline" />{" "}
             <span className="text-[#2855FF]">One connection.</span>
           </h2>
         </div>
 
         <div
-          className="hal-fade-up lg:col-span-5 space-y-6"
+          className="hal-fade-up rounded-[24px] bg-white/75 backdrop-blur-md border border-white/80 ring-1 ring-[#DCE7F5]/75 shadow-[0_20px_50px_-24px_rgba(11,29,58,0.16)] p-6 sm:p-7 space-y-5"
           style={{ "--d": "1.2s" } as React.CSSProperties}
         >
-          <p className="text-[15px] leading-[1.55] text-[#1d2f4f]/80 max-w-md">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF4FF] border border-[#D4E2FF] text-[11px] font-semibold tracking-[0.06em] uppercase text-[#1E44D9]">
+              <span aria-hidden="true">✦</span> UNIFIED PLATFORM
+            </span>
+            <span className="text-[12.5px] font-medium text-[#475569]">
+              Patients · Doctors · Hospitals
+            </span>
+          </div>
+
+          <p className="text-[15px] leading-[1.6] text-[#1d2f4f]/85">
             One intelligent platform connecting patients, doctors and hospitals through seamless healthcare experiences.
           </p>
 
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-4 pt-1">
             <Link
               href="/register"
-              className="hal-btn hal-btn-lg !h-[50px] !text-[15px] !pl-6 !pr-14"
+              className="hal-btn hal-btn-lg !h-[48px] !text-[14.5px] !pl-6 !pr-14"
             >
               <span>Get Started</span>
               <span className="hal-dot" aria-hidden="true">
@@ -135,7 +145,7 @@ export function EcosystemTrustShowcase() {
 
             <a
               href="#workflow"
-              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1d2f4f] hover:text-[#2855FF] transition-colors duration-150"
+              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0b1d3a] hover:text-[#2855FF] transition-colors duration-150 whitespace-nowrap"
             >
               <span>Explore how it works</span>
               <ArrowRight size={15} strokeWidth={1.7} />
