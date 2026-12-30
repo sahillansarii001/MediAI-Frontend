@@ -2,8 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
-const BOWL_CORE: [number, number, number] = [143, 213, 241];
-const BOWL_RIM: [number, number, number] = [210, 218, 255];
+const BOWL_RIM: [number, number, number] = [219, 234, 254]; // #DBEAFE
+const BOWL_MID: [number, number, number] = [96, 165, 250];  // #60A5FA
+const BOWL_CORE: [number, number, number] = [30, 64, 175];  // #1E40AF
 const RND = 0.25;
 const PTS = 48;
 
@@ -157,11 +158,16 @@ export function BowlGlowCanvas() {
             r = lerp(255, BOWL_RIM[0], t1);
             gr = lerp(255, BOWL_RIM[1], t1);
             b = lerp(255, BOWL_RIM[2], t1);
+          } else if (g < 0.72) {
+            const t2 = smoothstep((g - 0.38) / 0.34);
+            r = lerp(BOWL_RIM[0], BOWL_MID[0], t2);
+            gr = lerp(BOWL_RIM[1], BOWL_MID[1], t2);
+            b = lerp(BOWL_RIM[2], BOWL_MID[2], t2);
           } else {
-            const t2 = smoothstep((g - 0.38) / 0.62);
-            r = lerp(BOWL_RIM[0], BOWL_CORE[0], t2);
-            gr = lerp(BOWL_RIM[1], BOWL_CORE[1], t2);
-            b = lerp(BOWL_RIM[2], BOWL_CORE[2], t2);
+            const t3 = smoothstep((g - 0.72) / 0.28);
+            r = lerp(BOWL_MID[0], BOWL_CORE[0], t3);
+            gr = lerp(BOWL_MID[1], BOWL_CORE[1], t3);
+            b = lerp(BOWL_MID[2], BOWL_CORE[2], t3);
           }
 
           data[idx++] = r;
