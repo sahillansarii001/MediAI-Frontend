@@ -176,7 +176,7 @@ export default function LandingPage() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 xl:gap-8 absolute left-1/2 -translate-x-1/2 text-[14px] font-medium tracking-[-0.005em] whitespace-nowrap"
+          className="hidden lg:flex items-center gap-6 xl:gap-8 xl:absolute xl:left-1/2 xl:-translate-x-1/2 text-[14px] font-medium tracking-[-0.005em] whitespace-nowrap"
         >
           {NAV_LINKS.map((item) => (
             <a
@@ -209,7 +209,7 @@ export default function LandingPage() {
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden ml-2 inline-flex items-center justify-center w-10 h-10 rounded-full text-[#0b1d3a] hover:bg-[#F4F8FF] transition-colors"
+            className="lg:hidden ml-2 inline-flex items-center justify-center w-10 h-10 rounded-full text-[#0b1d3a] hover:bg-[#F4F8FF] transition-colors"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -226,14 +226,14 @@ export default function LandingPage() {
               transition={{ duration: 0.18 }}
               onClick={() => setMobileMenuOpen(false)}
               aria-hidden="true"
-              className="fixed inset-0 z-40 bg-[#0b1d3a]/20 backdrop-blur-[2px] touch-none md:hidden"
+              className="fixed inset-0 z-40 bg-[#0b1d3a]/20 backdrop-blur-[2px] touch-none lg:hidden"
             />
             <motion.div
               initial={{ opacity: 0, y: -10, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-x-(--hal-gut) top-[72px] z-50 rounded-3xl bg-white/95 backdrop-blur-xl border border-[#DCE7F5] p-4 shadow-[0_24px_48px_-16px_rgba(11,29,58,0.18)] md:hidden"
+              className="fixed inset-x-(--hal-gut) top-[72px] z-50 rounded-3xl bg-white/95 backdrop-blur-xl border border-[#DCE7F5] p-4 shadow-[0_24px_48px_-16px_rgba(11,29,58,0.18)] lg:hidden"
             >
               <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
                 {NAV_LINKS.map((item) => (
@@ -247,7 +247,7 @@ export default function LandingPage() {
                   </a>
                 ))}
               </nav>
-              <div className="mt-3 pt-3 border-t border-[#E6EEF8] flex items-center gap-2.5">
+              <div className="md:hidden mt-3 pt-3 border-t border-[#E6EEF8] flex items-center gap-2.5">
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
