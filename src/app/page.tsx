@@ -75,6 +75,30 @@ export default function LandingPage() {
   };
 
   useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevBodyTouchAction = document.body.style.touchAction;
+
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    document.body.style.touchAction = "none";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.body.style.touchAction = prevBodyTouchAction;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
     const h1El = h1Ref.current;
     const h2El = h2Ref.current;
     const splitEl = splitRef.current;
@@ -194,42 +218,53 @@ export default function LandingPage() {
 
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-(--hal-gut) top-[72px] z-40 rounded-3xl bg-white/95 backdrop-blur-xl border border-[#DCE7F5] p-4 shadow-[0_24px_48px_-16px_rgba(11,29,58,0.18)] md:hidden"
-          >
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-              {NAV_LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+              className="fixed inset-0 z-40 bg-[#0b1d3a]/20 backdrop-blur-[2px] touch-none md:hidden"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed inset-x-(--hal-gut) top-[72px] z-50 rounded-3xl bg-white/95 backdrop-blur-xl border border-[#DCE7F5] p-4 shadow-[0_24px_48px_-16px_rgba(11,29,58,0.18)] md:hidden"
+            >
+              <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+                {NAV_LINKS.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-3.5 py-2.5 rounded-xl text-[15px] font-medium text-[#0b1d3a] hover:bg-[#F4F8FF] hover:text-[#2855FF] transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+              <div className="sm:hidden mt-3 pt-3 border-t border-[#E6EEF8] flex items-center gap-2.5">
+                <Link
+                  href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl text-[15px] font-medium text-[#0b1d3a] hover:bg-[#F4F8FF] hover:text-[#2855FF] transition-colors"
+                  className="flex-1 inline-flex items-center justify-center h-10 rounded-full border border-[#DCE7F5] text-[14px] font-medium text-[#0b1d3a] hover:bg-[#F4F8FF] transition-colors"
                 >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-            <div className="sm:hidden mt-3 pt-3 border-t border-[#E6EEF8] flex items-center gap-2.5">
-              <Link
-                href="/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 inline-flex items-center justify-center h-10 rounded-full border border-[#DCE7F5] text-[14px] font-medium text-[#0b1d3a] hover:bg-[#F4F8FF] transition-colors"
-              >
-                Login
-              </Link>
-              <Link
-                href="/register"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 inline-flex items-center justify-center h-10 rounded-full bg-[#2855FF] text-[14px] font-medium text-white hover:bg-[#1E40AF] transition-colors"
-              >
-                Get started
-              </Link>
-            </div>
-          </motion.div>
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 inline-flex items-center justify-center h-10 rounded-full bg-[#2855FF] text-[14px] font-medium text-white hover:bg-[#1E40AF] transition-colors"
+                >
+                  Get started
+                </Link>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
 
