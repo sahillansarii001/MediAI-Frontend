@@ -66,7 +66,6 @@ export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [glassNav, setGlassNav] = useState(false);
 
-  const heroRef = useRef<HTMLElement | null>(null);
   const h1Ref = useRef<HTMLHeadingElement | null>(null);
   const h2Ref = useRef<HTMLHeadingElement | null>(null);
   const splitRef = useRef<HTMLElement | null>(null);
@@ -121,8 +120,12 @@ export default function LandingPage() {
     const onScroll = () => {
       const vh = Math.max(window.innerHeight, 1);
 
-      if (heroRef.current) {
-        setGlassNav(heroRef.current.getBoundingClientRect().bottom <= 120);
+      const statementEl = document.getElementById("statement");
+      if (statementEl) {
+        const rect = statementEl.getBoundingClientRect();
+        const scrollableDistance = Math.max(statementEl.offsetHeight - vh, 1);
+        const rawProgress = clamp(-rect.top / scrollableDistance, 0, 1);
+        setGlassNav(rawProgress >= 0.94);
       }
 
       const splitTop = splitEl.getBoundingClientRect().top;
@@ -281,7 +284,7 @@ export default function LandingPage() {
       <main className="relative z-10 flex-1 overflow-x-clip">
         <MotionConfig reducedMotion="user">
         {/* Scene 1: Bowl-glow Hero */}
-        <section ref={heroRef} id="hero" className="relative w-full px-(--hal-gut) pt-[16vh] md:pt-[19vh] pb-14 md:pb-20">
+        <section id="hero" className="relative w-full px-(--hal-gut) pt-[16vh] md:pt-[19vh] pb-14 md:pb-20">
           <h1
             ref={h1Ref}
             className="max-w-7xl mx-auto font-normal text-[7.4vw] md:text-[clamp(34px,4.4vw,66px)] leading-[1.03] tracking-[-0.035em] md:whitespace-nowrap text-[#0b1d3a]"
