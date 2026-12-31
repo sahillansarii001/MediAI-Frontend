@@ -183,6 +183,11 @@ export default function DoctorSettings() {
         onChange={handleFileChange}
       />
 
+      {/* Consultation Pricing (Clinic editable / Hospital read-only) */}
+      <div id="consultation-pricing">
+        <ConsultationPricingCard />
+      </div>
+
       <div className="flex flex-col lg:flex-row gap-6">
 
 
@@ -385,11 +390,6 @@ export default function DoctorSettings() {
           </Card>
         </div>
 
-      </div>
-
-      {/* Consultation Pricing (Clinic editable / Hospital read-only) */}
-      <div id="consultation-pricing">
-        <ConsultationPricingCard />
       </div>
     </div>
   )
