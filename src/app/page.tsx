@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { MotionConfig } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
 import Logo from "@/components/shared/Logo";
 import { SplashScreen } from "@/components/shared/SplashScreen";
 import Footer from "@/components/landing/Footer";
@@ -30,6 +31,14 @@ import {
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 
+const NAV_LINKS = [
+  { label: "Platform", href: "#statement" },
+  { label: "Solutions", href: "#clinical-features" },
+  { label: "Workflow", href: "#workflow" },
+  { label: "Verification", href: "#verified-doctors" },
+  { label: "FAQ", href: "#faq" },
+] as const;
+
 const STATEMENT_LINES = [
   "MediAI is an AI healthcare platform",
   "that connects patients, tracks vitals, scans prescriptions,",
@@ -54,6 +63,7 @@ function ChevronIcon() {
 export default function LandingPage() {
   const [ready, setReady] = useState(false);
   const [rowOn, setRowOn] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const h1Ref = useRef<HTMLHeadingElement | null>(null);
   const h2Ref = useRef<HTMLHeadingElement | null>(null);
@@ -144,13 +154,7 @@ export default function LandingPage() {
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 xl:gap-8 absolute left-1/2 -translate-x-1/2 text-[14px] font-medium tracking-[-0.005em] whitespace-nowrap"
         >
-          {[
-            { label: "Platform", href: "#statement" },
-            { label: "Solutions", href: "#clinical-features" },
-            { label: "Workflow", href: "#workflow" },
-            { label: "Verification", href: "#verified-doctors" },
-            { label: "FAQ", href: "#faq" },
-          ].map((item) => (
+          {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -164,7 +168,7 @@ export default function LandingPage() {
         <div className="flex items-center shrink-0">
           <Link
             href="/login"
-            className="relative py-1 text-[14px] font-medium whitespace-nowrap text-[#0b1d3a]/90 hover:text-cobalt transition-all duration-200 hover:-translate-y-px after:content-[''] after:absolute after:left-1.5 md:after:left-3 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-linear-to-r after:from-cobalt after:to-cyan-signal after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250 pl-1.5 md:pl-3 pr-0"
+            className="hidden sm:inline-block relative py-1 text-[14px] font-medium whitespace-nowrap text-[#0b1d3a]/90 hover:text-cobalt transition-all duration-200 hover:-translate-y-px after:content-[''] after:absolute after:left-1.5 md:after:left-3 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-linear-to-r after:from-cobalt after:to-cyan-signal after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250 pl-1.5 md:pl-3 pr-0"
           >
             Login
           </Link>
@@ -176,8 +180,58 @@ export default function LandingPage() {
               </span>
             </Link>
           </div>
+          <button
+            type="button"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden ml-2 inline-flex items-center justify-center w-10 h-10 rounded-full text-[#0b1d3a] hover:bg-[#F4F8FF] transition-colors"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </header>
+
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-x-(--hal-gut) top-[72px] z-40 rounded-3xl bg-white/95 backdrop-blur-xl border border-[#DCE7F5] p-4 shadow-[0_24px_48px_-16px_rgba(11,29,58,0.18)] md:hidden"
+          >
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3.5 py-2.5 rounded-xl text-[15px] font-medium text-[#0b1d3a] hover:bg-[#F4F8FF] hover:text-[#2855FF] transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+            <div className="sm:hidden mt-3 pt-3 border-t border-[#E6EEF8] flex items-center gap-2.5">
+              <Link
+                href="/login"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex-1 inline-flex items-center justify-center h-10 rounded-full border border-[#DCE7F5] text-[14px] font-medium text-[#0b1d3a] hover:bg-[#F4F8FF] transition-colors"
+              >
+                Login
+              </Link>
+              <Link
+                href="/register"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex-1 inline-flex items-center justify-center h-10 rounded-full bg-[#2855FF] text-[14px] font-medium text-white hover:bg-[#1E40AF] transition-colors"
+              >
+                Get started
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <main className="relative z-10 flex-1 overflow-x-clip">
         <MotionConfig reducedMotion="user">
