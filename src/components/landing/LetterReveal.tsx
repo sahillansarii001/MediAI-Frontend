@@ -14,7 +14,7 @@ const mixRgb = (c1: RgbColor, c2: RgbColor, t: number): RgbColor => [
 
 export const REVEAL_COLORS = {
   ink: [11, 29, 58] as RgbColor,
-  hl: [30, 64, 175] as RgbColor,
+  hl: [255, 255, 255] as RgbColor,
   accent: [63, 124, 255] as RgbColor,
   white: [255, 255, 255] as RgbColor,
   darkGhost: [92, 111, 146] as RgbColor,

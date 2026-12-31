@@ -102,7 +102,7 @@ export function EcosystemTrustShowcase() {
           >
             One ecosystem. Three worlds.
             <br className="hidden sm:inline" />{" "}
-            <span className="text-[#2855FF]">One connection.</span>
+            <span className="text-[#0F328A]">One connection.</span>
           </h2>
 
           <svg
