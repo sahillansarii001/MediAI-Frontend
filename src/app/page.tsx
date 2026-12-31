@@ -64,7 +64,9 @@ export default function LandingPage() {
   const [ready, setReady] = useState(false);
   const [rowOn, setRowOn] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [glassNav, setGlassNav] = useState(false);
 
+  const heroRef = useRef<HTMLElement | null>(null);
   const h1Ref = useRef<HTMLHeadingElement | null>(null);
   const h2Ref = useRef<HTMLHeadingElement | null>(null);
   const splitRef = useRef<HTMLElement | null>(null);
@@ -119,6 +121,10 @@ export default function LandingPage() {
     const onScroll = () => {
       const vh = Math.max(window.innerHeight, 1);
 
+      if (heroRef.current) {
+        setGlassNav(heroRef.current.getBoundingClientRect().bottom <= 120);
+      }
+
       const splitTop = splitEl.getBoundingClientRect().top;
       const shipP = clamp(1 - splitTop / vh, 0, 1);
       const scale = 1.04 - 0.04 * shipP;
@@ -168,9 +174,13 @@ export default function LandingPage() {
       <SplashScreen />
       <BowlGlowCanvas />
 
-      {/* Floating white pill navbar */}
+      {/* Floating white pill navbar -> liquid glass after hero */}
       <header
-        className="hal-nav on fixed z-50 top-3 md:top-5 inset-x-(--hal-gut) h-13 md:h-13.5 rounded-full bg-white flex items-center justify-between pl-4.5 md:pl-5.5 pr-1.5"
+        className={`hal-nav on fixed z-50 top-3 md:top-5 inset-x-(--hal-gut) h-13 md:h-13.5 rounded-full flex items-center justify-between pl-4.5 md:pl-5.5 pr-1.5 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          glassNav
+            ? "bg-white/45 backdrop-blur-xl backdrop-saturate-150 border border-white/75 shadow-[0_12px_36px_-10px_rgba(11,29,58,0.18),inset_0_1px_1px_rgba(255,255,255,0.9),inset_0_-1px_1px_rgba(255,255,255,0.35)]"
+            : "bg-white border border-transparent"
+        }`}
       >
         <Logo href="#hero" imageClassName="h-7 w-7" textClassName="text-[17px] font-medium tracking-[-0.02em]" />
 
@@ -271,7 +281,7 @@ export default function LandingPage() {
       <main className="relative z-10 flex-1 overflow-x-clip">
         <MotionConfig reducedMotion="user">
         {/* Scene 1: Bowl-glow Hero */}
-        <section id="hero" className="relative w-full px-(--hal-gut) pt-[16vh] md:pt-[19vh] pb-14 md:pb-20">
+        <section ref={heroRef} id="hero" className="relative w-full px-(--hal-gut) pt-[16vh] md:pt-[19vh] pb-14 md:pb-20">
           <h1
             ref={h1Ref}
             className="max-w-7xl mx-auto font-normal text-[7.4vw] md:text-[clamp(34px,4.4vw,66px)] leading-[1.03] tracking-[-0.035em] md:whitespace-nowrap text-[#0b1d3a]"
