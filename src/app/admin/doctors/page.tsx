@@ -7,7 +7,7 @@ import { Input, Label } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Modal } from "@/components/ui/modal"
-import { Search, Plus, Edit2, Trash2, Eye, Filter, ChevronLeft, ChevronRight } from "lucide-react"
+import { Search, Plus, Edit2, Trash2, Eye, Filter, ChevronLeft, ChevronRight, IndianRupee } from "lucide-react"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
@@ -20,6 +20,9 @@ export default function AdminDoctors() {
   const [isFormModalOpen, setIsFormModalOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
   const [isViewModalOpen, setIsViewModalOpen] = useState(false)
+  const [isPricingModalOpen, setIsPricingModalOpen] = useState(false)
+  const [pricingForm, setPricingForm] = useState({ chat: "100", voice: "200", video: "300" })
+  const [isSavingPricing, setIsSavingPricing] = useState(false)
 
   const [selectedDoctor, setSelectedDoctor] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -116,6 +119,47 @@ export default function AdminDoctors() {
     })
     setSelectedDoctor(doctor)
     setIsFormModalOpen(true)
+  }
+
+  const handleOpenPricing = (doctor) => {
+    setSelectedDoctor(doctor)
+    setPricingForm({
+      chat: String(doctor.consultationPricing?.chat ?? 100),
+      voice: String(doctor.consultationPricing?.voice ?? 200),
+      video: String(doctor.consultationPricing?.video ?? 300),
+    })
+    setIsPricingModalOpen(true)
+  }
+
+  const handleSaveDoctorPricing = async (e) => {
+    e.preventDefault()
+    if (!selectedDoctor) return
+    const chat = Number(pricingForm.chat)
+    const voice = Number(pricingForm.voice)
+    const video = Number(pricingForm.video)
+    if (
+      !Number.isFinite(chat) || chat < 0 ||
+      !Number.isFinite(voice) || voice < 0 ||
+      !Number.isFinite(video) || video < 0
+    ) {
+      toast.error("Please enter valid non-negative consultation prices.")
+      return
+    }
+    setIsSavingPricing(true)
+    try {
+      const res = await api.put(`/admin/doctors/${selectedDoctor._id}/pricing`, { chat, voice, video })
+      if (res.data?.success) {
+        setDoctors((prev) =>
+          prev.map((d) => (d._id === selectedDoctor._id ? res.data.data : d))
+        )
+        toast.success(`Pricing updated for ${selectedDoctor.fullName}`)
+        setIsPricingModalOpen(false)
+      }
+    } catch (err) {
+      toast.error(err?.response?.data?.message || "Failed to update doctor pricing")
+    } finally {
+      setIsSavingPricing(false)
+    }
   }
 
   const handleOpenView = (doctor) => {
@@ -271,6 +315,9 @@ export default function AdminDoctors() {
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex items-center justify-end gap-2">
+                        <Button variant="ghost" size="icon" onClick={() => handleOpenPricing(doctor)} title="Set Consultation Pricing">
+                          <IndianRupee className="w-4 h-4 text-[#2855FF]" />
+                        </Button>
                         <Button variant="ghost" size="icon" onClick={() => handleOpenView(doctor)} title="View Details">
                           <Eye className="w-4 h-4 text-slate-500" />
                         </Button>
@@ -444,6 +491,62 @@ export default function AdminDoctors() {
             </div>
           </div>
         )}
+      </Modal>
+
+      {/* Set Doctor Consultation Pricing Modal */}
+      <Modal
+        isOpen={isPricingModalOpen}
+        onClose={() => setIsPricingModalOpen(false)}
+        title={`Consultation Pricing — ${selectedDoctor?.fullName || "Doctor"}`}
+      >
+        <form onSubmit={handleSaveDoctorPricing} className="space-y-4">
+          <p className="text-xs text-slate-500">
+            Configure individual consultation fees (₹) for this doctor. Hospital doctors cannot override these prices.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="doc-price-chat">Chat (₹)</Label>
+              <Input
+                id="doc-price-chat"
+                type="number"
+                min="0"
+                required
+                value={pricingForm.chat}
+                onChange={(e) => setPricingForm((p) => ({ ...p, chat: e.target.value }))}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="doc-price-voice">Voice Call (₹)</Label>
+              <Input
+                id="doc-price-voice"
+                type="number"
+                min="0"
+                required
+                value={pricingForm.voice}
+                onChange={(e) => setPricingForm((p) => ({ ...p, voice: e.target.value }))}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="doc-price-video">Video Call (₹)</Label>
+              <Input
+                id="doc-price-video"
+                type="number"
+                min="0"
+                required
+                value={pricingForm.video}
+                onChange={(e) => setPricingForm((p) => ({ ...p, video: e.target.value }))}
+              />
+            </div>
+          </div>
+          <div className="pt-4 flex justify-end gap-2 border-t border-slate-100">
+            <Button type="button" variant="outline" onClick={() => setIsPricingModalOpen(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" disabled={isSavingPricing} className="bg-[#2855FF] hover:bg-[#1E44D9] text-white">
+              {isSavingPricing ? "Saving..." : "Save Pricing"}
+            </Button>
+          </div>
+        </form>
       </Modal>
     </div>
   )
