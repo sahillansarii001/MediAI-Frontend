@@ -6,16 +6,9 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 let hasPlayedSplash = false;
 
-const STATUS_STEPS = [
-  "CALIBRATING CLINICAL WORKSPACE",
-  "SYNCING ENCRYPTED RECORDS",
-  "MEDiAI READY",
-] as const;
-
 export function SplashScreen() {
   const prefersReducedMotion = useReducedMotion();
   const [visible, setVisible] = useState(() => !hasPlayedSplash);
-  const [statusIdx, setStatusIdx] = useState(0);
 
   useEffect(() => {
     if (!visible) return;
@@ -25,24 +18,15 @@ export function SplashScreen() {
       return;
     }
 
-    const t1 = window.setTimeout(() => setStatusIdx(1), 650);
-    const t2 = window.setTimeout(() => setStatusIdx(2), 1300);
     const tDone = window.setTimeout(() => {
       hasPlayedSplash = true;
       setVisible(false);
     }, 2050);
 
     return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
       window.clearTimeout(tDone);
     };
   }, [visible, prefersReducedMotion]);
-
-  const dismiss = () => {
-    hasPlayedSplash = true;
-    setVisible(false);
-  };
 
   return (
     <AnimatePresence>
@@ -134,39 +118,7 @@ export function SplashScreen() {
                 Connected Healthcare Intelligence
               </p>
             </motion.div>
-
-            {/* Progress bar & telemetry status */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.5, ease: [0.22, 0.7, 0.2, 1] }}
-              className="mt-8 w-64 sm:w-72"
-            >
-              <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/10">
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 1.65, delay: 0.2, ease: [0.22, 0.7, 0.2, 1] }}
-                  style={{ transformOrigin: "left" }}
-                  className="h-full w-full rounded-full bg-gradient-to-r from-[#2855FF] via-[#5b7cf0] to-[#55D8F2]"
-                />
-              </div>
-
-              <div className="mt-3 flex items-center justify-center gap-2 font-mono text-[10.5px] tracking-[0.14em] text-[#55D8F2]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#55D8F2] animate-pulse" />
-                <span>{STATUS_STEPS[statusIdx]}</span>
-              </div>
-            </motion.div>
           </div>
-
-          {/* Skip button */}
-          <button
-            type="button"
-            onClick={dismiss}
-            className="absolute bottom-6 right-6 z-20 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/75 backdrop-blur-md transition-all duration-200 hover:border-[#55D8F2]/50 hover:bg-white/10 hover:text-white active:scale-95 cursor-pointer"
-          >
-            Skip intro →
-          </button>
         </motion.div>
       )}
     </AnimatePresence>
