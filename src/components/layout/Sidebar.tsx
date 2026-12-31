@@ -176,7 +176,7 @@ export function Sidebar({ role }) {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           <nav className={cn("space-y-1 pt-5 pb-5", collapsed ? "px-2.5" : "pl-4 pr-0")}>
             {currentLinks.map((item) => {
               const isActive = pathname.startsWith(item.href)
