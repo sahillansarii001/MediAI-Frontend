@@ -32,7 +32,9 @@ export function ChatWindow({
   headerRight,
   emptyState,
   placeholder = "Type a message...",
-  disabled = false
+  disabled = false,
+  variant = "chat",
+  footerNote,
 }: {
   messages: any[];
   onSendMessage: (content: string, imageFile?: File | null) => void | Promise<void>;
@@ -47,6 +49,8 @@ export function ChatWindow({
   emptyState?: React.ReactNode;
   placeholder?: string;
   disabled?: boolean;
+  variant?: "chat" | "assistant";
+  footerNote?: string;
 }) {
   const [input, setInput] = useState("")
   const [isListening, setIsListening] = useState(false)
@@ -184,6 +188,8 @@ export function ChatWindow({
     void triggerSend()
   }
 
+  const isAssistant = variant === "assistant";
+
   return (
     <Paper
       elevation={0}
@@ -192,33 +198,35 @@ export function ChatWindow({
         flexDirection: "column",
         height: "100%",
         bgcolor: "#FFFFFF",
-        borderRadius: "16px",
-        border: "1px solid #DCE7F5",
+        borderRadius: isAssistant ? { xs: "16px", md: "20px" } : "16px",
+        border: isAssistant ? "1px solid #E6EEF8" : "1px solid #DCE7F5",
+        boxShadow: isAssistant ? "0 4px 24px -12px rgba(11, 29, 58, 0.08)" : "none",
         overflow: "hidden",
       }}
     >
       {/* Header */}
       <Stack
         direction="row"
-        spacing={2}
+        spacing={1.5}
         sx={{
           alignItems: "center",
           justifyContent: "space-between",
-          px: 2.5,
-          py: 1.75,
-          borderBottom: "1px solid #EEF3FA",
+          px: isAssistant ? { xs: 1.75, sm: 2.5 } : 2.5,
+          py: isAssistant ? { xs: 1.25, sm: 1.5 } : 1.75,
+          borderBottom: isAssistant ? "1px solid #F1F5F9" : "1px solid #EEF3FA",
           bgcolor: "#FFFFFF",
           flexShrink: 0,
         }}
       >
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", minWidth: 0 }}>
+        <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", minWidth: 0 }}>
           {headerLeft}
           <Box sx={{ minWidth: 0 }}>
             <Typography
               component="h2"
+              noWrap
               sx={{
                 fontFamily: "var(--font-display), sans-serif",
-                fontSize: "16px",
+                fontSize: isAssistant ? { xs: "15px", sm: "16px" } : "16px",
                 fontWeight: 600,
                 color: "#0b1d3a",
                 lineHeight: 1.25,
@@ -227,7 +235,7 @@ export function ChatWindow({
               {title}
             </Typography>
             {subtitle && (
-              <Typography sx={{ fontSize: "12.5px", color: "#5B6B8A", mt: 0.25 }}>
+              <Typography noWrap sx={{ fontSize: "12.5px", color: "#5B6B8A", mt: 0.25 }}>
                 {subtitle}
               </Typography>
             )}
@@ -242,17 +250,68 @@ export function ChatWindow({
       <div
         ref={messagesContainerRef}
         className={cn(
-          "flex-1 overflow-y-auto bg-[#F8FAFF] scrollbar-thin scrollbar-thumb-slate-250 scrollbar-track-transparent overscroll-contain",
+          "flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-slate-250 scrollbar-track-transparent overscroll-contain",
+          isAssistant ? "bg-white" : "bg-[#F8FAFF]",
           emptyState && messages.length === 0 && !isTyping
-            ? "flex flex-col items-center justify-center p-6 sm:p-10"
-            : "p-5 space-y-3"
+            ? "flex flex-col items-center p-4 sm:p-8"
+            : isAssistant
+              ? "px-3 sm:px-6 py-5"
+              : "p-5 space-y-3"
         )}
       >
         {emptyState && messages.length === 0 && !isTyping ? (
-          emptyState
+          <div className="my-auto w-full flex flex-col items-center">{emptyState}</div>
         ) : (
-          messages.map((msg, index) => {
+          <div className={cn(isAssistant ? "max-w-3xl mx-auto w-full space-y-6" : "space-y-3")}>
+          {messages.map((msg, index) => {
           const isOwn = msg.sender === "user";
+          if (isAssistant) {
+            return (
+              <div
+                key={index}
+                className={cn(
+                  "flex gap-3 group",
+                  isOwn ? "justify-end" : "justify-start items-start"
+                )}
+              >
+                {!isOwn && (
+                  <div className="h-7 w-7 rounded-full bg-white border border-[#E2E8F0] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                    <img src="/logo-icon.png" alt="MediAI" className="h-4 w-4 object-contain" />
+                  </div>
+                )}
+                <div
+                  className={cn(
+                    "text-[14.5px] sm:text-[15px] leading-[1.65] flex flex-col gap-1.5",
+                    isOwn
+                      ? "bg-[#F4F6FB] text-[#0B1D3A] rounded-3xl px-4 py-2.5 max-w-[85%] sm:max-w-[72%]"
+                      : "text-[#0B1D3A] flex-1 min-w-0 py-0.5"
+                  )}
+                >
+                  {msg.imageUrl && (
+                    <div className="mb-1 rounded-xl overflow-hidden border border-black/10">
+                      <img src={msg.imageUrl} alt="Attached" className="w-full sm:max-w-[260px] h-auto max-h-[260px] object-cover" />
+                    </div>
+                  )}
+                  <div className="whitespace-pre-wrap break-words">{msg.content}</div>
+                  {msg.options && (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {msg.options.map((opt, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          onClick={() => onSendMessage(opt)}
+                          disabled={disabled}
+                          className="px-3.5 py-1.5 text-xs font-medium rounded-full bg-[#F8FAFF] text-[#0b1d3a] border border-[#DCE7F5] hover:border-[#2855FF] hover:text-[#2855FF] hover:bg-[#EAF1FF] transition-colors disabled:opacity-50 cursor-pointer"
+                        >
+                          {opt}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          }
           return (
             <div
               key={index}
@@ -336,11 +395,17 @@ export function ChatWindow({
               )}
             </div>
           );
-        })
+        })}
+          </div>
         )}
         {isTyping && (
-          <div className="flex max-w-[85%] mr-auto justify-start animate-in fade-in duration-200">
-            <div className="rounded-2xl px-4 py-2.5 bg-white border border-slate-200 rounded-tl-none shadow-sm flex items-center gap-2">
+          <div className={cn("animate-in fade-in duration-200", isAssistant ? "max-w-3xl mx-auto w-full mt-5 flex items-center gap-3" : "flex max-w-[85%] mr-auto justify-start")}>
+            {isAssistant && (
+              <div className="h-7 w-7 rounded-full bg-white border border-[#E2E8F0] flex items-center justify-center shrink-0 shadow-2xs">
+                <img src="/logo-icon.png" alt="MediAI" className="h-4 w-4 object-contain" />
+              </div>
+            )}
+            <div className={cn(isAssistant ? "flex items-center gap-2 py-1" : "rounded-2xl px-4 py-2.5 bg-white border border-slate-200 rounded-tl-none shadow-sm flex items-center gap-2")}>
               <span className="text-xs font-semibold text-blue-700">{typingText}</span>
               <div className="flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-bounce" style={{ animationDelay: '0ms' }} />
@@ -354,7 +419,17 @@ export function ChatWindow({
       </div>
 
       {/* Input Area */}
-      <Box sx={{ p: 2, bgcolor: "#FFFFFF", borderTop: "1px solid #EEF3FA", flexShrink: 0 }}>
+      <Box
+        sx={{
+          px: isAssistant ? { xs: 1.5, sm: 3 } : 2,
+          pb: isAssistant ? { xs: 1.5, sm: 2 } : 2,
+          pt: isAssistant ? 1 : 2,
+          bgcolor: "#FFFFFF",
+          borderTop: isAssistant ? "none" : "1px solid #EEF3FA",
+          flexShrink: 0,
+        }}
+      >
+        <div className={cn(isAssistant ? "max-w-3xl mx-auto w-full" : "")}>
         {imagePreview && (
           <div className="mb-2.5 relative inline-block">
             <div className="rounded-xl overflow-hidden border border-[#DCE7F5] bg-[#F8FAFF] relative">
@@ -376,7 +451,12 @@ export function ChatWindow({
         )}
         <form
           onSubmit={handleSend}
-          className="flex items-center gap-2 rounded-2xl border border-[#DCE7F5] bg-white px-2.5 py-2 shadow-[0_6px_20px_-8px_rgba(11,29,58,0.1)] focus-within:border-[#2855FF] focus-within:shadow-[0_8px_24px_-8px_rgba(40,85,255,0.22)] transition-all duration-200"
+          className={cn(
+            "flex items-center gap-2 transition-all duration-200",
+            isAssistant
+              ? "rounded-[26px] border border-[#DCE7F5] bg-[#F8FAFF] px-2.5 sm:px-3 py-1.5 sm:py-2 focus-within:bg-white focus-within:border-[#2855FF]/50 focus-within:shadow-[0_8px_28px_-8px_rgba(11,29,58,0.12)]"
+              : "rounded-2xl border border-[#DCE7F5] bg-white px-2.5 py-2 shadow-[0_6px_20px_-8px_rgba(11,29,58,0.1)] focus-within:border-[#2855FF] focus-within:shadow-[0_8px_24px_-8px_rgba(40,85,255,0.22)]"
+          )}
         >
           <input
             type="file"
@@ -515,6 +595,12 @@ export function ChatWindow({
             )}
           </div>
         </form>
+        {footerNote && (
+          <p className="mt-2 text-center text-[11px] text-[#898D94] leading-tight">
+            {footerNote}
+          </p>
+        )}
+        </div>
       </Box>
     </Paper>
   )

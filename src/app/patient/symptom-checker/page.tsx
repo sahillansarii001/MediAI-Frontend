@@ -266,15 +266,15 @@ export default function SymptomChecker() {
   return (
     <Box
       sx={{
-        minHeight: "calc(100vh - 8.5rem)",
-        height: { md: "calc(100vh - 8.5rem)" },
+        height: { xs: "calc(100dvh - 6.75rem)", md: "calc(100vh - 8.5rem)" },
+        minHeight: "480px",
         display: "flex",
         flexDirection: { xs: "column", md: "row" },
         gap: 2.5,
       }}
     >
       {/* Main Chat Area */}
-      <div className={`flex flex-col h-130 md:h-full transition-all duration-300 ${showAnalysis ? 'w-full md:w-7/12 lg:w-8/12' : 'w-full'}`}>
+      <div className={`flex flex-col flex-1 min-h-0 h-full transition-all duration-300 ${showAnalysis ? 'w-full md:w-7/12 lg:w-8/12' : 'w-full'}`}>
         {error && (
           <div className="mb-3 p-3 bg-red-50 text-red-700 text-sm rounded-xl border border-red-200 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
@@ -282,71 +282,72 @@ export default function SymptomChecker() {
           </div>
         )}
         <ChatWindow
-          title="Symptom checker"
-          subtitle="Initial symptom assessment and specialist routing"
+          variant="assistant"
+          title="MediAI Assistant"
+          footerNote="MediAI provides initial clinical guidance, not a medical diagnosis."
           headerLeft={
-            <div className="h-10 w-10 rounded-full bg-[#F4F7FC] border border-[#E5E5E5] flex items-center justify-center shrink-0 shadow-xs">
+            <div className="h-8 w-8 rounded-full bg-[#F4F7FC] border border-[#E5E5E5] flex items-center justify-center shrink-0">
               <img
                 src="/logo-icon.png"
                 alt="MediAI"
-                className="h-6 w-6 object-contain"
+                className="h-5 w-5 object-contain"
               />
             </div>
           }
           messages={messages}
           emptyState={
-            <div className="w-full max-w-2xl mx-auto flex flex-col items-center text-center">
+            <div className="w-full max-w-2xl mx-auto flex flex-col items-center text-center py-2">
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.42, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-                className="h-14 w-14 rounded-2xl bg-white border border-[#E5E5E5] flex items-center justify-center shadow-[0_12px_30px_-10px_rgba(40,85,255,0.22),0_0_0_6px_rgba(40,85,255,0.06)] mb-5"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-white border border-[#E5E7EB] flex items-center justify-center shadow-[0_8px_24px_-8px_rgba(40,85,255,0.2)] mb-4"
               >
                 <img
                   src="/logo-icon.png"
                   alt="MediAI"
-                  className="h-8 w-8 object-contain"
+                  className="h-6 w-6 sm:h-7 sm:w-7 object-contain"
                 />
               </motion.div>
 
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, x: 26 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.42, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ececec] border border-[#D4D4D4] text-[#1E44D9] text-[11.5px] font-medium mb-3"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F7FC] border border-[#E2E8F0] text-[#1E44D9] text-[11.5px] font-medium mb-3"
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                MediAI Clinical Assistant
+                Symptom Checker
               </motion.div>
 
               <motion.h3
-                initial={prefersReducedMotion ? false : { opacity: 0, x: 28 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.44, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#0B1D3A] leading-tight"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.38, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="text-[22px] sm:text-[28px] font-semibold tracking-tight text-[#0B1D3A] leading-tight"
               >
                 How can MediAI help today?
               </motion.h3>
               <motion.p
-                initial={prefersReducedMotion ? false : { opacity: 0, x: 28 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.44, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-2 text-[14px] text-[#6b6b6b] max-w-md leading-relaxed"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.38, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-2 text-[13.5px] sm:text-[14px] text-[#64748B] max-w-md leading-relaxed"
               >
-                Describe the symptoms you&apos;re experiencing to get an initial assessment and specialist routing.
+                Describe your symptoms for an initial assessment and specialist routing.
               </motion.p>
 
-              <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full">
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full">
                 {STARTER_PROMPTS.map((opt, idx) => (
                   <motion.button
                     key={opt}
                     type="button"
-                    initial={prefersReducedMotion ? false : { opacity: 0, x: 28 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.42, delay: 0.28 + idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: 0.18 + idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
                     onClick={() => handleSendMessage(opt, null)}
                     disabled={isTyping}
-                    className="group flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white border border-[#E5E5E5] text-left text-[13px] font-medium text-[#0B1D3A] shadow-[0_2px_8px_rgba(11,29,58,0.03)] hover:border-[#2855FF] hover:bg-[#f5f5f5] hover:text-[#1E44D9] hover:-translate-y-0.5 transition-all duration-150 cursor-pointer disabled:opacity-50"
+                    className="group flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-[#F8FAFF] border border-[#E5ECF6] text-left text-[13px] font-medium text-[#0B1D3A] hover:border-[#2855FF] hover:bg-[#F0F5FF] hover:text-[#1E44D9] transition-all duration-150 cursor-pointer disabled:opacity-50"
                   >
                     <span className="leading-snug">{opt}</span>
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:text-[#1E44D9] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -366,20 +367,23 @@ export default function SymptomChecker() {
                 variant="outlined"
                 size="small"
                 onClick={() => setIsHistoryOpen(true)}
+                aria-label="History"
                 startIcon={<History size={14} strokeWidth={1.7} />}
                 sx={{
-                  borderRadius: "9px",
-                  px: 1.5,
-                  py: 0.65,
+                  borderRadius: "999px",
+                  minWidth: { xs: 34, sm: "auto" },
+                  px: { xs: 1, sm: 1.5 },
+                  py: 0.6,
                   fontSize: "12.5px",
                   fontWeight: 500,
                   textTransform: "none",
                   color: "#0B1D3A",
-                  borderColor: "#E5E5E5",
+                  borderColor: "#E5E7EB",
+                  "& .MuiButton-startIcon": { mr: { xs: 0, sm: 0.75 }, ml: 0 },
                   "&:hover": { borderColor: "#2855FF", color: "#2855FF", bgcolor: "#FFFFFF" },
                 }}
               >
-                History
+                <span className="hidden sm:inline">History</span>
               </MuiButton>
               <MuiButton
                 type="button"
@@ -389,9 +393,9 @@ export default function SymptomChecker() {
                 onClick={startNewChat}
                 startIcon={<Plus size={14} strokeWidth={2} />}
                 sx={{
-                  borderRadius: "9px",
-                  px: 1.75,
-                  py: 0.65,
+                  borderRadius: "999px",
+                  px: { xs: 1.4, sm: 1.75 },
+                  py: 0.6,
                   fontSize: "12.5px",
                   fontWeight: 500,
                   textTransform: "none",
