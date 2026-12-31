@@ -3,7 +3,11 @@
 import { getSocket } from "@/lib/socketClient";
 
 import { useState, useEffect, useRef, useMemo } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { Button } from "@/components/ui/button"
+import MuiButton from "@mui/material/Button"
+import Chip from "@mui/material/Chip"
+import IconButton from "@mui/material/IconButton"
 import { Bell, Search, User, LogOut, Check, CheckCheck, Clock, Trash2, ArrowUpRight, Stethoscope, Calendar, FileText, Pill, Compass, FolderHeart } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import Avatar from "@mui/material/Avatar"
@@ -73,6 +77,7 @@ const ROLE_SEARCH_ROUTES = {
 };
 
 export function Topbar({ role: propsRole }) {
+  const prefersReducedMotion = useReducedMotion()
   const router = useRouter()
   const pathname = usePathname()
   const { user, role, logout } = useAuth()
@@ -773,74 +778,223 @@ return (
           )}
         </button>
 
-        {showNotifications && (
-          <div className="fixed inset-x-3 top-[68px] sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 w-auto sm:w-95 z-50 bg-white border border-slate-200 rounded-2xl sm:rounded-xl shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
-            <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-              <h3 className="font-bold text-slate-900 flex items-center gap-2 text-sm">
-                Notifications
-                {unreadCount > 0 && <span className="bg-blue-100 text-[#0B1D3A] text-[10px] px-2 py-0.5 rounded-full">{unreadCount} new</span>}
-              </h3>
-              {unreadCount > 0 && (
-                <button onClick={markAllRead} className="text-[11px] font-medium text-[#0B1D3A] hover:text-[#0B1D3A] flex items-center gap-1">
-                  <CheckCheck className="h-3 w-3" /> Mark all read
-                </button>
-              )}
-            </div>
+        <AnimatePresence>
+          {showNotifications && (
+            <motion.div
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformOrigin: "top right" }}
+              className="fixed inset-x-3 top-[68px] sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 w-auto sm:w-[390px] z-50"
+            >
+              <Paper
+                elevation={0}
+                sx={{
+                  borderRadius: "16px",
+                  border: "1px solid #E2E8F0",
+                  bgcolor: "#FFFFFF",
+                  boxShadow: "0 20px 44px -16px rgba(11, 29, 58, 0.16)",
+                  overflow: "hidden",
+                }}
+              >
+                <Stack
+                  direction="row"
+                  sx={{
+                    px: 2.25,
+                    py: 1.75,
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    bgcolor: "#F8FAFC",
+                    borderBottom: "1px solid #EEF2F6",
+                  }}
+                >
+                  <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                    <Typography sx={{ fontSize: 14.5, fontWeight: 600, color: "#0B1D3A", letterSpacing: "-0.01em" }}>
+                      Notifications
+                    </Typography>
+                    {unreadCount > 0 && (
+                      <Chip
+                        label={`${unreadCount} new`}
+                        size="small"
+                        sx={{
+                          height: 20,
+                          fontSize: 11,
+                          fontWeight: 600,
+                          bgcolor: "#EFF4FF",
+                          color: "#1E44D9",
+                          borderRadius: "999px",
+                          "& .MuiChip-label": { px: 1 },
+                        }}
+                      />
+                    )}
+                  </Stack>
 
-            <div className="max-h-[50dvh] sm:max-h-100 overflow-y-auto overscroll-contain">
-              {notifications.length === 0 ? (
-                <div className="p-8 text-center">
-                  <Bell className="h-8 w-8 mx-auto text-slate-200 mb-2" />
-                  <p className="text-sm text-slate-500">No notifications yet</p>
-                </div>
-              ) : (
-                <div className="divide-y divide-slate-50">
-                  {notifications.map((notif) => (
-                    <div
-                      key={notif._id}
-                      onClick={() => markAsRead(notif._id, notif.route)}
-                      className={`p-4 hover:bg-slate-50 cursor-pointer transition-colors flex gap-3 ${!notif.isRead ? 'bg-[#f5f5f5]/30' : ''}`}
+                  {unreadCount > 0 && (
+                    <MuiButton
+                      size="small"
+                      onClick={markAllRead}
+                      startIcon={<CheckCheck size={14} strokeWidth={1.75} />}
+                      sx={{
+                        textTransform: "none",
+                        fontSize: 12,
+                        fontWeight: 500,
+                        color: "#2855FF",
+                        borderRadius: "8px",
+                        px: 1,
+                        py: 0.4,
+                        minWidth: "auto",
+                        "&:hover": { bgcolor: "#EFF4FF" },
+                      }}
                     >
-                      <div className={`h-8 w-8 rounded-full shrink-0 flex items-center justify-center ${!notif.isRead ? 'bg-blue-100 text-[#0B1D3A]' : 'bg-slate-100 text-slate-400'}`}>
-                        <Bell className="h-4 w-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex justify-between items-start mb-0.5">
-                          <p className={`text-sm font-semibold truncate ${!notif.isRead ? 'text-slate-900' : 'text-slate-600'}`}>
-                            {notif.title}
-                          </p>
-                          {!notif.isRead && <div className="h-2 w-2 rounded-full bg-[#f5f5f5]0 mt-1.5 shrink-0" />}
-                        </div>
-                        <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-1.5">
-                          {notif.message}
-                        </p>
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-1.5 text-[10px] text-slate-400">
-                            <Clock className="h-3 w-3" /> {getTimeAgo(notif.createdAt)}
-                          </div>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={(e) => { e.stopPropagation(); handleDelete(notif._id); }}
-                            className="shrink-0 h-6 w-6 p-0 hover:text-red-500"
-                          >
-                            <Trash2 className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+                      Mark all read
+                    </MuiButton>
+                  )}
+                </Stack>
 
-            {notifications.length > 0 && (
-              <div className="p-3 bg-slate-50 border-t border-slate-100 text-center">
-                <p className="text-[10px] text-slate-400 font-medium">Click on a notification to view details</p>
-              </div>
-            )}
-          </div>
-        )}
+                <Box className="max-h-[50dvh] sm:max-h-[400px] overflow-y-auto overscroll-contain">
+                  {notifications.length === 0 ? (
+                    <Box sx={{ py: 6, px: 3, textAlign: "center" }}>
+                      <Box
+                        sx={{
+                          width: 44,
+                          height: 44,
+                          borderRadius: "12px",
+                          bgcolor: "#F1F5F9",
+                          color: "#94A3B8",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          mb: 1.5,
+                        }}
+                      >
+                        <Bell size={20} strokeWidth={1.6} />
+                      </Box>
+                      <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#64748B" }}>
+                        No notifications yet
+                      </Typography>
+                    </Box>
+                  ) : (
+                    <List disablePadding>
+                      {notifications.map((notif, idx) => {
+                        const isEmergency = /sos|emergency|critical/i.test(notif.title || "")
+                        return (
+                          <ListItemButton
+                            key={notif._id}
+                            onClick={() => markAsRead(notif._id, notif.route)}
+                            sx={{
+                              alignItems: "flex-start",
+                              gap: 1.5,
+                              px: 2.25,
+                              py: 1.75,
+                              bgcolor: !notif.isRead ? "#F8FAFF" : "#FFFFFF",
+                              borderBottom: idx < notifications.length - 1 ? "1px solid #F1F5F9" : "none",
+                              transition: "background-color 150ms ease",
+                              "&:hover": { bgcolor: !notif.isRead ? "#F1F5FF" : "#F8FAFC" },
+                            }}
+                          >
+                            <Box
+                              sx={{
+                                width: 34,
+                                height: 34,
+                                borderRadius: "10px",
+                                flexShrink: 0,
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                mt: 0.25,
+                                bgcolor: isEmergency
+                                  ? "#FEF2F2"
+                                  : !notif.isRead
+                                  ? "#EFF4FF"
+                                  : "#F1F5F9",
+                                color: isEmergency
+                                  ? "#DC2626"
+                                  : !notif.isRead
+                                  ? "#2855FF"
+                                  : "#64748B",
+                              }}
+                            >
+                              <Bell size={16} strokeWidth={1.7} />
+                            </Box>
+
+                            <Box sx={{ flex: 1, minWidth: 0 }}>
+                              <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between", mb: 0.35 }}>
+                                <Typography
+                                  noWrap
+                                  sx={{
+                                    fontSize: 13.5,
+                                    fontWeight: !notif.isRead ? 600 : 500,
+                                    color: !notif.isRead ? "#0B1D3A" : "#475569",
+                                  }}
+                                >
+                                  {notif.title}
+                                </Typography>
+                                {!notif.isRead && (
+                                  <Box
+                                    sx={{
+                                      width: 7,
+                                      height: 7,
+                                      borderRadius: "9999px",
+                                      bgcolor: isEmergency ? "#EF4444" : "#2855FF",
+                                      flexShrink: 0,
+                                    }}
+                                  />
+                                )}
+                              </Stack>
+
+                              <Typography
+                                sx={{
+                                  fontSize: 12.5,
+                                  color: "#64748B",
+                                  lineHeight: 1.45,
+                                  display: "-webkit-box",
+                                  WebkitLineClamp: 2,
+                                  WebkitBoxOrient: "vertical",
+                                  overflow: "hidden",
+                                  mb: 1,
+                                }}
+                              >
+                                {notif.message}
+                              </Typography>
+
+                              <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
+                                <Stack direction="row" spacing={0.6} sx={{ alignItems: "center", color: "#94A3B8" }}>
+                                  <Clock size={12} strokeWidth={1.6} />
+                                  <Typography sx={{ fontSize: 11, fontVariantNumeric: "tabular-nums", color: "#94A3B8" }}>
+                                    {getTimeAgo(notif.createdAt)}
+                                  </Typography>
+                                </Stack>
+
+                                <IconButton
+                                  size="small"
+                                  aria-label="Delete notification"
+                                  onClick={(e) => {
+                                    e.stopPropagation()
+                                    handleDelete(notif._id)
+                                  }}
+                                  sx={{
+                                    width: 26,
+                                    height: 26,
+                                    borderRadius: "6px",
+                                    color: "#94A3B8",
+                                    "&:hover": { color: "#EF4444", bgcolor: "#FEF2F2" },
+                                  }}
+                                >
+                                  <Trash2 size={13} strokeWidth={1.6} />
+                                </IconButton>
+                              </Stack>
+                            </Box>
+                          </ListItemButton>
+                        )
+                      })}
+                    </List>
+                  )}
+                </Box>
+              </Paper>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <div className="h-8 w-px bg-slate-200 mx-2 hidden sm:block" />
