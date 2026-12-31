@@ -636,14 +636,14 @@ export default function DoctorChat() {
                     boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05)'
                   }}
                 >
-                  <CardContent className="flex-1 flex flex-col justify-start" style={{ padding: '28px', gap: '24px' }}>
+                  <CardContent className="flex-1 flex flex-col justify-start p-5 sm:p-7 gap-4 sm:gap-6">
                     {/* Doctor Info Block */}
-                    <div className="flex justify-between items-center gap-4">
-                      <div className="flex items-center gap-4">
+                    <div className="flex justify-between items-start sm:items-center gap-3">
+                      <div className="flex items-center gap-3.5 min-w-0 flex-1">
                         {/* 52px x 52px Circular Avatar */}
                         <div
                           className="relative rounded-full bg-[#f5f5f5] border-2 border-white shadow-sm shrink-0"
-                          style={{ width: '52px', height: '52px', minWidth: '52px', minHeight: '52px' }}
+                          style={{ width: '48px', height: '48px', minWidth: '48px', minHeight: '48px' }}
                         >
                           {/* Perfectly Centered Doctor Initial */}
                           <div className="absolute inset-0 flex items-center justify-center text-[#0B1D3A] font-extrabold text-xl leading-none">
@@ -688,12 +688,12 @@ export default function DoctorChat() {
                             })()}
                           />
                         </div>
-                        <div className="flex flex-col justify-center">
-                          <h3 className="font-bold text-slate-800 text-base leading-tight">{formatDoctorName(docName)}</h3>
-                          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">{spec}</p>
+                        <div className="flex flex-col justify-center min-w-0">
+                          <h3 className="font-bold text-slate-800 text-[15px] sm:text-base leading-snug truncate">{formatDoctorName(docName)}</h3>
+                          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-0.5 truncate">{spec}</p>
                         </div>
                       </div>
-                      <Badge variant="outline" className={`${badgeColor} py-1 px-3 text-[9px] uppercase font-extrabold tracking-widest rounded-full border shadow-sm shrink-0 self-center`}>
+                      <Badge variant="outline" className={`${badgeColor} py-1 px-2.5 sm:px-3 text-[9px] uppercase font-extrabold tracking-wider sm:tracking-widest rounded-full border shadow-sm shrink-0 self-start sm:self-center whitespace-nowrap`}>
                         {badgeText}
                       </Badge>
                     </div>
@@ -724,7 +724,7 @@ export default function DoctorChat() {
                       </div>
 
                       {/* Row 2: CTA Buttons */}
-                      <div className="flex flex-wrap items-center justify-end w-full" style={{ gap: '12px' }}>
+                      <div className="flex items-center justify-end gap-2 sm:gap-3 w-full">
                         {c.status === 'ended' ? (
                           <>
                             <Button
@@ -734,15 +734,15 @@ export default function DoctorChat() {
                                 setSelectedHistoryChat(c)
                                 setIsHistoryModalOpen(true)
                               }}
-                              className="text-xs border-[rgba(11, 29, 58,0.12)] text-[#0B1D3A] bg-[#f5f5f5] hover:bg-blue-100 hover:text-blue-800 font-bold px-4 py-2 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center shrink-0"
+                              className="flex-1 sm:flex-initial text-xs border-[rgba(11, 29, 58,0.12)] text-[#0B1D3A] bg-[#f5f5f5] hover:bg-blue-100 hover:text-blue-800 font-bold px-3 sm:px-4 py-2 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center whitespace-nowrap"
                             >
-                              <History className="h-3.5 w-3.5 mr-1" /> History
+                              <History className="h-3.5 w-3.5 mr-1.5 shrink-0" /> History
                             </Button>
 
                             <Button
                               size="sm"
                               onClick={() => router.push(`/patient/chat?doctorId=${c.doctor?._id || c.doctor}`)}
-                              className="bg-[#2855FF] hover:bg-[#1E44D9] text-white font-bold text-xs px-4 py-2 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center min-w-32.5 shrink-0"
+                              className="flex-1 sm:flex-initial sm:min-w-32.5 bg-[#2855FF] hover:bg-[#1E44D9] text-white font-bold text-xs px-3 sm:px-4 py-2 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center whitespace-nowrap"
                             >
                               Consult Again
                             </Button>
@@ -751,7 +751,7 @@ export default function DoctorChat() {
                               variant="outline"
                               size="sm"
                               onClick={() => handleDeleteChat(c._id)}
-                              className="border-red-200 text-red-500 bg-red-50/50 hover:bg-red-50 hover:text-red-600 font-bold px-3 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center shrink-0"
+                              className="border-red-200 text-red-500 bg-red-50/50 hover:bg-red-50 hover:text-red-600 font-bold w-9 p-0 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center shrink-0"
                               title="Delete Consultation History"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -760,9 +760,9 @@ export default function DoctorChat() {
                         ) : (
                           <Button
                             onClick={() => router.push(`/patient/chat?doctorId=${c.doctor?._id || c.doctor}&resume=true`)}
-                            className="bg-[#2855FF] hover:bg-[#1E44D9] font-bold text-white text-xs shadow-md shadow-blue-100/50 px-5 py-2 rounded-xl transition-all duration-200 h-9 flex items-center justify-center min-w-37.5 shrink-0"
+                            className="w-full sm:w-auto sm:min-w-37.5 bg-[#2855FF] hover:bg-[#1E44D9] font-bold text-white text-xs shadow-md shadow-blue-100/50 px-5 py-2 rounded-xl transition-all duration-200 h-9 flex items-center justify-center shrink-0"
                           >
-                            <MessageSquare className="h-3.5 w-3.5 mr-1" /> Resume Chat
+                            <MessageSquare className="h-3.5 w-3.5 mr-1.5" /> Resume Chat
                           </Button>
                         )}
                       </div>
