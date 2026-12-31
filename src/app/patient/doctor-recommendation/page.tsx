@@ -61,6 +61,10 @@ export default function DoctorRecommendation() {
   const [scheduledCallTime, setScheduledCallTime] = useState('');
 
   const pendingDoctor = doctors.find(d => d._id === pendingDoctorId);
+  const activeDoctorPricing =
+    pendingDoctor?.pricingInfo?.effectivePricing ||
+    pendingDoctor?.consultationPricing ||
+    CONSULTATION_PRICES;
   const isPendingDoctorBusy = pendingDoctor?.onlineStatus === 'busy';
 
   const openConsultationModal = (doctorId) => {
@@ -752,9 +756,9 @@ export default function DoctorRecommendation() {
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Choose one consultation option</p>
               <div className="space-y-3">
                 {[
-                  { id: 'chat' as const, label: 'Chat', desc: 'Instant text consultation', price: CONSULTATION_PRICES.chat },
-                  { id: 'voice' as const, label: 'Voice Call', desc: 'Audio consultation', price: CONSULTATION_PRICES.voice },
-                  { id: 'video' as const, label: 'Video Call', desc: 'Face-to-face HD video', price: CONSULTATION_PRICES.video },
+                  { id: 'chat' as const, label: 'Chat', desc: 'Instant text consultation', price: activeDoctorPricing.chat ?? CONSULTATION_PRICES.chat },
+                  { id: 'voice' as const, label: 'Voice Call', desc: 'Audio consultation', price: activeDoctorPricing.voice ?? CONSULTATION_PRICES.voice },
+                  { id: 'video' as const, label: 'Video Call', desc: 'Face-to-face HD video', price: activeDoctorPricing.video ?? CONSULTATION_PRICES.video },
                 ].map((opt) => {
                   const selected = selectedMode === opt.id;
                   return (
@@ -841,7 +845,7 @@ export default function DoctorRecommendation() {
                   <span className="font-bold text-slate-600">
                     {isPendingDoctorBusy || callScheduleType === 'scheduled' ? 'Fee Due at Scheduled Time:' : 'Fee Due After Approval:'}
                   </span>
-                  <span className="text-2xl font-black text-slate-900">₹{CONSULTATION_PRICES[selectedMode]}</span>
+                  <span className="text-2xl font-black text-slate-900">₹{activeDoctorPricing[selectedMode] ?? CONSULTATION_PRICES[selectedMode]}</span>
                 </div>
               </div>
 
