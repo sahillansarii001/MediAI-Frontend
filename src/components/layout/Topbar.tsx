@@ -787,7 +787,7 @@ return (
               )}
             </div>
 
-            <div className="max-h-[65dvh] sm:max-h-100 overflow-y-auto overscroll-contain">
+            <div className="max-h-[50dvh] sm:max-h-100 overflow-y-auto overscroll-contain">
               {notifications.length === 0 ? (
                 <div className="p-8 text-center">
                   <Bell className="h-8 w-8 mx-auto text-slate-200 mb-2" />
