@@ -13,6 +13,7 @@ import Link from "next/link"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import { useAuth } from "@/context/AuthContext"
+import { ConsultationPricingCard } from "@/components/doctor/ConsultationPricingCard"
 import { formatDoctorName } from "@/lib/utils"
 import { DashboardReveal } from "@/components/shared/DashboardMotion"
 
@@ -362,6 +363,9 @@ export default function DoctorDashboard() {
               </div>
             </CardContent>
           </Card>
+
+          {/* Consultation Pricing */}
+          <ConsultationPricingCard />
 
           {/* Quick Doctor Hub */}
           <div className="rounded-2xl bg-linear-to-br from-[#2855FF] to-[#2855FF] p-6 text-white border border-blue-400/30 shadow-lg">

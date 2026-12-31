@@ -62,12 +62,27 @@ export default function AdminSettings() {
   const [aiRiskScoring, setAiRiskScoring] = useState(true)
   const [aiConfidenceThreshold, setAiConfidenceThreshold] = useState("75")
 
+  // Hospital Consultation Pricing
+  const [chatPrice, setChatPrice] = useState("100")
+  const [voicePrice, setVoicePrice] = useState("200")
+  const [videoPrice, setVideoPrice] = useState("300")
+  const [isSavingPricing, setIsSavingPricing] = useState(false)
+
   const [isSaving, setIsSaving] = useState(false)
 
   useEffect(() => {
     const loadSettings = async () => {
       try {
-        const res = await api.get("/settings")
+        const [res, pricingRes] = await Promise.all([
+          api.get("/settings"),
+          api.get("/admin/hospital/pricing").catch(() => null),
+        ])
+        const pData = pricingRes?.data?.data?.consultationPricing
+        if (pData) {
+          if (pData.chat != null) setChatPrice(String(pData.chat))
+          if (pData.voice != null) setVoicePrice(String(pData.voice))
+          if (pData.video != null) setVideoPrice(String(pData.video))
+        }
         const data = res.data?.data
         if (!data) return
         if (data.platformName !== undefined) setPlatformName(data.platformName)
@@ -119,6 +134,31 @@ export default function AdminSettings() {
       toast.error(error?.response?.data?.message || "Failed to save settings")
     } finally {
       setIsSaving(false)
+    }
+  }
+
+  const handleSaveHospitalPricing = async () => {
+    const chat = Number(chatPrice)
+    const voice = Number(voicePrice)
+    const video = Number(videoPrice)
+    if (
+      !Number.isFinite(chat) || chat < 0 ||
+      !Number.isFinite(voice) || voice < 0 ||
+      !Number.isFinite(video) || video < 0
+    ) {
+      toast.error("Please enter valid non-negative consultation prices.")
+      return
+    }
+    setIsSavingPricing(true)
+    try {
+      const res = await api.put("/admin/hospital/pricing", { chat, voice, video })
+      if (res.data?.success) {
+        toast.success("Hospital consultation pricing updated!")
+      }
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Failed to update hospital pricing")
+    } finally {
+      setIsSavingPricing(false)
     }
   }
 
@@ -337,6 +377,61 @@ export default function AdminSettings() {
               <span className="text-sm font-bold text-[#0B1D3A] w-12 shrink-0 bg-white px-2 py-1 rounded-md text-center shadow-sm border border-blue-100">{aiConfidenceThreshold}%</span>
             </div>
             <p className="text-xs text-slate-500 mt-1">AI will only surface diagnoses above this confidence level.</p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Hospital Consultation Pricing */}
+      <Card className="shadow-sm border border-slate-200 rounded-2xl overflow-hidden bg-white transition-all hover:shadow-md">
+        <CardHeader className="border-b border-slate-100 bg-slate-50/80 p-5 flex flex-row items-center justify-between gap-4">
+          <div>
+            <CardTitle className="flex items-center gap-2 text-base font-semibold">
+              <Activity className="h-5 w-5 text-[#0B1D3A]" />
+              Hospital Consultation Pricing (₹)
+            </CardTitle>
+            <CardDescription className="text-xs text-slate-500 mt-1">
+              Set consultation fees for doctors registered under your hospital.
+            </CardDescription>
+          </div>
+          <Button
+            type="button"
+            onClick={handleSaveHospitalPricing}
+            disabled={isSavingPricing}
+            className="bg-[#2855FF] hover:bg-[#1E44D9] rounded-lg text-xs font-medium text-white px-4 py-2 shrink-0"
+          >
+            {isSavingPricing ? "Saving..." : "Save Pricing"}
+          </Button>
+        </CardHeader>
+        <CardContent className="p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-slate-700">Chat Consultation (₹)</label>
+            <input
+              type="number"
+              min="0"
+              value={chatPrice}
+              onChange={(e) => setChatPrice(e.target.value)}
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm text-slate-900 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-slate-700">Voice Call Consultation (₹)</label>
+            <input
+              type="number"
+              min="0"
+              value={voicePrice}
+              onChange={(e) => setVoicePrice(e.target.value)}
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm text-slate-900 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-slate-700">Video Call Consultation (₹)</label>
+            <input
+              type="number"
+              min="0"
+              value={videoPrice}
+              onChange={(e) => setVideoPrice(e.target.value)}
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm text-slate-900 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
           </div>
         </CardContent>
       </Card>

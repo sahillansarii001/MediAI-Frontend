@@ -147,6 +147,9 @@ function RegisterContent() {
     specialization: "",
     experience: "",
     license: "",
+    practiceType: "hospital",
+    hospitalId: "",
+    clinicName: "",
     clinic: "",
     clinicAddress: "",
     hospitalRegistrationNumber: "",
@@ -174,12 +177,36 @@ function RegisterContent() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
+  const [approvedHospitals, setApprovedHospitals] = useState<Array<{ _id: string; name: string; address?: string }>>([]);
+  const [hospitalsLoading, setHospitalsLoading] = useState(false);
 
   const isPatient = role === "patient";
   const isDoctor = role === "doctor";
   const isAdmin = role === "admin" || role === "hospital";
   const currentStatus = searchParams.get("status");
   const isReverifying = isDoctor && !!currentStatus;
+
+  useEffect(() => {
+    if (!isDoctor) return;
+    let active = true;
+    setHospitalsLoading(true);
+    api
+      .get("/auth/hospitals")
+      .then((res) => {
+        if (active && res.data?.success && Array.isArray(res.data.data)) {
+          setApprovedHospitals(res.data.data);
+        }
+      })
+      .catch(() => {
+        if (active) setApprovedHospitals([]);
+      })
+      .finally(() => {
+        if (active) setHospitalsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isDoctor]);
 
   useEffect(() => {
     if (isDoctor && (currentStatus === "pending" || currentStatus === "Pending") && !isSubmitted) {
@@ -345,6 +372,20 @@ function RegisterContent() {
       const fullName = `${formData.firstName} ${formData.lastName}`.trim();
 
       if (isDoctor) {
+        if (formData.practiceType === "hospital" && !formData.hospitalId) {
+          setError("Please select an approved hospital from the list.");
+          setIsLoading(false);
+          return;
+        }
+        if (
+          formData.practiceType === "clinic" &&
+          (!formData.clinicName.trim() || !formData.clinicAddress.trim())
+        ) {
+          setError("Please enter your clinic name and complete clinic address.");
+          setIsLoading(false);
+          return;
+        }
+
         const payload = new FormData();
         payload.append("fullName", fullName);
         payload.append("email", formData.email);
@@ -355,8 +396,14 @@ function RegisterContent() {
         payload.append("specialization", formData.specialization);
         payload.append("yearsOfExperience", formData.experience);
         payload.append("licenseNumber", formData.license);
-        payload.append("hospitalName", formData.clinic);
-        payload.append("clinicAddress", formData.clinicAddress);
+        payload.append("practiceType", formData.practiceType);
+
+        if (formData.practiceType === "hospital") {
+          payload.append("hospitalId", formData.hospitalId);
+        } else {
+          payload.append("clinicName", formData.clinicName.trim());
+          payload.append("clinicAddress", formData.clinicAddress.trim());
+        }
 
         if (files.governmentId) payload.append("governmentId", files.governmentId);
         if (files.degreeCertificate) payload.append("degreeCertificate", files.degreeCertificate);
@@ -1341,37 +1388,107 @@ function RegisterContent() {
 
                     <div className="space-y-4">
                       <div className="border-b border-[#E9EAEC] pb-2">
-                        <h3 className="text-base font-semibold text-[#0B1D3A]">Clinic Details</h3>
-                        <p className="text-xs text-[#5F636B]">Where do you currently practice?</p>
+                        <h3 className="text-base font-semibold text-[#0B1D3A]">Practice Details</h3>
+                        <p className="text-xs text-[#5F636B]">Select whether you practice at a registered hospital or your own clinic.</p>
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label htmlFor="clinic" className="text-sm font-medium text-[#0B1D3A]">
-                          Hospital / Clinic Name <span className="text-red-500">*</span>
+                        <Label className="text-sm font-medium text-[#0B1D3A]">
+                          Practice Type <span className="text-red-500">*</span>
                         </Label>
-                        <Input
-                          id="clinic"
-                          value={formData.clinic}
-                          onChange={handleChange}
-                          required
-                          placeholder="e.g. City General Hospital"
-                          className={inputOverrideClassName}
-                        />
+                        <div className="grid grid-cols-2 gap-3">
+                          {[
+                            { value: "hospital", label: "Hospital Doctor" },
+                            { value: "clinic", label: "Clinic Doctor" },
+                          ].map((option) => {
+                            const selected = formData.practiceType === option.value;
+                            return (
+                              <button
+                                key={option.value}
+                                type="button"
+                                onClick={() =>
+                                  setFormData((prev) => ({
+                                    ...prev,
+                                    practiceType: option.value,
+                                    ...(option.value === "hospital"
+                                      ? { clinicName: "", clinicAddress: "" }
+                                      : { hospitalId: "" }),
+                                  }))
+                                }
+                                className={`h-11 px-4 rounded-xl border text-sm font-medium transition-all cursor-pointer ${
+                                  selected
+                                    ? "border-[#2855FF] bg-[#EFF4FF] text-[#1E44D9] shadow-2xs"
+                                    : "border-[#E2E4E7] bg-white text-[#0B1D3A] hover:border-[#2855FF]/50"
+                                }`}
+                              >
+                                {option.label}
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
 
-                      <div className="space-y-1.5">
-                        <Label htmlFor="clinicAddress" className="text-sm font-medium text-[#0B1D3A]">
-                          Clinic Address <span className="text-red-500">*</span>
-                        </Label>
-                        <Input
-                          id="clinicAddress"
-                          value={formData.clinicAddress}
-                          onChange={handleChange}
-                          required
-                          placeholder="Full address"
-                          className={inputOverrideClassName}
-                        />
-                      </div>
+                      {formData.practiceType === "hospital" ? (
+                        <div className="space-y-1.5">
+                          <Label htmlFor="hospitalId" className="text-sm font-medium text-[#0B1D3A]">
+                            Hospital Name <span className="text-red-500">*</span>
+                          </Label>
+                          {hospitalsLoading ? (
+                            <div className="h-11 px-3 rounded-xl border border-[#E2E4E7] bg-[#F9FAFB] flex items-center text-sm text-[#5F636B]">
+                              Loading approved hospitals...
+                            </div>
+                          ) : approvedHospitals.length === 0 ? (
+                            <div className="p-3 rounded-xl border border-amber-200 bg-amber-50 text-xs text-amber-800 leading-relaxed">
+                              No approved hospitals are currently available on MediAI. Please contact support or select Clinic Doctor to register independently.
+                            </div>
+                          ) : (
+                            <select
+                              id="hospitalId"
+                              value={formData.hospitalId}
+                              onChange={handleChange}
+                              required
+                              className={selectClassName}
+                            >
+                              <option value="">Select Approved Hospital</option>
+                              {approvedHospitals.map((h) => (
+                                <option key={h._id} value={h._id}>
+                                  {h.name}
+                                </option>
+                              ))}
+                            </select>
+                          )}
+                        </div>
+                      ) : (
+                        <>
+                          <div className="space-y-1.5">
+                            <Label htmlFor="clinicName" className="text-sm font-medium text-[#0B1D3A]">
+                              Clinic Name <span className="text-red-500">*</span>
+                            </Label>
+                            <Input
+                              id="clinicName"
+                              value={formData.clinicName}
+                              onChange={handleChange}
+                              required
+                              placeholder="e.g. City Care Clinic"
+                              className={inputOverrideClassName}
+                            />
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <Label htmlFor="clinicAddress" className="text-sm font-medium text-[#0B1D3A]">
+                              Complete Clinic Address <span className="text-red-500">*</span>
+                            </Label>
+                            <Input
+                              id="clinicAddress"
+                              value={formData.clinicAddress}
+                              onChange={handleChange}
+                              required
+                              placeholder="Street, area, city, postal code"
+                              className={inputOverrideClassName}
+                            />
+                          </div>
+                        </>
+                      )}
                     </div>
 
                     <div className="space-y-4">

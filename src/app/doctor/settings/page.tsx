@@ -8,6 +8,7 @@ import { Input, Label } from "@/components/ui/input"
 import { User, Mail, Phone, GraduationCap, Award, Building, MapPin, Edit3, Upload, X, Camera, Shield, Check } from "lucide-react"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
+import { ConsultationPricingCard } from "@/components/doctor/ConsultationPricingCard"
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "http://localhost:5000"
 
@@ -26,6 +27,7 @@ export default function DoctorSettings() {
     specialization: "",
     licenseNumber: "",
     yearsOfExperience: "",
+    practiceType: "clinic",
     hospitalName: "",
     clinicAddress: "",
     bio: "",
@@ -45,6 +47,7 @@ export default function DoctorSettings() {
             specialization: u.specialization || "",
             licenseNumber: u.licenseNumber || "",
             yearsOfExperience: u.yearsOfExperience || "",
+            practiceType: u.practiceType || "clinic",
             hospitalName: u.hospitalName || "",
             clinicAddress: u.clinicAddress || "",
             bio: u.bio || "",
@@ -326,8 +329,16 @@ export default function DoctorSettings() {
                   <Input id="yearsOfExperience" type="number" value={form.yearsOfExperience} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="hospitalName" className="text-slate-700 font-medium text-sm">Hospital Affiliation</Label>
-                  <Input id="hospitalName" value={form.hospitalName} onChange={handleChange} disabled={!isEditing} className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default" />
+                  <Label htmlFor="hospitalName" className="text-slate-700 font-medium text-sm">
+                    {form.practiceType === "hospital" ? "Hospital Affiliation (Managed)" : "Clinic Name"}
+                  </Label>
+                  <Input
+                    id="hospitalName"
+                    value={form.hospitalName}
+                    onChange={handleChange}
+                    disabled={!isEditing || form.practiceType === "hospital"}
+                    className="bg-slate-50/50 border-slate-200 focus:border-blue-500 focus:ring-blue-500 disabled:text-slate-600 disabled:cursor-default"
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="clinicAddress" className="text-slate-700 font-medium text-sm">Clinic Address</Label>
@@ -375,6 +386,9 @@ export default function DoctorSettings() {
         </div>
 
       </div>
+
+      {/* Consultation Pricing (Clinic editable / Hospital read-only) */}
+      <ConsultationPricingCard />
     </div>
   )
 }
