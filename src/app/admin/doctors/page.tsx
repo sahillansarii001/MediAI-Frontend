@@ -7,7 +7,21 @@ import { Input, Label } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Modal } from "@/components/ui/modal"
-import { Search, Plus, Edit2, Trash2, Eye, Filter, ChevronLeft, ChevronRight, IndianRupee } from "lucide-react"
+import Box from "@mui/material/Box"
+import MuiButton from "@mui/material/Button"
+import Chip from "@mui/material/Chip"
+import Dialog from "@mui/material/Dialog"
+import DialogActions from "@mui/material/DialogActions"
+import DialogContent from "@mui/material/DialogContent"
+import DialogTitle from "@mui/material/DialogTitle"
+import Divider from "@mui/material/Divider"
+import IconButton from "@mui/material/IconButton"
+import InputAdornment from "@mui/material/InputAdornment"
+import Stack from "@mui/material/Stack"
+import TextField from "@mui/material/TextField"
+import Tooltip from "@mui/material/Tooltip"
+import Typography from "@mui/material/Typography"
+import { Search, Plus, Edit2, Trash2, Eye, Filter, ChevronLeft, ChevronRight, IndianRupee, Lock, MessageSquare, Phone, Video, X } from "lucide-react"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 
@@ -314,17 +328,62 @@ export default function AdminDoctors() {
                       <Badge variant={getStatusBadgeVariant(doctor.accountStatus)}>{getDisplayStatus(doctor.accountStatus)}</Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <div className="flex items-center justify-end gap-2">
-                        <Button variant="ghost" size="icon" onClick={() => handleOpenPricing(doctor)} title="Set Consultation Pricing">
-                          <IndianRupee className="w-4 h-4 text-[#2855FF]" />
-                        </Button>
-                        <Button variant="ghost" size="icon" onClick={() => handleOpenView(doctor)} title="View Details">
-                          <Eye className="w-4 h-4 text-slate-500" />
-                        </Button>
-                        <Button variant="ghost" size="icon" onClick={() => handleOpenDelete(doctor)} title="Delete">
-                          <Trash2 className="w-4 h-4 text-red-500" />
-                        </Button>
-                      </div>
+                      <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", justifyContent: "flex-end" }}>
+                        <Tooltip title="Set consultation pricing" arrow>
+                          <IconButton
+                            size="small"
+                            aria-label="Set consultation pricing"
+                            onClick={() => handleOpenPricing(doctor)}
+                            sx={{
+                              width: 32,
+                              height: 32,
+                              borderRadius: "8px",
+                              border: "1px solid #DCE7F5",
+                              bgcolor: "#F8FAFF",
+                              color: "#2855FF",
+                              transition: "all 150ms ease",
+                              "&:hover": {
+                                bgcolor: "#EFF4FF",
+                                borderColor: "#2855FF",
+                              },
+                            }}
+                          >
+                            <IndianRupee size={15} strokeWidth={1.75} />
+                          </IconButton>
+                        </Tooltip>
+                        <Tooltip title="View details" arrow>
+                          <IconButton
+                            size="small"
+                            aria-label="View details"
+                            onClick={() => handleOpenView(doctor)}
+                            sx={{
+                              width: 32,
+                              height: 32,
+                              borderRadius: "8px",
+                              color: "#64748B",
+                              "&:hover": { bgcolor: "#F1F5F9", color: "#0B1D3A" },
+                            }}
+                          >
+                            <Eye size={16} strokeWidth={1.6} />
+                          </IconButton>
+                        </Tooltip>
+                        <Tooltip title="Delete doctor" arrow>
+                          <IconButton
+                            size="small"
+                            aria-label="Delete doctor"
+                            onClick={() => handleOpenDelete(doctor)}
+                            sx={{
+                              width: 32,
+                              height: 32,
+                              borderRadius: "8px",
+                              color: "#EF4444",
+                              "&:hover": { bgcolor: "#FEF2F2", color: "#DC2626" },
+                            }}
+                          >
+                            <Trash2 size={16} strokeWidth={1.6} />
+                          </IconButton>
+                        </Tooltip>
+                      </Stack>
                     </TableCell>
                   </TableRow>
                 ))
@@ -493,61 +552,179 @@ export default function AdminDoctors() {
         )}
       </Modal>
 
-      {/* Set Doctor Consultation Pricing Modal */}
-      <Modal
-        isOpen={isPricingModalOpen}
+      {/* Set Doctor Consultation Pricing Dialog */}
+      <Dialog
+        open={isPricingModalOpen}
         onClose={() => setIsPricingModalOpen(false)}
-        title={`Consultation Pricing — ${selectedDoctor?.fullName || "Doctor"}`}
+        maxWidth="sm"
+        fullWidth
+        slotProps={{
+          paper: {
+            elevation: 0,
+            sx: {
+              borderRadius: "16px",
+              border: "1px solid #E2E8F0",
+              boxShadow: "0 20px 44px -16px rgba(11, 29, 58, 0.16)",
+              overflow: "hidden",
+            },
+          },
+        }}
       >
-        <form onSubmit={handleSaveDoctorPricing} className="space-y-4">
-          <p className="text-xs text-slate-500">
-            Configure individual consultation fees (₹) for this doctor. Hospital doctors cannot override these prices.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="doc-price-chat">Chat (₹)</Label>
-              <Input
-                id="doc-price-chat"
-                type="number"
-                min="0"
-                required
-                value={pricingForm.chat}
-                onChange={(e) => setPricingForm((p) => ({ ...p, chat: e.target.value }))}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="doc-price-voice">Voice Call (₹)</Label>
-              <Input
-                id="doc-price-voice"
-                type="number"
-                min="0"
-                required
-                value={pricingForm.voice}
-                onChange={(e) => setPricingForm((p) => ({ ...p, voice: e.target.value }))}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="doc-price-video">Video Call (₹)</Label>
-              <Input
-                id="doc-price-video"
-                type="number"
-                min="0"
-                required
-                value={pricingForm.video}
-                onChange={(e) => setPricingForm((p) => ({ ...p, video: e.target.value }))}
-              />
-            </div>
-          </div>
-          <div className="pt-4 flex justify-end gap-2 border-t border-slate-100">
-            <Button type="button" variant="outline" onClick={() => setIsPricingModalOpen(false)}>
+        <form onSubmit={handleSaveDoctorPricing}>
+          <DialogTitle sx={{ px: 3, py: 2.25, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2 }}>
+            <Box sx={{ minWidth: 0 }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }}>
+                <Typography sx={{ fontSize: 17, fontWeight: 600, color: "#0B1D3A", letterSpacing: "-0.015em" }}>
+                  Consultation pricing
+                </Typography>
+                {selectedDoctor?.specialization && (
+                  <Chip
+                    label={selectedDoctor.specialization}
+                    size="small"
+                    sx={{
+                      height: 22,
+                      fontSize: 11.5,
+                      fontWeight: 500,
+                      bgcolor: "#F1F5F9",
+                      color: "#475569",
+                      borderRadius: "6px",
+                    }}
+                  />
+                )}
+              </Stack>
+              <Typography sx={{ fontSize: 13, color: "#64748B", mt: 0.25 }}>
+                {selectedDoctor?.fullName || "Doctor"}
+              </Typography>
+            </Box>
+            <IconButton
+              size="small"
+              aria-label="Close"
+              onClick={() => setIsPricingModalOpen(false)}
+              sx={{ color: "#64748B", borderRadius: "8px", "&:hover": { bgcolor: "#F1F5F9", color: "#0B1D3A" } }}
+            >
+              <X size={18} strokeWidth={1.6} />
+            </IconButton>
+          </DialogTitle>
+
+          <Divider sx={{ borderColor: "#EEF2F6" }} />
+
+          <DialogContent sx={{ p: 3, display: "flex", flexDirection: "column", gap: 2.5 }}>
+            <Box
+              sx={{
+                px: 2,
+                py: 1.5,
+                borderRadius: "10px",
+                bgcolor: "#F8FAFC",
+                border: "1px solid #E2E8F0",
+                display: "flex",
+                alignItems: "center",
+                gap: 1.25,
+              }}
+            >
+              <Lock size={15} strokeWidth={1.6} color="#64748B" style={{ flexShrink: 0 }} />
+              <Typography sx={{ fontSize: 12.5, color: "#475569", lineHeight: 1.45 }}>
+                Managed by hospital admin. Hospital doctors see these fees as read-only and cannot modify them.
+              </Typography>
+            </Box>
+
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" },
+                gap: 2,
+              }}
+            >
+              {[
+                { id: "doc-price-chat", key: "chat" as const, label: "Chat consultation", icon: MessageSquare },
+                { id: "doc-price-voice", key: "voice" as const, label: "Voice call", icon: Phone },
+                { id: "doc-price-video", key: "video" as const, label: "Video call", icon: Video },
+              ].map((field) => {
+                const FieldIcon = field.icon
+                return (
+                  <Box key={field.key} sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
+                    <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                      <FieldIcon size={14} strokeWidth={1.6} color="#64748B" />
+                      <Typography component="label" htmlFor={field.id} sx={{ fontSize: 12.5, fontWeight: 500, color: "#334155" }}>
+                        {field.label}
+                      </Typography>
+                    </Stack>
+                    <TextField
+                      id={field.id}
+                      type="number"
+                      size="small"
+                      required
+                      value={pricingForm[field.key]}
+                      onChange={(e) => setPricingForm((p) => ({ ...p, [field.key]: e.target.value }))}
+                      slotProps={{
+                        htmlInput: { min: 0, step: 1 },
+                        input: {
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#64748B" }}>₹</Typography>
+                            </InputAdornment>
+                          ),
+                        },
+                      }}
+                      sx={{
+                        "& .MuiOutlinedInput-root": {
+                          borderRadius: "10px",
+                          bgcolor: "#FFFFFF",
+                          fontSize: 14,
+                          fontVariantNumeric: "tabular-nums",
+                          "& fieldset": { borderColor: "#E2E8F0" },
+                          "&:hover fieldset": { borderColor: "#CBD5E1" },
+                          "&.Mui-focused fieldset": { borderColor: "#2855FF", borderWidth: "1.5px" },
+                        },
+                      }}
+                    />
+                  </Box>
+                )
+              })}
+            </Box>
+          </DialogContent>
+
+          <Divider sx={{ borderColor: "#EEF2F6" }} />
+
+          <DialogActions sx={{ px: 3, py: 2, gap: 1 }}>
+            <MuiButton
+              type="button"
+              variant="outlined"
+              onClick={() => setIsPricingModalOpen(false)}
+              sx={{
+                height: 36,
+                px: 2,
+                borderRadius: "8px",
+                textTransform: "none",
+                fontSize: 13.5,
+                fontWeight: 500,
+                color: "#334155",
+                borderColor: "#E2E8F0",
+                "&:hover": { borderColor: "#CBD5E1", bgcolor: "#F8FAFC" },
+              }}
+            >
               Cancel
-            </Button>
-            <Button type="submit" disabled={isSavingPricing} className="bg-[#2855FF] hover:bg-[#1E44D9] text-white">
-              {isSavingPricing ? "Saving..." : "Save Pricing"}
-            </Button>
-          </div>
+            </MuiButton>
+            <MuiButton
+              type="submit"
+              variant="contained"
+              disableElevation
+              disabled={isSavingPricing}
+              sx={{
+                height: 36,
+                px: 2.5,
+                borderRadius: "8px",
+                textTransform: "none",
+                fontSize: 13.5,
+                fontWeight: 500,
+                bgcolor: "#2855FF",
+                "&:hover": { bgcolor: "#1E44D9" },
+              }}
+            >
+              {isSavingPricing ? "Saving..." : "Save pricing"}
+            </MuiButton>
+          </DialogActions>
         </form>
-      </Modal>
+      </Dialog>
     </div>
   )
 }
