@@ -887,7 +887,23 @@ return (
           <p className="text-sm font-medium text-slate-900 leading-none">{user?.fullName || user?.name || "User"}</p>
           <p className="text-xs text-slate-500 mt-1">{role ? role.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : ''}</p>
         </div>
-        <div className="h-9 w-9 rounded-full bg-blue-100 flex items-center justify-center overflow-hidden border border-slate-200 shadow-sm">
+        <button
+          type="button"
+          onClick={() =>
+            router.push(
+              role === "patient"
+                ? "/patient/profile"
+                : role === "doctor"
+                  ? "/doctor/settings"
+                  : role === "admin"
+                    ? "/admin/settings"
+                    : "/super-admin/settings"
+            )
+          }
+          aria-label="Go to settings"
+          title="Settings"
+          className="h-9 w-9 rounded-full bg-blue-100 flex items-center justify-center overflow-hidden border border-slate-200 shadow-sm hover:border-[#2855FF] hover:ring-2 hover:ring-[#2855FF]/15 transition-all cursor-pointer active:scale-95"
+        >
           {user?.avatar ? (
             <img
               src={user.avatar.startsWith("http") ? user.avatar : `${process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "http://localhost:5000"}/uploads/${user.avatar}`}
@@ -897,7 +913,7 @@ return (
           ) : (
             <User className="h-5 w-5 text-[#0B1D3A]" />
           )}
-        </div>
+        </button>
         <button
           onClick={logout}
           className="p-2 text-red-500 hover:text-red-600 hover:bg-red-50 transition-colors rounded-full"
