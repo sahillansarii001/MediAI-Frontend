@@ -7,7 +7,7 @@ import { ChatWindow } from "@/components/shared/ChatWindow"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Video, Phone, Activity, FileText, CheckCircle2, Clock, Calendar, History, Stethoscope, MessageSquare, Trash2, Camera } from "lucide-react"
+import { Video, Phone, Activity, FileText, CheckCircle2, Clock, Calendar, History, Stethoscope, MessageSquare, Trash2, Camera, MapPin, Star } from "lucide-react"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import { getSocket } from "@/lib/socketClient"
@@ -696,6 +696,26 @@ export default function DoctorChat() {
                       <Badge variant="outline" className={`${badgeColor} py-1 px-2.5 sm:px-3 text-[9px] uppercase font-extrabold tracking-wider sm:tracking-widest rounded-full border shadow-sm shrink-0 self-start sm:self-center whitespace-nowrap`}>
                         {badgeText}
                       </Badge>
+                    </div>
+
+                    {/* Doctor Experience, Rating & Facility */}
+                    <div className="p-3 rounded-xl bg-[#F8FAFF] border border-[#EEF3FA] flex flex-col gap-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex items-center gap-1.5 text-xs font-medium text-slate-600 tabular-nums">
+                          <Clock className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                          {c.doctor?.yearsOfExperience || 5}+ yrs exp
+                        </span>
+                        <span className="flex items-center gap-1 text-xs font-semibold text-[#0B1D3A] tabular-nums">
+                          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400 shrink-0" />
+                          4.9
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5 text-xs text-slate-600 min-w-0">
+                        <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                        <span className="truncate">
+                          {c.doctor?.clinicName || c.doctor?.hospitalName || "MediAI Clinic"}
+                        </span>
+                      </div>
                     </div>
 
                     {/* Last Message Snippet */}
