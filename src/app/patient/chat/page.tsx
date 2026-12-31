@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
+import { motion, useReducedMotion } from "framer-motion"
 import { useSearchParams, useRouter } from "next/navigation"
 import { ChatWindow } from "@/components/shared/ChatWindow"
 import { Card, CardContent } from "@/components/ui/card"
@@ -14,6 +15,7 @@ import { IncomingCallModal } from "@/components/shared/IncomingCallModal"
 import { formatDoctorName } from "@/lib/utils"
 
 export default function DoctorChat() {
+  const prefersReducedMotion = useReducedMotion()
   const searchParams = useSearchParams()
   const router = useRouter()
   const doctorId = searchParams.get('doctorId')
@@ -541,18 +543,39 @@ export default function DoctorChat() {
 
         {/* Filter Tabs */}
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 border-b border-slate-200 pb-3 sm:pb-2">
-          {["all", "active", "requested", "ended"].map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setFilterStatus(tab)}
-              className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold transition-all capitalize text-center whitespace-nowrap ${filterStatus === tab
-                  ? "bg-[#2855FF] text-white shadow-sm"
-                  : "bg-slate-50 border border-slate-200/80 text-slate-600 hover:bg-slate-100 sm:bg-transparent sm:border-transparent"
+          {["all", "active", "requested", "ended"].map((tab) => {
+            const isActive = filterStatus === tab
+            return (
+              <motion.button
+                key={tab}
+                type="button"
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 500, damping: 30, mass: 0.6 }}
+                onClick={() => setFilterStatus(tab)}
+                className={`relative px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold transition-colors duration-200 capitalize text-center whitespace-nowrap cursor-pointer ${
+                  isActive
+                    ? "text-white"
+                    : "bg-slate-50 border border-slate-200/80 text-slate-600 hover:bg-slate-100 sm:bg-transparent sm:border-transparent"
                 }`}
-            >
-              {tab === "all" ? "All Chats" : tab === "active" ? "Active Chats" : tab === "requested" ? "Pending Requests" : "Past Consultations"}
-            </button>
-          ))}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="patientChatFilterPill"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 360, damping: 32, mass: 0.6 }
+                    }
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-xl sm:rounded-lg bg-[#2855FF] shadow-sm"
+                  />
+                )}
+                <span className="relative z-10">
+                  {tab === "all" ? "All Chats" : tab === "active" ? "Active Chats" : tab === "requested" ? "Pending Requests" : "Past Consultations"}
+                </span>
+              </motion.button>
+            )
+          })}
         </div>
 
         {/* Conversations Grid */}
