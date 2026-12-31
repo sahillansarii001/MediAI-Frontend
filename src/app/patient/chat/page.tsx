@@ -540,14 +540,14 @@ export default function DoctorChat() {
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 border-b border-slate-200 pb-3 sm:pb-2">
           {["all", "active", "requested", "ended"].map((tab) => (
             <button
               key={tab}
               onClick={() => setFilterStatus(tab)}
-              className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-all capitalize ${filterStatus === tab
+              className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold transition-all capitalize text-center whitespace-nowrap ${filterStatus === tab
                   ? "bg-[#2855FF] text-white shadow-sm"
-                  : "text-slate-600 hover:bg-slate-100"
+                  : "bg-slate-50 border border-slate-200/80 text-slate-600 hover:bg-slate-100 sm:bg-transparent sm:border-transparent"
                 }`}
             >
               {tab === "all" ? "All Chats" : tab === "active" ? "Active Chats" : tab === "requested" ? "Pending Requests" : "Past Consultations"}
