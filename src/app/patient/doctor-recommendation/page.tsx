@@ -471,7 +471,7 @@ export default function DoctorRecommendation() {
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns: { xs: "1fr", lg: "repeat(2, minmax(0, 1fr))" },
+            gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))", xl: "repeat(3, minmax(0, 1fr))" },
             gap: 2.5,
           }}
         >
@@ -512,72 +512,45 @@ export default function DoctorRecommendation() {
                   elevation={0}
                   sx={{
                     height: "100%",
-                    p: 3,
-                    borderRadius: "16px",
-                    border: "1px solid #E5E5E5",
+                    p: 2.75,
+                    borderRadius: "20px",
+                    border: "1px solid #E6EEF8",
                     bgcolor: "#FFFFFF",
+                    boxShadow: "0 4px 18px -10px rgba(11, 29, 58, 0.08)",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    gap: 2.5,
+                    gap: 2.25,
                     transition: "border-color 180ms ease, box-shadow 200ms ease, transform 200ms ease",
                     "&:hover": {
                       borderColor: "#B6CCF8",
-                      boxShadow: "0 12px 28px -16px rgba(11, 29, 58, 0.14)",
-                      transform: "translateY(-1px)",
+                      boxShadow: "0 14px 32px -14px rgba(40, 85, 255, 0.18)",
+                      transform: "translateY(-2px)",
                     },
                   }}
                 >
-                  <Box>
-                    {/* Top Row: Avatar + Identity + Status */}
-                    <Stack direction="row" spacing={2} sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
-                      <Stack direction="row" spacing={1.75} sx={{ alignItems: "center", minWidth: 0 }}>
-                        <Box
-                          sx={{
-                            width: 52,
-                            height: 52,
-                            borderRadius: "14px",
-                            bgcolor: "#f5f5f5",
-                            border: "1px solid #D4D4D4",
-                            color: "#2855FF",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            fontSize: 17,
-                            fontWeight: 600,
-                            letterSpacing: "-0.02em",
-                            flexShrink: 0,
-                          }}
-                        >
-                          {getDoctorInitials(doctor.fullName)}
-                        </Box>
-
-                        <Box sx={{ minWidth: 0 }}>
-                          <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                            <Typography
-                              sx={{
-                                fontSize: 17,
-                                fontWeight: 600,
-                                color: "#0B1D3A",
-                                letterSpacing: "-0.015em",
-                                overflow: "hidden",
-                                textOverflow: "ellipsis",
-                                whiteSpace: "nowrap",
-                              }}
-                            >
-                              {formatDoctorName(doctor.fullName)}
-                            </Typography>
-                            <BadgeCheck size={16} strokeWidth={2} color="#2855FF" style={{ flexShrink: 0 }} aria-label="Verified doctor" />
-                          </Stack>
-
-                          <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mt: 0.35 }}>
-                            <Stethoscope size={14} strokeWidth={1.75} color="#2855FF" />
-                            <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#2855FF" }}>
-                              {doctor.specialization || "General Physician"}
-                            </Typography>
-                          </Stack>
-                        </Box>
-                      </Stack>
+                  <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                    {/* Card Top: Avatar + Status */}
+                    <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
+                      <Box
+                        sx={{
+                          width: 56,
+                          height: 56,
+                          borderRadius: "16px",
+                          bgcolor: "#EEF4FF",
+                          border: "1px solid #DCE7F5",
+                          color: "#2855FF",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontSize: 18,
+                          fontWeight: 700,
+                          letterSpacing: "-0.02em",
+                          flexShrink: 0,
+                        }}
+                      >
+                        {getDoctorInitials(doctor.fullName)}
+                      </Box>
 
                       <Box
                         sx={{
@@ -599,32 +572,66 @@ export default function DoctorRecommendation() {
                       </Box>
                     </Stack>
 
-                    {/* Metadata Row */}
-                    <Stack
-                      direction="row"
-                      spacing={2.5}
+                    {/* Identity */}
+                    <Box sx={{ minWidth: 0 }}>
+                      <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                        <Typography
+                          sx={{
+                            fontSize: 17.5,
+                            fontWeight: 600,
+                            color: "#0B1D3A",
+                            letterSpacing: "-0.015em",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {formatDoctorName(doctor.fullName)}
+                        </Typography>
+                        <BadgeCheck size={16} strokeWidth={2} color="#2855FF" style={{ flexShrink: 0 }} aria-label="Verified doctor" />
+                      </Stack>
+
+                      <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mt: 0.4 }}>
+                        <Stethoscope size={14} strokeWidth={1.75} color="#2855FF" />
+                        <Typography sx={{ fontSize: 13.5, fontWeight: 500, color: "#2855FF" }}>
+                          {doctor.specialization || "General Physician"}
+                        </Typography>
+                      </Stack>
+                    </Box>
+
+                    {/* Metadata Card Block */}
+                    <Box
                       sx={{
-                        flexWrap: "wrap",
-                        rowGap: 1,
-                        mt: 2,
-                        pt: 2,
-                        borderTop: "1px solid #EEF3FA",
-                        color: "#6b6b6b",
-                        fontSize: 13,
+                        p: 1.5,
+                        borderRadius: "12px",
+                        bgcolor: "#F8FAFF",
+                        border: "1px solid #EEF3FA",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 1,
                       }}
                     >
-                      <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                        <Clock size={14} strokeWidth={1.75} color="#898D94" />
-                        <Typography sx={{ fontSize: 13, color: "#475569", fontVariantNumeric: "tabular-nums" }}>
-                          {doctor.yearsOfExperience || 5}+ yrs exp
-                        </Typography>
+                      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 1 }}>
+                        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                          <Clock size={14} strokeWidth={1.75} color="#64748B" />
+                          <Typography sx={{ fontSize: 12.5, fontWeight: 500, color: "#475569", fontVariantNumeric: "tabular-nums" }}>
+                            {doctor.yearsOfExperience || 5}+ yrs exp
+                          </Typography>
+                        </Stack>
+
+                        <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                          <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                          <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#0B1D3A", fontVariantNumeric: "tabular-nums" }}>
+                            4.9
+                          </Typography>
+                        </Stack>
                       </Stack>
 
                       <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", minWidth: 0 }}>
-                        <MapPin size={14} strokeWidth={1.75} color="#898D94" style={{ flexShrink: 0 }} />
+                        <MapPin size={14} strokeWidth={1.75} color="#64748B" style={{ flexShrink: 0 }} />
                         <Typography
                           sx={{
-                            fontSize: 13,
+                            fontSize: 12.5,
                             color: "#475569",
                             overflow: "hidden",
                             textOverflow: "ellipsis",
@@ -634,18 +641,11 @@ export default function DoctorRecommendation() {
                           {doctor.hospitalName || "MediAI Clinic"}
                         </Typography>
                       </Stack>
-
-                      <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
-                        <Star size={14} fill="#F59E0B" color="#F59E0B" />
-                        <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#0B1D3A", fontVariantNumeric: "tabular-nums" }}>
-                          4.9
-                        </Typography>
-                      </Stack>
-                    </Stack>
+                    </Box>
                   </Box>
 
                   {/* Actions Row */}
-                  <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+                  <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", pt: 0.5 }}>
                     <MuiButton
                       component={Link}
                       href="/patient/appointments"
@@ -658,9 +658,10 @@ export default function DoctorRecommendation() {
                         borderRadius: "10px",
                         bgcolor: "#2855FF",
                         color: "#FFFFFF",
-                        fontSize: 13.5,
+                        fontSize: 13,
                         fontWeight: 500,
                         textTransform: "none",
+                        whiteSpace: "nowrap",
                         "&:hover": { bgcolor: "#1E44D9" },
                       }}
                     >
@@ -676,16 +677,17 @@ export default function DoctorRecommendation() {
                         flex: 1,
                         height: 40,
                         borderRadius: "10px",
-                        borderColor: "#E5E5E5",
+                        borderColor: "#DCE7F5",
                         color: "#0B1D3A",
                         bgcolor: "#FFFFFF",
-                        fontSize: 13.5,
+                        fontSize: 13,
                         fontWeight: 500,
                         textTransform: "none",
+                        whiteSpace: "nowrap",
                         "&:hover": {
                           borderColor: "#2855FF",
                           color: "#2855FF",
-                          bgcolor: "#FFFFFF",
+                          bgcolor: "#F8FAFF",
                         },
                       }}
                     >
