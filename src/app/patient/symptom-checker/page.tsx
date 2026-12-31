@@ -274,7 +274,7 @@ export default function SymptomChecker() {
       }}
     >
       {/* Main Chat Area */}
-      <div className={`flex flex-col flex-1 min-h-0 h-full transition-all duration-300 ${showAnalysis ? 'w-full md:w-7/12 lg:w-8/12' : 'w-full'}`}>
+      <div className={`flex flex-col flex-1 min-h-0 min-w-0 h-full transition-all duration-300 ${showAnalysis ? 'w-full md:w-7/12 lg:w-8/12' : 'w-full'}`}>
         {error && (
           <div className="mb-3 p-3 bg-red-50 text-red-700 text-sm rounded-xl border border-red-200 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
@@ -296,7 +296,7 @@ export default function SymptomChecker() {
           }
           messages={messages}
           emptyState={
-            <div className="w-full max-w-2xl mx-auto flex flex-col items-center text-center py-2">
+            <div className="w-full min-w-0 max-w-2xl mx-auto flex flex-col items-center text-center py-2">
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}

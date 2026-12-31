@@ -196,6 +196,8 @@ export function ChatWindow({
       sx={{
         display: "flex",
         flexDirection: "column",
+        width: "100%",
+        minWidth: 0,
         height: "100%",
         bgcolor: "#FFFFFF",
         borderRadius: isAssistant ? { xs: "16px", md: "20px" } : "16px",
@@ -260,7 +262,7 @@ export function ChatWindow({
         )}
       >
         {emptyState && messages.length === 0 && !isTyping ? (
-          <div className="my-auto w-full flex flex-col items-center">{emptyState}</div>
+          <div className="my-auto w-full min-w-0 flex flex-col items-center">{emptyState}</div>
         ) : (
           <div className={cn(isAssistant ? "max-w-3xl mx-auto w-full space-y-6" : "space-y-3")}>
           {messages.map((msg, index) => {
