@@ -659,15 +659,15 @@ export default function AppointmentsPage() {
                         {/* Month Strip */}
                         <Box
                           sx={{
-                            bgcolor: "#f5f5f5",
+                            bgcolor: { xs: "#EEF4FF", sm: "#f5f5f5" },
                             borderBottom: { xs: "none", sm: "1px solid #E2E8F0" },
-                            borderRight: { xs: "1px solid #E2E8F0", sm: "none" },
-                            px: { xs: 2, sm: 1.5 },
-                            py: { xs: 1.25, sm: 0.65 },
+                            borderRight: { xs: "1px solid #DCE7F5", sm: "none" },
+                            px: { xs: 1.75, sm: 1.5 },
+                            py: { xs: 1.15, sm: 0.65 },
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
-                            minWidth: { xs: 72, sm: "auto" },
+                            minWidth: { xs: 58, sm: "auto" },
                           }}
                         >
                           <Typography
@@ -688,19 +688,19 @@ export default function AppointmentsPage() {
                         <Box
                           sx={{
                             flex: 1,
-                            py: { xs: 1, sm: 1.1 },
-                            px: 1.5,
+                            py: { xs: 0.9, sm: 1.1 },
+                            px: { xs: 1.75, sm: 1.5 },
                             display: "flex",
                             flexDirection: { xs: "row", sm: "column" },
-                            alignItems: "center",
-                            justifyContent: { xs: "space-between", sm: "center" },
+                            alignItems: { xs: "baseline", sm: "center" },
+                            justifyContent: { xs: "flex-start", sm: "center" },
                             gap: { xs: 1, sm: 0.15 },
                           }}
                         >
                           <Typography
                             sx={{
-                              fontSize: { xs: 22, sm: 26 },
-                              fontWeight: 600,
+                              fontSize: { xs: 21, sm: 26 },
+                              fontWeight: 700,
                               color: "#0B1D3A",
                               lineHeight: 1.05,
                               fontVariantNumeric: "tabular-nums",
@@ -710,7 +710,7 @@ export default function AppointmentsPage() {
                           </Typography>
                           <Typography
                             sx={{
-                              fontSize: 11.5,
+                              fontSize: { xs: 12.5, sm: 11.5 },
                               fontWeight: 500,
                               color: "#64748B",
                             }}
@@ -722,23 +722,23 @@ export default function AppointmentsPage() {
                         {/* Time Footer */}
                         <Box
                           sx={{
-                            bgcolor: "#F8FAFC",
+                            bgcolor: { xs: "#F4F7FC", sm: "#F8FAFC" },
                             borderTop: { xs: "none", sm: "1px solid #EEF3FA" },
-                            borderLeft: { xs: "1px solid #EEF3FA", sm: "none" },
-                            px: 1.5,
-                            py: { xs: 1, sm: 0.6 },
+                            borderLeft: { xs: "1px solid #E6EEF8", sm: "none" },
+                            px: { xs: 1.75, sm: 1.5 },
+                            py: { xs: 0.9, sm: 0.6 },
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
-                            gap: 0.5,
+                            gap: 0.6,
                           }}
                         >
-                          <Clock size={11.5} strokeWidth={1.85} color="#64748B" />
+                          <Clock size={12} strokeWidth={2} color="#2855FF" />
                           <Typography
                             sx={{
-                              fontSize: 11.5,
-                              fontWeight: 500,
-                              color: "#334155",
+                              fontSize: { xs: 12, sm: 11.5 },
+                              fontWeight: { xs: 600, sm: 500 },
+                              color: { xs: "#0B1D3A", sm: "#334155" },
                               fontVariantNumeric: "tabular-nums",
                             }}
                           >
