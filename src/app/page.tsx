@@ -192,11 +192,11 @@ export default function LandingPage() {
         <div className="flex items-center shrink-0">
           <Link
             href="/login"
-            className="hidden sm:inline-block relative py-1 text-[14px] font-medium whitespace-nowrap text-[#0b1d3a]/90 hover:text-cobalt transition-all duration-200 hover:-translate-y-px after:content-[''] after:absolute after:left-1.5 md:after:left-3 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-linear-to-r after:from-cobalt after:to-cyan-signal after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250 pl-1.5 md:pl-3 pr-0"
+            className="hidden md:inline-block relative py-1 text-[14px] font-medium whitespace-nowrap text-[#0b1d3a]/90 hover:text-cobalt transition-all duration-200 hover:-translate-y-px after:content-[''] after:absolute after:left-1.5 md:after:left-3 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-linear-to-r after:from-cobalt after:to-cyan-signal after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-250 pl-1.5 md:pl-3 pr-0"
           >
             Login
           </Link>
-          <div className="hal-navcta flex justify-end shrink-0">
+          <div className="hal-navcta hidden md:flex justify-end shrink-0">
             <Link href="/register" className="hal-btn w-34.5 flex-none justify-start">
               <span className="hal-lbl">Get started</span>
               <span className="hal-dot" aria-hidden="true">
@@ -247,7 +247,7 @@ export default function LandingPage() {
                   </a>
                 ))}
               </nav>
-              <div className="sm:hidden mt-3 pt-3 border-t border-[#E6EEF8] flex items-center gap-2.5">
+              <div className="mt-3 pt-3 border-t border-[#E6EEF8] flex items-center gap-2.5">
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
