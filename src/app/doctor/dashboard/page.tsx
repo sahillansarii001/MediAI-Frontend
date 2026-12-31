@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { 
   Users, Calendar, FileText, AlertTriangle, ChevronRight, ChevronDown, Activity, 
-  DollarSign, Clock, Video, CheckCircle2, Stethoscope, Sparkles 
+  DollarSign, Clock, Video, CheckCircle2, Stethoscope, Sparkles, IndianRupee 
 } from "lucide-react"
 import Link from "next/link"
 import api from "@/lib/apiClient"
@@ -118,6 +118,13 @@ export default function DoctorDashboard() {
                 View Schedule
               </Button>
             </Link>
+            {currentDoctor.practiceType !== "hospital" && (
+              <Link href="/doctor/settings#consultation-pricing">
+                <Button variant="outline" className="border-white/30 bg-white/10 hover:bg-white/20 text-white font-medium px-4 h-11 rounded-xl transition-all">
+                  <IndianRupee className="w-4 h-4 mr-1.5" /> Set Pricing
+                </Button>
+              </Link>
+            )}
           </div>
         </div>
       </div>

@@ -388,7 +388,9 @@ export default function DoctorSettings() {
       </div>
 
       {/* Consultation Pricing (Clinic editable / Hospital read-only) */}
-      <ConsultationPricingCard />
+      <div id="consultation-pricing">
+        <ConsultationPricingCard />
+      </div>
     </div>
   )
 }
