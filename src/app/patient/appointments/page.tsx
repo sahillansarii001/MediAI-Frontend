@@ -18,12 +18,56 @@ import Typography from "@mui/material/Typography"
 import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { formatDoctorName } from "@/lib/utils"
+import { RateDoctorDialog } from "@/components/shared/RateDoctorDialog"
 
 export default function AppointmentsPage() {
   const prefersReducedMotion = useReducedMotion()
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const [ratingDialogOpen, setRatingDialogOpen] = useState(false)
+  const [ratingTarget, setRatingTarget] = useState<{
+    chatId: string
+    doctorName: string
+    specialization?: string
+    mode: "chat" | "voice" | "video"
+  } | null>(null)
+
+  useEffect(() => {
+    const rateChatId = searchParams.get("rateChatId")
+    const rateModeParam = searchParams.get("rateMode")
+    if (!rateChatId) return
+
+    let active = true
+    api
+      .get(`/chats/${rateChatId}`)
+      .then((res) => {
+        if (!active || !res.data?.success) return
+        const chatData = res.data.data
+        if (chatData && !chatData.patientRating?.rating) {
+          const mode: "chat" | "voice" | "video" =
+            rateModeParam === "video" || rateModeParam === "voice"
+              ? rateModeParam
+              : chatData.features?.includes("video")
+                ? "video"
+                : chatData.features?.includes("voice")
+                  ? "voice"
+                  : "chat"
+          setRatingTarget({
+            chatId: chatData._id,
+            doctorName: chatData.doctor?.fullName || "Doctor",
+            specialization: chatData.doctor?.specialization,
+            mode,
+          })
+          setRatingDialogOpen(true)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [searchParams])
   const [activeTab, setActiveTab] = useState("upcoming")
   const [typeFilter, setTypeFilter] = useState("all")
   const [appointments, setAppointments] = useState([])
@@ -1182,6 +1226,19 @@ export default function AppointmentsPage() {
         </form>
       </Modal>
 
+      <RateDoctorDialog
+        open={ratingDialogOpen}
+        onClose={() => {
+          setRatingDialogOpen(false)
+          if (searchParams.get("rateChatId")) {
+            router.replace("/patient/appointments")
+          }
+        }}
+        chatId={ratingTarget?.chatId || null}
+        doctorName={ratingTarget?.doctorName}
+        specialization={ratingTarget?.specialization}
+        mode={ratingTarget?.mode}
+      />
     </div>
   )
 }

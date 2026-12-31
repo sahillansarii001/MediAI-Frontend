@@ -513,7 +513,7 @@ export function VideoCallRoom({ role }) {
       if (role === 'doctor') {
         router.push(`/doctor/chat/${chatId}`)
       } else {
-        router.push(`/patient/appointments`)
+        router.push(`/patient/appointments?rateChatId=${chatId}&rateMode=${isVideo ? 'video' : 'voice'}`)
       }
   }
 

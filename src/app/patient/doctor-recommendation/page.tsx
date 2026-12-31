@@ -626,7 +626,7 @@ export default function DoctorRecommendation() {
                         <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
                           <Star size={14} fill="#F59E0B" color="#F59E0B" />
                           <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#0B1D3A", fontVariantNumeric: "tabular-nums" }}>
-                            4.9
+                            {Number(doctor.averageRating ?? 4.9).toFixed(1)}
                           </Typography>
                         </Stack>
                       </Stack>

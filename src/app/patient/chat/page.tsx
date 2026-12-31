@@ -12,6 +12,7 @@ import api from "@/lib/apiClient"
 import { toast } from "react-hot-toast"
 import { getSocket } from "@/lib/socketClient"
 import { IncomingCallModal } from "@/components/shared/IncomingCallModal"
+import { RateDoctorDialog } from "@/components/shared/RateDoctorDialog"
 import { formatDoctorName } from "@/lib/utils"
 
 export default function DoctorChat() {
@@ -30,6 +31,13 @@ export default function DoctorChat() {
   const [chatHistory, setChatHistory] = useState([])
   const [selectedHistoryChat, setSelectedHistoryChat] = useState(null)
   const [isHistoryModalOpen, setIsHistoryModalOpen] = useState(false)
+  const [ratingDialogOpen, setRatingDialogOpen] = useState(false)
+  const [ratingTarget, setRatingTarget] = useState<{
+    chatId: string
+    doctorName: string
+    specialization?: string
+    mode: "chat" | "voice" | "video"
+  } | null>(null)
   const [chatSocket, setChatSocket] = useState(null)
   const [isDoctorTyping, setIsDoctorTyping] = useState(false)
   const [isPaying, setIsPaying] = useState(false)
@@ -286,6 +294,20 @@ export default function DoctorChat() {
       if (data.chatId === chat._id) {
         setConsultationEnded(true);
         toast("The consultation has ended", { icon: 'ℹ️' });
+        if (!chat?.patientRating?.rating) {
+          const mode = chat?.features?.includes('video')
+            ? 'video'
+            : chat?.features?.includes('voice')
+              ? 'voice'
+              : 'chat';
+          setRatingTarget({
+            chatId: chat._id,
+            doctorName: doctor?.fullName || chat?.doctor?.fullName || 'Doctor',
+            specialization: doctor?.specialization || chat?.doctor?.specialization,
+            mode,
+          });
+          setRatingDialogOpen(true);
+        }
       }
     };
 
@@ -707,7 +729,7 @@ export default function DoctorChat() {
                         </span>
                         <span className="flex items-center gap-1 text-xs font-semibold text-[#0B1D3A] tabular-nums">
                           <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400 shrink-0" />
-                          4.9
+                          {Number(c.doctor?.averageRating ?? 4.9).toFixed(1)}
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5 text-xs text-slate-600 min-w-0">
@@ -1210,6 +1232,37 @@ export default function DoctorChat() {
                   <Button className="w-full" onClick={() => router.push('/patient/reports')}>View Final Report</Button>
                 </div>
               )}
+
+              <div className="mt-4 pt-4 border-t border-slate-200">
+                {chat?.patientRating?.rating ? (
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
+                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
+                    Rated {chat.patientRating.rating}/5
+                  </div>
+                ) : (
+                  <Button
+                    variant="outline"
+                    className="w-full border-[#DCE7F5] bg-white hover:bg-[#EFF4FF] text-[#1E44D9] font-semibold"
+                    onClick={() => {
+                      const mode = chat?.features?.includes('video')
+                        ? 'video'
+                        : chat?.features?.includes('voice')
+                          ? 'voice'
+                          : 'chat';
+                      setRatingTarget({
+                        chatId: chat._id,
+                        doctorName: doctor?.fullName || chat?.doctor?.fullName || 'Doctor',
+                        specialization: doctor?.specialization || chat?.doctor?.specialization,
+                        mode,
+                      });
+                      setRatingDialogOpen(true);
+                    }}
+                  >
+                    <Star className="h-4 w-4 mr-2 text-amber-500 fill-amber-400" />
+                    Rate Doctor
+                  </Button>
+                )}
+              </div>
             </CardContent>
           </Card>
         ) : (
@@ -1376,6 +1429,20 @@ export default function DoctorChat() {
         </div>
       )}
       
+      <RateDoctorDialog
+        open={ratingDialogOpen}
+        onClose={() => setRatingDialogOpen(false)}
+        chatId={ratingTarget?.chatId || null}
+        doctorName={ratingTarget?.doctorName}
+        specialization={ratingTarget?.specialization}
+        mode={ratingTarget?.mode}
+        onRated={({ rating, review }) => {
+          setChat((prev) =>
+            prev ? { ...prev, patientRating: { rating, review, ratedAt: new Date().toISOString() } } : prev
+          );
+        }}
+      />
+
       {/* Incoming Call Modal */}
       <IncomingCallModal socket={chatSocket} />
     </div>
