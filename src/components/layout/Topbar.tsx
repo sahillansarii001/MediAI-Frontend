@@ -774,7 +774,7 @@ return (
         </button>
 
         {showNotifications && (
-          <div className="absolute right-0 mt-2 w-[320px] sm:w-95 bg-white border border-slate-200 rounded-xl shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="fixed inset-x-3 top-[68px] sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 w-auto sm:w-95 z-50 bg-white border border-slate-200 rounded-2xl sm:rounded-xl shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <h3 className="font-bold text-slate-900 flex items-center gap-2 text-sm">
                 Notifications
@@ -787,7 +787,7 @@ return (
               )}
             </div>
 
-            <div className="max-h-100 overflow-y-auto overscroll-contain">
+            <div className="max-h-[65dvh] sm:max-h-100 overflow-y-auto overscroll-contain">
               {notifications.length === 0 ? (
                 <div className="p-8 text-center">
                   <Bell className="h-8 w-8 mx-auto text-slate-200 mb-2" />
