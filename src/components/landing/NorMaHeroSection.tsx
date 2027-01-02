@@ -39,7 +39,7 @@ export function NorMaNavbar() {
   return (
     <>
       <header className="hal-nav on fixed z-50 top-3 md:top-5 inset-x-(--hal-gut) h-13 md:h-13.5 rounded-full bg-white/95 backdrop-blur-md border border-border-hairline/80 flex items-center justify-between pl-4 md:pl-6 pr-1.5">
-        <Logo href="#hero" imageClassName="h-7 w-7" textClassName="text-[17px] font-semibold tracking-[-0.02em]" />
+        <Logo href="#hero" imageClassName="size-7" textClassName="text-[17px] font-semibold tracking-[-0.02em]" />
 
         <nav
           aria-label="Primary navigation"
@@ -67,7 +67,7 @@ export function NorMaNavbar() {
             <Link href="/register" className="hal-btn w-34.5 flex-none justify-start">
               <span className="hal-lbl">Get started</span>
               <span className="hal-dot" aria-hidden="true">
-                <ArrowRight className="w-3 h-3 text-cobalt" />
+                <ArrowRight className="size-3 text-cobalt" />
               </span>
             </Link>
           </div>
@@ -77,9 +77,9 @@ export function NorMaNavbar() {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[#0b1d3a] hover:bg-surface-subtle transition-colors"
+            className="lg:hidden inline-flex items-center justify-center size-11 rounded-full text-[#0b1d3a] hover:bg-surface-subtle transition-colors"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
       </header>
@@ -102,7 +102,7 @@ export function NorMaNavbar() {
                   className="flex items-center justify-between min-h-11 px-3 rounded-xl text-[15px] font-medium text-[#0b1d3a] hover:bg-surface-subtle hover:text-cobalt transition-colors"
                 >
                   <span>{item.label}</span>
-                  <ArrowRight className="w-4 h-4 opacity-50" />
+                  <ArrowRight className="size-4 opacity-50" />
                 </a>
               ))}
             </nav>
@@ -181,7 +181,7 @@ export function NorMaHeroSection() {
                 className="group inline-flex items-center gap-2.5 min-h-12 pl-6 pr-5 rounded-full bg-cobalt text-white text-[15px] font-medium hover:bg-cobalt-hover transition-colors duration-200 shadow-[0_14px_28px_-14px_rgba(40,85,255,0.55)]"
               >
                 <span>Find a doctor</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
 
               <a
@@ -200,7 +200,7 @@ export function NorMaHeroSection() {
             style={prefersReducedMotion ? undefined : { y: mediaY }}
             className="lg:col-span-7"
           >
-            <div className="relative aspect-16/9 w-full rounded-3xl overflow-hidden border border-[#D4E4F5] bg-surface-tint shadow-[0_32px_72px_-32px_rgba(11,29,58,0.24)]">
+            <div className="relative aspect-video w-full rounded-3xl overflow-hidden border border-[#D4E4F5] bg-surface-tint shadow-[0_32px_72px_-32px_rgba(11,29,58,0.24)]">
               <Image
                 src="/landing/hero-ecosystem.jpg"
                 alt="Isometric clinical diagram connecting diagnostics, care coordination desk, and patient room through MediAI"

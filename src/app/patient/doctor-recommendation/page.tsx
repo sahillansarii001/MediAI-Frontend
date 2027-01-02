@@ -1,12 +1,11 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Video, Phone, Activity, FileText, CheckCircle2, Clock, Calendar, History, Stethoscope, MessageSquare, Trash2, Camera, Search, MapPin, Star, BadgeCheck } from "lucide-react";
+import { Clock, Calendar, Stethoscope, MessageSquare, Search, MapPin, Star, BadgeCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Box from "@mui/material/Box";
 import MuiButton from "@mui/material/Button";
-import Chip from "@mui/material/Chip";
 import InputAdornment from "@mui/material/InputAdornment";
 import MenuItem from "@mui/material/MenuItem";
 import Paper from "@mui/material/Paper";
@@ -30,14 +29,77 @@ const getDoctorInitials = (fullName?: string) => {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 };
 
-const CONSULTATION_PRICES = { chat: 100, voice: 200, video: 300 };
-const calculateTotal = (features) => {
+type ConsultationMode = "chat" | "voice" | "video";
+type ConsultationPricing = Partial<Record<ConsultationMode, number>>;
+
+interface Doctor {
+  _id: string;
+  fullName?: string;
+  specialization?: string;
+  hospitalName?: string;
+  yearsOfExperience?: number;
+  averageRating?: number;
+  onlineStatus?: string;
+  breakExpiresAt?: string | null;
+  dailyBreak?: {
+    enabled?: boolean;
+    startTime?: string;
+    endTime?: string;
+  };
+  pricingInfo?: {
+    effectivePricing?: ConsultationPricing;
+  };
+  consultationPricing?: ConsultationPricing;
+}
+
+interface DoctorStatusPayload {
+  doctorId: string;
+  status: string;
+  breakExpiresAt?: string | null;
+}
+
+interface ConsultationChat {
+  _id: string;
+  status?: string;
+  features?: ConsultationMode[];
+  paymentStatus?: string;
+  isPaid?: boolean;
+  scheduledTime?: string;
+  doctorCallTime?: string;
+}
+
+interface RazorpayOrderData {
+  keyId?: string;
+  amount?: number | string;
+  currency?: string;
+  razorpayOrderId?: string;
+}
+
+interface RazorpayResult {
+  razorpay_order_id?: string;
+  razorpay_payment_id?: string;
+  razorpay_signature?: string;
+  cancelled?: boolean;
+  error?: string;
+}
+
+interface RazorpayInstance {
+  on: (event: string, cb: (resp: { error?: { description?: string } }) => void) => void;
+  open: () => void;
+}
+
+interface WindowWithRazorpay extends Window {
+  Razorpay?: new (options: Record<string, unknown>) => RazorpayInstance;
+}
+
+const CONSULTATION_PRICES: Record<ConsultationMode, number> = { chat: 100, voice: 200, video: 300 };
+const calculateTotal = (features: ConsultationMode[]) => {
   if (!features || features.length === 0) return 0;
   return CONSULTATION_PRICES[features[0]] || 100;
 };
 export default function DoctorRecommendation() {
   const prefersReducedMotion = useReducedMotion();
-  const [doctors, setDoctors] = useState([]);
+  const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [specialization, setSpecialization] = useState("All");
@@ -46,28 +108,28 @@ export default function DoctorRecommendation() {
 
   // Step 1 modal – choose consultation type
   const [consultationModalOpen, setConsultationModalOpen] = useState(false);
-  const [pendingDoctorId, setPendingDoctorId] = useState(null);
+  const [pendingDoctorId, setPendingDoctorId] = useState<string | null>(null);
   const [isWaitingForDoctor, setIsWaitingForDoctor] = useState(false);
-  const [pendingChatId, setPendingChatId] = useState(null);
+  const [pendingChatId, setPendingChatId] = useState<string | null>(null);
 
   // Step 2 modal – simulated checkout
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
-  const [pendingFeatures, setPendingFeatures] = useState([]);
-  const [selectedMode, setSelectedMode] = useState<'chat' | 'voice' | 'video'>('chat');
+  const [pendingFeatures, setPendingFeatures] = useState<ConsultationMode[]>([]);
+  const [selectedMode, setSelectedMode] = useState<ConsultationMode>('chat');
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
 
   // Consultation Timing Selection
-  const [callScheduleType, setCallScheduleType] = useState('now'); // 'now' or 'scheduled'
+  const [callScheduleType, setCallScheduleType] = useState<'now' | 'scheduled'>('now'); // 'now' or 'scheduled'
   const [scheduledCallTime, setScheduledCallTime] = useState('');
 
   const pendingDoctor = doctors.find(d => d._id === pendingDoctorId);
-  const activeDoctorPricing =
+  const activeDoctorPricing: ConsultationPricing =
     pendingDoctor?.pricingInfo?.effectivePricing ||
     pendingDoctor?.consultationPricing ||
     CONSULTATION_PRICES;
   const isPendingDoctorBusy = pendingDoctor?.onlineStatus === 'busy';
 
-  const openConsultationModal = (doctorId) => {
+  const openConsultationModal = (doctorId: string) => {
     const doc = doctors.find(d => d._id === doctorId);
     setPendingDoctorId(doctorId);
     setSelectedMode('chat');
@@ -77,8 +139,8 @@ export default function DoctorRecommendation() {
   };
 
   const loadRazorpayScript = () =>
-    new Promise((resolve) => {
-      if (typeof window !== 'undefined' && (window as any).Razorpay) {
+    new Promise<boolean>((resolve) => {
+      if (typeof window !== 'undefined' && (window as WindowWithRazorpay).Razorpay) {
         resolve(true)
         return
       }
@@ -89,32 +151,37 @@ export default function DoctorRecommendation() {
       document.body.appendChild(script)
     })
 
-  const openRazorpayCheckout = (orderData: any) =>
-    new Promise<any>((resolve) => {
+  const openRazorpayCheckout = (orderData: RazorpayOrderData) =>
+    new Promise<RazorpayResult>((resolve) => {
       const razorpayKey = orderData.keyId
       if (!razorpayKey) {
         resolve({ error: 'Payment gateway key is missing. Please try again later.' })
         return
       }
-      const options: any = {
+      const RazorpayCtor = (window as WindowWithRazorpay).Razorpay
+      if (!RazorpayCtor) {
+        resolve({ error: 'Payment gateway failed to initialize.' })
+        return
+      }
+      const options: Record<string, unknown> = {
         key: razorpayKey,
         amount: Math.round(Number(orderData.amount || 0) * 100),
         currency: orderData.currency || 'INR',
         name: 'MediAI',
         description: 'Consultation Payment',
         order_id: orderData.razorpayOrderId,
-        handler: (response: any) => resolve(response),
+        handler: (response: RazorpayResult) => resolve(response),
         modal: { ondismiss: () => resolve({ cancelled: true }) },
         theme: { color: '#0d9488' }
       }
-      const rzp = new (window as any).Razorpay(options)
-      rzp.on('payment.failed', (resp: any) => {
+      const rzp = new RazorpayCtor(options)
+      rzp.on('payment.failed', (resp) => {
         resolve({ error: resp?.error?.description || 'Payment failed in Razorpay checkout.' })
       })
       rzp.open()
     })
 
-  const ensurePayment = async (featuresArray, doctorId, chatId): Promise<{ paid: boolean; error?: string }> => {
+  const ensurePayment = async (featuresArray: ConsultationMode[], doctorId: string | null, chatId: string | null): Promise<{ paid: boolean; error?: string }> => {
     try {
       const { data } = await api.post("/payment/consultation", { features: featuresArray, doctorId, chatId });
       if (data.success && !data.requiresPayment) {
@@ -146,27 +213,12 @@ export default function DoctorRecommendation() {
         return { paid: false, error: verifyRes.data?.message || 'Payment verification failed.' };
       }
       return { paid: false, error: data?.message || 'Failed to start payment.' };
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Payment error:", err);
-      const message = err?.response?.data?.message || err?.message || 'Payment connection failed. Please try again.';
+      const apiError = err as { response?: { data?: { message?: string } }; message?: string };
+      const message = apiError?.response?.data?.message || apiError?.message || 'Payment connection failed. Please try again.';
       return { paid: false, error: message };
     }
-  };
-
-  const fileInputRef = useRef(null);
-
-  const handleAddImage = () => {
-    if (fileInputRef.current) {
-      fileInputRef.current.click();
-    }
-  };
-
-  const handleImageSelect = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    // Placeholder: you can integrate upload API here
-    console.log('Selected image file:', file);
-    // TODO: send image as a chat message
   };
 
   // User picks one mode (chat, voice, or video) → send request to doctor
@@ -177,7 +229,7 @@ export default function DoctorRecommendation() {
       return;
     }
 
-    const featuresPayload = [selectedMode];
+    const featuresPayload: ConsultationMode[] = [selectedMode];
     setPendingFeatures(featuresPayload);
     setIsWaitingForDoctor(true);
     try {
@@ -200,10 +252,11 @@ export default function DoctorRecommendation() {
           router.push(`/patient/chat?chatId=${createdChat._id}`);
         }
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Failed to request consultation", err);
       setIsWaitingForDoctor(false);
-      alert(err?.response?.data?.message || "Failed to send consultation request.");
+      const apiError = err as { response?: { data?: { message?: string } } };
+      alert(apiError?.response?.data?.message || "Failed to send consultation request.");
     }
   };
 
@@ -228,7 +281,7 @@ export default function DoctorRecommendation() {
     }
   };
 
-  const handleStartChat = (doctorId) => {
+  const handleStartChat = (doctorId: string) => {
     openConsultationModal(doctorId);
   };
 
@@ -258,14 +311,14 @@ export default function DoctorRecommendation() {
       }
     };
 
-    const handleDoctorStatus = (data) => {
+    const handleDoctorStatus = (data: DoctorStatusPayload) => {
       setDoctors((prev) =>
         prev.map((doc) => (doc._id === data.doctorId ? { ...doc, onlineStatus: data.status, breakExpiresAt: data.breakExpiresAt } : doc))
       );
     };
 
-    const handleConsultationResponded = (chat) => {
-      const mode = chat.features?.[0] || 'chat';
+    const handleConsultationResponded = (chat: ConsultationChat) => {
+      const mode: ConsultationMode = chat.features?.[0] || 'chat';
       if (chat.status === 'accepted' || (chat.status === 'active' && chat.paymentStatus !== 'paid' && !chat.isPaid)) {
         setPendingFeatures([mode]);
         setPendingChatId(chat._id);
@@ -299,8 +352,9 @@ export default function DoctorRecommendation() {
     socket.on("doctorStatusChanged", handleDoctorStatus);
     socket.on("consultationResponded", handleConsultationResponded);
 
-    const handleCustomResponded = (e) => {
-      if (e.detail) handleConsultationResponded(e.detail);
+    const handleCustomResponded = (e: Event) => {
+      const detail = (e as CustomEvent<ConsultationChat>).detail;
+      if (detail) handleConsultationResponded(detail);
     };
     window.addEventListener("consultationResponded", handleCustomResponded);
 
@@ -314,11 +368,11 @@ export default function DoctorRecommendation() {
       socket.off("consultationResponded", handleConsultationResponded);
       window.removeEventListener("consultationResponded", handleCustomResponded);
     };
-  }, [user]);
+  }, [user, router]);
 
   // Polling fallback when waiting for doctor response to guarantee no infinite spinner
   useEffect(() => {
-    let interval;
+    let interval: ReturnType<typeof setInterval> | undefined;
     if (isWaitingForDoctor && pendingChatId) {
       interval = setInterval(async () => {
         try {
@@ -329,20 +383,22 @@ export default function DoctorRecommendation() {
               setConsultationModalOpen(false);
               setIsWaitingForDoctor(false);
               setPaymentModalOpen(true);
-              clearInterval(interval);
+              if (interval) clearInterval(interval);
             } else if (chat.status === 'ended' || chat.status === 'rescheduled') {
               setIsWaitingForDoctor(false);
               setConsultationModalOpen(false);
-              clearInterval(interval);
+              if (interval) clearInterval(interval);
               alert("The doctor could not accept your request at this time.");
             }
           }
-        } catch (err) {
+        } catch {
           // Ignore polling errors
         }
       }, 2000);
     }
-    return () => clearInterval(interval);
+    return () => {
+      if (interval) clearInterval(interval);
+    };
   }, [isWaitingForDoctor, pendingChatId]);
 
   const filteredDoctors = doctors.filter((doc) => {
@@ -353,12 +409,12 @@ export default function DoctorRecommendation() {
     return matchesSearch && matchesSpec;
   });
 
-  const uniqueSpecializations = ["All", ...new Set(doctors.map((d) => d.specialization).filter(Boolean))];
+  const uniqueSpecializations = ["All", ...new Set(doctors.map((d) => d.specialization).filter((spec): spec is string => Boolean(spec)))];
 
   if (isLoading) {
     return (
       <Box sx={{ display: "flex", flexDirection: "column", height: "60vh", alignItems: "center", justifyContent: "center", gap: 2 }}>
-        <div className="h-10 w-10 animate-spin rounded-full border-3 border-cobalt border-t-transparent" />
+        <div className="size-10 animate-spin rounded-full border-3 border-cobalt border-t-transparent" />
         <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#6b6b6b" }}>
           Finding recommended specialists...
         </Typography>
@@ -747,7 +803,7 @@ export default function DoctorRecommendation() {
         }} title="Consultation">
           {isWaitingForDoctor ? (
             <div className="flex flex-col items-center justify-center p-8 space-y-4">
-              <div className="h-10 w-10 animate-spin rounded-full border-4 border-cobalt border-t-transparent"></div>
+              <div className="size-10 animate-spin rounded-full border-4 border-cobalt border-t-transparent"></div>
               <p className="text-slate-700 font-medium text-center">Waiting for the doctor to accept your request...</p>
               <p className="text-sm text-slate-500 text-center">You will be prompted to pay once accepted.</p>
             </div>
@@ -764,7 +820,6 @@ export default function DoctorRecommendation() {
                   return (
                     <label
                       key={opt.id}
-                      onClick={() => setSelectedMode(opt.id)}
                       className={`flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition-colors ${
                         selected
                           ? 'bg-[#f5f5f5]/70 border-blue-500 shadow-sm'
@@ -776,7 +831,7 @@ export default function DoctorRecommendation() {
                         name="consultationMode"
                         checked={selected}
                         onChange={() => setSelectedMode(opt.id)}
-                        className="h-4 w-4 text-[#0B1D3A]"
+                        className="size-4 text-[#0B1D3A]"
                       />
                       <div className="flex-1">
                         <span className="font-bold text-slate-800 block">{opt.label}</span>
@@ -787,7 +842,7 @@ export default function DoctorRecommendation() {
                   );
                 })}
 
-                <div className="bg-[#f5f5f5]/60 p-4 rounded-xl border border-[rgba(11, 29, 58,0.12)]/60 space-y-3">
+                <div className="bg-[#f5f5f5]/60 p-4 rounded-xl border border-[#0B1D3A]/10 space-y-3">
                   <p className="text-xs font-bold text-blue-900 uppercase tracking-wider">
                     When would you like to consult?
                   </p>
@@ -824,12 +879,13 @@ export default function DoctorRecommendation() {
 
                   {(isPendingDoctorBusy || callScheduleType === 'scheduled') && (
                     <div className="space-y-1.5 pt-1">
-                      <label className="text-[11px] font-semibold text-slate-600 block">Select Date & Time:</label>
+                      <label htmlFor="scheduled-call-time" className="text-[11px] font-semibold text-slate-600 block">Select Date & Time:</label>
                       <input
+                        id="scheduled-call-time"
                         type="datetime-local"
                         value={scheduledCallTime}
                         onChange={(e) => setScheduledCallTime(e.target.value)}
-                        className="w-full h-10 px-3 rounded-lg border border-[rgba(11, 29, 58,0.12)] bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full h-10 px-3 rounded-lg border border-[#0B1D3A]/12 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         min={new Date().toISOString().slice(0, 16)}
                       />
                       <p className="text-[10px] text-[#0B1D3A] font-medium">
@@ -877,14 +933,14 @@ export default function DoctorRecommendation() {
           <div className="w-full max-w-sm mx-4 rounded-2xl overflow-hidden shadow-2xl">
             {/* Dark header */}
             <div className="bg-[#0f172a] px-8 pt-8 pb-6 flex flex-col items-center text-center">
-              <div className="h-14 w-14 rounded-full bg-[#f5f5f5]0/20 border border-blue-400/30 flex items-center justify-center mb-4">
-                <svg className="h-7 w-7 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <div className="size-14 rounded-full bg-blue-500/20 border border-blue-400/30 flex items-center justify-center mb-4">
+                <svg className="size-7 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
               </div>
               <h2 className="text-2xl font-bold text-white mb-1">Consultation Checkout</h2>
               <p className="text-slate-400 text-sm flex items-center gap-1.5">
-                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
                 Secure Test Environment
@@ -900,7 +956,7 @@ export default function DoctorRecommendation() {
                   <p className="font-semibold text-slate-800">
                     {pendingFeatures.map(f => f.charAt(0).toUpperCase() + f.slice(1)).join(' + ')} Consultation
                     {" #"}
-                    {Math.random().toString(16).slice(2, 10).toUpperCase()}
+                    {(pendingChatId ? String(pendingChatId).slice(-8) : "CONSULT").toUpperCase()}
                   </p>
                 </div>
                 <div className="flex justify-between items-center pt-1">
@@ -911,18 +967,19 @@ export default function DoctorRecommendation() {
 
               {/* Pay button */}
               <button
+                type="button"
                 onClick={handleConfirmPayment}
                 disabled={isProcessingPayment}
                 className="w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl transition-colors text-base shadow-md shadow-indigo-200"
               >
                 {isProcessingPayment ? (
                   <>
-                    <div className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <div className="size-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                     Processing...
                   </>
                 ) : (
                   <>
-                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <svg className="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                     </svg>
                     Pay ₹{calculateTotal(pendingFeatures)}
@@ -932,6 +989,7 @@ export default function DoctorRecommendation() {
 
               {/* Cancel → go back to step 1 */}
               <button
+                type="button"
                 onClick={() => {
                   setPaymentModalOpen(false);
                   setConsultationModalOpen(true);
