@@ -91,7 +91,7 @@ export default function DoctorRecommendation() {
 
   const openRazorpayCheckout = (orderData: any) =>
     new Promise<any>((resolve) => {
-      const razorpayKey = orderData.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID
+      const razorpayKey = orderData.keyId
       if (!razorpayKey) {
         resolve({ error: 'Payment gateway key is missing. Please try again later.' })
         return
@@ -747,7 +747,7 @@ export default function DoctorRecommendation() {
         }} title="Consultation">
           {isWaitingForDoctor ? (
             <div className="flex flex-col items-center justify-center p-8 space-y-4">
-              <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#2855FF] border-t-transparent"></div>
+              <div className="h-10 w-10 animate-spin rounded-full border-4 border-cobalt border-t-transparent"></div>
               <p className="text-slate-700 font-medium text-center">Waiting for the doctor to accept your request...</p>
               <p className="text-sm text-slate-500 text-center">You will be prompted to pay once accepted.</p>
             </div>
@@ -803,7 +803,7 @@ export default function DoctorRecommendation() {
                       onClick={() => setCallScheduleType('now')}
                       className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
                         !isPendingDoctorBusy && callScheduleType === 'now'
-                          ? 'bg-[#2855FF] text-white border-[#2855FF] shadow-sm'
+                          ? 'bg-cobalt text-white border-cobalt shadow-sm'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                     >
@@ -814,7 +814,7 @@ export default function DoctorRecommendation() {
                       onClick={() => setCallScheduleType('scheduled')}
                       className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all ${
                         isPendingDoctorBusy || callScheduleType === 'scheduled'
-                          ? 'bg-[#2855FF] text-white border-[#2855FF] shadow-sm'
+                          ? 'bg-cobalt text-white border-cobalt shadow-sm'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                     >

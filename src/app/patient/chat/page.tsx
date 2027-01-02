@@ -547,7 +547,7 @@ export default function DoctorChat() {
     return (
       <div className="space-y-6 max-w-5xl mx-auto p-4 sm:p-6 animate-in fade-in duration-300">
         {/* Header Section */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#2855FF] text-white p-6 sm:p-8 rounded-2xl shadow-lg relative overflow-hidden">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-cobalt text-white p-6 sm:p-8 rounded-2xl shadow-lg relative overflow-hidden">
           <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
           <div className="space-y-2">
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Your Consultations</h1>
@@ -589,7 +589,7 @@ export default function DoctorChat() {
                         : { type: "spring", stiffness: 360, damping: 32, mass: 0.6 }
                     }
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-xl sm:rounded-lg bg-[#2855FF] shadow-sm"
+                    className="absolute inset-0 rounded-xl sm:rounded-lg bg-cobalt shadow-sm"
                   />
                 )}
                 <span className="relative z-10">
@@ -618,7 +618,7 @@ export default function DoctorChat() {
               {filterStatus === "all" && (
                 <Button
                   onClick={() => router.push('/patient/doctor-recommendation')}
-                  className="bg-[#2855FF] hover:bg-[#1E44D9] font-bold px-6 rounded-xl"
+                  className="bg-cobalt hover:bg-cobalt-hover font-bold px-6 rounded-xl"
                 >
                   Find a Doctor
                 </Button>
@@ -784,7 +784,7 @@ export default function DoctorChat() {
                             <Button
                               size="sm"
                               onClick={() => router.push(`/patient/chat?doctorId=${c.doctor?._id || c.doctor}`)}
-                              className="flex-1 sm:flex-initial sm:min-w-32.5 bg-[#2855FF] hover:bg-[#1E44D9] text-white font-bold text-xs px-3 sm:px-4 py-2 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center whitespace-nowrap"
+                              className="flex-1 sm:flex-initial sm:min-w-32.5 bg-cobalt hover:bg-cobalt-hover text-white font-bold text-xs px-3 sm:px-4 py-2 rounded-xl transition-all duration-200 shadow-sm h-9 flex items-center justify-center whitespace-nowrap"
                             >
                               Consult Again
                             </Button>
@@ -802,7 +802,7 @@ export default function DoctorChat() {
                         ) : (
                           <Button
                             onClick={() => router.push(`/patient/chat?doctorId=${c.doctor?._id || c.doctor}&resume=true`)}
-                            className="w-full sm:w-auto sm:min-w-37.5 bg-[#2855FF] hover:bg-[#1E44D9] font-bold text-white text-xs shadow-md shadow-blue-100/50 px-5 py-2 rounded-xl transition-all duration-200 h-9 flex items-center justify-center shrink-0"
+                            className="w-full sm:w-auto sm:min-w-37.5 bg-cobalt hover:bg-cobalt-hover font-bold text-white text-xs shadow-md shadow-blue-100/50 px-5 py-2 rounded-xl transition-all duration-200 h-9 flex items-center justify-center shrink-0"
                           >
                             <MessageSquare className="h-3.5 w-3.5 mr-1.5" /> Resume Chat
                           </Button>
@@ -820,7 +820,7 @@ export default function DoctorChat() {
         {isHistoryModalOpen && selectedHistoryChat && (
           <div className="fixed inset-0 z-100 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col max-h-[80vh]">
-              <div className="bg-[#2855FF] p-5 text-white flex justify-between items-center shrink-0">
+              <div className="bg-cobalt p-5 text-white flex justify-between items-center shrink-0">
                 <div>
                   <h3 className="text-lg font-bold">Past Consultation</h3>
                   <p className="text-blue-100 text-xs mt-0.5">
@@ -858,7 +858,7 @@ export default function DoctorChat() {
                             <div
                               className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm relative ${isDoctor
                                   ? 'bg-white text-slate-800 border border-slate-100 rounded-tl-none'
-                                  : 'bg-[#2855FF] text-white rounded-tr-none'
+                                  : 'bg-cobalt text-white rounded-tr-none'
                                 }`}
                             >
                               <div>{m.content}</div>
@@ -976,7 +976,7 @@ export default function DoctorChat() {
             </div>
           </div>
           <p className="text-sm text-slate-500">Please try again later or book a scheduled appointment.</p>
-          <Button className="w-full bg-[#2855FF] hover:bg-[#1E44D9]" onClick={() => router.push('/patient/appointments')}>View Appointments</Button>
+          <Button className="w-full bg-cobalt hover:bg-cobalt-hover" onClick={() => router.push('/patient/appointments')}>View Appointments</Button>
         </Card>
       </div>
     )
@@ -1026,7 +1026,7 @@ export default function DoctorChat() {
           toast.error('Failed to connect to Razorpay checkout. Check your internet connection or ad blocker.')
           return
         }
-        const razorpayKey = data.data?.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID
+        const razorpayKey = data.data?.keyId
         if (!razorpayKey) {
           toast.error('Payment gateway key is missing. Please try again later.')
           return
@@ -1116,7 +1116,7 @@ export default function DoctorChat() {
           </div>
           <div className="space-y-3">
             <Button
-              className="w-full bg-[#2855FF] hover:bg-[#1E44D9] text-white font-semibold"
+              className="w-full bg-cobalt hover:bg-cobalt-hover text-white font-semibold"
               onClick={handlePayForChat}
               disabled={isPaying}
             >
@@ -1242,7 +1242,7 @@ export default function DoctorChat() {
                 ) : (
                   <Button
                     variant="outline"
-                    className="w-full border-[#DCE7F5] bg-white hover:bg-[#EFF4FF] text-[#1E44D9] font-semibold"
+                    className="w-full border-border-hairline bg-white hover:bg-[#EFF4FF] text-cobalt-hover font-semibold"
                     onClick={() => {
                       const mode = chat?.features?.includes('video')
                         ? 'video'
@@ -1357,7 +1357,7 @@ export default function DoctorChat() {
       {isHistoryModalOpen && selectedHistoryChat && (
         <div className="fixed inset-0 z-100 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col max-h-[80vh]">
-            <div className="bg-[#2855FF] p-5 text-white flex justify-between items-center shrink-0">
+            <div className="bg-cobalt p-5 text-white flex justify-between items-center shrink-0">
               <div>
                 <h3 className="text-lg font-bold">Past Consultation</h3>
                 <p className="text-blue-100 text-xs mt-0.5">
@@ -1393,7 +1393,7 @@ export default function DoctorChat() {
                           <div
                             className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm relative ${isDoctor
                                 ? 'bg-white text-slate-800 border border-slate-100 rounded-tl-none'
-                                : 'bg-[#2855FF] text-white rounded-tr-none'
+                                : 'bg-cobalt text-white rounded-tr-none'
                               }`}
                           >
                             <div>{m.content}</div>

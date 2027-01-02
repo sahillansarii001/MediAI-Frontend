@@ -47,7 +47,7 @@ function CheckoutContent() {
         }
         return
       }
-      const razorpayKey = keyIdParam || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID
+      const razorpayKey = keyIdParam
       if (!razorpayKey) {
         const msg = 'Payment gateway key is missing. Please try again shortly.'
         setPaymentError(msg)
